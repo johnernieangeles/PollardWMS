@@ -14,23 +14,23 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "LogIn.vb [Design]",
               "DocumentMoniker": "C:\\Users\\Lenovo\\source\\repos\\BelaStar2.0\\BelaStarWMS\\CreateForms\\LogIn.vb",
               "RelativeDocumentMoniker": "BelaStarWMS\\CreateForms\\LogIn.vb",
-              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\BelaStar2.0\\BelaStarWMS\\CreateForms\\LogIn.vb [Design]*",
-              "RelativeToolTip": "BelaStarWMS\\CreateForms\\LogIn.vb [Design]*",
+              "ToolTip": "C:\\Users\\Lenovo\\source\\repos\\BelaStar2.0\\BelaStarWMS\\CreateForms\\LogIn.vb [Design]",
+              "RelativeToolTip": "BelaStarWMS\\CreateForms\\LogIn.vb [Design]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
               "WhenOpened": "2026-05-09T08:54:16.645Z",
               "EditorCaption": " [Design]"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             }
           ]
         }
