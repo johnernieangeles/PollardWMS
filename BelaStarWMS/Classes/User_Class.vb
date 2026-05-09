@@ -1,0 +1,94 @@
+﻿Imports System.Data.OleDb
+Imports System.Security.Cryptography
+Imports System.Text
+
+Public Class User_Class
+    Dim _isactive As Boolean
+    Dim DB As New DB_Class
+    Public Function User_Login(Username As String, Password As String) As Boolean
+        Dim success As Boolean = False
+
+        If Checkusername(Username) Then
+            If _isactive Then
+                If Login_Password(Username, Password) Then
+                    success = True
+                Else
+                    MessageBox.Show("Failed, password does not match!",
+                    "Invalid Password ",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning)
+                End If
+            Else
+                MessageBox.Show("The User: " & Username & " you entered is already inactive.",
+               "Inactive User",
+               MessageBoxButtons.OK,
+               MessageBoxIcon.Warning)
+            End If
+        Else
+            MessageBox.Show("The username you entered does not exist. Please check and try again.",
+            "Login Error",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning)
+        End If
+
+        Return success
+    End Function
+
+    Private Function Checkusername(Username As String) As Boolean
+        Dim exist As Boolean = False
+        Try
+            Dim sql As String = "SELECT isActive FROM Users WHERE UserName = ?"
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@Username", Username)
+            }
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+            If dt.Rows.Count > 0 Then
+                exist = True
+                For Each row In dt.Rows
+                    _isactive = row("isActive")
+                Next
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+
+        Return exist
+    End Function
+
+    Private Function Login_Password(Username As String, Password As String) As Boolean
+        Dim success As Boolean = False
+        Try
+            Dim sql As String = "SELECT * FROM Users WHERE UserName = ? AND Password = ?"
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@Username", Username),
+                New OleDbParameter("@Password", Password)
+            }
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+            If dt.Rows.Count > 0 Then
+                success = True
+                For Each row In dt.Rows
+                    gUsersId = row("UserID")
+                    gUserName = Username
+                    gUsersFName = row("UserFname")
+                    gUsersLName = row("UserLname")
+                    gUsersMName = row("UserMname")
+                Next
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+
+        Return success
+    End Function
+
+    Public Function HashMD5(text As String) As String
+        Dim md5 As MD5 = MD5.Create()
+
+        Dim bytes As Byte() = Encoding.UTF8.GetBytes(text)
+        Dim hash As Byte() = md5.ComputeHash(bytes)
+
+        Return BitConverter.ToString(hash).Replace("-", "").ToLower()
+    End Function
+End Class

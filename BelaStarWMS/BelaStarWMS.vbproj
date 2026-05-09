@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{75B40D9A-51F6-4D0C-A89D-1B2E69807031}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>BelaStarWMS.My.MyApplication</StartupObject>
+    <RootNamespace>BelaStarWMS</RootNamespace>
+    <AssemblyName>BelaStarWMS</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>BelaStarWMS.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>BelaStarWMS.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Krypton.Toolkit, Version=105.26.4.110, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Krypton.Toolkit.105.26.4.110\lib\net472\Krypton.Toolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\CustomerClass.vb" />
+    <Compile Include="Classes\DB_Class.vb" />
+    <Compile Include="Classes\Discount_Class.vb" />
+    <Compile Include="Classes\ProductCategory_Class.vb" />
+    <Compile Include="Classes\Product_Class.vb" />
+    <Compile Include="Classes\Renderer.vb" />
+    <Compile Include="Classes\Route_Class.vb" />
+    <Compile Include="Classes\Salesman_Class.vb" />
+    <Compile Include="Classes\User_Class.vb" />
+    <Compile Include="CreateForms\CreateCustomerForm.Designer.vb">
+      <DependentUpon>CreateCustomerForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateCustomerForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreateDiscount.Designer.vb">
+      <DependentUpon>CreateDiscount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateDiscount.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreateProduct.Designer.vb">
+      <DependentUpon>CreateProduct.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateProduct.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreateProductCategory.Designer.vb">
+      <DependentUpon>CreateProductCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateProductCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreatePurchaseOrder.Designer.vb">
+      <DependentUpon>CreatePurchaseOrder.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreatePurchaseOrder.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreateRoute.Designer.vb">
+      <DependentUpon>CreateRoute.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateRoute.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreateSalesDataEntry.Designer.vb">
+      <DependentUpon>CreateSalesDataEntry.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateSalesDataEntry.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\CreateSalesman.Designer.vb">
+      <DependentUpon>CreateSalesman.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateSalesman.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\LogIn.Designer.vb">
+      <DependentUpon>LogIn.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\LogIn.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
+      <DependentUpon>Form1.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modules\Global_Variables.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="SearchForms\PurchaseAdjustment.Designer.vb">
+      <DependentUpon>PurchaseAdjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\PurchaseAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_Customer.Designer.vb">
+      <DependentUpon>Search_Customer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_Customer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_Discount.Designer.vb">
+      <DependentUpon>Search_Discount.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_Discount.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_Product.Designer.vb">
+      <DependentUpon>Search_Product.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_Product.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_ProductCategory.Designer.vb">
+      <DependentUpon>Search_ProductCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_ProductCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_Route.Designer.vb">
+      <DependentUpon>Search_Route.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_Route.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_SalesAdjustment.Designer.vb">
+      <DependentUpon>Search_SalesAdjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_SalesAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Search_Salesman.Designer.vb">
+      <DependentUpon>Search_Salesman.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Search_Salesman.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\warehouse_inv.Designer.vb">
+      <DependentUpon>warehouse_inv.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\warehouse_inv.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ShortcutForms\Menu_Form.Designer.vb">
+      <DependentUpon>Menu_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ShortcutForms\Menu_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="CreateForms\CreateCustomerForm.resx">
+      <DependentUpon>CreateCustomerForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateDiscount.resx">
+      <DependentUpon>CreateDiscount.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateProduct.resx">
+      <DependentUpon>CreateProduct.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateProductCategory.resx">
+      <DependentUpon>CreateProductCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreatePurchaseOrder.resx">
+      <DependentUpon>CreatePurchaseOrder.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateRoute.resx">
+      <DependentUpon>CreateRoute.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateSalesDataEntry.resx">
+      <DependentUpon>CreateSalesDataEntry.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateSalesman.resx">
+      <DependentUpon>CreateSalesman.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\LogIn.resx">
+      <DependentUpon>LogIn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\PurchaseAdjustment.resx">
+      <DependentUpon>PurchaseAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_Customer.resx">
+      <DependentUpon>Search_Customer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_Discount.resx">
+      <DependentUpon>Search_Discount.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_Product.resx">
+      <DependentUpon>Search_Product.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_ProductCategory.resx">
+      <DependentUpon>Search_ProductCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_Route.resx">
+      <DependentUpon>Search_Route.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_SalesAdjustment.resx">
+      <DependentUpon>Search_SalesAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Search_Salesman.resx">
+      <DependentUpon>Search_Salesman.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\warehouse_inv.resx">
+      <DependentUpon>warehouse_inv.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ShortcutForms\Menu_Form.resx">
+      <DependentUpon>Menu_Form.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+    <None Include="Reports\Warehouse_Inv.rdlc" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="Resources\ChatGPT Image Mar 26, 2026, 04_52_29 PM.png" />
+    <Content Include="Resources\download.jpg" />
+    <Content Include="Resources\Gemini_Generated_Image_wbccq5wbccq5wbcc-removebg-preview.png" />
+    <Content Include="Resources\Gemini_Generated_Image_wbccq5wbccq5wbcc.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+</Project>

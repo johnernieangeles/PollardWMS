@@ -1,0 +1,135 @@
+﻿Imports System.Drawing.Drawing2D
+Imports System.Runtime.Intrinsics
+
+Public Interface ChildClass
+    Sub commandPass()
+End Interface
+Public Class Menu_Form
+
+    Protected Overrides Sub WndProc(ByRef m As Message)
+        Const WM_NCLBUTTONDOWN As Integer = &HA1
+        Const HTCAPTION As Integer = 2
+
+        If m.Msg = WM_NCLBUTTONDOWN AndAlso m.WParam.ToInt32() = HTCAPTION Then
+            Return ' block moving
+        End If
+
+        MyBase.WndProc(m)
+    End Sub
+    Private Sub Menu_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        UserLabel.Text = UserLabel.Text + gUsersFName.ToUpper + " " + gUsersLName.ToUpper
+        MenuStrip1.Renderer = New Renderer()
+        'Load_MDI(ChartDashboard)
+        Panel4.Left = (Panel3.Width - Panel4.Width) \ 2
+        Me.MainMenuStrip = MenuStrip1
+    End Sub
+    Private Sub DrawGradient(pnl As Panel, e As PaintEventArgs)
+        Dim rect As Rectangle = pnl.ClientRectangle
+
+        Using brush As New LinearGradientBrush(rect, Color.FromArgb(40, 63, 87), Color.FromArgb(140, 139, 115), LinearGradientMode.Horizontal)
+
+            Dim blend As New ColorBlend()
+            blend.Colors = {
+            Color.FromArgb(40, 63, 87),    ' #283f57
+            Color.FromArgb(98, 168, 126),  ' middle
+            Color.FromArgb(140, 139, 115)  ' end
+        }
+
+            blend.Positions = {0.0F, 0.85F, 1.0F}
+            brush.InterpolationColors = blend
+
+            e.Graphics.FillRectangle(brush, rect)
+        End Using
+    End Sub
+
+    Private Sub Panel1_Paint(sender As Object, e As PaintEventArgs) Handles Panel1.Paint
+        DrawGradient(Panel1, e)
+    End Sub
+
+    Private Sub Panel3_Paint(sender As Object, e As PaintEventArgs) Handles Panel3.Paint
+        DrawGradient(Panel3, e)
+    End Sub
+
+    Private Sub ProductToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ProductToolStripMenuItem.Click
+        Load_MDI(Search_Product)
+    End Sub
+
+    Private Sub CustomerToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerToolStripMenuItem.Click
+        Load_MDI(Search_Customer)
+    End Sub
+
+
+    Public Sub Load_MDI(ByVal Search_FORM As Form)
+        For Each frm As Form In Me.MdiChildren
+            If frm.Name = Search_FORM.Name Then
+                frm.Activate()
+                Return
+            End If
+        Next
+        If Me.ActiveMdiChild IsNot Nothing Then
+            Me.ActiveMdiChild.Close()
+        End If
+        Search_FORM.MdiParent = Me
+        Search_FORM.Show()
+        Search_FORM.FormBorderStyle = FormBorderStyle.None
+        Search_FORM.Dock = DockStyle.Fill
+    End Sub
+
+    Private Sub Menu_Form_Closed(sender As Object, e As EventArgs) Handles MyBase.Closed
+        Application.Exit
+    End Sub
+
+    'Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+    '    Load_MDI(ChartDashboard)
+    'End Sub
+
+    Private Sub CategoryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CategoryToolStripMenuItem.Click
+        Load_MDI(Search_ProductCategory)
+    End Sub
+
+    Private Sub SalesmanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesmanToolStripMenuItem.Click
+        Load_MDI(Search_Salesman)
+    End Sub
+
+    Private Sub DiscountToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DiscountToolStripMenuItem.Click
+        Load_MDI(Search_Discount)
+    End Sub
+
+    Private Sub RouteToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RouteToolStripMenuItem.Click
+        Load_MDI(Search_Route)
+    End Sub
+
+    Private Sub SalesDataEntryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesDataEntryToolStripMenuItem.Click
+
+        With CreateSalesDataEntry
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+
+    End Sub
+
+    Private Sub PurchaseOrderToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseOrderToolStripMenuItem.Click
+
+        With CreatePurchaseOrder
+            .StartPosition = FormStartPosition.CenterScreen
+
+            .ShowDialog()
+        End With
+
+    End Sub
+
+    Private Sub PurchaseAdjustmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseAdjustmentToolStripMenuItem.Click
+        With PurchaseAdjustment
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
+
+    Private Sub WAREHOUSEINVENTORYToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles WAREHOUSEINVENTORYToolStripMenuItem.Click
+        With warehouse_inv
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+
+    End Sub
+End Class

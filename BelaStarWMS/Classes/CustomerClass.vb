@@ -1,0 +1,119 @@
+﻿Imports System.Data.OleDb
+Imports System.Data.SqlClient
+Public Class CustomerClass
+
+
+
+    Public Sub Load_Customers(dgv As DataGridView)
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer", CommandType.Text)
+        dgv.DataSource = dt
+
+    End Sub
+
+    Public Sub loadBySearch(dgv As DataGridView, search As String)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer WHERE C_Name LIKE '%" & search & "%'", CommandType.Text)
+        dgv.DataSource = dt
+    End Sub
+
+    Public Function loadByCode(search As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer WHERE C_Code = '" & search & "'", CommandType.Text)
+
+        Return dt
+    End Function
+
+    Public Sub load_area(cboArea As ComboBox)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT CustomerAreaCode,CustomerAreaName FROM CUSTOMERAREA ", CommandType.Text)
+
+        With cboArea
+            .DataSource = dt
+            .DisplayMember = "CustomerAreaName"
+            .ValueMember = "CustomerAreaCode"
+            .SelectedIndex = -1
+        End With
+
+    End Sub
+    Public Sub load_route(cboRoute As ComboBox)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT Route_Code,Route_Name FROM ROUTE ", CommandType.Text)
+        With cboRoute
+            .DataSource = dt
+            .DisplayMember = "Route_Name"
+            .ValueMember = "Route_Code"
+            .SelectedIndex = -1
+        End With
+    End Sub
+    Public Sub load_Agent(cboAgent As ComboBox)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT ACODE,ASALESMAN  FROM AGENT ", CommandType.Text)
+        With cboAgent
+            .DataSource = dt
+            .DisplayMember = "ASALESMAN"
+            .ValueMember = "ACODE"
+            .SelectedIndex = -1
+        End With
+    End Sub
+
+    Public Function get_last_customer_code() As Integer
+        Dim lastCode As Integer = 0
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT TOP 1 MAX(CAST(c_code AS INT)) AS C_Code FROM CUSTOMER ORDER BY C_Code DESC", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+            lastCode = Convert.ToInt32(dt.Rows(0)("C_Code"))
+        End If
+        Return lastCode
+    End Function
+
+    Public Function addNewCustomer(cuscode As Integer, custName As String, custaddress As String, custareacode As String, custareaname As String,
+                                   custroutecode As String, custroutename As String, custSRcode As String, cusrSRName As String, custdiscount As Decimal,
+                                   custterms As Decimal, custFlour As Decimal, custsugar As Decimal, custoil As Decimal, custing As Decimal, custcreditlimit As Decimal,
+                                   custcontact As String, custTelNo As String) As Boolean
+        Dim isokay As Boolean = False
+        Dim con As New DB_Class
+
+        Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
+        Dim cmd As OleDb.OleDbCommand
+        conn.Open()
+        cmd = New OleDb.OleDbCommand("sp_insert_Update_Customer", conn)
+        cmd.CommandType = CommandType.StoredProcedure
+
+        cmd.Parameters.AddWithValue("@cuscode", cuscode)
+        cmd.Parameters.AddWithValue("@custName", custName)
+        cmd.Parameters.AddWithValue("@custaddress", custaddress)
+        cmd.Parameters.AddWithValue("@custareacode", custareacode)
+        cmd.Parameters.AddWithValue("@custareaname", custareaname)
+        cmd.Parameters.AddWithValue("@custroutecode", custroutecode)
+        cmd.Parameters.AddWithValue("@custroutename", custroutename)
+        cmd.Parameters.AddWithValue("@custSRcode", custSRcode)
+        cmd.Parameters.AddWithValue("@cusrSRName", cusrSRName)
+        cmd.Parameters.AddWithValue("@custdiscount", custdiscount)
+        cmd.Parameters.AddWithValue("@custterms", custterms)
+        cmd.Parameters.AddWithValue("@custFlour", custFlour)
+        cmd.Parameters.AddWithValue("@custsugar", custsugar)
+        cmd.Parameters.AddWithValue("@custoil", custoil)
+        cmd.Parameters.AddWithValue("@custing", custing)
+        cmd.Parameters.AddWithValue("@custcreditlimit", custcreditlimit)
+        cmd.Parameters.AddWithValue("@custcontact", custcontact)
+        cmd.Parameters.AddWithValue("@custTelNo", custTelNo)
+
+        cmd.CommandType = CommandType.StoredProcedure
+
+        If cmd.ExecuteNonQuery() > 0 Then
+            isokay = True
+        End If
+
+
+        cmd.Dispose()
+        conn.Close()
+        conn.Dispose()
+
+        Return isokay
+    End Function
+
+
+End Class
