@@ -22,155 +22,156 @@ Partial Class LogIn
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Label1 = New Label()
-        Panel1 = New Panel()
-        KryptonButton3 = New Krypton.Toolkit.KryptonButton()
-        KryptonButton1 = New Krypton.Toolkit.KryptonButton()
-        txtPassword = New Krypton.Toolkit.KryptonTextBox()
-        txtUsername = New Krypton.Toolkit.KryptonTextBox()
-        Label3 = New Label()
-        USERNAME = New Label()
-        Panel1.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.BackColor = Color.Transparent
-        Label1.Font = New Font("Verdana", 24F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label1.ForeColor = Color.White
-        Label1.Location = New Point(89, 104)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(208, 38)
-        Label1.TabIndex = 2
-        Label1.Text = "User Login"
-        ' 
-        ' Panel1
-        ' 
-        Panel1.BackColor = Color.Transparent
-        Panel1.BackgroundImageLayout = ImageLayout.Stretch
-        Panel1.Controls.Add(KryptonButton3)
-        Panel1.Controls.Add(KryptonButton1)
-        Panel1.Controls.Add(txtPassword)
-        Panel1.Controls.Add(txtUsername)
-        Panel1.Controls.Add(Label3)
-        Panel1.Controls.Add(USERNAME)
-        Panel1.Controls.Add(Label1)
-        Panel1.Location = New Point(437, 41)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(375, 481)
-        Panel1.TabIndex = 3
-        ' 
-        ' KryptonButton3
-        ' 
-        KryptonButton3.Location = New Point(122, 360)
-        KryptonButton3.Name = "KryptonButton3"
-        KryptonButton3.Size = New Size(146, 29)
-        KryptonButton3.StateNormal.Back.Color1 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton3.StateNormal.Back.Color2 = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        KryptonButton3.StateNormal.Border.Rounding = 20F
-        KryptonButton3.StateNormal.Content.ShortText.Color1 = Color.White
-        KryptonButton3.StateNormal.Content.ShortText.Color2 = Color.White
-        KryptonButton3.StateNormal.Content.ShortText.Font = New Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton3.StatePressed.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton3.StatePressed.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton3.StatePressed.Border.Rounding = 15F
-        KryptonButton3.StatePressed.Content.ShortText.Color1 = Color.White
-        KryptonButton3.StatePressed.Content.ShortText.Color2 = Color.White
-        KryptonButton3.StatePressed.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold)
-        KryptonButton3.StateTracking.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton3.StateTracking.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton3.StateTracking.Border.Rounding = 15F
-        KryptonButton3.StateTracking.Content.ShortText.Color1 = Color.White
-        KryptonButton3.StateTracking.Content.ShortText.Color2 = Color.White
-        KryptonButton3.StateTracking.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton3.TabIndex = 12
-        KryptonButton3.Values.DropDownArrowColor = Color.Empty
-        KryptonButton3.Values.Text = "CANCEL"
-        ' 
-        ' KryptonButton1
-        ' 
-        KryptonButton1.Location = New Point(122, 323)
-        KryptonButton1.Name = "KryptonButton1"
-        KryptonButton1.Size = New Size(146, 29)
-        KryptonButton1.StateNormal.Back.Color1 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton1.StateNormal.Back.Color2 = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        KryptonButton1.StateNormal.Border.Rounding = 20F
-        KryptonButton1.StateNormal.Content.ShortText.Color1 = Color.White
-        KryptonButton1.StateNormal.Content.ShortText.Color2 = Color.White
-        KryptonButton1.StateNormal.Content.ShortText.Font = New Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton1.StatePressed.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton1.StatePressed.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton1.StatePressed.Border.Rounding = 15F
-        KryptonButton1.StatePressed.Content.ShortText.Color1 = Color.White
-        KryptonButton1.StatePressed.Content.ShortText.Color2 = Color.White
-        KryptonButton1.StatePressed.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold)
-        KryptonButton1.StateTracking.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton1.StateTracking.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton1.StateTracking.Border.Rounding = 15F
-        KryptonButton1.StateTracking.Content.ShortText.Color1 = Color.White
-        KryptonButton1.StateTracking.Content.ShortText.Color2 = Color.White
-        KryptonButton1.StateTracking.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton1.TabIndex = 11
-        KryptonButton1.Values.DropDownArrowColor = Color.Empty
-        KryptonButton1.Values.Text = "LOG IN"
-        ' 
-        ' txtPassword
-        ' 
-        txtPassword.Location = New Point(99, 270)
-        txtPassword.Name = "txtPassword"
-        txtPassword.PasswordChar = "*"c
-        txtPassword.Size = New Size(188, 40)
-        txtPassword.StateCommon.Border.Rounding = 15F
-        txtPassword.StateCommon.Content.Font = New Font("Segoe UI", 12.75F, FontStyle.Bold)
-        txtPassword.TabIndex = 8
-        ' 
-        ' txtUsername
-        ' 
-        txtUsername.Location = New Point(99, 194)
-        txtUsername.Name = "txtUsername"
-        txtUsername.Size = New Size(188, 40)
-        txtUsername.StateCommon.Border.Rounding = 15F
-        txtUsername.StateCommon.Content.Font = New Font("Segoe UI", 12.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        txtUsername.TabIndex = 7
-        ' 
-        ' Label3
-        ' 
-        Label3.AutoSize = True
-        Label3.Font = New Font("Constantia", 15.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label3.ForeColor = Color.White
-        Label3.Location = New Point(99, 237)
-        Label3.Name = "Label3"
-        Label3.Size = New Size(106, 26)
-        Label3.TabIndex = 6
-        Label3.Text = "Password"
-        ' 
-        ' USERNAME
-        ' 
-        USERNAME.AutoSize = True
-        USERNAME.Font = New Font("Constantia", 15.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        USERNAME.ForeColor = Color.White
-        USERNAME.Location = New Point(99, 160)
-        USERNAME.Name = "USERNAME"
-        USERNAME.Size = New Size(113, 26)
-        USERNAME.TabIndex = 5
-        USERNAME.Text = "Username"
-        ' 
-        ' LogIn
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        'BackgroundImage = My.Resources.Resources.ChatGPT_Image_Mar_26__2026__04_52_29_PM
-        BackgroundImageLayout = ImageLayout.Stretch
-        ClientSize = New Size(914, 564)
-        Controls.Add(Panel1)
-        FormBorderStyle = FormBorderStyle.None
-        Name = "LogIn"
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "LogIn"
-        Panel1.ResumeLayout(False)
-        Panel1.PerformLayout()
-        ResumeLayout(False)
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.KryptonButton3 = New Krypton.Toolkit.KryptonButton()
+        Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.txtPassword = New Krypton.Toolkit.KryptonTextBox()
+        Me.txtUsername = New Krypton.Toolkit.KryptonTextBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.USERNAME = New System.Windows.Forms.Label()
+        Me.Panel1.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.Transparent
+        Me.Label1.Font = New System.Drawing.Font("Verdana", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(60, 90)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(208, 38)
+        Me.Label1.TabIndex = 2
+        Me.Label1.Text = "User Login"
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.Transparent
+        Me.Panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.Panel1.Controls.Add(Me.KryptonButton3)
+        Me.Panel1.Controls.Add(Me.KryptonButton1)
+        Me.Panel1.Controls.Add(Me.txtPassword)
+        Me.Panel1.Controls.Add(Me.txtUsername)
+        Me.Panel1.Controls.Add(Me.Label3)
+        Me.Panel1.Controls.Add(Me.USERNAME)
+        Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Location = New System.Drawing.Point(375, 36)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(321, 417)
+        Me.Panel1.TabIndex = 3
+        '
+        'KryptonButton3
+        '
+        Me.KryptonButton3.Location = New System.Drawing.Point(101, 326)
+        Me.KryptonButton3.Name = "KryptonButton3"
+        Me.KryptonButton3.Size = New System.Drawing.Size(125, 25)
+        Me.KryptonButton3.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton3.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.KryptonButton3.StateNormal.Border.Rounding = 20.0!
+        Me.KryptonButton3.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton3.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton3.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton3.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.KryptonButton3.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton3.StatePressed.Border.Rounding = 15.0!
+        Me.KryptonButton3.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton3.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton3.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.KryptonButton3.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.KryptonButton3.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton3.StateTracking.Border.Rounding = 15.0!
+        Me.KryptonButton3.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton3.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton3.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton3.TabIndex = 12
+        Me.KryptonButton3.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.KryptonButton3.Values.Text = "CANCEL"
+        '
+        'KryptonButton1
+        '
+        Me.KryptonButton1.Location = New System.Drawing.Point(101, 294)
+        Me.KryptonButton1.Name = "KryptonButton1"
+        Me.KryptonButton1.Size = New System.Drawing.Size(125, 25)
+        Me.KryptonButton1.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton1.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.KryptonButton1.StateNormal.Border.Rounding = 20.0!
+        Me.KryptonButton1.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton1.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton1.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton1.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.KryptonButton1.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton1.StatePressed.Border.Rounding = 15.0!
+        Me.KryptonButton1.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton1.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton1.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.KryptonButton1.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton1.StateTracking.Border.Rounding = 15.0!
+        Me.KryptonButton1.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton1.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton1.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton1.TabIndex = 11
+        Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.KryptonButton1.Values.Text = "LOG IN"
+        '
+        'txtPassword
+        '
+        Me.txtPassword.Location = New System.Drawing.Point(81, 240)
+        Me.txtPassword.Name = "txtPassword"
+        Me.txtPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
+        Me.txtPassword.Size = New System.Drawing.Size(161, 40)
+        Me.txtPassword.StateCommon.Border.Rounding = 15.0!
+        Me.txtPassword.StateCommon.Content.Font = New System.Drawing.Font("Segoe UI", 12.75!, System.Drawing.FontStyle.Bold)
+        Me.txtPassword.TabIndex = 8
+        '
+        'txtUsername
+        '
+        Me.txtUsername.Location = New System.Drawing.Point(80, 170)
+        Me.txtUsername.Name = "txtUsername"
+        Me.txtUsername.Size = New System.Drawing.Size(161, 40)
+        Me.txtUsername.StateCommon.Border.Rounding = 15.0!
+        Me.txtUsername.StateCommon.Content.Font = New System.Drawing.Font("Segoe UI", 12.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtUsername.TabIndex = 7
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Constantia", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.White
+        Me.Label3.Location = New System.Drawing.Point(81, 212)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(106, 26)
+        Me.Label3.TabIndex = 6
+        Me.Label3.Text = "Password"
+        '
+        'USERNAME
+        '
+        Me.USERNAME.AutoSize = True
+        Me.USERNAME.Font = New System.Drawing.Font("Constantia", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.USERNAME.ForeColor = System.Drawing.Color.White
+        Me.USERNAME.Location = New System.Drawing.Point(80, 139)
+        Me.USERNAME.Name = "USERNAME"
+        Me.USERNAME.Size = New System.Drawing.Size(113, 26)
+        Me.USERNAME.TabIndex = 5
+        Me.USERNAME.Text = "Username"
+        '
+        'LogIn
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackgroundImage = Global.BelaStarWMS.My.Resources.Resources.ChatGPT_Image_Mar_26__2026__04_52_29_PM
+        Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
+        Me.ClientSize = New System.Drawing.Size(783, 489)
+        Me.Controls.Add(Me.Panel1)
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
+        Me.Name = "LogIn"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "LogIn"
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
     Friend WithEvents Label1 As Label
     Friend WithEvents Panel1 As Panel
