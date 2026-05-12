@@ -22,364 +22,452 @@ Partial Class Menu_Form
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        MenuStrip1 = New MenuStrip()
-        FILEToolStripMenuItem = New ToolStripMenuItem()
-        ProductToolStripMenuItem = New ToolStripMenuItem()
-        CustomerToolStripMenuItem = New ToolStripMenuItem()
-        CategoryToolStripMenuItem = New ToolStripMenuItem()
-        SalesmanToolStripMenuItem = New ToolStripMenuItem()
-        DiscountToolStripMenuItem = New ToolStripMenuItem()
-        RouteToolStripMenuItem = New ToolStripMenuItem()
-        TransactionToolStripMenuItem = New ToolStripMenuItem()
-        PurchaseOrderToolStripMenuItem = New ToolStripMenuItem()
-        WarehouseReceivingToolStripMenuItem = New ToolStripMenuItem()
-        PurchaseAdjustmentToolStripMenuItem = New ToolStripMenuItem()
-        SalesDataEntryToolStripMenuItem = New ToolStripMenuItem()
-        InvoicingPrintingToolStripMenuItem = New ToolStripMenuItem()
-        SalesAdjustmentToolStripMenuItem = New ToolStripMenuItem()
-        LoadingSummaryToolStripMenuItem = New ToolStripMenuItem()
-        ReceivablesToolStripMenuItem = New ToolStripMenuItem()
-        Report1ToolStripMenuItem = New ToolStripMenuItem()
-        Report2ToolStripMenuItem = New ToolStripMenuItem()
-        InventoryToolStripMenuItem = New ToolStripMenuItem()
-        WAREHOUSEINVENTORYToolStripMenuItem = New ToolStripMenuItem()
-        MasterfileToolStripMenuItem = New ToolStripMenuItem()
-        UsersToolStripMenuItem = New ToolStripMenuItem()
-        Panel1 = New Panel()
-        UserLabel = New Label()
-        Label1 = New Label()
-        Panel2 = New Panel()
-        Panel3 = New Panel()
-        Panel4 = New Panel()
-        PictureBox2 = New PictureBox()
-        Label3 = New Label()
-        MenuStrip1.SuspendLayout()
-        Panel1.SuspendLayout()
-        Panel2.SuspendLayout()
-        Panel3.SuspendLayout()
-        Panel4.SuspendLayout()
-        CType(PictureBox2, ComponentModel.ISupportInitialize).BeginInit()
-        SuspendLayout()
-        ' 
-        ' MenuStrip1
-        ' 
-        MenuStrip1.BackColor = Color.White
-        MenuStrip1.Dock = DockStyle.Fill
-        MenuStrip1.Font = New Font("Segoe UI", 9F)
-        MenuStrip1.ImageScalingSize = New Size(20, 20)
-        MenuStrip1.Items.AddRange(New ToolStripItem() {FILEToolStripMenuItem, TransactionToolStripMenuItem, ReceivablesToolStripMenuItem, Report1ToolStripMenuItem, Report2ToolStripMenuItem, InventoryToolStripMenuItem, MasterfileToolStripMenuItem, UsersToolStripMenuItem})
-        MenuStrip1.Location = New Point(0, 0)
-        MenuStrip1.Name = "MenuStrip1"
-        MenuStrip1.Padding = New Padding(8, 3, 0, 3)
-        MenuStrip1.Size = New Size(1346, 47)
-        MenuStrip1.TabIndex = 2
-        MenuStrip1.Text = "MenuStrip1"
-        ' 
-        ' FILEToolStripMenuItem
-        ' 
-        FILEToolStripMenuItem.BackColor = Color.White
-        FILEToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {ProductToolStripMenuItem, CustomerToolStripMenuItem, CategoryToolStripMenuItem, SalesmanToolStripMenuItem, DiscountToolStripMenuItem, RouteToolStripMenuItem})
-        FILEToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        FILEToolStripMenuItem.ForeColor = Color.Black
-        FILEToolStripMenuItem.Name = "FILEToolStripMenuItem"
-        FILEToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        FILEToolStripMenuItem.Size = New Size(53, 41)
-        FILEToolStripMenuItem.Text = "File"
-        ' 
-        ' ProductToolStripMenuItem
-        ' 
-        ProductToolStripMenuItem.BackColor = Color.White
-        ProductToolStripMenuItem.Font = New Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        ProductToolStripMenuItem.ForeColor = Color.Black
-        ProductToolStripMenuItem.Name = "ProductToolStripMenuItem"
-        ProductToolStripMenuItem.Size = New Size(149, 24)
-        ProductToolStripMenuItem.Text = "Product"
-        ' 
-        ' CustomerToolStripMenuItem
-        ' 
-        CustomerToolStripMenuItem.BackColor = Color.White
-        CustomerToolStripMenuItem.Font = New Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        CustomerToolStripMenuItem.ForeColor = Color.Black
-        CustomerToolStripMenuItem.Name = "CustomerToolStripMenuItem"
-        CustomerToolStripMenuItem.Size = New Size(149, 24)
-        CustomerToolStripMenuItem.Text = "Customer"
-        ' 
-        ' CategoryToolStripMenuItem
-        ' 
-        CategoryToolStripMenuItem.BackColor = Color.White
-        CategoryToolStripMenuItem.Font = New Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        CategoryToolStripMenuItem.ForeColor = Color.Black
-        CategoryToolStripMenuItem.Name = "CategoryToolStripMenuItem"
-        CategoryToolStripMenuItem.Size = New Size(149, 24)
-        CategoryToolStripMenuItem.Text = "Category"
-        ' 
-        ' SalesmanToolStripMenuItem
-        ' 
-        SalesmanToolStripMenuItem.BackColor = Color.White
-        SalesmanToolStripMenuItem.Font = New Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        SalesmanToolStripMenuItem.ForeColor = Color.Black
-        SalesmanToolStripMenuItem.Name = "SalesmanToolStripMenuItem"
-        SalesmanToolStripMenuItem.Size = New Size(149, 24)
-        SalesmanToolStripMenuItem.Text = "Salesman"
-        ' 
-        ' DiscountToolStripMenuItem
-        ' 
-        DiscountToolStripMenuItem.BackColor = Color.White
-        DiscountToolStripMenuItem.Font = New Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        DiscountToolStripMenuItem.ForeColor = Color.Black
-        DiscountToolStripMenuItem.Name = "DiscountToolStripMenuItem"
-        DiscountToolStripMenuItem.Size = New Size(149, 24)
-        DiscountToolStripMenuItem.Text = "Discount"
-        ' 
-        ' RouteToolStripMenuItem
-        ' 
-        RouteToolStripMenuItem.BackColor = Color.White
-        RouteToolStripMenuItem.Font = New Font("Century Gothic", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        RouteToolStripMenuItem.ForeColor = Color.Black
-        RouteToolStripMenuItem.Name = "RouteToolStripMenuItem"
-        RouteToolStripMenuItem.Size = New Size(149, 24)
-        RouteToolStripMenuItem.Text = "Route"
-        ' 
-        ' TransactionToolStripMenuItem
-        ' 
-        TransactionToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {PurchaseOrderToolStripMenuItem, WarehouseReceivingToolStripMenuItem, PurchaseAdjustmentToolStripMenuItem, SalesDataEntryToolStripMenuItem, InvoicingPrintingToolStripMenuItem, SalesAdjustmentToolStripMenuItem, LoadingSummaryToolStripMenuItem})
-        TransactionToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        TransactionToolStripMenuItem.ForeColor = Color.Black
-        TransactionToolStripMenuItem.Name = "TransactionToolStripMenuItem"
-        TransactionToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        TransactionToolStripMenuItem.Size = New Size(111, 41)
-        TransactionToolStripMenuItem.Text = "Transaction"
-        ' 
-        ' PurchaseOrderToolStripMenuItem
-        ' 
-        PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
-        PurchaseOrderToolStripMenuItem.Size = New Size(236, 26)
-        PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
-        ' 
-        ' WarehouseReceivingToolStripMenuItem
-        ' 
-        WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
-        WarehouseReceivingToolStripMenuItem.Size = New Size(236, 26)
-        WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
-        ' 
-        ' PurchaseAdjustmentToolStripMenuItem
-        ' 
-        PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
-        PurchaseAdjustmentToolStripMenuItem.Size = New Size(236, 26)
-        PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
-        ' 
-        ' SalesDataEntryToolStripMenuItem
-        ' 
-        SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
-        SalesDataEntryToolStripMenuItem.Size = New Size(236, 26)
-        SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
-        ' 
-        ' InvoicingPrintingToolStripMenuItem
-        ' 
-        InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
-        InvoicingPrintingToolStripMenuItem.Size = New Size(236, 26)
-        InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
-        ' 
-        ' SalesAdjustmentToolStripMenuItem
-        ' 
-        SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
-        SalesAdjustmentToolStripMenuItem.Size = New Size(236, 26)
-        SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
-        ' 
-        ' LoadingSummaryToolStripMenuItem
-        ' 
-        LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
-        LoadingSummaryToolStripMenuItem.Size = New Size(236, 26)
-        LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
-        ' 
-        ' ReceivablesToolStripMenuItem
-        ' 
-        ReceivablesToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        ReceivablesToolStripMenuItem.ForeColor = Color.Black
-        ReceivablesToolStripMenuItem.Name = "ReceivablesToolStripMenuItem"
-        ReceivablesToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        ReceivablesToolStripMenuItem.Size = New Size(114, 41)
-        ReceivablesToolStripMenuItem.Text = "Receivables"
-        ' 
-        ' Report1ToolStripMenuItem
-        ' 
-        Report1ToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Report1ToolStripMenuItem.ForeColor = Color.Black
-        Report1ToolStripMenuItem.Name = "Report1ToolStripMenuItem"
-        Report1ToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        Report1ToolStripMenuItem.Size = New Size(85, 41)
-        Report1ToolStripMenuItem.Text = "Report1"
-        ' 
-        ' Report2ToolStripMenuItem
-        ' 
-        Report2ToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Report2ToolStripMenuItem.ForeColor = Color.Black
-        Report2ToolStripMenuItem.Name = "Report2ToolStripMenuItem"
-        Report2ToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        Report2ToolStripMenuItem.Size = New Size(88, 41)
-        Report2ToolStripMenuItem.Text = "Report2"
-        ' 
-        ' InventoryToolStripMenuItem
-        ' 
-        InventoryToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {WAREHOUSEINVENTORYToolStripMenuItem})
-        InventoryToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        InventoryToolStripMenuItem.ForeColor = Color.Black
-        InventoryToolStripMenuItem.Name = "InventoryToolStripMenuItem"
-        InventoryToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        InventoryToolStripMenuItem.Size = New Size(99, 41)
-        InventoryToolStripMenuItem.Text = "Inventory"
-        ' 
-        ' WAREHOUSEINVENTORYToolStripMenuItem
-        ' 
-        WAREHOUSEINVENTORYToolStripMenuItem.Name = "WAREHOUSEINVENTORYToolStripMenuItem"
-        WAREHOUSEINVENTORYToolStripMenuItem.Size = New Size(236, 26)
-        WAREHOUSEINVENTORYToolStripMenuItem.Text = "Warehouse Inventory"
-        ' 
-        ' MasterfileToolStripMenuItem
-        ' 
-        MasterfileToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        MasterfileToolStripMenuItem.ForeColor = Color.Black
-        MasterfileToolStripMenuItem.Name = "MasterfileToolStripMenuItem"
-        MasterfileToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        MasterfileToolStripMenuItem.Size = New Size(102, 41)
-        MasterfileToolStripMenuItem.Text = "Masterfile"
-        ' 
-        ' UsersToolStripMenuItem
-        ' 
-        UsersToolStripMenuItem.Font = New Font("Segoe UI Semibold", 12.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        UsersToolStripMenuItem.ForeColor = Color.Black
-        UsersToolStripMenuItem.Name = "UsersToolStripMenuItem"
-        UsersToolStripMenuItem.Padding = New Padding(4, 0, 10, 0)
-        UsersToolStripMenuItem.Size = New Size(68, 41)
-        UsersToolStripMenuItem.Text = "Users"
-        ' 
-        ' Panel1
-        ' 
-        Panel1.BackColor = Color.MediumSlateBlue
-        Panel1.Controls.Add(UserLabel)
-        Panel1.Controls.Add(Label1)
-        Panel1.Dock = DockStyle.Top
-        Panel1.Location = New Point(0, 0)
-        Panel1.Margin = New Padding(4)
-        Panel1.Name = "Panel1"
-        Panel1.Padding = New Padding(0, 5, 30, 0)
-        Panel1.Size = New Size(1346, 29)
-        Panel1.TabIndex = 3
-        ' 
-        ' UserLabel
-        ' 
-        UserLabel.AutoSize = True
-        UserLabel.BackColor = Color.Transparent
-        UserLabel.Dock = DockStyle.Right
-        UserLabel.Font = New Font("Century Gothic", 9.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        UserLabel.ForeColor = Color.White
-        UserLabel.Location = New Point(1246, 5)
-        UserLabel.Margin = New Padding(4, 0, 4, 0)
-        UserLabel.Name = "UserLabel"
-        UserLabel.Size = New Size(70, 16)
-        UserLabel.TabIndex = 4
-        UserLabel.Text = "Welcome, "
-        UserLabel.TextAlign = ContentAlignment.TopRight
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.BackColor = Color.Transparent
-        Label1.Dock = DockStyle.Left
-        Label1.Font = New Font("Century Gothic", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label1.ForeColor = Color.White
-        Label1.Location = New Point(0, 5)
-        Label1.Margin = New Padding(4, 0, 4, 0)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(152, 16)
-        Label1.TabIndex = 3
-        Label1.Text = "BELA STAR SYSTEM INC"
-        Label1.TextAlign = ContentAlignment.TopRight
-        ' 
-        ' Panel2
-        ' 
-        Panel2.Controls.Add(MenuStrip1)
-        Panel2.Dock = DockStyle.Top
-        Panel2.Location = New Point(0, 29)
-        Panel2.Name = "Panel2"
-        Panel2.Size = New Size(1346, 47)
-        Panel2.TabIndex = 5
-        ' 
-        ' Panel3
-        ' 
-        Panel3.BackColor = Color.Gray
-        Panel3.Controls.Add(Panel4)
-        Panel3.Dock = DockStyle.Bottom
-        Panel3.Location = New Point(0, 686)
-        Panel3.Margin = New Padding(4)
-        Panel3.Name = "Panel3"
-        Panel3.Size = New Size(1346, 39)
-        Panel3.TabIndex = 9
-        ' 
-        ' Panel4
-        ' 
-        Panel4.BackColor = Color.Transparent
-        Panel4.Controls.Add(PictureBox2)
-        Panel4.Controls.Add(Label3)
-        Panel4.Location = New Point(370, 3)
-        Panel4.Name = "Panel4"
-        Panel4.Size = New Size(357, 36)
-        Panel4.TabIndex = 2
-        ' 
-        ' PictureBox2
-        ' 
-        PictureBox2.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-        PictureBox2.BackColor = Color.Transparent
-        'PictureBox2.Image = My.Resources.Resources.Gemini_Generated_Image_wbccq5wbccq5wbcc_removebg_preview
-        PictureBox2.Location = New Point(186, -1)
-        PictureBox2.Name = "PictureBox2"
-        PictureBox2.Size = New Size(108, 39)
-        PictureBox2.SizeMode = PictureBoxSizeMode.StretchImage
-        PictureBox2.TabIndex = 3
-        PictureBox2.TabStop = False
-        ' 
-        ' Label3
-        ' 
-        Label3.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
-        Label3.AutoSize = True
-        Label3.BackColor = Color.Transparent
-        Label3.Font = New Font("Microsoft Sans Serif", 9.75F, FontStyle.Bold Or FontStyle.Italic, GraphicsUnit.Point, CByte(0))
-        Label3.ForeColor = Color.White
-        Label3.Location = New Point(63, 10)
-        Label3.Name = "Label3"
-        Label3.Size = New Size(112, 16)
-        Label3.TabIndex = 2
-        Label3.Text = "POWERED BY:"
-        ' 
-        ' Menu_Form
-        ' 
-        AutoScaleDimensions = New SizeF(9.0F, 18.0F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1346, 725)
-        Controls.Add(Panel3)
-        Controls.Add(Panel2)
-        Controls.Add(Panel1)
-        Font = New Font("Microsoft Sans Serif", 11.25F)
-        FormBorderStyle = FormBorderStyle.Fixed3D
-        IsMdiContainer = True
-        Margin = New Padding(4)
-        MaximizeBox = False
-        'MdiChildrenMinimizedAnchorBottom = False
-        MinimizeBox = False
-        Name = "Menu_Form"
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "Bela Star Menu"
-        MenuStrip1.ResumeLayout(False)
-        MenuStrip1.PerformLayout()
-        Panel1.ResumeLayout(False)
-        Panel1.PerformLayout()
-        Panel2.ResumeLayout(False)
-        Panel2.PerformLayout()
-        Panel3.ResumeLayout(False)
-        Panel4.ResumeLayout(False)
-        Panel4.PerformLayout()
-        CType(PictureBox2, ComponentModel.ISupportInitialize).EndInit()
-        ResumeLayout(False)
+        Me.MenuStrip1 = New System.Windows.Forms.MenuStrip()
+        Me.FILEToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ProductToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CustomerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CategoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesmanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.DiscountToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RouteToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.TransactionToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PurchaseOrderToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.WarehouseReceivingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PurchaseAdjustmentToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesDataEntryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.InvoicingPrintingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesAdjustmentToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.LoadingSummaryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ReceivablesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.COLLECTIONToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RETURNEDCHECKSToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ADJUSTRECEIVABLESToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.COLLECTIONADJUSTToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.STATEMENTOFACCOUNTToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.COLLECTIONREPORTToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.COLLECTIONAGINGToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RECEIVABLEREPORTToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RECEIVABLEPDCToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BADDEBTSToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RECEIVABLESPERTOWNToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RECEIVABLEAGINGToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.Report1ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.Report2ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.InventoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.WAREHOUSEINVENTORYToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.MasterfileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.UsersToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.UserLabel = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Panel4 = New System.Windows.Forms.Panel()
+        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.MenuStrip1.SuspendLayout()
+        Me.Panel1.SuspendLayout()
+        Me.Panel2.SuspendLayout()
+        Me.Panel3.SuspendLayout()
+        Me.Panel4.SuspendLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.SuspendLayout()
+        '
+        'MenuStrip1
+        '
+        Me.MenuStrip1.BackColor = System.Drawing.Color.White
+        Me.MenuStrip1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.MenuStrip1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(20, 20)
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FILEToolStripMenuItem, Me.TransactionToolStripMenuItem, Me.ReceivablesToolStripMenuItem, Me.Report1ToolStripMenuItem, Me.Report2ToolStripMenuItem, Me.InventoryToolStripMenuItem, Me.MasterfileToolStripMenuItem, Me.UsersToolStripMenuItem})
+        Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
+        Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.Padding = New System.Windows.Forms.Padding(8, 3, 0, 3)
+        Me.MenuStrip1.Size = New System.Drawing.Size(1346, 47)
+        Me.MenuStrip1.TabIndex = 2
+        Me.MenuStrip1.Text = "MenuStrip1"
+        '
+        'FILEToolStripMenuItem
+        '
+        Me.FILEToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.FILEToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ProductToolStripMenuItem, Me.CustomerToolStripMenuItem, Me.CategoryToolStripMenuItem, Me.SalesmanToolStripMenuItem, Me.DiscountToolStripMenuItem, Me.RouteToolStripMenuItem})
+        Me.FILEToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.FILEToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.FILEToolStripMenuItem.Name = "FILEToolStripMenuItem"
+        Me.FILEToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.FILEToolStripMenuItem.Size = New System.Drawing.Size(53, 41)
+        Me.FILEToolStripMenuItem.Text = "File"
+        '
+        'ProductToolStripMenuItem
+        '
+        Me.ProductToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.ProductToolStripMenuItem.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ProductToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.ProductToolStripMenuItem.Name = "ProductToolStripMenuItem"
+        Me.ProductToolStripMenuItem.Size = New System.Drawing.Size(149, 24)
+        Me.ProductToolStripMenuItem.Text = "Product"
+        '
+        'CustomerToolStripMenuItem
+        '
+        Me.CustomerToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.CustomerToolStripMenuItem.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CustomerToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.CustomerToolStripMenuItem.Name = "CustomerToolStripMenuItem"
+        Me.CustomerToolStripMenuItem.Size = New System.Drawing.Size(149, 24)
+        Me.CustomerToolStripMenuItem.Text = "Customer"
+        '
+        'CategoryToolStripMenuItem
+        '
+        Me.CategoryToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.CategoryToolStripMenuItem.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CategoryToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.CategoryToolStripMenuItem.Name = "CategoryToolStripMenuItem"
+        Me.CategoryToolStripMenuItem.Size = New System.Drawing.Size(149, 24)
+        Me.CategoryToolStripMenuItem.Text = "Category"
+        '
+        'SalesmanToolStripMenuItem
+        '
+        Me.SalesmanToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.SalesmanToolStripMenuItem.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.SalesmanToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.SalesmanToolStripMenuItem.Name = "SalesmanToolStripMenuItem"
+        Me.SalesmanToolStripMenuItem.Size = New System.Drawing.Size(149, 24)
+        Me.SalesmanToolStripMenuItem.Text = "Salesman"
+        '
+        'DiscountToolStripMenuItem
+        '
+        Me.DiscountToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.DiscountToolStripMenuItem.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.DiscountToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.DiscountToolStripMenuItem.Name = "DiscountToolStripMenuItem"
+        Me.DiscountToolStripMenuItem.Size = New System.Drawing.Size(149, 24)
+        Me.DiscountToolStripMenuItem.Text = "Discount"
+        '
+        'RouteToolStripMenuItem
+        '
+        Me.RouteToolStripMenuItem.BackColor = System.Drawing.Color.White
+        Me.RouteToolStripMenuItem.Font = New System.Drawing.Font("Century Gothic", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RouteToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.RouteToolStripMenuItem.Name = "RouteToolStripMenuItem"
+        Me.RouteToolStripMenuItem.Size = New System.Drawing.Size(149, 24)
+        Me.RouteToolStripMenuItem.Text = "Route"
+        '
+        'TransactionToolStripMenuItem
+        '
+        Me.TransactionToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PurchaseOrderToolStripMenuItem, Me.WarehouseReceivingToolStripMenuItem, Me.PurchaseAdjustmentToolStripMenuItem, Me.SalesDataEntryToolStripMenuItem, Me.InvoicingPrintingToolStripMenuItem, Me.SalesAdjustmentToolStripMenuItem, Me.LoadingSummaryToolStripMenuItem})
+        Me.TransactionToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TransactionToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.TransactionToolStripMenuItem.Name = "TransactionToolStripMenuItem"
+        Me.TransactionToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.TransactionToolStripMenuItem.Size = New System.Drawing.Size(111, 41)
+        Me.TransactionToolStripMenuItem.Text = "Transaction"
+        '
+        'PurchaseOrderToolStripMenuItem
+        '
+        Me.PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
+        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
+        '
+        'WarehouseReceivingToolStripMenuItem
+        '
+        Me.WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
+        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
+        '
+        'PurchaseAdjustmentToolStripMenuItem
+        '
+        Me.PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
+        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
+        '
+        'SalesDataEntryToolStripMenuItem
+        '
+        Me.SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
+        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
+        '
+        'InvoicingPrintingToolStripMenuItem
+        '
+        Me.InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
+        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
+        '
+        'SalesAdjustmentToolStripMenuItem
+        '
+        Me.SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
+        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
+        '
+        'LoadingSummaryToolStripMenuItem
+        '
+        Me.LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
+        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
+        '
+        'ReceivablesToolStripMenuItem
+        '
+        Me.ReceivablesToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.COLLECTIONToolStripMenuItem, Me.RETURNEDCHECKSToolStripMenuItem, Me.ADJUSTRECEIVABLESToolStripMenuItem, Me.COLLECTIONADJUSTToolStripMenuItem, Me.STATEMENTOFACCOUNTToolStripMenuItem, Me.COLLECTIONREPORTToolStripMenuItem, Me.COLLECTIONAGINGToolStripMenuItem, Me.RECEIVABLEREPORTToolStripMenuItem, Me.RECEIVABLEPDCToolStripMenuItem, Me.BADDEBTSToolStripMenuItem, Me.RECEIVABLESPERTOWNToolStripMenuItem, Me.RECEIVABLEAGINGToolStripMenuItem})
+        Me.ReceivablesToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.ReceivablesToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.ReceivablesToolStripMenuItem.Name = "ReceivablesToolStripMenuItem"
+        Me.ReceivablesToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.ReceivablesToolStripMenuItem.Size = New System.Drawing.Size(114, 41)
+        Me.ReceivablesToolStripMenuItem.Text = "Receivables"
+        '
+        'COLLECTIONToolStripMenuItem
+        '
+        Me.COLLECTIONToolStripMenuItem.Name = "COLLECTIONToolStripMenuItem"
+        Me.COLLECTIONToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.COLLECTIONToolStripMenuItem.Text = "Collection"
+        '
+        'RETURNEDCHECKSToolStripMenuItem
+        '
+        Me.RETURNEDCHECKSToolStripMenuItem.Name = "RETURNEDCHECKSToolStripMenuItem"
+        Me.RETURNEDCHECKSToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.RETURNEDCHECKSToolStripMenuItem.Text = "Returned Checks"
+        '
+        'ADJUSTRECEIVABLESToolStripMenuItem
+        '
+        Me.ADJUSTRECEIVABLESToolStripMenuItem.Name = "ADJUSTRECEIVABLESToolStripMenuItem"
+        Me.ADJUSTRECEIVABLESToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.ADJUSTRECEIVABLESToolStripMenuItem.Text = "Adjust Receivables"
+        '
+        'COLLECTIONADJUSTToolStripMenuItem
+        '
+        Me.COLLECTIONADJUSTToolStripMenuItem.Name = "COLLECTIONADJUSTToolStripMenuItem"
+        Me.COLLECTIONADJUSTToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.COLLECTIONADJUSTToolStripMenuItem.Text = "Collection Adjust."
+        '
+        'STATEMENTOFACCOUNTToolStripMenuItem
+        '
+        Me.STATEMENTOFACCOUNTToolStripMenuItem.Name = "STATEMENTOFACCOUNTToolStripMenuItem"
+        Me.STATEMENTOFACCOUNTToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.STATEMENTOFACCOUNTToolStripMenuItem.Text = "Statement of Account"
+        '
+        'COLLECTIONREPORTToolStripMenuItem
+        '
+        Me.COLLECTIONREPORTToolStripMenuItem.Name = "COLLECTIONREPORTToolStripMenuItem"
+        Me.COLLECTIONREPORTToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.COLLECTIONREPORTToolStripMenuItem.Text = "Collection Report"
+        '
+        'COLLECTIONAGINGToolStripMenuItem
+        '
+        Me.COLLECTIONAGINGToolStripMenuItem.Name = "COLLECTIONAGINGToolStripMenuItem"
+        Me.COLLECTIONAGINGToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.COLLECTIONAGINGToolStripMenuItem.Text = "Collection Aging"
+        '
+        'RECEIVABLEREPORTToolStripMenuItem
+        '
+        Me.RECEIVABLEREPORTToolStripMenuItem.Name = "RECEIVABLEREPORTToolStripMenuItem"
+        Me.RECEIVABLEREPORTToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.RECEIVABLEREPORTToolStripMenuItem.Text = "Receivable Report"
+        '
+        'RECEIVABLEPDCToolStripMenuItem
+        '
+        Me.RECEIVABLEPDCToolStripMenuItem.Name = "RECEIVABLEPDCToolStripMenuItem"
+        Me.RECEIVABLEPDCToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.RECEIVABLEPDCToolStripMenuItem.Text = "Receivable & PDC"
+        '
+        'BADDEBTSToolStripMenuItem
+        '
+        Me.BADDEBTSToolStripMenuItem.Name = "BADDEBTSToolStripMenuItem"
+        Me.BADDEBTSToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.BADDEBTSToolStripMenuItem.Text = "Bad Debts Report"
+        '
+        'RECEIVABLESPERTOWNToolStripMenuItem
+        '
+        Me.RECEIVABLESPERTOWNToolStripMenuItem.Name = "RECEIVABLESPERTOWNToolStripMenuItem"
+        Me.RECEIVABLESPERTOWNToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.RECEIVABLESPERTOWNToolStripMenuItem.Text = "Receivable Per Town"
+        '
+        'RECEIVABLEAGINGToolStripMenuItem
+        '
+        Me.RECEIVABLEAGINGToolStripMenuItem.Name = "RECEIVABLEAGINGToolStripMenuItem"
+        Me.RECEIVABLEAGINGToolStripMenuItem.Size = New System.Drawing.Size(190, 22)
+        Me.RECEIVABLEAGINGToolStripMenuItem.Text = "Receivable Aging"
+        '
+        'Report1ToolStripMenuItem
+        '
+        Me.Report1ToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Report1ToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.Report1ToolStripMenuItem.Name = "Report1ToolStripMenuItem"
+        Me.Report1ToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.Report1ToolStripMenuItem.Size = New System.Drawing.Size(85, 41)
+        Me.Report1ToolStripMenuItem.Text = "Report1"
+        '
+        'Report2ToolStripMenuItem
+        '
+        Me.Report2ToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Report2ToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.Report2ToolStripMenuItem.Name = "Report2ToolStripMenuItem"
+        Me.Report2ToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.Report2ToolStripMenuItem.Size = New System.Drawing.Size(88, 41)
+        Me.Report2ToolStripMenuItem.Text = "Report2"
+        '
+        'InventoryToolStripMenuItem
+        '
+        Me.InventoryToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.WAREHOUSEINVENTORYToolStripMenuItem})
+        Me.InventoryToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.InventoryToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.InventoryToolStripMenuItem.Name = "InventoryToolStripMenuItem"
+        Me.InventoryToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.InventoryToolStripMenuItem.Size = New System.Drawing.Size(99, 41)
+        Me.InventoryToolStripMenuItem.Text = "Inventory"
+        '
+        'WAREHOUSEINVENTORYToolStripMenuItem
+        '
+        Me.WAREHOUSEINVENTORYToolStripMenuItem.Name = "WAREHOUSEINVENTORYToolStripMenuItem"
+        Me.WAREHOUSEINVENTORYToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.WAREHOUSEINVENTORYToolStripMenuItem.Text = "Warehouse Inventory"
+        '
+        'MasterfileToolStripMenuItem
+        '
+        Me.MasterfileToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.MasterfileToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.MasterfileToolStripMenuItem.Name = "MasterfileToolStripMenuItem"
+        Me.MasterfileToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.MasterfileToolStripMenuItem.Size = New System.Drawing.Size(102, 41)
+        Me.MasterfileToolStripMenuItem.Text = "Masterfile"
+        '
+        'UsersToolStripMenuItem
+        '
+        Me.UsersToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UsersToolStripMenuItem.ForeColor = System.Drawing.Color.Black
+        Me.UsersToolStripMenuItem.Name = "UsersToolStripMenuItem"
+        Me.UsersToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
+        Me.UsersToolStripMenuItem.Size = New System.Drawing.Size(68, 41)
+        Me.UsersToolStripMenuItem.Text = "Users"
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.MediumSlateBlue
+        Me.Panel1.Controls.Add(Me.UserLabel)
+        Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Margin = New System.Windows.Forms.Padding(4)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Padding = New System.Windows.Forms.Padding(0, 5, 30, 0)
+        Me.Panel1.Size = New System.Drawing.Size(1346, 29)
+        Me.Panel1.TabIndex = 3
+        '
+        'UserLabel
+        '
+        Me.UserLabel.AutoSize = True
+        Me.UserLabel.BackColor = System.Drawing.Color.Transparent
+        Me.UserLabel.Dock = System.Windows.Forms.DockStyle.Right
+        Me.UserLabel.Font = New System.Drawing.Font("Century Gothic", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.UserLabel.ForeColor = System.Drawing.Color.White
+        Me.UserLabel.Location = New System.Drawing.Point(1246, 5)
+        Me.UserLabel.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.UserLabel.Name = "UserLabel"
+        Me.UserLabel.Size = New System.Drawing.Size(70, 16)
+        Me.UserLabel.TabIndex = 4
+        Me.UserLabel.Text = "Welcome, "
+        Me.UserLabel.TextAlign = System.Drawing.ContentAlignment.TopRight
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.Transparent
+        Me.Label1.Dock = System.Windows.Forms.DockStyle.Left
+        Me.Label1.Font = New System.Drawing.Font("Century Gothic", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(0, 5)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(152, 16)
+        Me.Label1.TabIndex = 3
+        Me.Label1.Text = "BELA STAR SYSTEM INC"
+        Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopRight
+        '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.MenuStrip1)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(0, 29)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(1346, 47)
+        Me.Panel2.TabIndex = 5
+        '
+        'Panel3
+        '
+        Me.Panel3.BackColor = System.Drawing.Color.Gray
+        Me.Panel3.Controls.Add(Me.Panel4)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.Panel3.Location = New System.Drawing.Point(0, 686)
+        Me.Panel3.Margin = New System.Windows.Forms.Padding(4)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(1346, 39)
+        Me.Panel3.TabIndex = 9
+        '
+        'Panel4
+        '
+        Me.Panel4.BackColor = System.Drawing.Color.Transparent
+        Me.Panel4.Controls.Add(Me.PictureBox2)
+        Me.Panel4.Controls.Add(Me.Label3)
+        Me.Panel4.Location = New System.Drawing.Point(370, 3)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(357, 36)
+        Me.Panel4.TabIndex = 2
+        '
+        'PictureBox2
+        '
+        Me.PictureBox2.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.PictureBox2.BackColor = System.Drawing.Color.Transparent
+        Me.PictureBox2.Location = New System.Drawing.Point(186, -1)
+        Me.PictureBox2.Name = "PictureBox2"
+        Me.PictureBox2.Size = New System.Drawing.Size(108, 39)
+        Me.PictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
+        Me.PictureBox2.TabIndex = 3
+        Me.PictureBox2.TabStop = False
+        '
+        'Label3
+        '
+        Me.Label3.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label3.AutoSize = True
+        Me.Label3.BackColor = System.Drawing.Color.Transparent
+        Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, CType((System.Drawing.FontStyle.Bold Or System.Drawing.FontStyle.Italic), System.Drawing.FontStyle), System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.White
+        Me.Label3.Location = New System.Drawing.Point(63, 10)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(112, 16)
+        Me.Label3.TabIndex = 2
+        Me.Label3.Text = "POWERED BY:"
+        '
+        'Menu_Form
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 18.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1346, 725)
+        Me.Controls.Add(Me.Panel3)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Panel1)
+        Me.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!)
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
+        Me.IsMdiContainer = True
+        Me.Margin = New System.Windows.Forms.Padding(4)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
+        Me.Name = "Menu_Form"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "Bela Star Menu"
+        Me.MenuStrip1.ResumeLayout(False)
+        Me.MenuStrip1.PerformLayout()
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        Me.Panel2.ResumeLayout(False)
+        Me.Panel2.PerformLayout()
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel4.ResumeLayout(False)
+        Me.Panel4.PerformLayout()
+        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.ResumeLayout(False)
+
     End Sub
     Friend WithEvents MenuStrip1 As MenuStrip
     Friend WithEvents FILEToolStripMenuItem As ToolStripMenuItem
@@ -412,4 +500,16 @@ Partial Class Menu_Form
     Friend WithEvents Label3 As Label
     Friend WithEvents UserLabel As Label
     Friend WithEvents WAREHOUSEINVENTORYToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents COLLECTIONToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RETURNEDCHECKSToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents ADJUSTRECEIVABLESToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents COLLECTIONADJUSTToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents STATEMENTOFACCOUNTToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents COLLECTIONREPORTToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents COLLECTIONAGINGToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RECEIVABLEREPORTToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RECEIVABLEPDCToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents BADDEBTSToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RECEIVABLESPERTOWNToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RECEIVABLEAGINGToolStripMenuItem As ToolStripMenuItem
 End Class
