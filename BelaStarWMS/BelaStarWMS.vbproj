@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -99,6 +99,12 @@
     <Compile Include="Classes\Route_Class.vb" />
     <Compile Include="Classes\Salesman_Class.vb" />
     <Compile Include="Classes\User_Class.vb" />
+    <Compile Include="CreateForms\CreateCollection.Designer.vb">
+      <DependentUpon>CreateCollection.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateCollection.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="CreateForms\CreateCustomerForm.Designer.vb">
       <DependentUpon>CreateCustomerForm.vb</DependentUpon>
     </Compile>
@@ -239,6 +245,9 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="CreateForms\CreateCollection.resx">
+      <DependentUpon>CreateCollection.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\CreateCustomerForm.resx">
       <DependentUpon>CreateCustomerForm.vb</DependentUpon>
     </EmbeddedResource>

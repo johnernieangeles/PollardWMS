@@ -71,6 +71,8 @@ Public Class Menu_Form
         End If
         Search_FORM.MdiParent = Me
         Search_FORM.Show()
+        Search_FORM.WindowState = FormWindowState.Normal
+        Search_FORM.StartPosition = FormStartPosition.CenterScreen
         Search_FORM.FormBorderStyle = FormBorderStyle.None
         Search_FORM.Dock = DockStyle.Fill
     End Sub
@@ -131,5 +133,9 @@ Public Class Menu_Form
             .ShowDialog()
         End With
 
+    End Sub
+
+    Private Sub COLLECTIONToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONToolStripMenuItem.Click
+        Load_MDI(CreateCollection)
     End Sub
 End Class

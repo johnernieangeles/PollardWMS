@@ -22,534 +22,537 @@ Partial Class CreateProduct
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Panel3 = New Panel()
-        GroupBox4 = New GroupBox()
-        Label15 = New Label()
-        GroupBox2 = New GroupBox()
-        Label17 = New Label()
-        Label16 = New Label()
-        Label13 = New Label()
-        txtProdMinStock = New TextBox()
-        Label12 = New Label()
-        txtProdDTG = New TextBox()
-        Label11 = New Label()
-        txtProdKoP = New TextBox()
-        Label10 = New Label()
-        txtProdSOHperPack = New TextBox()
-        Label9 = New Label()
-        txtProdSOHperCase = New TextBox()
-        Label8 = New Label()
-        txtProdCostperCase = New TextBox()
-        Label7 = New Label()
-        txtProdPriceperPack = New TextBox()
-        Label6 = New Label()
-        txtProdPriceperCase = New TextBox()
-        Label5 = New Label()
-        txtProdQtyperCase = New TextBox()
-        Label4 = New Label()
-        txtProdClass = New TextBox()
-        Label3 = New Label()
-        txtProdCat = New TextBox()
-        Label2 = New Label()
-        txtProdDesc = New TextBox()
-        Label1 = New Label()
-        GroupBox1 = New GroupBox()
-        btnExit = New Button()
-        btnInquire = New Button()
-        btnDelete = New Button()
-        btnChange = New Button()
-        btnAdd = New Button()
-        GroupBox3 = New GroupBox()
-        Label14 = New Label()
-        txtProdCode = New TextBox()
-        Panel3.SuspendLayout()
-        GroupBox4.SuspendLayout()
-        GroupBox2.SuspendLayout()
-        GroupBox1.SuspendLayout()
-        GroupBox3.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' Panel3
-        ' 
-        Panel3.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        Panel3.Controls.Add(GroupBox4)
-        Panel3.Controls.Add(GroupBox2)
-        Panel3.Controls.Add(Label13)
-        Panel3.Controls.Add(txtProdMinStock)
-        Panel3.Controls.Add(Label12)
-        Panel3.Controls.Add(txtProdDTG)
-        Panel3.Controls.Add(Label11)
-        Panel3.Controls.Add(txtProdKoP)
-        Panel3.Controls.Add(Label10)
-        Panel3.Controls.Add(txtProdSOHperPack)
-        Panel3.Controls.Add(Label9)
-        Panel3.Controls.Add(txtProdSOHperCase)
-        Panel3.Controls.Add(Label8)
-        Panel3.Controls.Add(txtProdCostperCase)
-        Panel3.Controls.Add(Label7)
-        Panel3.Controls.Add(txtProdPriceperPack)
-        Panel3.Controls.Add(Label6)
-        Panel3.Controls.Add(txtProdPriceperCase)
-        Panel3.Controls.Add(Label5)
-        Panel3.Controls.Add(txtProdQtyperCase)
-        Panel3.Controls.Add(Label4)
-        Panel3.Controls.Add(txtProdClass)
-        Panel3.Controls.Add(Label3)
-        Panel3.Controls.Add(txtProdCat)
-        Panel3.Controls.Add(Label2)
-        Panel3.Controls.Add(txtProdDesc)
-        Panel3.Controls.Add(Label1)
-        Panel3.Controls.Add(GroupBox1)
-        Panel3.Controls.Add(txtProdCode)
-        Panel3.Dock = DockStyle.Fill
-        Panel3.Location = New Point(0, 0)
-        Panel3.Name = "Panel3"
-        Panel3.Size = New Size(775, 488)
-        Panel3.TabIndex = 3
-        ' 
-        ' GroupBox4
-        ' 
-        GroupBox4.Controls.Add(Label15)
-        GroupBox4.Location = New Point(10, 9)
-        GroupBox4.Margin = New Padding(3, 2, 3, 2)
-        GroupBox4.Name = "GroupBox4"
-        GroupBox4.Padding = New Padding(3, 2, 3, 2)
-        GroupBox4.Size = New Size(746, 50)
-        GroupBox4.TabIndex = 0
-        GroupBox4.TabStop = False
-        ' 
-        ' Label15
-        ' 
-        Label15.AutoSize = True
-        Label15.ForeColor = Color.White
-        Label15.Location = New Point(244, 17)
-        Label15.Name = "Label15"
-        Label15.Size = New Size(271, 15)
-        Label15.TabIndex = 0
-        Label15.Text = "◆◆◆◆◆◆◆◆Edit    Maintenance ◆◆◆◆◆◆◆◆"
-        ' 
-        ' GroupBox2
-        ' 
-        GroupBox2.Controls.Add(Label17)
-        GroupBox2.Controls.Add(Label16)
-        GroupBox2.Location = New Point(10, 398)
-        GroupBox2.Margin = New Padding(3, 2, 3, 2)
-        GroupBox2.Name = "GroupBox2"
-        GroupBox2.Padding = New Padding(3, 2, 3, 2)
-        GroupBox2.Size = New Size(746, 78)
-        GroupBox2.TabIndex = 13
-        GroupBox2.TabStop = False
-        ' 
-        ' Label17
-        ' 
-        Label17.AutoSize = True
-        Label17.ForeColor = Color.White
-        Label17.Location = New Point(421, 18)
-        Label17.Name = "Label17"
-        Label17.Size = New Size(186, 45)
-        Label17.TabIndex = 0
-        Label17.Text = "DELETE - Remove Data in a record" & vbCrLf & "INQUIRE - Display Data Record" & vbCrLf & "Exit - Return Previous Menu"
-        ' 
-        ' Label16
-        ' 
-        Label16.AutoSize = True
-        Label16.ForeColor = Color.White
-        Label16.Location = New Point(15, 18)
-        Label16.Name = "Label16"
-        Label16.Size = New Size(211, 45)
-        Label16.TabIndex = 0
-        Label16.Text = "ADD - Input Additional Data" & vbCrLf & "CHANGE - Input Additional Data" & vbCrLf & "Note : (Use Arrow Key to Move Cursor)"
-        ' 
-        ' Label13
-        ' 
-        Label13.AutoSize = True
-        Label13.ForeColor = Color.White
-        Label13.Location = New Point(10, 228)
-        Label13.Name = "Label13"
-        Label13.Size = New Size(87, 15)
-        Label13.TabIndex = 0
-        Label13.Text = "Price Per Pack :"
-        ' 
-        ' txtProdMinStock
-        ' 
-        txtProdMinStock.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdMinStock.BorderStyle = BorderStyle.FixedSingle
-        txtProdMinStock.ForeColor = SystemColors.Control
-        txtProdMinStock.Location = New Point(165, 374)
-        txtProdMinStock.Margin = New Padding(3, 2, 3, 2)
-        txtProdMinStock.Name = "txtProdMinStock"
-        txtProdMinStock.Size = New Size(267, 23)
-        txtProdMinStock.TabIndex = 13
-        ' 
-        ' Label12
-        ' 
-        Label12.AutoSize = True
-        Label12.ForeColor = Color.White
-        Label12.Location = New Point(10, 376)
-        Label12.Name = "Label12"
-        Label12.Size = New Size(74, 15)
-        Label12.TabIndex = 0
-        Label12.Text = "Min. Stocks :"
-        ' 
-        ' txtProdDTG
-        ' 
-        txtProdDTG.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdDTG.BorderStyle = BorderStyle.FixedSingle
-        txtProdDTG.ForeColor = SystemColors.Control
-        txtProdDTG.Location = New Point(165, 350)
-        txtProdDTG.Margin = New Padding(3, 2, 3, 2)
-        txtProdDTG.Name = "txtProdDTG"
-        txtProdDTG.Size = New Size(267, 23)
-        txtProdDTG.TabIndex = 12
-        ' 
-        ' Label11
-        ' 
-        Label11.AutoSize = True
-        Label11.ForeColor = Color.White
-        Label11.Location = New Point(10, 352)
-        Label11.Name = "Label11"
-        Label11.Size = New Size(119, 15)
-        Label11.TabIndex = 0
-        Label11.Text = "Discount Rate Given :"
-        ' 
-        ' txtProdKoP
-        ' 
-        txtProdKoP.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdKoP.BorderStyle = BorderStyle.FixedSingle
-        txtProdKoP.ForeColor = SystemColors.Control
-        txtProdKoP.Location = New Point(165, 325)
-        txtProdKoP.Margin = New Padding(3, 2, 3, 2)
-        txtProdKoP.Name = "txtProdKoP"
-        txtProdKoP.Size = New Size(267, 23)
-        txtProdKoP.TabIndex = 11
-        ' 
-        ' Label10
-        ' 
-        Label10.AutoSize = True
-        Label10.ForeColor = Color.White
-        Label10.Location = New Point(10, 327)
-        Label10.Name = "Label10"
-        Label10.Size = New Size(96, 15)
-        Label10.TabIndex = 0
-        Label10.Text = "Kind of Product :"
-        ' 
-        ' txtProdSOHperPack
-        ' 
-        txtProdSOHperPack.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdSOHperPack.BorderStyle = BorderStyle.FixedSingle
-        txtProdSOHperPack.ForeColor = SystemColors.Control
-        txtProdSOHperPack.Location = New Point(165, 300)
-        txtProdSOHperPack.Margin = New Padding(3, 2, 3, 2)
-        txtProdSOHperPack.Name = "txtProdSOHperPack"
-        txtProdSOHperPack.Size = New Size(267, 23)
-        txtProdSOHperPack.TabIndex = 10
-        ' 
-        ' Label9
-        ' 
-        Label9.AutoSize = True
-        Label9.ForeColor = Color.White
-        Label9.Location = New Point(10, 302)
-        Label9.Name = "Label9"
-        Label9.Size = New Size(131, 15)
-        Label9.TabIndex = 0
-        Label9.Text = "Stock on Hand - PACK :"
-        ' 
-        ' txtProdSOHperCase
-        ' 
-        txtProdSOHperCase.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdSOHperCase.BorderStyle = BorderStyle.FixedSingle
-        txtProdSOHperCase.ForeColor = SystemColors.Control
-        txtProdSOHperCase.Location = New Point(165, 275)
-        txtProdSOHperCase.Margin = New Padding(3, 2, 3, 2)
-        txtProdSOHperCase.Name = "txtProdSOHperCase"
-        txtProdSOHperCase.Size = New Size(267, 23)
-        txtProdSOHperCase.TabIndex = 9
-        ' 
-        ' Label8
-        ' 
-        Label8.AutoSize = True
-        Label8.ForeColor = Color.White
-        Label8.Location = New Point(10, 278)
-        Label8.Name = "Label8"
-        Label8.Size = New Size(130, 15)
-        Label8.TabIndex = 0
-        Label8.Text = "Stock on Hand - CASE :"
-        ' 
-        ' txtProdCostperCase
-        ' 
-        txtProdCostperCase.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdCostperCase.BorderStyle = BorderStyle.FixedSingle
-        txtProdCostperCase.ForeColor = SystemColors.Control
-        txtProdCostperCase.Location = New Point(165, 250)
-        txtProdCostperCase.Margin = New Padding(3, 2, 3, 2)
-        txtProdCostperCase.Name = "txtProdCostperCase"
-        txtProdCostperCase.Size = New Size(267, 23)
-        txtProdCostperCase.TabIndex = 8
-        ' 
-        ' Label7
-        ' 
-        Label7.AutoSize = True
-        Label7.ForeColor = Color.White
-        Label7.Location = New Point(10, 253)
-        Label7.Name = "Label7"
-        Label7.Size = New Size(85, 15)
-        Label7.TabIndex = 0
-        Label7.Text = "Cost Per Case :"
-        ' 
-        ' txtProdPriceperPack
-        ' 
-        txtProdPriceperPack.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdPriceperPack.BorderStyle = BorderStyle.FixedSingle
-        txtProdPriceperPack.ForeColor = SystemColors.Control
-        txtProdPriceperPack.Location = New Point(165, 226)
-        txtProdPriceperPack.Margin = New Padding(3, 2, 3, 2)
-        txtProdPriceperPack.Name = "txtProdPriceperPack"
-        txtProdPriceperPack.Size = New Size(267, 23)
-        txtProdPriceperPack.TabIndex = 7
-        ' 
-        ' Label6
-        ' 
-        Label6.AutoSize = True
-        Label6.ForeColor = Color.White
-        Label6.Location = New Point(10, 203)
-        Label6.Name = "Label6"
-        Label6.Size = New Size(87, 15)
-        Label6.TabIndex = 0
-        Label6.Text = "Price Per Case :"
-        ' 
-        ' txtProdPriceperCase
-        ' 
-        txtProdPriceperCase.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdPriceperCase.BorderStyle = BorderStyle.FixedSingle
-        txtProdPriceperCase.ForeColor = SystemColors.Control
-        txtProdPriceperCase.Location = New Point(165, 201)
-        txtProdPriceperCase.Margin = New Padding(3, 2, 3, 2)
-        txtProdPriceperCase.Name = "txtProdPriceperCase"
-        txtProdPriceperCase.Size = New Size(267, 23)
-        txtProdPriceperCase.TabIndex = 6
-        ' 
-        ' Label5
-        ' 
-        Label5.AutoSize = True
-        Label5.ForeColor = Color.White
-        Label5.Location = New Point(10, 178)
-        Label5.Name = "Label5"
-        Label5.Size = New Size(107, 15)
-        Label5.TabIndex = 0
-        Label5.Text = "Quantity Per Case :"
-        ' 
-        ' txtProdQtyperCase
-        ' 
-        txtProdQtyperCase.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdQtyperCase.BorderStyle = BorderStyle.FixedSingle
-        txtProdQtyperCase.ForeColor = SystemColors.Control
-        txtProdQtyperCase.Location = New Point(165, 176)
-        txtProdQtyperCase.Margin = New Padding(3, 2, 3, 2)
-        txtProdQtyperCase.Name = "txtProdQtyperCase"
-        txtProdQtyperCase.Size = New Size(267, 23)
-        txtProdQtyperCase.TabIndex = 5
-        ' 
-        ' Label4
-        ' 
-        Label4.AutoSize = True
-        Label4.ForeColor = Color.White
-        Label4.Location = New Point(10, 154)
-        Label4.Name = "Label4"
-        Label4.Size = New Size(128, 15)
-        Label4.TabIndex = 0
-        Label4.Text = "Product Classification :"
-        ' 
-        ' txtProdClass
-        ' 
-        txtProdClass.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdClass.BorderStyle = BorderStyle.FixedSingle
-        txtProdClass.ForeColor = SystemColors.Control
-        txtProdClass.Location = New Point(165, 152)
-        txtProdClass.Margin = New Padding(3, 2, 3, 2)
-        txtProdClass.Name = "txtProdClass"
-        txtProdClass.Size = New Size(267, 23)
-        txtProdClass.TabIndex = 4
-        ' 
-        ' Label3
-        ' 
-        Label3.AutoSize = True
-        Label3.ForeColor = Color.White
-        Label3.Location = New Point(10, 129)
-        Label3.Name = "Label3"
-        Label3.Size = New Size(106, 15)
-        Label3.TabIndex = 0
-        Label3.Text = "Product Category :"
-        ' 
-        ' txtProdCat
-        ' 
-        txtProdCat.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdCat.BorderStyle = BorderStyle.FixedSingle
-        txtProdCat.ForeColor = SystemColors.Control
-        txtProdCat.Location = New Point(165, 127)
-        txtProdCat.Margin = New Padding(3, 2, 3, 2)
-        txtProdCat.Name = "txtProdCat"
-        txtProdCat.Size = New Size(267, 23)
-        txtProdCat.TabIndex = 3
-        ' 
-        ' Label2
-        ' 
-        Label2.AutoSize = True
-        Label2.ForeColor = Color.White
-        Label2.Location = New Point(10, 104)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(118, 15)
-        Label2.TabIndex = 0
-        Label2.Text = "Product Description :"
-        ' 
-        ' txtProdDesc
-        ' 
-        txtProdDesc.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdDesc.BorderStyle = BorderStyle.FixedSingle
-        txtProdDesc.ForeColor = SystemColors.Control
-        txtProdDesc.Location = New Point(165, 102)
-        txtProdDesc.Margin = New Padding(3, 2, 3, 2)
-        txtProdDesc.Name = "txtProdDesc"
-        txtProdDesc.Size = New Size(267, 23)
-        txtProdDesc.TabIndex = 2
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.ForeColor = Color.White
-        Label1.Location = New Point(10, 80)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(86, 15)
-        Label1.TabIndex = 0
-        Label1.Text = "Product Code :"
-        ' 
-        ' GroupBox1
-        ' 
-        GroupBox1.Controls.Add(btnExit)
-        GroupBox1.Controls.Add(btnInquire)
-        GroupBox1.Controls.Add(btnDelete)
-        GroupBox1.Controls.Add(btnChange)
-        GroupBox1.Controls.Add(btnAdd)
-        GroupBox1.Controls.Add(GroupBox3)
-        GroupBox1.Location = New Point(494, 77)
-        GroupBox1.Margin = New Padding(3, 2, 3, 2)
-        GroupBox1.Name = "GroupBox1"
-        GroupBox1.Padding = New Padding(3, 2, 3, 2)
-        GroupBox1.Size = New Size(242, 314)
-        GroupBox1.TabIndex = 14
-        GroupBox1.TabStop = False
-        ' 
-        ' btnExit
-        ' 
-        btnExit.ForeColor = Color.White
-        btnExit.Location = New Point(9, 266)
-        btnExit.Margin = New Padding(3, 2, 3, 2)
-        btnExit.Name = "btnExit"
-        btnExit.Size = New Size(228, 43)
-        btnExit.TabIndex = 5
-        btnExit.Text = "&EXIT"
-        btnExit.UseVisualStyleBackColor = False
-        ' 
-        ' btnInquire
-        ' 
-        btnInquire.ForeColor = Color.White
-        btnInquire.Location = New Point(9, 218)
-        btnInquire.Margin = New Padding(3, 2, 3, 2)
-        btnInquire.Name = "btnInquire"
-        btnInquire.Size = New Size(228, 43)
-        btnInquire.TabIndex = 4
-        btnInquire.Text = "&INQUIRE"
-        btnInquire.UseVisualStyleBackColor = False
-        ' 
-        ' btnDelete
-        ' 
-        btnDelete.ForeColor = Color.White
-        btnDelete.Location = New Point(9, 171)
-        btnDelete.Margin = New Padding(3, 2, 3, 2)
-        btnDelete.Name = "btnDelete"
-        btnDelete.Size = New Size(228, 43)
-        btnDelete.TabIndex = 3
-        btnDelete.Text = "&DELETE"
-        btnDelete.UseVisualStyleBackColor = False
-        ' 
-        ' btnChange
-        ' 
-        btnChange.ForeColor = Color.White
-        btnChange.Location = New Point(9, 124)
-        btnChange.Margin = New Padding(3, 2, 3, 2)
-        btnChange.Name = "btnChange"
-        btnChange.Size = New Size(228, 43)
-        btnChange.TabIndex = 2
-        btnChange.Text = "&CHANGE"
-        btnChange.UseVisualStyleBackColor = False
-        ' 
-        ' btnAdd
-        ' 
-        btnAdd.ForeColor = Color.White
-        btnAdd.Location = New Point(9, 76)
-        btnAdd.Margin = New Padding(3, 2, 3, 2)
-        btnAdd.Name = "btnAdd"
-        btnAdd.Size = New Size(228, 43)
-        btnAdd.TabIndex = 1
-        btnAdd.Text = "&ADD"
-        btnAdd.UseVisualStyleBackColor = False
-        ' 
-        ' GroupBox3
-        ' 
-        GroupBox3.Controls.Add(Label14)
-        GroupBox3.Location = New Point(9, 10)
-        GroupBox3.Margin = New Padding(3, 2, 3, 2)
-        GroupBox3.Name = "GroupBox3"
-        GroupBox3.Padding = New Padding(3, 2, 3, 2)
-        GroupBox3.Size = New Size(228, 58)
-        GroupBox3.TabIndex = 0
-        GroupBox3.TabStop = False
-        ' 
-        ' Label14
-        ' 
-        Label14.AutoSize = True
-        Label14.ForeColor = Color.White
-        Label14.Location = New Point(5, 17)
-        Label14.Name = "Label14"
-        Label14.Size = New Size(69, 15)
-        Label14.TabIndex = 0
-        Label14.Text = "Record No :"
-        ' 
-        ' txtProdCode
-        ' 
-        txtProdCode.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtProdCode.BorderStyle = BorderStyle.FixedSingle
-        txtProdCode.Cursor = Cursors.IBeam
-        txtProdCode.ForeColor = SystemColors.Control
-        txtProdCode.Location = New Point(165, 77)
-        txtProdCode.Margin = New Padding(3, 2, 3, 2)
-        txtProdCode.Name = "txtProdCode"
-        txtProdCode.Size = New Size(267, 23)
-        txtProdCode.TabIndex = 1
-        ' 
-        ' CreateProduct
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(775, 488)
-        Controls.Add(Panel3)
-        ForeColor = SystemColors.Control
-        KeyPreview = True
-        Margin = New Padding(3, 2, 3, 2)
-        MaximizeBox = False
-        MinimizeBox = False
-        Name = "CreateProduct"
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "0"
-        Panel3.ResumeLayout(False)
-        Panel3.PerformLayout()
-        GroupBox4.ResumeLayout(False)
-        GroupBox4.PerformLayout()
-        GroupBox2.ResumeLayout(False)
-        GroupBox2.PerformLayout()
-        GroupBox1.ResumeLayout(False)
-        GroupBox3.ResumeLayout(False)
-        GroupBox3.PerformLayout()
-        ResumeLayout(False)
+        Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.Label15 = New System.Windows.Forms.Label()
+        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Label17 = New System.Windows.Forms.Label()
+        Me.Label16 = New System.Windows.Forms.Label()
+        Me.Label13 = New System.Windows.Forms.Label()
+        Me.txtProdMinStock = New System.Windows.Forms.TextBox()
+        Me.Label12 = New System.Windows.Forms.Label()
+        Me.txtProdDTG = New System.Windows.Forms.TextBox()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.txtProdKoP = New System.Windows.Forms.TextBox()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.txtProdSOHperPack = New System.Windows.Forms.TextBox()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.txtProdSOHperCase = New System.Windows.Forms.TextBox()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.txtProdCostperCase = New System.Windows.Forms.TextBox()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.txtProdPriceperPack = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.txtProdPriceperCase = New System.Windows.Forms.TextBox()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.txtProdQtyperCase = New System.Windows.Forms.TextBox()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.txtProdClass = New System.Windows.Forms.TextBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.txtProdCat = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.txtProdDesc = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.btnExit = New System.Windows.Forms.Button()
+        Me.btnInquire = New System.Windows.Forms.Button()
+        Me.btnDelete = New System.Windows.Forms.Button()
+        Me.btnChange = New System.Windows.Forms.Button()
+        Me.btnAdd = New System.Windows.Forms.Button()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.Label14 = New System.Windows.Forms.Label()
+        Me.txtProdCode = New System.Windows.Forms.TextBox()
+        Me.Panel3.SuspendLayout()
+        Me.GroupBox4.SuspendLayout()
+        Me.GroupBox2.SuspendLayout()
+        Me.GroupBox1.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'Panel3
+        '
+        Me.Panel3.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.Panel3.Controls.Add(Me.GroupBox4)
+        Me.Panel3.Controls.Add(Me.GroupBox2)
+        Me.Panel3.Controls.Add(Me.Label13)
+        Me.Panel3.Controls.Add(Me.txtProdMinStock)
+        Me.Panel3.Controls.Add(Me.Label12)
+        Me.Panel3.Controls.Add(Me.txtProdDTG)
+        Me.Panel3.Controls.Add(Me.Label11)
+        Me.Panel3.Controls.Add(Me.txtProdKoP)
+        Me.Panel3.Controls.Add(Me.Label10)
+        Me.Panel3.Controls.Add(Me.txtProdSOHperPack)
+        Me.Panel3.Controls.Add(Me.Label9)
+        Me.Panel3.Controls.Add(Me.txtProdSOHperCase)
+        Me.Panel3.Controls.Add(Me.Label8)
+        Me.Panel3.Controls.Add(Me.txtProdCostperCase)
+        Me.Panel3.Controls.Add(Me.Label7)
+        Me.Panel3.Controls.Add(Me.txtProdPriceperPack)
+        Me.Panel3.Controls.Add(Me.Label6)
+        Me.Panel3.Controls.Add(Me.txtProdPriceperCase)
+        Me.Panel3.Controls.Add(Me.Label5)
+        Me.Panel3.Controls.Add(Me.txtProdQtyperCase)
+        Me.Panel3.Controls.Add(Me.Label4)
+        Me.Panel3.Controls.Add(Me.txtProdClass)
+        Me.Panel3.Controls.Add(Me.Label3)
+        Me.Panel3.Controls.Add(Me.txtProdCat)
+        Me.Panel3.Controls.Add(Me.Label2)
+        Me.Panel3.Controls.Add(Me.txtProdDesc)
+        Me.Panel3.Controls.Add(Me.Label1)
+        Me.Panel3.Controls.Add(Me.GroupBox1)
+        Me.Panel3.Controls.Add(Me.txtProdCode)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel3.Location = New System.Drawing.Point(0, 0)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(664, 423)
+        Me.Panel3.TabIndex = 3
+        '
+        'GroupBox4
+        '
+        Me.GroupBox4.Controls.Add(Me.Label15)
+        Me.GroupBox4.Location = New System.Drawing.Point(9, 8)
+        Me.GroupBox4.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox4.Name = "GroupBox4"
+        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox4.Size = New System.Drawing.Size(639, 43)
+        Me.GroupBox4.TabIndex = 0
+        Me.GroupBox4.TabStop = False
+        '
+        'Label15
+        '
+        Me.Label15.AutoSize = True
+        Me.Label15.ForeColor = System.Drawing.Color.White
+        Me.Label15.Location = New System.Drawing.Point(209, 15)
+        Me.Label15.Name = "Label15"
+        Me.Label15.Size = New System.Drawing.Size(246, 13)
+        Me.Label15.TabIndex = 0
+        Me.Label15.Text = "◆◆◆◆◆◆◆◆Edit    Maintenance ◆◆◆◆◆◆◆◆"
+        '
+        'GroupBox2
+        '
+        Me.GroupBox2.Controls.Add(Me.Label17)
+        Me.GroupBox2.Controls.Add(Me.Label16)
+        Me.GroupBox2.Location = New System.Drawing.Point(9, 345)
+        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Name = "GroupBox2"
+        Me.GroupBox2.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Size = New System.Drawing.Size(639, 68)
+        Me.GroupBox2.TabIndex = 13
+        Me.GroupBox2.TabStop = False
+        '
+        'Label17
+        '
+        Me.Label17.AutoSize = True
+        Me.Label17.ForeColor = System.Drawing.Color.White
+        Me.Label17.Location = New System.Drawing.Point(361, 16)
+        Me.Label17.Name = "Label17"
+        Me.Label17.Size = New System.Drawing.Size(177, 39)
+        Me.Label17.TabIndex = 0
+        Me.Label17.Text = "DELETE - Remove Data in a record" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "INQUIRE - Display Data Record" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Exit - Return Pr" &
+    "evious Menu"
+        '
+        'Label16
+        '
+        Me.Label16.AutoSize = True
+        Me.Label16.ForeColor = System.Drawing.Color.White
+        Me.Label16.Location = New System.Drawing.Point(13, 16)
+        Me.Label16.Name = "Label16"
+        Me.Label16.Size = New System.Drawing.Size(190, 39)
+        Me.Label16.TabIndex = 0
+        Me.Label16.Text = "ADD - Input Additional Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CHANGE - Input Additional Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Note : (Use Arrow Ke" &
+    "y to Move Cursor)"
+        '
+        'Label13
+        '
+        Me.Label13.AutoSize = True
+        Me.Label13.ForeColor = System.Drawing.Color.White
+        Me.Label13.Location = New System.Drawing.Point(9, 198)
+        Me.Label13.Name = "Label13"
+        Me.Label13.Size = New System.Drawing.Size(84, 13)
+        Me.Label13.TabIndex = 0
+        Me.Label13.Text = "Price Per Pack :"
+        '
+        'txtProdMinStock
+        '
+        Me.txtProdMinStock.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdMinStock.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdMinStock.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdMinStock.Location = New System.Drawing.Point(141, 324)
+        Me.txtProdMinStock.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdMinStock.Name = "txtProdMinStock"
+        Me.txtProdMinStock.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdMinStock.TabIndex = 13
+        '
+        'Label12
+        '
+        Me.Label12.AutoSize = True
+        Me.Label12.ForeColor = System.Drawing.Color.White
+        Me.Label12.Location = New System.Drawing.Point(9, 326)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(69, 13)
+        Me.Label12.TabIndex = 0
+        Me.Label12.Text = "Min. Stocks :"
+        '
+        'txtProdDTG
+        '
+        Me.txtProdDTG.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdDTG.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdDTG.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdDTG.Location = New System.Drawing.Point(141, 303)
+        Me.txtProdDTG.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdDTG.Name = "txtProdDTG"
+        Me.txtProdDTG.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdDTG.TabIndex = 12
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.ForeColor = System.Drawing.Color.White
+        Me.Label11.Location = New System.Drawing.Point(9, 305)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(112, 13)
+        Me.Label11.TabIndex = 0
+        Me.Label11.Text = "Discount Rate Given :"
+        '
+        'txtProdKoP
+        '
+        Me.txtProdKoP.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdKoP.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdKoP.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdKoP.Location = New System.Drawing.Point(141, 282)
+        Me.txtProdKoP.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdKoP.Name = "txtProdKoP"
+        Me.txtProdKoP.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdKoP.TabIndex = 11
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.ForeColor = System.Drawing.Color.White
+        Me.Label10.Location = New System.Drawing.Point(9, 283)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(86, 13)
+        Me.Label10.TabIndex = 0
+        Me.Label10.Text = "Kind of Product :"
+        '
+        'txtProdSOHperPack
+        '
+        Me.txtProdSOHperPack.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdSOHperPack.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdSOHperPack.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdSOHperPack.Location = New System.Drawing.Point(141, 260)
+        Me.txtProdSOHperPack.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdSOHperPack.Name = "txtProdSOHperPack"
+        Me.txtProdSOHperPack.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdSOHperPack.TabIndex = 10
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.ForeColor = System.Drawing.Color.White
+        Me.Label9.Location = New System.Drawing.Point(9, 262)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(122, 13)
+        Me.Label9.TabIndex = 0
+        Me.Label9.Text = "Stock on Hand - PACK :"
+        '
+        'txtProdSOHperCase
+        '
+        Me.txtProdSOHperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdSOHperCase.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdSOHperCase.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdSOHperCase.Location = New System.Drawing.Point(141, 238)
+        Me.txtProdSOHperCase.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdSOHperCase.Name = "txtProdSOHperCase"
+        Me.txtProdSOHperCase.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdSOHperCase.TabIndex = 9
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.ForeColor = System.Drawing.Color.White
+        Me.Label8.Location = New System.Drawing.Point(9, 241)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(122, 13)
+        Me.Label8.TabIndex = 0
+        Me.Label8.Text = "Stock on Hand - CASE :"
+        '
+        'txtProdCostperCase
+        '
+        Me.txtProdCostperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdCostperCase.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdCostperCase.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdCostperCase.Location = New System.Drawing.Point(141, 217)
+        Me.txtProdCostperCase.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdCostperCase.Name = "txtProdCostperCase"
+        Me.txtProdCostperCase.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdCostperCase.TabIndex = 8
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.ForeColor = System.Drawing.Color.White
+        Me.Label7.Location = New System.Drawing.Point(9, 219)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(80, 13)
+        Me.Label7.TabIndex = 0
+        Me.Label7.Text = "Cost Per Case :"
+        '
+        'txtProdPriceperPack
+        '
+        Me.txtProdPriceperPack.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdPriceperPack.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdPriceperPack.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdPriceperPack.Location = New System.Drawing.Point(141, 196)
+        Me.txtProdPriceperPack.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdPriceperPack.Name = "txtProdPriceperPack"
+        Me.txtProdPriceperPack.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdPriceperPack.TabIndex = 7
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.ForeColor = System.Drawing.Color.White
+        Me.Label6.Location = New System.Drawing.Point(9, 176)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(83, 13)
+        Me.Label6.TabIndex = 0
+        Me.Label6.Text = "Price Per Case :"
+        '
+        'txtProdPriceperCase
+        '
+        Me.txtProdPriceperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdPriceperCase.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdPriceperCase.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdPriceperCase.Location = New System.Drawing.Point(141, 174)
+        Me.txtProdPriceperCase.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdPriceperCase.Name = "txtProdPriceperCase"
+        Me.txtProdPriceperCase.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdPriceperCase.TabIndex = 6
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.ForeColor = System.Drawing.Color.White
+        Me.Label5.Location = New System.Drawing.Point(9, 154)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(98, 13)
+        Me.Label5.TabIndex = 0
+        Me.Label5.Text = "Quantity Per Case :"
+        '
+        'txtProdQtyperCase
+        '
+        Me.txtProdQtyperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdQtyperCase.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdQtyperCase.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdQtyperCase.Location = New System.Drawing.Point(141, 153)
+        Me.txtProdQtyperCase.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdQtyperCase.Name = "txtProdQtyperCase"
+        Me.txtProdQtyperCase.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdQtyperCase.TabIndex = 5
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.ForeColor = System.Drawing.Color.White
+        Me.Label4.Location = New System.Drawing.Point(9, 133)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(114, 13)
+        Me.Label4.TabIndex = 0
+        Me.Label4.Text = "Product Classification :"
+        '
+        'txtProdClass
+        '
+        Me.txtProdClass.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdClass.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdClass.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdClass.Location = New System.Drawing.Point(141, 132)
+        Me.txtProdClass.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdClass.Name = "txtProdClass"
+        Me.txtProdClass.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdClass.TabIndex = 4
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.ForeColor = System.Drawing.Color.White
+        Me.Label3.Location = New System.Drawing.Point(9, 112)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(95, 13)
+        Me.Label3.TabIndex = 0
+        Me.Label3.Text = "Product Category :"
+        '
+        'txtProdCat
+        '
+        Me.txtProdCat.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdCat.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdCat.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdCat.Location = New System.Drawing.Point(141, 110)
+        Me.txtProdCat.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdCat.Name = "txtProdCat"
+        Me.txtProdCat.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdCat.TabIndex = 3
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.ForeColor = System.Drawing.Color.White
+        Me.Label2.Location = New System.Drawing.Point(9, 90)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(106, 13)
+        Me.Label2.TabIndex = 0
+        Me.Label2.Text = "Product Description :"
+        '
+        'txtProdDesc
+        '
+        Me.txtProdDesc.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdDesc.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdDesc.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdDesc.Location = New System.Drawing.Point(141, 88)
+        Me.txtProdDesc.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdDesc.Name = "txtProdDesc"
+        Me.txtProdDesc.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdDesc.TabIndex = 2
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(9, 69)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(78, 13)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Product Code :"
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.btnExit)
+        Me.GroupBox1.Controls.Add(Me.btnInquire)
+        Me.GroupBox1.Controls.Add(Me.btnDelete)
+        Me.GroupBox1.Controls.Add(Me.btnChange)
+        Me.GroupBox1.Controls.Add(Me.btnAdd)
+        Me.GroupBox1.Controls.Add(Me.GroupBox3)
+        Me.GroupBox1.Location = New System.Drawing.Point(423, 67)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Size = New System.Drawing.Size(207, 272)
+        Me.GroupBox1.TabIndex = 14
+        Me.GroupBox1.TabStop = False
+        '
+        'btnExit
+        '
+        Me.btnExit.ForeColor = System.Drawing.Color.White
+        Me.btnExit.Location = New System.Drawing.Point(8, 231)
+        Me.btnExit.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnExit.Name = "btnExit"
+        Me.btnExit.Size = New System.Drawing.Size(195, 37)
+        Me.btnExit.TabIndex = 5
+        Me.btnExit.Text = "&EXIT"
+        Me.btnExit.UseVisualStyleBackColor = False
+        '
+        'btnInquire
+        '
+        Me.btnInquire.ForeColor = System.Drawing.Color.White
+        Me.btnInquire.Location = New System.Drawing.Point(8, 189)
+        Me.btnInquire.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnInquire.Name = "btnInquire"
+        Me.btnInquire.Size = New System.Drawing.Size(195, 37)
+        Me.btnInquire.TabIndex = 4
+        Me.btnInquire.Text = "&INQUIRE"
+        Me.btnInquire.UseVisualStyleBackColor = False
+        '
+        'btnDelete
+        '
+        Me.btnDelete.ForeColor = System.Drawing.Color.White
+        Me.btnDelete.Location = New System.Drawing.Point(8, 148)
+        Me.btnDelete.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnDelete.Name = "btnDelete"
+        Me.btnDelete.Size = New System.Drawing.Size(195, 37)
+        Me.btnDelete.TabIndex = 3
+        Me.btnDelete.Text = "&DELETE"
+        Me.btnDelete.UseVisualStyleBackColor = False
+        '
+        'btnChange
+        '
+        Me.btnChange.ForeColor = System.Drawing.Color.White
+        Me.btnChange.Location = New System.Drawing.Point(8, 107)
+        Me.btnChange.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnChange.Name = "btnChange"
+        Me.btnChange.Size = New System.Drawing.Size(195, 37)
+        Me.btnChange.TabIndex = 2
+        Me.btnChange.Text = "&CHANGE"
+        Me.btnChange.UseVisualStyleBackColor = False
+        '
+        'btnAdd
+        '
+        Me.btnAdd.ForeColor = System.Drawing.Color.White
+        Me.btnAdd.Location = New System.Drawing.Point(8, 66)
+        Me.btnAdd.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnAdd.Name = "btnAdd"
+        Me.btnAdd.Size = New System.Drawing.Size(195, 37)
+        Me.btnAdd.TabIndex = 1
+        Me.btnAdd.Text = "&ADD"
+        Me.btnAdd.UseVisualStyleBackColor = False
+        '
+        'GroupBox3
+        '
+        Me.GroupBox3.Controls.Add(Me.Label14)
+        Me.GroupBox3.Location = New System.Drawing.Point(8, 9)
+        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox3.Size = New System.Drawing.Size(195, 50)
+        Me.GroupBox3.TabIndex = 0
+        Me.GroupBox3.TabStop = False
+        '
+        'Label14
+        '
+        Me.Label14.AutoSize = True
+        Me.Label14.ForeColor = System.Drawing.Color.White
+        Me.Label14.Location = New System.Drawing.Point(4, 15)
+        Me.Label14.Name = "Label14"
+        Me.Label14.Size = New System.Drawing.Size(65, 13)
+        Me.Label14.TabIndex = 0
+        Me.Label14.Text = "Record No :"
+        '
+        'txtProdCode
+        '
+        Me.txtProdCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtProdCode.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtProdCode.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtProdCode.ForeColor = System.Drawing.SystemColors.Control
+        Me.txtProdCode.Location = New System.Drawing.Point(141, 67)
+        Me.txtProdCode.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtProdCode.Name = "txtProdCode"
+        Me.txtProdCode.Size = New System.Drawing.Size(229, 20)
+        Me.txtProdCode.TabIndex = 1
+        '
+        'CreateProduct
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(664, 423)
+        Me.Controls.Add(Me.Panel3)
+        Me.ForeColor = System.Drawing.SystemColors.Control
+        Me.KeyPreview = True
+        Me.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
+        Me.Name = "CreateProduct"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "CreateProduct"
+        Me.Panel3.ResumeLayout(False)
+        Me.Panel3.PerformLayout()
+        Me.GroupBox4.ResumeLayout(False)
+        Me.GroupBox4.PerformLayout()
+        Me.GroupBox2.ResumeLayout(False)
+        Me.GroupBox2.PerformLayout()
+        Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox3.ResumeLayout(False)
+        Me.GroupBox3.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
 
     Friend WithEvents Panel3 As Panel
