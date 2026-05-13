@@ -23,42 +23,42 @@ Partial Class CreateCollection
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.DateTimePicker2 = New System.Windows.Forms.DateTimePicker()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
+        Me.dtpDue = New System.Windows.Forms.DateTimePicker()
+        Me.txtTerms = New System.Windows.Forms.TextBox()
         Me.Label5 = New System.Windows.Forms.Label()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
-        Me.DateTimePicker1 = New System.Windows.Forms.DateTimePicker()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
+        Me.dtpCollection = New System.Windows.Forms.DateTimePicker()
+        Me.cboCustCode = New System.Windows.Forms.ComboBox()
+        Me.txtCustName = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.TextBox5 = New System.Windows.Forms.TextBox()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
+        Me.txtAmountCollected = New System.Windows.Forms.TextBox()
         Me.Label12 = New System.Windows.Forms.Label()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.DateTimePicker3 = New System.Windows.Forms.DateTimePicker()
-        Me.TextBox7 = New System.Windows.Forms.TextBox()
-        Me.TextBox6 = New System.Windows.Forms.TextBox()
+        Me.dtpCheck = New System.Windows.Forms.DateTimePicker()
+        Me.txtFOP = New System.Windows.Forms.TextBox()
+        Me.txtBankName = New System.Windows.Forms.TextBox()
         Me.Label8 = New System.Windows.Forms.Label()
-        Me.TextBox8 = New System.Windows.Forms.TextBox()
+        Me.txtCheckNum = New System.Windows.Forms.TextBox()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.Label14 = New System.Windows.Forms.Label()
         Me.Label15 = New System.Windows.Forms.Label()
         Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.TextBox9 = New System.Windows.Forms.TextBox()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
+        Me.txtInvoiceAmount = New System.Windows.Forms.TextBox()
+        Me.txtEndingBalance = New System.Windows.Forms.TextBox()
         Me.Label9 = New System.Windows.Forms.Label()
-        Me.TextBox11 = New System.Windows.Forms.TextBox()
+        Me.txtPrevBalance = New System.Windows.Forms.TextBox()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.Label16 = New System.Windows.Forms.Label()
-        Me.btnAdd = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.btnSave = New System.Windows.Forms.Button()
+        Me.btnCancel = New System.Windows.Forms.Button()
+        Me.txtInvoiceno = New System.Windows.Forms.TextBox()
+        Me.cboPROR = New System.Windows.Forms.ComboBox()
         Me.Panel2.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -68,15 +68,15 @@ Partial Class CreateCollection
         'Panel2
         '
         Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel2.Controls.Add(Me.TextBox3)
-        Me.Panel2.Controls.Add(Me.DateTimePicker2)
-        Me.Panel2.Controls.Add(Me.TextBox2)
+        Me.Panel2.Controls.Add(Me.cboPROR)
+        Me.Panel2.Controls.Add(Me.dtpDue)
+        Me.Panel2.Controls.Add(Me.txtTerms)
         Me.Panel2.Controls.Add(Me.Label5)
         Me.Panel2.Controls.Add(Me.Label6)
         Me.Panel2.Controls.Add(Me.Label7)
-        Me.Panel2.Controls.Add(Me.DateTimePicker1)
-        Me.Panel2.Controls.Add(Me.ComboBox1)
-        Me.Panel2.Controls.Add(Me.TextBox1)
+        Me.Panel2.Controls.Add(Me.dtpCollection)
+        Me.Panel2.Controls.Add(Me.cboCustCode)
+        Me.Panel2.Controls.Add(Me.txtCustName)
         Me.Panel2.Controls.Add(Me.Label4)
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.Label2)
@@ -85,30 +85,26 @@ Partial Class CreateCollection
         Me.Panel2.Size = New System.Drawing.Size(1036, 101)
         Me.Panel2.TabIndex = 18
         '
-        'TextBox3
+        'dtpDue
         '
-        Me.TextBox3.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox3.Location = New System.Drawing.Point(740, 67)
-        Me.TextBox3.Name = "TextBox3"
-        Me.TextBox3.Size = New System.Drawing.Size(228, 23)
-        Me.TextBox3.TabIndex = 13
+        Me.dtpDue.Checked = False
+        Me.dtpDue.Enabled = False
+        Me.dtpDue.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpDue.Location = New System.Drawing.Point(740, 38)
+        Me.dtpDue.Name = "dtpDue"
+        Me.dtpDue.Size = New System.Drawing.Size(228, 23)
+        Me.dtpDue.TabIndex = 12
+        Me.dtpDue.TabStop = False
         '
-        'DateTimePicker2
+        'txtTerms
         '
-        Me.DateTimePicker2.Checked = False
-        Me.DateTimePicker2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.DateTimePicker2.Location = New System.Drawing.Point(740, 38)
-        Me.DateTimePicker2.Name = "DateTimePicker2"
-        Me.DateTimePicker2.Size = New System.Drawing.Size(228, 23)
-        Me.DateTimePicker2.TabIndex = 12
-        '
-        'TextBox2
-        '
-        Me.TextBox2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox2.Location = New System.Drawing.Point(740, 9)
-        Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.Size = New System.Drawing.Size(228, 23)
-        Me.TextBox2.TabIndex = 11
+        Me.txtTerms.Enabled = False
+        Me.txtTerms.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtTerms.Location = New System.Drawing.Point(740, 9)
+        Me.txtTerms.Name = "txtTerms"
+        Me.txtTerms.Size = New System.Drawing.Size(228, 23)
+        Me.txtTerms.TabIndex = 11
+        Me.txtTerms.TabStop = False
         '
         'Label5
         '
@@ -140,31 +136,33 @@ Partial Class CreateCollection
         Me.Label7.TabIndex = 8
         Me.Label7.Text = "Terms       :"
         '
-        'DateTimePicker1
+        'dtpCollection
         '
-        Me.DateTimePicker1.Checked = False
-        Me.DateTimePicker1.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.DateTimePicker1.Location = New System.Drawing.Point(156, 9)
-        Me.DateTimePicker1.Name = "DateTimePicker1"
-        Me.DateTimePicker1.Size = New System.Drawing.Size(245, 23)
-        Me.DateTimePicker1.TabIndex = 7
+        Me.dtpCollection.Checked = False
+        Me.dtpCollection.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpCollection.Location = New System.Drawing.Point(156, 9)
+        Me.dtpCollection.Name = "dtpCollection"
+        Me.dtpCollection.Size = New System.Drawing.Size(245, 23)
+        Me.dtpCollection.TabIndex = 1
         '
-        'ComboBox1
+        'cboCustCode
         '
-        Me.ComboBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ComboBox1.FormattingEnabled = True
-        Me.ComboBox1.Location = New System.Drawing.Point(156, 36)
-        Me.ComboBox1.Name = "ComboBox1"
-        Me.ComboBox1.Size = New System.Drawing.Size(209, 24)
-        Me.ComboBox1.TabIndex = 6
+        Me.cboCustCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboCustCode.FormattingEnabled = True
+        Me.cboCustCode.Location = New System.Drawing.Point(156, 36)
+        Me.cboCustCode.Name = "cboCustCode"
+        Me.cboCustCode.Size = New System.Drawing.Size(209, 24)
+        Me.cboCustCode.TabIndex = 2
         '
-        'TextBox1
+        'txtCustName
         '
-        Me.TextBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox1.Location = New System.Drawing.Point(156, 65)
-        Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(459, 23)
-        Me.TextBox1.TabIndex = 5
+        Me.txtCustName.Enabled = False
+        Me.txtCustName.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCustName.Location = New System.Drawing.Point(156, 65)
+        Me.txtCustName.Name = "txtCustName"
+        Me.txtCustName.Size = New System.Drawing.Size(459, 23)
+        Me.txtCustName.TabIndex = 0
+        Me.txtCustName.TabStop = False
         '
         'Label4
         '
@@ -212,8 +210,8 @@ Partial Class CreateCollection
         'Panel1
         '
         Me.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel1.Controls.Add(Me.TextBox5)
-        Me.Panel1.Controls.Add(Me.TextBox4)
+        Me.Panel1.Controls.Add(Me.txtAmountCollected)
+        Me.Panel1.Controls.Add(Me.txtInvoiceno)
         Me.Panel1.Controls.Add(Me.Label12)
         Me.Panel1.Controls.Add(Me.Label13)
         Me.Panel1.Location = New System.Drawing.Point(151, 197)
@@ -221,21 +219,14 @@ Partial Class CreateCollection
         Me.Panel1.Size = New System.Drawing.Size(1036, 69)
         Me.Panel1.TabIndex = 19
         '
-        'TextBox5
+        'txtAmountCollected
         '
-        Me.TextBox5.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox5.Location = New System.Drawing.Point(332, 36)
-        Me.TextBox5.Name = "TextBox5"
-        Me.TextBox5.Size = New System.Drawing.Size(232, 23)
-        Me.TextBox5.TabIndex = 7
-        '
-        'TextBox4
-        '
-        Me.TextBox4.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox4.Location = New System.Drawing.Point(332, 7)
-        Me.TextBox4.Name = "TextBox4"
-        Me.TextBox4.Size = New System.Drawing.Size(232, 23)
-        Me.TextBox4.TabIndex = 6
+        Me.txtAmountCollected.Enabled = False
+        Me.txtAmountCollected.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAmountCollected.Location = New System.Drawing.Point(332, 36)
+        Me.txtAmountCollected.Name = "txtAmountCollected"
+        Me.txtAmountCollected.Size = New System.Drawing.Size(232, 23)
+        Me.txtAmountCollected.TabIndex = 5
         '
         'Label12
         '
@@ -262,11 +253,11 @@ Partial Class CreateCollection
         'Panel3
         '
         Me.Panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel3.Controls.Add(Me.DateTimePicker3)
-        Me.Panel3.Controls.Add(Me.TextBox7)
-        Me.Panel3.Controls.Add(Me.TextBox6)
+        Me.Panel3.Controls.Add(Me.dtpCheck)
+        Me.Panel3.Controls.Add(Me.txtFOP)
+        Me.Panel3.Controls.Add(Me.txtBankName)
         Me.Panel3.Controls.Add(Me.Label8)
-        Me.Panel3.Controls.Add(Me.TextBox8)
+        Me.Panel3.Controls.Add(Me.txtCheckNum)
         Me.Panel3.Controls.Add(Me.Label11)
         Me.Panel3.Controls.Add(Me.Label14)
         Me.Panel3.Controls.Add(Me.Label15)
@@ -275,30 +266,33 @@ Partial Class CreateCollection
         Me.Panel3.Size = New System.Drawing.Size(508, 131)
         Me.Panel3.TabIndex = 19
         '
-        'DateTimePicker3
+        'dtpCheck
         '
-        Me.DateTimePicker3.Checked = False
-        Me.DateTimePicker3.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.DateTimePicker3.Location = New System.Drawing.Point(156, 36)
-        Me.DateTimePicker3.Name = "DateTimePicker3"
-        Me.DateTimePicker3.Size = New System.Drawing.Size(245, 23)
-        Me.DateTimePicker3.TabIndex = 14
+        Me.dtpCheck.Checked = False
+        Me.dtpCheck.Enabled = False
+        Me.dtpCheck.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpCheck.Location = New System.Drawing.Point(156, 36)
+        Me.dtpCheck.Name = "dtpCheck"
+        Me.dtpCheck.Size = New System.Drawing.Size(245, 23)
+        Me.dtpCheck.TabIndex = 7
         '
-        'TextBox7
+        'txtFOP
         '
-        Me.TextBox7.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox7.Location = New System.Drawing.Point(156, 7)
-        Me.TextBox7.Name = "TextBox7"
-        Me.TextBox7.Size = New System.Drawing.Size(292, 23)
-        Me.TextBox7.TabIndex = 10
+        Me.txtFOP.Enabled = False
+        Me.txtFOP.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtFOP.Location = New System.Drawing.Point(156, 7)
+        Me.txtFOP.Name = "txtFOP"
+        Me.txtFOP.Size = New System.Drawing.Size(292, 23)
+        Me.txtFOP.TabIndex = 6
         '
-        'TextBox6
+        'txtBankName
         '
-        Me.TextBox6.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox6.Location = New System.Drawing.Point(156, 94)
-        Me.TextBox6.Name = "TextBox6"
-        Me.TextBox6.Size = New System.Drawing.Size(292, 23)
-        Me.TextBox6.TabIndex = 9
+        Me.txtBankName.Enabled = False
+        Me.txtBankName.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtBankName.Location = New System.Drawing.Point(156, 94)
+        Me.txtBankName.Name = "txtBankName"
+        Me.txtBankName.Size = New System.Drawing.Size(292, 23)
+        Me.txtBankName.TabIndex = 9
         '
         'Label8
         '
@@ -310,13 +304,14 @@ Partial Class CreateCollection
         Me.Label8.TabIndex = 8
         Me.Label8.Text = "Bank Name       :"
         '
-        'TextBox8
+        'txtCheckNum
         '
-        Me.TextBox8.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox8.Location = New System.Drawing.Point(156, 65)
-        Me.TextBox8.Name = "TextBox8"
-        Me.TextBox8.Size = New System.Drawing.Size(292, 23)
-        Me.TextBox8.TabIndex = 5
+        Me.txtCheckNum.Enabled = False
+        Me.txtCheckNum.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCheckNum.Location = New System.Drawing.Point(156, 65)
+        Me.txtCheckNum.Name = "txtCheckNum"
+        Me.txtCheckNum.Size = New System.Drawing.Size(292, 23)
+        Me.txtCheckNum.TabIndex = 8
         '
         'Label11
         '
@@ -353,10 +348,10 @@ Partial Class CreateCollection
         'Panel4
         '
         Me.Panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel4.Controls.Add(Me.TextBox9)
-        Me.Panel4.Controls.Add(Me.TextBox10)
+        Me.Panel4.Controls.Add(Me.txtInvoiceAmount)
+        Me.Panel4.Controls.Add(Me.txtEndingBalance)
         Me.Panel4.Controls.Add(Me.Label9)
-        Me.Panel4.Controls.Add(Me.TextBox11)
+        Me.Panel4.Controls.Add(Me.txtPrevBalance)
         Me.Panel4.Controls.Add(Me.Label10)
         Me.Panel4.Controls.Add(Me.Label16)
         Me.Panel4.Location = New System.Drawing.Point(679, 282)
@@ -364,21 +359,25 @@ Partial Class CreateCollection
         Me.Panel4.Size = New System.Drawing.Size(508, 131)
         Me.Panel4.TabIndex = 20
         '
-        'TextBox9
+        'txtInvoiceAmount
         '
-        Me.TextBox9.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox9.Location = New System.Drawing.Point(205, 36)
-        Me.TextBox9.Name = "TextBox9"
-        Me.TextBox9.Size = New System.Drawing.Size(188, 23)
-        Me.TextBox9.TabIndex = 10
+        Me.txtInvoiceAmount.Enabled = False
+        Me.txtInvoiceAmount.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtInvoiceAmount.Location = New System.Drawing.Point(205, 36)
+        Me.txtInvoiceAmount.Name = "txtInvoiceAmount"
+        Me.txtInvoiceAmount.Size = New System.Drawing.Size(188, 23)
+        Me.txtInvoiceAmount.TabIndex = 0
+        Me.txtInvoiceAmount.TabStop = False
         '
-        'TextBox10
+        'txtEndingBalance
         '
-        Me.TextBox10.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox10.Location = New System.Drawing.Point(205, 98)
-        Me.TextBox10.Name = "TextBox10"
-        Me.TextBox10.Size = New System.Drawing.Size(188, 23)
-        Me.TextBox10.TabIndex = 9
+        Me.txtEndingBalance.Enabled = False
+        Me.txtEndingBalance.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEndingBalance.Location = New System.Drawing.Point(205, 98)
+        Me.txtEndingBalance.Name = "txtEndingBalance"
+        Me.txtEndingBalance.Size = New System.Drawing.Size(188, 23)
+        Me.txtEndingBalance.TabIndex = 0
+        Me.txtEndingBalance.TabStop = False
         '
         'Label9
         '
@@ -390,13 +389,15 @@ Partial Class CreateCollection
         Me.Label9.TabIndex = 8
         Me.Label9.Text = "Ending Balance     :"
         '
-        'TextBox11
+        'txtPrevBalance
         '
-        Me.TextBox11.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox11.Location = New System.Drawing.Point(205, 65)
-        Me.TextBox11.Name = "TextBox11"
-        Me.TextBox11.Size = New System.Drawing.Size(188, 23)
-        Me.TextBox11.TabIndex = 5
+        Me.txtPrevBalance.Enabled = False
+        Me.txtPrevBalance.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPrevBalance.Location = New System.Drawing.Point(205, 65)
+        Me.txtPrevBalance.Name = "txtPrevBalance"
+        Me.txtPrevBalance.Size = New System.Drawing.Size(188, 23)
+        Me.txtPrevBalance.TabIndex = 0
+        Me.txtPrevBalance.TabStop = False
         '
         'Label10
         '
@@ -418,45 +419,64 @@ Partial Class CreateCollection
         Me.Label16.TabIndex = 3
         Me.Label16.Text = "Invoice Amount     :"
         '
-        'btnAdd
+        'btnSave
         '
-        Me.btnAdd.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnAdd.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.btnAdd.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnAdd.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnAdd.ForeColor = System.Drawing.Color.White
-        Me.btnAdd.Location = New System.Drawing.Point(464, 454)
-        Me.btnAdd.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.btnAdd.Name = "btnAdd"
-        Me.btnAdd.Size = New System.Drawing.Size(195, 37)
-        Me.btnAdd.TabIndex = 21
-        Me.btnAdd.Text = "SAVE"
-        Me.btnAdd.UseVisualStyleBackColor = False
+        Me.btnSave.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnSave.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.ForeColor = System.Drawing.Color.White
+        Me.btnSave.Location = New System.Drawing.Point(464, 454)
+        Me.btnSave.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnSave.Name = "btnSave"
+        Me.btnSave.Size = New System.Drawing.Size(195, 37)
+        Me.btnSave.TabIndex = 10
+        Me.btnSave.Text = "SAVE"
+        Me.btnSave.UseVisualStyleBackColor = False
         '
-        'Button1
+        'btnCancel
         '
-        Me.Button1.BackColor = System.Drawing.Color.White
-        Me.Button1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Button1.FlatAppearance.BorderColor = System.Drawing.Color.Black
-        Me.Button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button1.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.Button1.Location = New System.Drawing.Point(679, 454)
-        Me.Button1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(195, 37)
-        Me.Button1.TabIndex = 22
-        Me.Button1.Text = "CANCEL"
-        Me.Button1.UseVisualStyleBackColor = False
+        Me.btnCancel.BackColor = System.Drawing.Color.White
+        Me.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.Location = New System.Drawing.Point(679, 454)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(195, 37)
+        Me.btnCancel.TabIndex = 11
+        Me.btnCancel.Text = "CANCEL"
+        Me.btnCancel.UseVisualStyleBackColor = False
+        '
+        'txtInvoiceno
+        '
+        Me.txtInvoiceno.Enabled = False
+        Me.txtInvoiceno.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtInvoiceno.Location = New System.Drawing.Point(332, 7)
+        Me.txtInvoiceno.Name = "txtInvoiceno"
+        Me.txtInvoiceno.Size = New System.Drawing.Size(232, 23)
+        Me.txtInvoiceno.TabIndex = 4
+        '
+        'cboPROR
+        '
+        Me.cboPROR.Enabled = False
+        Me.cboPROR.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboPROR.FormattingEnabled = True
+        Me.cboPROR.Location = New System.Drawing.Point(740, 65)
+        Me.cboPROR.Name = "cboPROR"
+        Me.cboPROR.Size = New System.Drawing.Size(228, 24)
+        Me.cboPROR.TabIndex = 3
         '
         'CreateCollection
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1330, 569)
-        Me.Controls.Add(Me.Button1)
-        Me.Controls.Add(Me.btnAdd)
+        Me.Controls.Add(Me.btnCancel)
+        Me.Controls.Add(Me.btnSave)
         Me.Controls.Add(Me.Panel4)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Panel1)
@@ -478,15 +498,14 @@ Partial Class CreateCollection
     End Sub
 
     Friend WithEvents Panel2 As Panel
-    Friend WithEvents TextBox3 As TextBox
-    Friend WithEvents DateTimePicker2 As DateTimePicker
-    Friend WithEvents TextBox2 As TextBox
+    Friend WithEvents dtpDue As DateTimePicker
+    Friend WithEvents txtTerms As TextBox
     Friend WithEvents Label5 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
-    Friend WithEvents DateTimePicker1 As DateTimePicker
-    Friend WithEvents ComboBox1 As ComboBox
-    Friend WithEvents TextBox1 As TextBox
+    Friend WithEvents dtpCollection As DateTimePicker
+    Friend WithEvents cboCustCode As ComboBox
+    Friend WithEvents txtCustName As TextBox
     Friend WithEvents Label4 As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents Label2 As Label
@@ -494,24 +513,25 @@ Partial Class CreateCollection
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Label12 As Label
     Friend WithEvents Label13 As Label
-    Friend WithEvents TextBox5 As TextBox
-    Friend WithEvents TextBox4 As TextBox
+    Friend WithEvents txtAmountCollected As TextBox
     Friend WithEvents Panel3 As Panel
-    Friend WithEvents DateTimePicker3 As DateTimePicker
-    Friend WithEvents TextBox7 As TextBox
-    Friend WithEvents TextBox6 As TextBox
+    Friend WithEvents dtpCheck As DateTimePicker
+    Friend WithEvents txtFOP As TextBox
+    Friend WithEvents txtBankName As TextBox
     Friend WithEvents Label8 As Label
-    Friend WithEvents TextBox8 As TextBox
+    Friend WithEvents txtCheckNum As TextBox
     Friend WithEvents Label11 As Label
     Friend WithEvents Label14 As Label
     Friend WithEvents Label15 As Label
     Friend WithEvents Panel4 As Panel
-    Friend WithEvents TextBox10 As TextBox
+    Friend WithEvents txtEndingBalance As TextBox
     Friend WithEvents Label9 As Label
-    Friend WithEvents TextBox11 As TextBox
+    Friend WithEvents txtPrevBalance As TextBox
     Friend WithEvents Label10 As Label
     Friend WithEvents Label16 As Label
-    Friend WithEvents TextBox9 As TextBox
-    Friend WithEvents btnAdd As Button
-    Friend WithEvents Button1 As Button
+    Friend WithEvents txtInvoiceAmount As TextBox
+    Friend WithEvents btnSave As Button
+    Friend WithEvents btnCancel As Button
+    Friend WithEvents cboPROR As ComboBox
+    Friend WithEvents txtInvoiceno As TextBox
 End Class
