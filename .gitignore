@@ -364,15 +364,13 @@ FodyWeavers.xsd
 
 # Visual Studio
 .vs/
+*.suo
+*.user
 
 # Build folders
 bin/
 obj/
 
-# User-specific files
-*.user
-*.suo
-
-# Rider / VSCode optional
-.vscode/
-.idea/
+# Debug files
+*.pdb
+*.exe
