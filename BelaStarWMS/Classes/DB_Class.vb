@@ -65,4 +65,17 @@ Public Class DB_Class
 
     End Function
 
+    Public Sub Load_to_combo(cboArea As ComboBox, query As String)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader(query, CommandType.Text)
+
+        With cboArea
+            .DataSource = dt
+            .DisplayMember = dt.Columns(0).ColumnName.ToString
+            .ValueMember = dt.Columns(1).ColumnName.ToString
+            .SelectedIndex = -1
+        End With
+
+    End Sub
+
 End Class
