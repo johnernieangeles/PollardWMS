@@ -23,6 +23,7 @@ Partial Class CreateCollection
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.txtPROR = New System.Windows.Forms.TextBox()
         Me.dtpDue = New System.Windows.Forms.DateTimePicker()
         Me.txtTerms = New System.Windows.Forms.TextBox()
         Me.Label5 = New System.Windows.Forms.Label()
@@ -36,7 +37,9 @@ Partial Class CreateCollection
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.btnSelectAR = New System.Windows.Forms.Button()
         Me.txtAmountCollected = New System.Windows.Forms.TextBox()
+        Me.txtInvoiceno = New System.Windows.Forms.TextBox()
         Me.Label12 = New System.Windows.Forms.Label()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
@@ -57,8 +60,6 @@ Partial Class CreateCollection
         Me.Label16 = New System.Windows.Forms.Label()
         Me.btnSave = New System.Windows.Forms.Button()
         Me.btnCancel = New System.Windows.Forms.Button()
-        Me.txtInvoiceno = New System.Windows.Forms.TextBox()
-        Me.cboPROR = New System.Windows.Forms.ComboBox()
         Me.Panel2.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -68,7 +69,7 @@ Partial Class CreateCollection
         'Panel2
         '
         Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel2.Controls.Add(Me.cboPROR)
+        Me.Panel2.Controls.Add(Me.txtPROR)
         Me.Panel2.Controls.Add(Me.dtpDue)
         Me.Panel2.Controls.Add(Me.txtTerms)
         Me.Panel2.Controls.Add(Me.Label5)
@@ -84,6 +85,16 @@ Partial Class CreateCollection
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(1036, 101)
         Me.Panel2.TabIndex = 18
+        '
+        'txtPROR
+        '
+        Me.txtPROR.Enabled = False
+        Me.txtPROR.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPROR.Location = New System.Drawing.Point(740, 65)
+        Me.txtPROR.Name = "txtPROR"
+        Me.txtPROR.Size = New System.Drawing.Size(228, 23)
+        Me.txtPROR.TabIndex = 3
+        Me.txtPROR.TabStop = False
         '
         'dtpDue
         '
@@ -102,7 +113,7 @@ Partial Class CreateCollection
         Me.txtTerms.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtTerms.Location = New System.Drawing.Point(740, 9)
         Me.txtTerms.Name = "txtTerms"
-        Me.txtTerms.Size = New System.Drawing.Size(228, 23)
+        Me.txtTerms.Size = New System.Drawing.Size(104, 23)
         Me.txtTerms.TabIndex = 11
         Me.txtTerms.TabStop = False
         '
@@ -210,6 +221,7 @@ Partial Class CreateCollection
         'Panel1
         '
         Me.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel1.Controls.Add(Me.btnSelectAR)
         Me.Panel1.Controls.Add(Me.txtAmountCollected)
         Me.Panel1.Controls.Add(Me.txtInvoiceno)
         Me.Panel1.Controls.Add(Me.Label12)
@@ -219,6 +231,23 @@ Partial Class CreateCollection
         Me.Panel1.Size = New System.Drawing.Size(1036, 69)
         Me.Panel1.TabIndex = 19
         '
+        'btnSelectAR
+        '
+        Me.btnSelectAR.BackColor = System.Drawing.Color.White
+        Me.btnSelectAR.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnSelectAR.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnSelectAR.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnSelectAR.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSelectAR.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSelectAR.Location = New System.Drawing.Point(570, 7)
+        Me.btnSelectAR.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnSelectAR.Name = "btnSelectAR"
+        Me.btnSelectAR.Size = New System.Drawing.Size(69, 23)
+        Me.btnSelectAR.TabIndex = 21
+        Me.btnSelectAR.Text = "SELECT"
+        Me.btnSelectAR.UseVisualStyleBackColor = False
+        Me.btnSelectAR.Visible = False
+        '
         'txtAmountCollected
         '
         Me.txtAmountCollected.Enabled = False
@@ -227,6 +256,15 @@ Partial Class CreateCollection
         Me.txtAmountCollected.Name = "txtAmountCollected"
         Me.txtAmountCollected.Size = New System.Drawing.Size(232, 23)
         Me.txtAmountCollected.TabIndex = 5
+        '
+        'txtInvoiceno
+        '
+        Me.txtInvoiceno.Enabled = False
+        Me.txtInvoiceno.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtInvoiceno.Location = New System.Drawing.Point(332, 7)
+        Me.txtInvoiceno.Name = "txtInvoiceno"
+        Me.txtInvoiceno.Size = New System.Drawing.Size(232, 23)
+        Me.txtInvoiceno.TabIndex = 4
         '
         'Label12
         '
@@ -451,25 +489,6 @@ Partial Class CreateCollection
         Me.btnCancel.Text = "CANCEL"
         Me.btnCancel.UseVisualStyleBackColor = False
         '
-        'txtInvoiceno
-        '
-        Me.txtInvoiceno.Enabled = False
-        Me.txtInvoiceno.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtInvoiceno.Location = New System.Drawing.Point(332, 7)
-        Me.txtInvoiceno.Name = "txtInvoiceno"
-        Me.txtInvoiceno.Size = New System.Drawing.Size(232, 23)
-        Me.txtInvoiceno.TabIndex = 4
-        '
-        'cboPROR
-        '
-        Me.cboPROR.Enabled = False
-        Me.cboPROR.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboPROR.FormattingEnabled = True
-        Me.cboPROR.Location = New System.Drawing.Point(740, 65)
-        Me.cboPROR.Name = "cboPROR"
-        Me.cboPROR.Size = New System.Drawing.Size(228, 24)
-        Me.cboPROR.TabIndex = 3
-        '
         'CreateCollection
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
@@ -532,6 +551,7 @@ Partial Class CreateCollection
     Friend WithEvents txtInvoiceAmount As TextBox
     Friend WithEvents btnSave As Button
     Friend WithEvents btnCancel As Button
-    Friend WithEvents cboPROR As ComboBox
     Friend WithEvents txtInvoiceno As TextBox
+    Friend WithEvents txtPROR As TextBox
+    Friend WithEvents btnSelectAR As Button
 End Class
