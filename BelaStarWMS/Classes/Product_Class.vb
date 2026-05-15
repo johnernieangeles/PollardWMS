@@ -1,6 +1,6 @@
 ﻿Imports System.Data.OleDb
 Imports System.Data.SqlClient
-Imports Windows.Win32.System
+
 Public Class Product_Class
 
     Public Sub Load_Product(dgv As DataGridView)
