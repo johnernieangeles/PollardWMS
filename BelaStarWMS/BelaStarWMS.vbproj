@@ -90,6 +90,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Classes\Collection_Class.vb" />
     <Compile Include="Classes\CustomerClass.vb" />
     <Compile Include="Classes\DB_Class.vb" />
     <Compile Include="Classes\Discount_Class.vb" />
@@ -313,6 +314,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\warehouse_inv.resx">
       <DependentUpon>warehouse_inv.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SelectForms\SelectAccountReceivables.resx">
+      <DependentUpon>SelectAccountReceivables.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ShortcutForms\Menu_Form.resx">
       <DependentUpon>Menu_Form.vb</DependentUpon>
