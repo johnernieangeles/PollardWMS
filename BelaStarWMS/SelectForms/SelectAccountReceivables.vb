@@ -82,9 +82,13 @@ Public Class SelectAccountReceivables
             .txtAmountCollected.Enabled = True
             .cboFormPayment.Enabled = True
             .dtpCheck.Enabled = True
-            .txtCheckNum.Enabled = True
-            .txtBankName.Enabled = True
+            '.txtCheckNum.Enabled = True
+            '.txtBankName.Enabled = True
             .btnSave.Enabled = True
+            .txtCustCode.Enabled = False
+            '.cboFormPayment.Focus()
+            .SManCode = dgvARList.SelectedRows(0).Cells("AR_SRCODE").Value.ToString()
+            .InvDate = CDate(dgvARList.SelectedRows(0).Cells("AR_DATE").Value)
         End With
 
         Me.Close()

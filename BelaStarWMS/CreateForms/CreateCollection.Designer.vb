@@ -93,7 +93,6 @@ Partial Class CreateCollection
         Me.txtCustCode.Name = "txtCustCode"
         Me.txtCustCode.Size = New System.Drawing.Size(245, 23)
         Me.txtCustCode.TabIndex = 2
-        Me.txtCustCode.TabStop = False
         '
         'txtPROR
         '
@@ -103,7 +102,6 @@ Partial Class CreateCollection
         Me.txtPROR.Name = "txtPROR"
         Me.txtPROR.Size = New System.Drawing.Size(228, 23)
         Me.txtPROR.TabIndex = 3
-        Me.txtPROR.TabStop = False
         '
         'dtpDue
         '
@@ -243,7 +241,7 @@ Partial Class CreateCollection
         Me.btnSelectAR.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnSelectAR.Name = "btnSelectAR"
         Me.btnSelectAR.Size = New System.Drawing.Size(69, 23)
-        Me.btnSelectAR.TabIndex = 21
+        Me.btnSelectAR.TabIndex = 4
         Me.btnSelectAR.Text = "SELECT"
         Me.btnSelectAR.UseVisualStyleBackColor = False
         Me.btnSelectAR.Visible = False
@@ -302,10 +300,11 @@ Partial Class CreateCollection
         Me.Panel3.Location = New System.Drawing.Point(151, 282)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(508, 131)
-        Me.Panel3.TabIndex = 19
+        Me.Panel3.TabIndex = 20
         '
         'cboFormPayment
         '
+        Me.cboFormPayment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboFormPayment.Enabled = False
         Me.cboFormPayment.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboFormPayment.FormattingEnabled = True
@@ -313,7 +312,7 @@ Partial Class CreateCollection
         Me.cboFormPayment.Location = New System.Drawing.Point(156, 6)
         Me.cboFormPayment.Name = "cboFormPayment"
         Me.cboFormPayment.Size = New System.Drawing.Size(292, 24)
-        Me.cboFormPayment.TabIndex = 10
+        Me.cboFormPayment.TabIndex = 6
         '
         'dtpCheck
         '
@@ -397,7 +396,7 @@ Partial Class CreateCollection
         Me.Panel4.Location = New System.Drawing.Point(679, 282)
         Me.Panel4.Name = "Panel4"
         Me.Panel4.Size = New System.Drawing.Size(508, 131)
-        Me.Panel4.TabIndex = 20
+        Me.Panel4.TabIndex = 21
         '
         'txtInvoiceAmount
         '
@@ -497,12 +496,12 @@ Partial Class CreateCollection
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1330, 569)
-        Me.Controls.Add(Me.btnReset)
-        Me.Controls.Add(Me.btnSave)
-        Me.Controls.Add(Me.Panel4)
-        Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Panel1)
+        Me.Controls.Add(Me.Panel3)
+        Me.Controls.Add(Me.Panel4)
+        Me.Controls.Add(Me.btnSave)
+        Me.Controls.Add(Me.btnReset)
         Me.Controls.Add(Me.Label1)
         Me.Name = "CreateCollection"
         Me.Text = "CreateCollection"
