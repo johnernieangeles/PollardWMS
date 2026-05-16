@@ -24,6 +24,27 @@ Public Class Product_Class
         Return dt
     End Function
 
+    Public Function addProduct(code As String, des As String, cat As String, clas As String, kind As String, priceCase As Decimal, qtyCase As Decimal, pricePack As Decimal, costCase As Decimal, stockCase As Decimal, stockPack As Decimal, disc As Decimal, minStock As Decimal) As Boolean
+        Return (New DB_Class).ExecuteNonQuery("INSERT INTO PRODUCT (PROD_CODE,PRO_DES,PROD_CAT,PROD_CLAS,PROD_KIND,PRICE_CASE,QTY_CASE,PRICE_PACK,COST_CASE,STOCK_CASE,STOCK_PACK,DISC,MIN_STOCKS) VALUES ('" & code & "','" & des & "','" & cat & "','" & clas & "','" & kind & "'," & priceCase & "," & qtyCase & "," & pricePack & "," & costCase & "," & stockCase & "," & stockPack & "," & disc & "," & minStock & ")", CommandType.Text) > 0
+    End Function
+    Public Function updateProduct(code As String, des As String, cat As String, clas As String, kind As String, priceCase As Decimal, qtyCase As Decimal, pricePack As Decimal, costCase As Decimal, stockCase As Decimal, stockPack As Decimal, disc As Decimal, minStock As Decimal) As Boolean
+        Return (New DB_Class).ExecuteNonQuery("UPDATE PRODUCT SET PRO_DES='" & des & "',PROD_CAT='" & cat & "',PROD_CLAS='" & clas & "',PROD_KIND='" & kind & "',PRICE_CASE=" & priceCase & ",QTY_CASE=" & qtyCase & ",PRICE_PACK=" & pricePack & ",COST_CASE=" & costCase & ",STOCK_CASE=" & stockCase & ",STOCK_PACK=" & stockPack & ",DISC=" & disc & ",MIN_STOCKS=" & minStock & " WHERE PROD_CODE='" & code & "'", CommandType.Text) > 0
+    End Function
+
+    Public Function deleteProduct(prodCode As String) As Boolean
+
+        Dim isDeleted As Boolean = False
+        Dim con As New DB_Class
+
+        Dim query As String = "DELETE FROM PRODUCT WHERE PROD_CODE = '" & prodCode & "'"
+
+        If con.ExecuteNonQuery(query, CommandType.Text) > 0 Then
+            isDeleted = True
+        End If
+
+        Return isDeleted
+
+    End Function
     Public Sub update_product_inv(productCode As String, qtyCase As Decimal, qtyPack As Decimal)
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE PRODUCT SET Stock_Case = Stock_Case - " & qtyCase & ", Stock_Pack = Stock_Pack - " & qtyPack & " WHERE PROD_CODE = '" & productCode & "'", CommandType.Text)
@@ -32,5 +53,7 @@ Public Class Product_Class
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE PRODUCT SET Stock_Case = Stock_Case + " & qtyCase & ", Stock_Pack = Stock_Pack + " & qtyPack & " WHERE PROD_CODE = '" & productCode & "'", CommandType.Text)
     End Sub
+
+
 
 End Class

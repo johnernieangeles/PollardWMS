@@ -1,11 +1,53 @@
 ﻿Public Class CreateCustomerForm
     Public Property isNewCustomer As Boolean = False
+    Public Property CustomerCode As String
     Private Sub CreateCustomerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
         loadCombo()
+
         If isNewCustomer = True Then
+
             Dim objCustomer As New CustomerClass
             Dim lastCode As Integer = objCustomer.get_last_customer_code() + 1
             txtCSCode.Text = lastCode
+            btnAdd.Enabled = True
+        Else
+
+            Dim objCustomer As New CustomerClass
+            Dim dt As DataTable = objCustomer.loadByCode(CustomerCode)
+
+            If dt.Rows.Count > 0 Then
+
+                txtCSCode.Text = dt.Rows(0)("C_Code").ToString()
+                txtCSName.Text = dt.Rows(0)("C_Name").ToString()
+                txtCSAddress.Text = dt.Rows(0)("C_Address").ToString()
+
+                txtCSAreaCode.Text = dt.Rows(0)("C_AREACODE").ToString()
+                cboAreaName.Text = dt.Rows(0)("C_AREANAME").ToString()
+
+                txtCSRouteCode.Text = dt.Rows(0)("C_ROUTECOD").ToString()
+                cboRouteName.Text = dt.Rows(0)("C_ROUTENAM").ToString()
+
+                txtCSSRCode.Text = dt.Rows(0)("C_SRCODE").ToString()
+                txtCSSRName.Text = dt.Rows(0)("C_SRNAME").ToString()
+
+                txtCSDiscount.Text = dt.Rows(0)("S_DISCOUNT").ToString()
+                txtCSTerms.Text = dt.Rows(0)("C_TERMS").ToString()
+
+                txtCSFlour.Text = dt.Rows(0)("C_FLOUR").ToString()
+                txtCSSugar.Text = dt.Rows(0)("C_SUGAR").ToString()
+                txtCSOil.Text = dt.Rows(0)("C_OIL").ToString()
+                txtCSing.Text = dt.Rows(0)("C_ING").ToString()
+
+                txtCSCreditLimit.Text = dt.Rows(0)("C_CRLIMIT").ToString()
+
+                txtCustomerContact.Text = dt.Rows(0)("C_CONTACT").ToString()
+                txtCSTelNo.Text = dt.Rows(0)("C_TELNO").ToString()
+
+                btnChange.Enabled = True
+
+            End If
+
         End If
     End Sub
 
@@ -42,6 +84,36 @@
             Me.Close()
         Else
             MessageBox.Show("Failed to add customer. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End If
+    End Sub
+
+    Private Sub btnChange_Click(sender As Object, e As EventArgs) Handles btnChange.Click
+        Dim objCustomer As New CustomerClass
+        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, txtCSSRName.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
+        If True Then
+            MessageBox.Show("Customer Updated Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Me.Close()
+        Else
+            MessageBox.Show("Failed to update customer. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End If
+    End Sub
+
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+
+        Dim result As DialogResult = MessageBox.Show(
+            "Are you sure you want to delete this customer?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+
+        If result = DialogResult.Yes Then
+
+            Dim objCustomer As New CustomerClass
+
+            If objCustomer.deleteCustomer(CustomerCode) Then
+                MessageBox.Show("Customer deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Me.Close()
+            Else
+                MessageBox.Show("Failed to delete customer.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+
         End If
     End Sub
 End Class

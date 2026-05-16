@@ -22,606 +22,631 @@ Partial Class CreateCustomerForm
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Panel1 = New Panel()
-        cboRouteName = New ComboBox()
-        cboAreaName = New ComboBox()
-        GroupBox2 = New GroupBox()
-        Label21 = New Label()
-        Label22 = New Label()
-        txtCSTelNo = New TextBox()
-        txtCustomerContact = New TextBox()
-        txtCSing = New TextBox()
-        txtCSCreditLimit = New TextBox()
-        txtCSOil = New TextBox()
-        txtCSSugar = New TextBox()
-        txtCSFlour = New TextBox()
-        txtCSTerms = New TextBox()
-        txtCSDiscount = New TextBox()
-        txtCSSRName = New TextBox()
-        txtCSSRCode = New TextBox()
-        txtCSRouteCode = New TextBox()
-        txtCSAreaCode = New TextBox()
-        txtCSAddress = New TextBox()
-        GroupBox1 = New GroupBox()
-        btnExit = New Button()
-        btnInquire = New Button()
-        btnDelete = New Button()
-        btnChange = New Button()
-        btnAdd = New Button()
-        GroupBox3 = New GroupBox()
-        Label20 = New Label()
-        txtCSName = New TextBox()
-        txtCSCode = New TextBox()
-        GroupBox4 = New GroupBox()
-        Label19 = New Label()
-        Label18 = New Label()
-        Label17 = New Label()
-        Label16 = New Label()
-        Label15 = New Label()
-        Label14 = New Label()
-        Label13 = New Label()
-        Label12 = New Label()
-        Label11 = New Label()
-        Label10 = New Label()
-        Label9 = New Label()
-        Label8 = New Label()
-        Label7 = New Label()
-        Label6 = New Label()
-        Label5 = New Label()
-        Label4 = New Label()
-        Label3 = New Label()
-        Label2 = New Label()
-        Label1 = New Label()
-        Panel1.SuspendLayout()
-        GroupBox2.SuspendLayout()
-        GroupBox1.SuspendLayout()
-        GroupBox3.SuspendLayout()
-        GroupBox4.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' Panel1
-        ' 
-        Panel1.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        Panel1.Controls.Add(cboRouteName)
-        Panel1.Controls.Add(cboAreaName)
-        Panel1.Controls.Add(GroupBox2)
-        Panel1.Controls.Add(txtCSTelNo)
-        Panel1.Controls.Add(txtCustomerContact)
-        Panel1.Controls.Add(txtCSing)
-        Panel1.Controls.Add(txtCSCreditLimit)
-        Panel1.Controls.Add(txtCSOil)
-        Panel1.Controls.Add(txtCSSugar)
-        Panel1.Controls.Add(txtCSFlour)
-        Panel1.Controls.Add(txtCSTerms)
-        Panel1.Controls.Add(txtCSDiscount)
-        Panel1.Controls.Add(txtCSSRName)
-        Panel1.Controls.Add(txtCSSRCode)
-        Panel1.Controls.Add(txtCSRouteCode)
-        Panel1.Controls.Add(txtCSAreaCode)
-        Panel1.Controls.Add(txtCSAddress)
-        Panel1.Controls.Add(GroupBox1)
-        Panel1.Controls.Add(txtCSName)
-        Panel1.Controls.Add(txtCSCode)
-        Panel1.Controls.Add(GroupBox4)
-        Panel1.Controls.Add(Label18)
-        Panel1.Controls.Add(Label17)
-        Panel1.Controls.Add(Label16)
-        Panel1.Controls.Add(Label15)
-        Panel1.Controls.Add(Label14)
-        Panel1.Controls.Add(Label13)
-        Panel1.Controls.Add(Label12)
-        Panel1.Controls.Add(Label11)
-        Panel1.Controls.Add(Label10)
-        Panel1.Controls.Add(Label9)
-        Panel1.Controls.Add(Label8)
-        Panel1.Controls.Add(Label7)
-        Panel1.Controls.Add(Label6)
-        Panel1.Controls.Add(Label5)
-        Panel1.Controls.Add(Label4)
-        Panel1.Controls.Add(Label3)
-        Panel1.Controls.Add(Label2)
-        Panel1.Controls.Add(Label1)
-        Panel1.Dock = DockStyle.Fill
-        Panel1.Location = New Point(0, 0)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(895, 678)
-        Panel1.TabIndex = 18
-        ' 
-        ' cboRouteName
-        ' 
-        cboRouteName.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        cboRouteName.FormattingEnabled = True
-        cboRouteName.Location = New Point(212, 232)
-        cboRouteName.Name = "cboRouteName"
-        cboRouteName.Size = New Size(358, 23)
-        cboRouteName.TabIndex = 37
-        ' 
-        ' cboAreaName
-        ' 
-        cboAreaName.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        cboAreaName.FormattingEnabled = True
-        cboAreaName.Location = New Point(212, 174)
-        cboAreaName.Name = "cboAreaName"
-        cboAreaName.Size = New Size(358, 23)
-        cboAreaName.TabIndex = 36
-        ' 
-        ' GroupBox2
-        ' 
-        GroupBox2.Controls.Add(Label21)
-        GroupBox2.Controls.Add(Label22)
-        GroupBox2.Dock = DockStyle.Bottom
-        GroupBox2.Location = New Point(0, 600)
-        GroupBox2.Margin = New Padding(3, 2, 3, 2)
-        GroupBox2.Name = "GroupBox2"
-        GroupBox2.Padding = New Padding(3, 2, 3, 2)
-        GroupBox2.Size = New Size(895, 78)
-        GroupBox2.TabIndex = 35
-        GroupBox2.TabStop = False
-        ' 
-        ' Label21
-        ' 
-        Label21.AutoSize = True
-        Label21.ForeColor = Color.White
-        Label21.Location = New Point(421, 17)
-        Label21.Name = "Label21"
-        Label21.Size = New Size(186, 45)
-        Label21.TabIndex = 0
-        Label21.Text = "DELETE - Remove Data in a record" & vbCrLf & "INQUIRE - Display Data Record" & vbCrLf & "Exit - Return Previous Menu"
-        ' 
-        ' Label22
-        ' 
-        Label22.AutoSize = True
-        Label22.ForeColor = Color.White
-        Label22.Location = New Point(15, 17)
-        Label22.Name = "Label22"
-        Label22.Size = New Size(211, 45)
-        Label22.TabIndex = 0
-        Label22.Text = "ADD - Input Additional Data" & vbCrLf & "CHANGE - Input Additional Data" & vbCrLf & "Note : (Use Arrow Key to Move Cursor)"
-        ' 
-        ' txtCSTelNo
-        ' 
-        txtCSTelNo.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSTelNo.Location = New Point(212, 550)
-        txtCSTelNo.Name = "txtCSTelNo"
-        txtCSTelNo.Size = New Size(358, 23)
-        txtCSTelNo.TabIndex = 34
-        ' 
-        ' txtCustomerContact
-        ' 
-        txtCustomerContact.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCustomerContact.Location = New Point(212, 521)
-        txtCustomerContact.Name = "txtCustomerContact"
-        txtCustomerContact.Size = New Size(358, 23)
-        txtCustomerContact.TabIndex = 33
-        ' 
-        ' txtCSing
-        ' 
-        txtCSing.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSing.Location = New Point(212, 463)
-        txtCSing.Name = "txtCSing"
-        txtCSing.Size = New Size(358, 23)
-        txtCSing.TabIndex = 32
-        ' 
-        ' txtCSCreditLimit
-        ' 
-        txtCSCreditLimit.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSCreditLimit.Location = New Point(212, 492)
-        txtCSCreditLimit.Name = "txtCSCreditLimit"
-        txtCSCreditLimit.Size = New Size(358, 23)
-        txtCSCreditLimit.TabIndex = 32
-        ' 
-        ' txtCSOil
-        ' 
-        txtCSOil.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSOil.Location = New Point(212, 434)
-        txtCSOil.Name = "txtCSOil"
-        txtCSOil.Size = New Size(358, 23)
-        txtCSOil.TabIndex = 31
-        ' 
-        ' txtCSSugar
-        ' 
-        txtCSSugar.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSSugar.Location = New Point(212, 405)
-        txtCSSugar.Name = "txtCSSugar"
-        txtCSSugar.Size = New Size(358, 23)
-        txtCSSugar.TabIndex = 30
-        ' 
-        ' txtCSFlour
-        ' 
-        txtCSFlour.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSFlour.Location = New Point(212, 376)
-        txtCSFlour.Name = "txtCSFlour"
-        txtCSFlour.Size = New Size(358, 23)
-        txtCSFlour.TabIndex = 29
-        ' 
-        ' txtCSTerms
-        ' 
-        txtCSTerms.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSTerms.Location = New Point(212, 347)
-        txtCSTerms.Name = "txtCSTerms"
-        txtCSTerms.Size = New Size(358, 23)
-        txtCSTerms.TabIndex = 28
-        ' 
-        ' txtCSDiscount
-        ' 
-        txtCSDiscount.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSDiscount.Location = New Point(212, 319)
-        txtCSDiscount.Name = "txtCSDiscount"
-        txtCSDiscount.Size = New Size(358, 23)
-        txtCSDiscount.TabIndex = 27
-        ' 
-        ' txtCSSRName
-        ' 
-        txtCSSRName.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSSRName.Location = New Point(212, 290)
-        txtCSSRName.Name = "txtCSSRName"
-        txtCSSRName.Size = New Size(358, 23)
-        txtCSSRName.TabIndex = 26
-        ' 
-        ' txtCSSRCode
-        ' 
-        txtCSSRCode.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSSRCode.Location = New Point(212, 261)
-        txtCSSRCode.Name = "txtCSSRCode"
-        txtCSSRCode.Size = New Size(358, 23)
-        txtCSSRCode.TabIndex = 25
-        ' 
-        ' txtCSRouteCode
-        ' 
-        txtCSRouteCode.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSRouteCode.Location = New Point(212, 203)
-        txtCSRouteCode.Name = "txtCSRouteCode"
-        txtCSRouteCode.ReadOnly = True
-        txtCSRouteCode.Size = New Size(358, 23)
-        txtCSRouteCode.TabIndex = 23
-        ' 
-        ' txtCSAreaCode
-        ' 
-        txtCSAreaCode.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSAreaCode.Location = New Point(212, 145)
-        txtCSAreaCode.Name = "txtCSAreaCode"
-        txtCSAreaCode.ReadOnly = True
-        txtCSAreaCode.Size = New Size(358, 23)
-        txtCSAreaCode.TabIndex = 21
-        ' 
-        ' txtCSAddress
-        ' 
-        txtCSAddress.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSAddress.Location = New Point(212, 116)
-        txtCSAddress.Name = "txtCSAddress"
-        txtCSAddress.Size = New Size(358, 23)
-        txtCSAddress.TabIndex = 20
-        ' 
-        ' GroupBox1
-        ' 
-        GroupBox1.Controls.Add(btnExit)
-        GroupBox1.Controls.Add(btnInquire)
-        GroupBox1.Controls.Add(btnDelete)
-        GroupBox1.Controls.Add(btnChange)
-        GroupBox1.Controls.Add(btnAdd)
-        GroupBox1.Controls.Add(GroupBox3)
-        GroupBox1.Location = New Point(618, 58)
-        GroupBox1.Margin = New Padding(3, 2, 3, 2)
-        GroupBox1.Name = "GroupBox1"
-        GroupBox1.Padding = New Padding(3, 2, 3, 2)
-        GroupBox1.Size = New Size(242, 314)
-        GroupBox1.TabIndex = 19
-        GroupBox1.TabStop = False
-        ' 
-        ' btnExit
-        ' 
-        btnExit.ForeColor = Color.White
-        btnExit.Location = New Point(9, 266)
-        btnExit.Margin = New Padding(3, 2, 3, 2)
-        btnExit.Name = "btnExit"
-        btnExit.Size = New Size(228, 43)
-        btnExit.TabIndex = 5
-        btnExit.Text = "&EXIT"
-        btnExit.UseVisualStyleBackColor = False
-        ' 
-        ' btnInquire
-        ' 
-        btnInquire.ForeColor = Color.White
-        btnInquire.Location = New Point(9, 218)
-        btnInquire.Margin = New Padding(3, 2, 3, 2)
-        btnInquire.Name = "btnInquire"
-        btnInquire.Size = New Size(228, 43)
-        btnInquire.TabIndex = 4
-        btnInquire.Text = "&INQUIRE"
-        btnInquire.UseVisualStyleBackColor = False
-        ' 
-        ' btnDelete
-        ' 
-        btnDelete.ForeColor = Color.White
-        btnDelete.Location = New Point(9, 171)
-        btnDelete.Margin = New Padding(3, 2, 3, 2)
-        btnDelete.Name = "btnDelete"
-        btnDelete.Size = New Size(228, 43)
-        btnDelete.TabIndex = 3
-        btnDelete.Text = "&DELETE"
-        btnDelete.UseVisualStyleBackColor = False
-        ' 
-        ' btnChange
-        ' 
-        btnChange.ForeColor = Color.White
-        btnChange.Location = New Point(9, 124)
-        btnChange.Margin = New Padding(3, 2, 3, 2)
-        btnChange.Name = "btnChange"
-        btnChange.Size = New Size(228, 43)
-        btnChange.TabIndex = 2
-        btnChange.Text = "&CHANGE"
-        btnChange.UseVisualStyleBackColor = False
-        ' 
-        ' btnAdd
-        ' 
-        btnAdd.ForeColor = Color.White
-        btnAdd.Location = New Point(9, 76)
-        btnAdd.Margin = New Padding(3, 2, 3, 2)
-        btnAdd.Name = "btnAdd"
-        btnAdd.Size = New Size(228, 43)
-        btnAdd.TabIndex = 1
-        btnAdd.Text = "&ADD"
-        btnAdd.UseVisualStyleBackColor = False
-        ' 
-        ' GroupBox3
-        ' 
-        GroupBox3.Controls.Add(Label20)
-        GroupBox3.Location = New Point(9, 10)
-        GroupBox3.Margin = New Padding(3, 2, 3, 2)
-        GroupBox3.Name = "GroupBox3"
-        GroupBox3.Padding = New Padding(3, 2, 3, 2)
-        GroupBox3.Size = New Size(228, 58)
-        GroupBox3.TabIndex = 0
-        GroupBox3.TabStop = False
-        ' 
-        ' Label20
-        ' 
-        Label20.AutoSize = True
-        Label20.ForeColor = Color.White
-        Label20.Location = New Point(5, 16)
-        Label20.Name = "Label20"
-        Label20.Size = New Size(69, 15)
-        Label20.TabIndex = 0
-        Label20.Text = "Record No :"
-        ' 
-        ' txtCSName
-        ' 
-        txtCSName.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSName.Location = New Point(212, 87)
-        txtCSName.Name = "txtCSName"
-        txtCSName.Size = New Size(358, 23)
-        txtCSName.TabIndex = 18
-        ' 
-        ' txtCSCode
-        ' 
-        txtCSCode.BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        txtCSCode.Location = New Point(212, 58)
-        txtCSCode.Name = "txtCSCode"
-        txtCSCode.Size = New Size(358, 23)
-        txtCSCode.TabIndex = 17
-        ' 
-        ' GroupBox4
-        ' 
-        GroupBox4.Controls.Add(Label19)
-        GroupBox4.Dock = DockStyle.Top
-        GroupBox4.Location = New Point(0, 0)
-        GroupBox4.Margin = New Padding(3, 2, 3, 2)
-        GroupBox4.Name = "GroupBox4"
-        GroupBox4.Padding = New Padding(3, 2, 3, 2)
-        GroupBox4.Size = New Size(895, 50)
-        GroupBox4.TabIndex = 16
-        GroupBox4.TabStop = False
-        ' 
-        ' Label19
-        ' 
-        Label19.AutoSize = True
-        Label19.ForeColor = Color.White
-        Label19.Location = New Point(299, 18)
-        Label19.Name = "Label19"
-        Label19.Size = New Size(271, 15)
-        Label19.TabIndex = 0
-        Label19.Text = "◆◆◆◆◆◆◆◆Edit    Maintenance ◆◆◆◆◆◆◆◆"
-        ' 
-        ' Label18
-        ' 
-        Label18.AutoSize = True
-        Label18.ForeColor = SystemColors.ControlLightLight
-        Label18.Location = New Point(34, 553)
-        Label18.Name = "Label18"
-        Label18.Size = New Size(108, 15)
-        Label18.TabIndex = 15
-        Label18.Text = "Customer Tel.No. : "
-        ' 
-        ' Label17
-        ' 
-        Label17.AutoSize = True
-        Label17.ForeColor = SystemColors.ControlLightLight
-        Label17.Location = New Point(34, 524)
-        Label17.Name = "Label17"
-        Label17.Size = New Size(113, 15)
-        Label17.TabIndex = 14
-        Label17.Text = "Customer Contact : "
-        ' 
-        ' Label16
-        ' 
-        Label16.AutoSize = True
-        Label16.ForeColor = SystemColors.ControlLightLight
-        Label16.Location = New Point(34, 495)
-        Label16.Name = "Label16"
-        Label16.Size = New Size(130, 15)
-        Label16.TabIndex = 13
-        Label16.Text = "Customer Credit Lmit : "
-        ' 
-        ' Label15
-        ' 
-        Label15.AutoSize = True
-        Label15.ForeColor = SystemColors.ControlLightLight
-        Label15.Location = New Point(34, 437)
-        Label15.Name = "Label15"
-        Label15.Size = New Size(86, 15)
-        Label15.TabIndex = 12
-        Label15.Text = "Customer Oil : "
-        ' 
-        ' Label14
-        ' 
-        Label14.AutoSize = True
-        Label14.ForeColor = SystemColors.ControlLightLight
-        Label14.Location = New Point(34, 466)
-        Label14.Name = "Label14"
-        Label14.Size = New Size(88, 15)
-        Label14.TabIndex = 12
-        Label14.Text = "Customer Ing : "
-        ' 
-        ' Label13
-        ' 
-        Label13.AutoSize = True
-        Label13.ForeColor = SystemColors.ControlLightLight
-        Label13.Location = New Point(34, 379)
-        Label13.Name = "Label13"
-        Label13.Size = New Size(98, 15)
-        Label13.TabIndex = 11
-        Label13.Text = "Customer Flour : "
-        ' 
-        ' Label12
-        ' 
-        Label12.AutoSize = True
-        Label12.ForeColor = SystemColors.ControlLightLight
-        Label12.Location = New Point(34, 408)
-        Label12.Name = "Label12"
-        Label12.Size = New Size(101, 15)
-        Label12.TabIndex = 11
-        Label12.Text = "Customer Sugar : "
-        ' 
-        ' Label11
-        ' 
-        Label11.AutoSize = True
-        Label11.ForeColor = SystemColors.ControlLightLight
-        Label11.Location = New Point(34, 350)
-        Label11.Name = "Label11"
-        Label11.Size = New Size(103, 15)
-        Label11.TabIndex = 10
-        Label11.Text = "Customer Terms : "
-        ' 
-        ' Label10
-        ' 
-        Label10.AutoSize = True
-        Label10.ForeColor = SystemColors.ControlLightLight
-        Label10.Location = New Point(34, 322)
-        Label10.Name = "Label10"
-        Label10.Size = New Size(118, 15)
-        Label10.TabIndex = 9
-        Label10.Text = "Customer Discount : "
-        ' 
-        ' Label9
-        ' 
-        Label9.AutoSize = True
-        Label9.ForeColor = SystemColors.ControlLightLight
-        Label9.Location = New Point(34, 290)
-        Label9.Name = "Label9"
-        Label9.Size = New Size(119, 15)
-        Label9.TabIndex = 8
-        Label9.Text = "Customer SR Name : "
-        ' 
-        ' Label8
-        ' 
-        Label8.AutoSize = True
-        Label8.ForeColor = SystemColors.ControlLightLight
-        Label8.Location = New Point(34, 264)
-        Label8.Name = "Label8"
-        Label8.Size = New Size(115, 15)
-        Label8.TabIndex = 7
-        Label8.Text = "Customer SR Code : "
-        ' 
-        ' Label7
-        ' 
-        Label7.AutoSize = True
-        Label7.ForeColor = SystemColors.ControlLightLight
-        Label7.Location = New Point(34, 235)
-        Label7.Name = "Label7"
-        Label7.Size = New Size(137, 15)
-        Label7.TabIndex = 6
-        Label7.Text = "Customer Route Name : "
-        ' 
-        ' Label6
-        ' 
-        Label6.AutoSize = True
-        Label6.ForeColor = SystemColors.ControlLightLight
-        Label6.Location = New Point(34, 206)
-        Label6.Name = "Label6"
-        Label6.Size = New Size(133, 15)
-        Label6.TabIndex = 5
-        Label6.Text = "Customer Route Code : "
-        ' 
-        ' Label5
-        ' 
-        Label5.AutoSize = True
-        Label5.ForeColor = SystemColors.ControlLightLight
-        Label5.Location = New Point(34, 177)
-        Label5.Name = "Label5"
-        Label5.Size = New Size(130, 15)
-        Label5.TabIndex = 4
-        Label5.Text = "Customer Area Name : "
-        ' 
-        ' Label4
-        ' 
-        Label4.AutoSize = True
-        Label4.ForeColor = SystemColors.ControlLightLight
-        Label4.Location = New Point(34, 148)
-        Label4.Name = "Label4"
-        Label4.Size = New Size(126, 15)
-        Label4.TabIndex = 3
-        Label4.Text = "Customer Area Code : "
-        ' 
-        ' Label3
-        ' 
-        Label3.AutoSize = True
-        Label3.ForeColor = SystemColors.ControlLightLight
-        Label3.Location = New Point(34, 119)
-        Label3.Name = "Label3"
-        Label3.Size = New Size(113, 15)
-        Label3.TabIndex = 2
-        Label3.Text = "Customer Address : "
-        ' 
-        ' Label2
-        ' 
-        Label2.AutoSize = True
-        Label2.ForeColor = SystemColors.ControlLightLight
-        Label2.Location = New Point(34, 90)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(103, 15)
-        Label2.TabIndex = 1
-        Label2.Text = "Customer Name : "
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.ForeColor = SystemColors.ControlLightLight
-        Label1.Location = New Point(34, 61)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(99, 15)
-        Label1.TabIndex = 0
-        Label1.Text = "Customer Code : "
-        ' 
-        ' CreateCustomerForm
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(895, 678)
-        Controls.Add(Panel1)
-        MaximizeBox = False
-        MinimizeBox = False
-        Name = "CreateCustomerForm"
-        Text = "CreateCustomerForm"
-        Panel1.ResumeLayout(False)
-        Panel1.PerformLayout()
-        GroupBox2.ResumeLayout(False)
-        GroupBox2.PerformLayout()
-        GroupBox1.ResumeLayout(False)
-        GroupBox3.ResumeLayout(False)
-        GroupBox3.PerformLayout()
-        GroupBox4.ResumeLayout(False)
-        GroupBox4.PerformLayout()
-        ResumeLayout(False)
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.cboRouteName = New System.Windows.Forms.ComboBox()
+        Me.cboAreaName = New System.Windows.Forms.ComboBox()
+        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.Label21 = New System.Windows.Forms.Label()
+        Me.Label22 = New System.Windows.Forms.Label()
+        Me.txtCSTelNo = New System.Windows.Forms.TextBox()
+        Me.txtCustomerContact = New System.Windows.Forms.TextBox()
+        Me.txtCSing = New System.Windows.Forms.TextBox()
+        Me.txtCSCreditLimit = New System.Windows.Forms.TextBox()
+        Me.txtCSOil = New System.Windows.Forms.TextBox()
+        Me.txtCSSugar = New System.Windows.Forms.TextBox()
+        Me.txtCSFlour = New System.Windows.Forms.TextBox()
+        Me.txtCSTerms = New System.Windows.Forms.TextBox()
+        Me.txtCSDiscount = New System.Windows.Forms.TextBox()
+        Me.txtCSSRName = New System.Windows.Forms.TextBox()
+        Me.txtCSSRCode = New System.Windows.Forms.TextBox()
+        Me.txtCSRouteCode = New System.Windows.Forms.TextBox()
+        Me.txtCSAreaCode = New System.Windows.Forms.TextBox()
+        Me.txtCSAddress = New System.Windows.Forms.TextBox()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.btnExit = New System.Windows.Forms.Button()
+        Me.btnInquire = New System.Windows.Forms.Button()
+        Me.btnDelete = New System.Windows.Forms.Button()
+        Me.btnChange = New System.Windows.Forms.Button()
+        Me.btnAdd = New System.Windows.Forms.Button()
+        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.Label20 = New System.Windows.Forms.Label()
+        Me.txtCSName = New System.Windows.Forms.TextBox()
+        Me.txtCSCode = New System.Windows.Forms.TextBox()
+        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
+        Me.Label19 = New System.Windows.Forms.Label()
+        Me.Label18 = New System.Windows.Forms.Label()
+        Me.Label17 = New System.Windows.Forms.Label()
+        Me.Label16 = New System.Windows.Forms.Label()
+        Me.Label15 = New System.Windows.Forms.Label()
+        Me.Label14 = New System.Windows.Forms.Label()
+        Me.Label13 = New System.Windows.Forms.Label()
+        Me.Label12 = New System.Windows.Forms.Label()
+        Me.Label11 = New System.Windows.Forms.Label()
+        Me.Label10 = New System.Windows.Forms.Label()
+        Me.Label9 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Panel1.SuspendLayout()
+        Me.GroupBox2.SuspendLayout()
+        Me.GroupBox1.SuspendLayout()
+        Me.GroupBox3.SuspendLayout()
+        Me.GroupBox4.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.cboRouteName)
+        Me.Panel1.Controls.Add(Me.cboAreaName)
+        Me.Panel1.Controls.Add(Me.GroupBox2)
+        Me.Panel1.Controls.Add(Me.txtCSTelNo)
+        Me.Panel1.Controls.Add(Me.txtCustomerContact)
+        Me.Panel1.Controls.Add(Me.txtCSing)
+        Me.Panel1.Controls.Add(Me.txtCSCreditLimit)
+        Me.Panel1.Controls.Add(Me.txtCSOil)
+        Me.Panel1.Controls.Add(Me.txtCSSugar)
+        Me.Panel1.Controls.Add(Me.txtCSFlour)
+        Me.Panel1.Controls.Add(Me.txtCSTerms)
+        Me.Panel1.Controls.Add(Me.txtCSDiscount)
+        Me.Panel1.Controls.Add(Me.txtCSSRName)
+        Me.Panel1.Controls.Add(Me.txtCSSRCode)
+        Me.Panel1.Controls.Add(Me.txtCSRouteCode)
+        Me.Panel1.Controls.Add(Me.txtCSAreaCode)
+        Me.Panel1.Controls.Add(Me.txtCSAddress)
+        Me.Panel1.Controls.Add(Me.GroupBox1)
+        Me.Panel1.Controls.Add(Me.txtCSName)
+        Me.Panel1.Controls.Add(Me.txtCSCode)
+        Me.Panel1.Controls.Add(Me.GroupBox4)
+        Me.Panel1.Controls.Add(Me.Label18)
+        Me.Panel1.Controls.Add(Me.Label17)
+        Me.Panel1.Controls.Add(Me.Label16)
+        Me.Panel1.Controls.Add(Me.Label15)
+        Me.Panel1.Controls.Add(Me.Label14)
+        Me.Panel1.Controls.Add(Me.Label13)
+        Me.Panel1.Controls.Add(Me.Label12)
+        Me.Panel1.Controls.Add(Me.Label11)
+        Me.Panel1.Controls.Add(Me.Label10)
+        Me.Panel1.Controls.Add(Me.Label9)
+        Me.Panel1.Controls.Add(Me.Label8)
+        Me.Panel1.Controls.Add(Me.Label7)
+        Me.Panel1.Controls.Add(Me.Label6)
+        Me.Panel1.Controls.Add(Me.Label5)
+        Me.Panel1.Controls.Add(Me.Label4)
+        Me.Panel1.Controls.Add(Me.Label3)
+        Me.Panel1.Controls.Add(Me.Label2)
+        Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel1.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(767, 588)
+        Me.Panel1.TabIndex = 18
+        '
+        'cboRouteName
+        '
+        Me.cboRouteName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.cboRouteName.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.cboRouteName.FormattingEnabled = True
+        Me.cboRouteName.Location = New System.Drawing.Point(182, 201)
+        Me.cboRouteName.Name = "cboRouteName"
+        Me.cboRouteName.Size = New System.Drawing.Size(307, 21)
+        Me.cboRouteName.TabIndex = 37
+        '
+        'cboAreaName
+        '
+        Me.cboAreaName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.cboAreaName.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.cboAreaName.FormattingEnabled = True
+        Me.cboAreaName.Location = New System.Drawing.Point(182, 151)
+        Me.cboAreaName.Name = "cboAreaName"
+        Me.cboAreaName.Size = New System.Drawing.Size(307, 21)
+        Me.cboAreaName.TabIndex = 36
+        '
+        'GroupBox2
+        '
+        Me.GroupBox2.Controls.Add(Me.Label21)
+        Me.GroupBox2.Controls.Add(Me.Label22)
+        Me.GroupBox2.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.GroupBox2.Location = New System.Drawing.Point(0, 520)
+        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Name = "GroupBox2"
+        Me.GroupBox2.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Size = New System.Drawing.Size(767, 68)
+        Me.GroupBox2.TabIndex = 35
+        Me.GroupBox2.TabStop = False
+        '
+        'Label21
+        '
+        Me.Label21.AutoSize = True
+        Me.Label21.ForeColor = System.Drawing.Color.White
+        Me.Label21.Location = New System.Drawing.Point(361, 15)
+        Me.Label21.Name = "Label21"
+        Me.Label21.Size = New System.Drawing.Size(177, 39)
+        Me.Label21.TabIndex = 0
+        Me.Label21.Text = "DELETE - Remove Data in a record" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "INQUIRE - Display Data Record" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Exit - Return Pr" &
+    "evious Menu"
+        '
+        'Label22
+        '
+        Me.Label22.AutoSize = True
+        Me.Label22.ForeColor = System.Drawing.Color.White
+        Me.Label22.Location = New System.Drawing.Point(13, 15)
+        Me.Label22.Name = "Label22"
+        Me.Label22.Size = New System.Drawing.Size(190, 39)
+        Me.Label22.TabIndex = 0
+        Me.Label22.Text = "ADD - Input Additional Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CHANGE - Input Additional Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Note : (Use Arrow Ke" &
+    "y to Move Cursor)"
+        '
+        'txtCSTelNo
+        '
+        Me.txtCSTelNo.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSTelNo.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSTelNo.Location = New System.Drawing.Point(182, 477)
+        Me.txtCSTelNo.Name = "txtCSTelNo"
+        Me.txtCSTelNo.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSTelNo.TabIndex = 34
+        '
+        'txtCustomerContact
+        '
+        Me.txtCustomerContact.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCustomerContact.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCustomerContact.Location = New System.Drawing.Point(182, 452)
+        Me.txtCustomerContact.Name = "txtCustomerContact"
+        Me.txtCustomerContact.Size = New System.Drawing.Size(307, 20)
+        Me.txtCustomerContact.TabIndex = 33
+        '
+        'txtCSing
+        '
+        Me.txtCSing.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSing.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSing.Location = New System.Drawing.Point(182, 401)
+        Me.txtCSing.Name = "txtCSing"
+        Me.txtCSing.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSing.TabIndex = 32
+        '
+        'txtCSCreditLimit
+        '
+        Me.txtCSCreditLimit.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSCreditLimit.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSCreditLimit.Location = New System.Drawing.Point(182, 426)
+        Me.txtCSCreditLimit.Name = "txtCSCreditLimit"
+        Me.txtCSCreditLimit.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSCreditLimit.TabIndex = 32
+        '
+        'txtCSOil
+        '
+        Me.txtCSOil.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSOil.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSOil.Location = New System.Drawing.Point(182, 376)
+        Me.txtCSOil.Name = "txtCSOil"
+        Me.txtCSOil.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSOil.TabIndex = 31
+        '
+        'txtCSSugar
+        '
+        Me.txtCSSugar.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSSugar.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSSugar.Location = New System.Drawing.Point(182, 351)
+        Me.txtCSSugar.Name = "txtCSSugar"
+        Me.txtCSSugar.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSSugar.TabIndex = 30
+        '
+        'txtCSFlour
+        '
+        Me.txtCSFlour.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSFlour.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSFlour.Location = New System.Drawing.Point(182, 326)
+        Me.txtCSFlour.Name = "txtCSFlour"
+        Me.txtCSFlour.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSFlour.TabIndex = 29
+        '
+        'txtCSTerms
+        '
+        Me.txtCSTerms.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSTerms.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSTerms.Location = New System.Drawing.Point(182, 301)
+        Me.txtCSTerms.Name = "txtCSTerms"
+        Me.txtCSTerms.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSTerms.TabIndex = 28
+        '
+        'txtCSDiscount
+        '
+        Me.txtCSDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSDiscount.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSDiscount.Location = New System.Drawing.Point(182, 276)
+        Me.txtCSDiscount.Name = "txtCSDiscount"
+        Me.txtCSDiscount.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSDiscount.TabIndex = 27
+        '
+        'txtCSSRName
+        '
+        Me.txtCSSRName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSSRName.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSSRName.Location = New System.Drawing.Point(182, 251)
+        Me.txtCSSRName.Name = "txtCSSRName"
+        Me.txtCSSRName.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSSRName.TabIndex = 26
+        '
+        'txtCSSRCode
+        '
+        Me.txtCSSRCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSSRCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSSRCode.Location = New System.Drawing.Point(182, 226)
+        Me.txtCSSRCode.Name = "txtCSSRCode"
+        Me.txtCSSRCode.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSSRCode.TabIndex = 25
+        '
+        'txtCSRouteCode
+        '
+        Me.txtCSRouteCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSRouteCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSRouteCode.Location = New System.Drawing.Point(182, 176)
+        Me.txtCSRouteCode.Name = "txtCSRouteCode"
+        Me.txtCSRouteCode.ReadOnly = True
+        Me.txtCSRouteCode.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSRouteCode.TabIndex = 23
+        '
+        'txtCSAreaCode
+        '
+        Me.txtCSAreaCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSAreaCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSAreaCode.Location = New System.Drawing.Point(182, 126)
+        Me.txtCSAreaCode.Name = "txtCSAreaCode"
+        Me.txtCSAreaCode.ReadOnly = True
+        Me.txtCSAreaCode.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSAreaCode.TabIndex = 21
+        '
+        'txtCSAddress
+        '
+        Me.txtCSAddress.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSAddress.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSAddress.Location = New System.Drawing.Point(182, 101)
+        Me.txtCSAddress.Name = "txtCSAddress"
+        Me.txtCSAddress.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSAddress.TabIndex = 20
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.btnExit)
+        Me.GroupBox1.Controls.Add(Me.btnInquire)
+        Me.GroupBox1.Controls.Add(Me.btnDelete)
+        Me.GroupBox1.Controls.Add(Me.btnChange)
+        Me.GroupBox1.Controls.Add(Me.btnAdd)
+        Me.GroupBox1.Controls.Add(Me.GroupBox3)
+        Me.GroupBox1.Location = New System.Drawing.Point(530, 50)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Size = New System.Drawing.Size(207, 272)
+        Me.GroupBox1.TabIndex = 19
+        Me.GroupBox1.TabStop = False
+        '
+        'btnExit
+        '
+        Me.btnExit.ForeColor = System.Drawing.Color.White
+        Me.btnExit.Location = New System.Drawing.Point(8, 231)
+        Me.btnExit.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnExit.Name = "btnExit"
+        Me.btnExit.Size = New System.Drawing.Size(195, 37)
+        Me.btnExit.TabIndex = 5
+        Me.btnExit.Text = "&EXIT"
+        Me.btnExit.UseVisualStyleBackColor = False
+        '
+        'btnInquire
+        '
+        Me.btnInquire.ForeColor = System.Drawing.Color.White
+        Me.btnInquire.Location = New System.Drawing.Point(8, 189)
+        Me.btnInquire.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnInquire.Name = "btnInquire"
+        Me.btnInquire.Size = New System.Drawing.Size(195, 37)
+        Me.btnInquire.TabIndex = 4
+        Me.btnInquire.Text = "&INQUIRE"
+        Me.btnInquire.UseVisualStyleBackColor = False
+        '
+        'btnDelete
+        '
+        Me.btnDelete.ForeColor = System.Drawing.Color.White
+        Me.btnDelete.Location = New System.Drawing.Point(8, 148)
+        Me.btnDelete.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnDelete.Name = "btnDelete"
+        Me.btnDelete.Size = New System.Drawing.Size(195, 37)
+        Me.btnDelete.TabIndex = 3
+        Me.btnDelete.Text = "&DELETE"
+        Me.btnDelete.UseVisualStyleBackColor = False
+        '
+        'btnChange
+        '
+        Me.btnChange.Enabled = False
+        Me.btnChange.ForeColor = System.Drawing.Color.White
+        Me.btnChange.Location = New System.Drawing.Point(8, 107)
+        Me.btnChange.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnChange.Name = "btnChange"
+        Me.btnChange.Size = New System.Drawing.Size(195, 37)
+        Me.btnChange.TabIndex = 2
+        Me.btnChange.Text = "&CHANGE"
+        Me.btnChange.UseVisualStyleBackColor = False
+        '
+        'btnAdd
+        '
+        Me.btnAdd.Enabled = False
+        Me.btnAdd.ForeColor = System.Drawing.Color.White
+        Me.btnAdd.Location = New System.Drawing.Point(8, 66)
+        Me.btnAdd.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnAdd.Name = "btnAdd"
+        Me.btnAdd.Size = New System.Drawing.Size(195, 37)
+        Me.btnAdd.TabIndex = 1
+        Me.btnAdd.Text = "&ADD"
+        Me.btnAdd.UseVisualStyleBackColor = False
+        '
+        'GroupBox3
+        '
+        Me.GroupBox3.Controls.Add(Me.Label20)
+        Me.GroupBox3.Location = New System.Drawing.Point(8, 9)
+        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox3.Name = "GroupBox3"
+        Me.GroupBox3.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox3.Size = New System.Drawing.Size(195, 50)
+        Me.GroupBox3.TabIndex = 0
+        Me.GroupBox3.TabStop = False
+        '
+        'Label20
+        '
+        Me.Label20.AutoSize = True
+        Me.Label20.ForeColor = System.Drawing.Color.White
+        Me.Label20.Location = New System.Drawing.Point(4, 14)
+        Me.Label20.Name = "Label20"
+        Me.Label20.Size = New System.Drawing.Size(65, 13)
+        Me.Label20.TabIndex = 0
+        Me.Label20.Text = "Record No :"
+        '
+        'txtCSName
+        '
+        Me.txtCSName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSName.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSName.Location = New System.Drawing.Point(182, 75)
+        Me.txtCSName.Name = "txtCSName"
+        Me.txtCSName.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSName.TabIndex = 18
+        '
+        'txtCSCode
+        '
+        Me.txtCSCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtCSCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtCSCode.Location = New System.Drawing.Point(182, 50)
+        Me.txtCSCode.Name = "txtCSCode"
+        Me.txtCSCode.ReadOnly = True
+        Me.txtCSCode.Size = New System.Drawing.Size(307, 20)
+        Me.txtCSCode.TabIndex = 17
+        '
+        'GroupBox4
+        '
+        Me.GroupBox4.Controls.Add(Me.Label19)
+        Me.GroupBox4.Dock = System.Windows.Forms.DockStyle.Top
+        Me.GroupBox4.Location = New System.Drawing.Point(0, 0)
+        Me.GroupBox4.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox4.Name = "GroupBox4"
+        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox4.Size = New System.Drawing.Size(767, 43)
+        Me.GroupBox4.TabIndex = 16
+        Me.GroupBox4.TabStop = False
+        '
+        'Label19
+        '
+        Me.Label19.AutoSize = True
+        Me.Label19.ForeColor = System.Drawing.Color.White
+        Me.Label19.Location = New System.Drawing.Point(256, 16)
+        Me.Label19.Name = "Label19"
+        Me.Label19.Size = New System.Drawing.Size(246, 13)
+        Me.Label19.TabIndex = 0
+        Me.Label19.Text = "◆◆◆◆◆◆◆◆Edit    Maintenance ◆◆◆◆◆◆◆◆"
+        '
+        'Label18
+        '
+        Me.Label18.AutoSize = True
+        Me.Label18.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label18.Location = New System.Drawing.Point(29, 479)
+        Me.Label18.Name = "Label18"
+        Me.Label18.Size = New System.Drawing.Size(98, 13)
+        Me.Label18.TabIndex = 15
+        Me.Label18.Text = "Customer Tel.No. : "
+        '
+        'Label17
+        '
+        Me.Label17.AutoSize = True
+        Me.Label17.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label17.Location = New System.Drawing.Point(29, 454)
+        Me.Label17.Name = "Label17"
+        Me.Label17.Size = New System.Drawing.Size(100, 13)
+        Me.Label17.TabIndex = 14
+        Me.Label17.Text = "Customer Contact : "
+        '
+        'Label16
+        '
+        Me.Label16.AutoSize = True
+        Me.Label16.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label16.Location = New System.Drawing.Point(29, 429)
+        Me.Label16.Name = "Label16"
+        Me.Label16.Size = New System.Drawing.Size(112, 13)
+        Me.Label16.TabIndex = 13
+        Me.Label16.Text = "Customer Credit Lmit : "
+        '
+        'Label15
+        '
+        Me.Label15.AutoSize = True
+        Me.Label15.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label15.Location = New System.Drawing.Point(29, 379)
+        Me.Label15.Name = "Label15"
+        Me.Label15.Size = New System.Drawing.Size(75, 13)
+        Me.Label15.TabIndex = 12
+        Me.Label15.Text = "Customer Oil : "
+        '
+        'Label14
+        '
+        Me.Label14.AutoSize = True
+        Me.Label14.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label14.Location = New System.Drawing.Point(29, 404)
+        Me.Label14.Name = "Label14"
+        Me.Label14.Size = New System.Drawing.Size(78, 13)
+        Me.Label14.TabIndex = 12
+        Me.Label14.Text = "Customer Ing : "
+        '
+        'Label13
+        '
+        Me.Label13.AutoSize = True
+        Me.Label13.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label13.Location = New System.Drawing.Point(29, 328)
+        Me.Label13.Name = "Label13"
+        Me.Label13.Size = New System.Drawing.Size(86, 13)
+        Me.Label13.TabIndex = 11
+        Me.Label13.Text = "Customer Flour : "
+        '
+        'Label12
+        '
+        Me.Label12.AutoSize = True
+        Me.Label12.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label12.Location = New System.Drawing.Point(29, 354)
+        Me.Label12.Name = "Label12"
+        Me.Label12.Size = New System.Drawing.Size(91, 13)
+        Me.Label12.TabIndex = 11
+        Me.Label12.Text = "Customer Sugar : "
+        '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label11.Location = New System.Drawing.Point(29, 303)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(92, 13)
+        Me.Label11.TabIndex = 10
+        Me.Label11.Text = "Customer Terms : "
+        '
+        'Label10
+        '
+        Me.Label10.AutoSize = True
+        Me.Label10.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label10.Location = New System.Drawing.Point(29, 279)
+        Me.Label10.Name = "Label10"
+        Me.Label10.Size = New System.Drawing.Size(105, 13)
+        Me.Label10.TabIndex = 9
+        Me.Label10.Text = "Customer Discount : "
+        '
+        'Label9
+        '
+        Me.Label9.AutoSize = True
+        Me.Label9.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label9.Location = New System.Drawing.Point(29, 251)
+        Me.Label9.Name = "Label9"
+        Me.Label9.Size = New System.Drawing.Size(109, 13)
+        Me.Label9.TabIndex = 8
+        Me.Label9.Text = "Customer SR Name : "
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label8.Location = New System.Drawing.Point(29, 229)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(106, 13)
+        Me.Label8.TabIndex = 7
+        Me.Label8.Text = "Customer SR Code : "
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label7.Location = New System.Drawing.Point(29, 204)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(123, 13)
+        Me.Label7.TabIndex = 6
+        Me.Label7.Text = "Customer Route Name : "
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label6.Location = New System.Drawing.Point(29, 179)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(120, 13)
+        Me.Label6.TabIndex = 5
+        Me.Label6.Text = "Customer Route Code : "
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label5.Location = New System.Drawing.Point(29, 153)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(116, 13)
+        Me.Label5.TabIndex = 4
+        Me.Label5.Text = "Customer Area Name : "
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label4.Location = New System.Drawing.Point(29, 128)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(113, 13)
+        Me.Label4.TabIndex = 3
+        Me.Label4.Text = "Customer Area Code : "
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label3.Location = New System.Drawing.Point(29, 103)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(101, 13)
+        Me.Label3.TabIndex = 2
+        Me.Label3.Text = "Customer Address : "
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label2.Location = New System.Drawing.Point(29, 78)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(91, 13)
+        Me.Label2.TabIndex = 1
+        Me.Label2.Text = "Customer Name : "
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label1.Location = New System.Drawing.Point(29, 53)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(88, 13)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Customer Code : "
+        '
+        'CreateCustomerForm
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(767, 588)
+        Me.Controls.Add(Me.Panel1)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
+        Me.Name = "CreateCustomerForm"
+        Me.Text = "CreateCustomerForm"
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
+        Me.GroupBox2.ResumeLayout(False)
+        Me.GroupBox2.PerformLayout()
+        Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox3.ResumeLayout(False)
+        Me.GroupBox3.PerformLayout()
+        Me.GroupBox4.ResumeLayout(False)
+        Me.GroupBox4.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
     Friend WithEvents Panel1 As Panel
     Friend WithEvents Label1 As Label
