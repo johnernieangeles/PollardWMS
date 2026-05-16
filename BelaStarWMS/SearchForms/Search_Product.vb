@@ -32,9 +32,36 @@
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
-        With CreateProduct
-            .ShowDialog()
-            .StartPosition = FormStartPosition.CenterScreen
-        End With
+        Using frm As New CreateProduct
+
+            frm.isNewProduct = True
+            frm.StartPosition = FormStartPosition.CenterScreen
+            frm.ShowDialog()
+
+        End Using
+
+        Dim obj As New Product_Class
+        obj.Load_Product(dgvProduct)
+
+    End Sub
+
+    Private Sub dgvProduct_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvProduct.CellDoubleClick
+
+        If e.RowIndex >= 0 Then
+
+            Using frm As New CreateProduct
+
+                frm.isNewProduct = False
+                frm.ProductCode = dgvProduct.Rows(e.RowIndex).Cells("PROD_CODE").Value.ToString()
+                frm.StartPosition = FormStartPosition.CenterScreen
+                frm.ShowDialog()
+
+            End Using
+
+            'refresh grid after update
+            Dim obj As New Product_Class
+            obj.Load_Product(dgvProduct)
+
+        End If
     End Sub
 End Class
