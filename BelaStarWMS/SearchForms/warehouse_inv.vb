@@ -1,5 +1,64 @@
-﻿Public Class warehouse_inv
+﻿Imports System.Data.OleDb
+Imports Microsoft.Reporting.WinForms
+Imports System.IO
+
+Public Class warehouse_inv
+
     Private Sub warehouse_inv_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        LoadInventoryReport()
+        Me.rvInventory.RefreshReport()
+        Me.rvInventory.RefreshReport()
+    End Sub
+
+    Private Sub LoadInventoryReport()
+
+        Try
+
+            ' CONNECTION STRING FROM SETTINGS
+            Dim connString As String = My.Settings.ConnString
+
+            Dim dt As New DataTable()
+
+            ' GET DATA FROM STORED PROCEDURE
+            Using conn As New OleDbConnection(connString)
+
+                conn.Open()
+
+                Using cmd As New OleDbCommand("sp_Select_Inventory_Report", conn)
+
+                    cmd.CommandType = CommandType.StoredProcedure
+
+                    Dim da As New OleDbDataAdapter(cmd)
+                    da.Fill(dt)
+
+                End Using
+
+            End Using
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Inventory_Report.rdlc")
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath)
+                Exit Sub
+            End If
+
+            rvInventory.Reset()
+
+            rvInventory.LocalReport.ReportPath = reportPath
+            rvInventory.LocalReport.DataSources.Clear()
+
+            rvInventory.LocalReport.DataSources.Add(
+    New ReportDataSource("ds_Inventory", dt)
+)
+
+            rvInventory.RefreshReport()
+
+        Catch ex As Exception
+
+            MessageBox.Show("Error: " & ex.Message)
+
+        End Try
 
     End Sub
+
 End Class

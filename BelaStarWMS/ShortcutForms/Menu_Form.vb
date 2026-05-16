@@ -128,11 +128,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub WAREHOUSEINVENTORYToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles WAREHOUSEINVENTORYToolStripMenuItem.Click
-        With warehouse_inv
-            .StartPosition = FormStartPosition.CenterScreen
-            .ShowDialog()
-        End With
-
+        Load_MDI(warehouse_inv)
     End Sub
 
     Private Sub COLLECTIONToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONToolStripMenuItem.Click
