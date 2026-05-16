@@ -18,10 +18,11 @@ Public Class CreateCollection
     'End Sub
 
     Private Sub btnSelectAR_Click(sender As Object, e As EventArgs) Handles btnSelectAR.Click
-        With SelectAccountReceivables
+        Dim frm As New SelectAccountReceivables(Me)
+        With frm
             .CustomerCode = txtCustCode.Text
+            .StartPosition = FormStartPosition.CenterParent
             .ShowDialog()
-            .StartPosition = FormStartPosition.CenterScreen
 
         End With
     End Sub
@@ -65,6 +66,30 @@ Public Class CreateCollection
     Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
         If txtCustCode.Text <> "" Then
             Select_Customer()
+        End If
+    End Sub
+
+    Private Sub txtAmountCollected_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtAmountCollected.KeyPress
+        If Char.IsDigit(e.KeyChar) OrElse
+       e.KeyChar = ChrW(Keys.Back) Then
+            e.Handled = False
+
+        ElseIf e.KeyChar = "."c Then
+
+            ' allow only one decimal point
+            If txtAmountCollected.Text.Contains(".") Then
+                e.Handled = True
+            End If
+
+        Else
+            e.Handled = True
+        End If
+    End Sub
+
+    Private Sub txtAmountCollected_Validating(sender As Object, e As CancelEventArgs) Handles txtAmountCollected.Validating
+        If txtAmountCollected.Text <> "" Then
+            txtAmountCollected.Text = CDbl(txtAmountCollected.Text).ToString("N2")
+            txtEndingBalance.Text = (CDbl(txtPrevBalance.Text).ToString("N2") - CDbl(txtAmountCollected.Text).ToString("N2")).ToString("N2")
         End If
     End Sub
 End Class
