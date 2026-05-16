@@ -88,7 +88,7 @@ Public Class CreateCollection
 
     Private Sub txtAmountCollected_Validating(sender As Object, e As CancelEventArgs) Handles txtAmountCollected.Validating
         If txtAmountCollected.Text <> "" Then
-            txtAmountCollected.Text = CDbl(txtAmountCollected.Text).ToString("N2")
+            txtAmountCollected.Text = CDbl(txtAmountCollected.Text.Replace(",", "")).ToString("N2")
             txtEndingBalance.Text = (CDbl(txtPrevBalance.Text).ToString("N2") - CDbl(txtAmountCollected.Text).ToString("N2")).ToString("N2")
         End If
     End Sub
