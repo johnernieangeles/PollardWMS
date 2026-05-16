@@ -12,6 +12,10 @@
         '        sButton = ""
         'End Select
     End Sub
+    Private Sub LoadData()
+        Dim obj As New Salesman_Class
+        obj.Load_Salesman(dgvSalesman)
+    End Sub
 
     Private Sub Search_Salesman_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim objSalesman As New Salesman_Class
@@ -29,11 +33,32 @@
         End If
     End Sub
 
+
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
-        With CreateSalesman
-            .ShowDialog()
-            .StartPosition = FormStartPosition.CenterScreen
-        End With
+        Using frm As New CreateSalesman
+
+            frm.isNew = True
+            frm.StartPosition = FormStartPosition.CenterScreen
+            frm.ShowDialog()
+
+        End Using
+
+        LoadData()
     End Sub
 
+    Private Sub dgvSalesman_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvSalesman.CellDoubleClick
+        If e.RowIndex >= 0 Then
+
+            Using frm As New CreateSalesman
+
+                frm.isNew = False
+                frm.Acode = dgvSalesman.Rows(e.RowIndex).Cells("ACODE").Value.ToString()
+                frm.StartPosition = FormStartPosition.CenterScreen
+                frm.ShowDialog()
+
+            End Using
+
+            LoadData()
+        End If
+    End Sub
 End Class

@@ -1,4 +1,6 @@
-﻿Public Class CreateProduct
+﻿Imports System.Windows.Forms.VisualStyles.VisualStyleElement
+
+Public Class CreateProduct
     Public Property isNewProduct As Boolean = False
     Public Property ProductCode As String
     Private Sub CreateProduct_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -8,6 +10,7 @@
         If isNewProduct = True Then
 
             txtProdCode.Text = ""
+            btnAdd.Enabled = True
             Exit Sub
 
         End If
@@ -15,6 +18,9 @@
         Dim dt As DataTable = obj.loadBycode(ProductCode)
 
         If dt.Rows.Count > 0 Then
+
+            btnChange.Enabled = True
+            btnDelete.Enabled = True
 
             txtProdCode.Text = dt.Rows(0)("PROD_CODE").ToString()
             txtProdDesc.Text = dt.Rows(0)("PRO_DES").ToString()
@@ -98,5 +104,85 @@
             End If
 
         End If
+    End Sub
+
+    Private Sub txtProdQtyperCase_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdQtyperCase.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdQtyperCase.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdPriceperCase_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdPriceperCase.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdPriceperCase.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdPriceperPack_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdPriceperPack.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdPriceperPack.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdCostperCase_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdCostperCase.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdCostperCase.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdSOHperCase_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdSOHperCase.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdSOHperCase.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdSOHperPack_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdSOHperPack.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdSOHperPack.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdDTG_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdDTG.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdDTG.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtProdMinStock_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtProdMinStock.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtProdMinStock.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
     End Sub
 End Class

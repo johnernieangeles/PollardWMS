@@ -22,143 +22,144 @@ Partial Class CreateRoute
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        GroupBox1 = New GroupBox()
-        KryptonButton1 = New Krypton.Toolkit.KryptonButton()
-        KryptonButton3 = New Krypton.Toolkit.KryptonButton()
-        TextBox2 = New TextBox()
-        TextBox1 = New TextBox()
-        Label2 = New Label()
-        Label1 = New Label()
-        GroupBox1.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' GroupBox1
-        ' 
-        GroupBox1.Controls.Add(KryptonButton1)
-        GroupBox1.Controls.Add(KryptonButton3)
-        GroupBox1.Controls.Add(TextBox2)
-        GroupBox1.Controls.Add(TextBox1)
-        GroupBox1.Controls.Add(Label2)
-        GroupBox1.Controls.Add(Label1)
-        GroupBox1.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        GroupBox1.ForeColor = Color.White
-        GroupBox1.Location = New Point(12, 12)
-        GroupBox1.Name = "GroupBox1"
-        GroupBox1.Size = New Size(442, 172)
-        GroupBox1.TabIndex = 3
-        GroupBox1.TabStop = False
-        GroupBox1.Text = "Route"
-        ' 
-        ' KryptonButton1
-        ' 
-        KryptonButton1.Location = New Point(324, 125)
-        KryptonButton1.Name = "KryptonButton1"
-        KryptonButton1.Size = New Size(79, 29)
-        KryptonButton1.StateNormal.Back.Color1 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton1.StateNormal.Back.Color2 = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        KryptonButton1.StateNormal.Border.Rounding = 20F
-        KryptonButton1.StateNormal.Content.ShortText.Color1 = Color.White
-        KryptonButton1.StateNormal.Content.ShortText.Color2 = Color.White
-        KryptonButton1.StateNormal.Content.ShortText.Font = New Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton1.StatePressed.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton1.StatePressed.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton1.StatePressed.Border.Rounding = 15F
-        KryptonButton1.StatePressed.Content.ShortText.Color1 = Color.White
-        KryptonButton1.StatePressed.Content.ShortText.Color2 = Color.White
-        KryptonButton1.StatePressed.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold)
-        KryptonButton1.StateTracking.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton1.StateTracking.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton1.StateTracking.Border.Rounding = 15F
-        KryptonButton1.StateTracking.Content.ShortText.Color1 = Color.White
-        KryptonButton1.StateTracking.Content.ShortText.Color2 = Color.White
-        KryptonButton1.StateTracking.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton1.TabIndex = 13
-        KryptonButton1.Values.DropDownArrowColor = Color.Empty
-        KryptonButton1.Values.Text = "Cancel"
-        ' 
-        ' KryptonButton3
-        ' 
-        KryptonButton3.Location = New Point(237, 125)
-        KryptonButton3.Name = "KryptonButton3"
-        KryptonButton3.Size = New Size(79, 29)
-        KryptonButton3.StateNormal.Back.Color1 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton3.StateNormal.Back.Color2 = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        KryptonButton3.StateNormal.Border.Rounding = 20F
-        KryptonButton3.StateNormal.Content.ShortText.Color1 = Color.White
-        KryptonButton3.StateNormal.Content.ShortText.Color2 = Color.White
-        KryptonButton3.StateNormal.Content.ShortText.Font = New Font("Arial", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton3.StatePressed.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton3.StatePressed.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton3.StatePressed.Border.Rounding = 15F
-        KryptonButton3.StatePressed.Content.ShortText.Color1 = Color.White
-        KryptonButton3.StatePressed.Content.ShortText.Color2 = Color.White
-        KryptonButton3.StatePressed.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold)
-        KryptonButton3.StateTracking.Back.Color1 = Color.FromArgb(CByte(22), CByte(97), CByte(102))
-        KryptonButton3.StateTracking.Back.Color2 = Color.FromArgb(CByte(18), CByte(85), CByte(90))
-        KryptonButton3.StateTracking.Border.Rounding = 15F
-        KryptonButton3.StateTracking.Content.ShortText.Color1 = Color.White
-        KryptonButton3.StateTracking.Content.ShortText.Color2 = Color.White
-        KryptonButton3.StateTracking.Content.ShortText.Font = New Font("Arial", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonButton3.TabIndex = 12
-        KryptonButton3.Values.DropDownArrowColor = Color.Empty
-        KryptonButton3.Values.Text = "Add"
-        ' 
-        ' TextBox2
-        ' 
-        TextBox2.Location = New Point(137, 80)
-        TextBox2.Name = "TextBox2"
-        TextBox2.Size = New Size(282, 23)
-        TextBox2.TabIndex = 5
-        ' 
-        ' TextBox1
-        ' 
-        TextBox1.Location = New Point(137, 42)
-        TextBox1.Name = "TextBox1"
-        TextBox1.Size = New Size(281, 23)
-        TextBox1.TabIndex = 4
-        ' 
-        ' Label2
-        ' 
-        Label2.AutoSize = True
-        Label2.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label2.Location = New Point(14, 79)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(115, 20)
-        Label2.TabIndex = 3
-        Label2.Text = "ROUTE__NAME"
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label1.Location = New Point(14, 42)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(103, 20)
-        Label1.TabIndex = 2
-        Label1.Text = "ROUTE_CODE"
-        ' 
-        ' CreateRoute
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        BackColor = Color.FromArgb(CByte(12), CByte(70), CByte(74))
-        ClientSize = New Size(466, 196)
-        Controls.Add(GroupBox1)
-        MaximizeBox = False
-        MinimizeBox = False
-        Name = "CreateRoute"
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "CreateRoute"
-        GroupBox1.ResumeLayout(False)
-        GroupBox1.PerformLayout()
-        ResumeLayout(False)
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.btnCancel = New Krypton.Toolkit.KryptonButton()
+        Me.btnsave = New Krypton.Toolkit.KryptonButton()
+        Me.txtRoutename = New System.Windows.Forms.TextBox()
+        Me.txtRouteCode = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.GroupBox1.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.btnCancel)
+        Me.GroupBox1.Controls.Add(Me.btnsave)
+        Me.GroupBox1.Controls.Add(Me.txtRoutename)
+        Me.GroupBox1.Controls.Add(Me.txtRouteCode)
+        Me.GroupBox1.Controls.Add(Me.Label2)
+        Me.GroupBox1.Controls.Add(Me.Label1)
+        Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GroupBox1.ForeColor = System.Drawing.Color.White
+        Me.GroupBox1.Location = New System.Drawing.Point(10, 10)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Size = New System.Drawing.Size(379, 148)
+        Me.GroupBox1.TabIndex = 3
+        Me.GroupBox1.TabStop = False
+        Me.GroupBox1.Text = "Route"
+        '
+        'btnCancel
+        '
+        Me.btnCancel.Location = New System.Drawing.Point(280, 98)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(79, 32)
+        Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.StateNormal.Border.Rounding = 20.0!
+        Me.btnCancel.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnCancel.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StatePressed.Border.Rounding = 15.0!
+        Me.btnCancel.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnCancel.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnCancel.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StateTracking.Border.Rounding = 15.0!
+        Me.btnCancel.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.TabIndex = 13
+        Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnCancel.Values.Text = "Cancel"
+        '
+        'btnsave
+        '
+        Me.btnsave.Location = New System.Drawing.Point(195, 98)
+        Me.btnsave.Name = "btnsave"
+        Me.btnsave.Size = New System.Drawing.Size(79, 32)
+        Me.btnsave.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnsave.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnsave.StateNormal.Border.Rounding = 20.0!
+        Me.btnsave.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnsave.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnsave.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnsave.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnsave.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnsave.StatePressed.Border.Rounding = 15.0!
+        Me.btnsave.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnsave.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnsave.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnsave.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnsave.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnsave.StateTracking.Border.Rounding = 15.0!
+        Me.btnsave.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnsave.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnsave.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnsave.TabIndex = 12
+        Me.btnsave.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnsave.Values.Text = "Add"
+        '
+        'txtRoutename
+        '
+        Me.txtRoutename.Location = New System.Drawing.Point(133, 69)
+        Me.txtRoutename.Name = "txtRoutename"
+        Me.txtRoutename.Size = New System.Drawing.Size(226, 23)
+        Me.txtRoutename.TabIndex = 5
+        '
+        'txtRouteCode
+        '
+        Me.txtRouteCode.Location = New System.Drawing.Point(133, 36)
+        Me.txtRouteCode.Name = "txtRouteCode"
+        Me.txtRouteCode.Size = New System.Drawing.Size(225, 23)
+        Me.txtRouteCode.TabIndex = 4
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(12, 68)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(115, 20)
+        Me.Label2.TabIndex = 3
+        Me.Label2.Text = "ROUTE__NAME"
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(12, 36)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(103, 20)
+        Me.Label1.TabIndex = 2
+        Me.Label1.Text = "ROUTE_CODE"
+        '
+        'CreateRoute
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.ClientSize = New System.Drawing.Size(399, 170)
+        Me.Controls.Add(Me.GroupBox1)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
+        Me.Name = "CreateRoute"
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "CreateRoute"
+        Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox1.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
 
     Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
-    Friend WithEvents KryptonButton3 As Krypton.Toolkit.KryptonButton
-    Friend WithEvents TextBox2 As TextBox
-    Friend WithEvents TextBox1 As TextBox
+    Friend WithEvents btnCancel As Krypton.Toolkit.KryptonButton
+    Friend WithEvents btnsave As Krypton.Toolkit.KryptonButton
+    Friend WithEvents txtRoutename As TextBox
+    Friend WithEvents txtRouteCode As TextBox
     Friend WithEvents Label2 As Label
     Friend WithEvents Label1 As Label
 End Class

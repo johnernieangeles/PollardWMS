@@ -12,6 +12,10 @@
         '        sButton = ""
         'End Select
     End Sub
+    Private Sub LoadData()
+        Dim obj As New Route_Class
+        obj.Load_Route(dgvRoute)
+    End Sub
 
     Private Sub Search_Route_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim objRoute As New Route_Class
@@ -31,9 +35,30 @@
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
-        With CreateRoute
-            .ShowDialog()
-            .StartPosition = FormStartPosition.CenterScreen
-        End With
+        Using frm As New CreateRoute
+
+            frm.isNew = True
+            frm.StartPosition = FormStartPosition.CenterScreen
+            frm.ShowDialog()
+
+        End Using
+
+        LoadData()
+    End Sub
+
+    Private Sub dgvRoute_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvRoute.CellDoubleClick
+        If e.RowIndex >= 0 Then
+
+            Using frm As New CreateRoute
+
+                frm.isNew = False
+                frm.RouteCode = dgvRoute.Rows(e.RowIndex).Cells("ROUTE_CODE").Value.ToString()
+                frm.StartPosition = FormStartPosition.CenterScreen
+                frm.ShowDialog()
+
+            End Using
+
+            LoadData()
+        End If
     End Sub
 End Class
