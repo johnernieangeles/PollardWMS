@@ -464,6 +464,7 @@ Partial Class CreateProduct
         '
         'btnDelete
         '
+        Me.btnDelete.Enabled = False
         Me.btnDelete.ForeColor = System.Drawing.Color.White
         Me.btnDelete.Location = New System.Drawing.Point(8, 148)
         Me.btnDelete.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
@@ -475,6 +476,7 @@ Partial Class CreateProduct
         '
         'btnChange
         '
+        Me.btnChange.Enabled = False
         Me.btnChange.ForeColor = System.Drawing.Color.White
         Me.btnChange.Location = New System.Drawing.Point(8, 107)
         Me.btnChange.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
@@ -486,6 +488,7 @@ Partial Class CreateProduct
         '
         'btnAdd
         '
+        Me.btnAdd.Enabled = False
         Me.btnAdd.ForeColor = System.Drawing.Color.White
         Me.btnAdd.Location = New System.Drawing.Point(8, 66)
         Me.btnAdd.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)

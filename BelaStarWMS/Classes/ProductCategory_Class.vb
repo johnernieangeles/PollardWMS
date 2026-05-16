@@ -16,4 +16,58 @@ Public Class ProductCategory_Class
         Dim dt As DataTable = con.ExecuteReader("SELECT * FROM CATEGORY WHERE K_DES LIKE '%" & search & "%' OR K_CODE LIKE '%" & search & "%' ORDER BY K_CODE", CommandType.Text)
         dgv.DataSource = dt
     End Sub
+
+    Public Function get_last_category_code() As Integer
+        Dim lastCode As Integer = 0
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT TOP 1 MAX(CAST(K_CODE AS INT)) AS K_CODE FROM CATEGORY ORDER BY K_CODE DESC", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+            lastCode = Convert.ToInt32(dt.Rows(0)("K_CODE"))
+        End If
+        Return lastCode
+    End Function
+
+    Public Function addNewCategory(catCode As String, catDes As String) As Boolean
+        Dim isOkay As Boolean = False
+
+        Try
+            Using conn As New OleDb.OleDbConnection(My.Settings.ConnString)
+                Using cmd As New OleDb.OleDbCommand("sp_insert_Update_Category", conn)
+
+                    cmd.CommandType = CommandType.StoredProcedure
+
+                    cmd.Parameters.Add("@K_CODE", OleDbType.VarWChar, 6).Value = catCode
+                    cmd.Parameters.Add("@K_DES", OleDbType.VarWChar, 25).Value = catDes
+
+                    conn.Open()
+                    cmd.ExecuteNonQuery()
+
+                    isOkay = True
+
+                End Using
+            End Using
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+            isOkay = False
+        End Try
+
+        Return isOkay
+    End Function
+
+    Public Function getCategoryByCode(code As String) As DataTable
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+            Using cmd As New OleDbCommand("SELECT * FROM CATEGORY WHERE K_CODE = ?", conn)
+
+                cmd.Parameters.AddWithValue("@p1", code)
+
+                Dim dt As New DataTable
+                Dim da As New OleDbDataAdapter(cmd)
+
+                da.Fill(dt)
+                Return dt
+
+            End Using
+        End Using
+    End Function
 End Class

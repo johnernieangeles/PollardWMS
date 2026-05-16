@@ -351,6 +351,7 @@ Partial Class CreateCustomerForm
         '
         'btnDelete
         '
+        Me.btnDelete.Enabled = False
         Me.btnDelete.ForeColor = System.Drawing.Color.White
         Me.btnDelete.Location = New System.Drawing.Point(8, 148)
         Me.btnDelete.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)

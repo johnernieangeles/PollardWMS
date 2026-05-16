@@ -22,124 +22,124 @@ Partial Class Search_Discount
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        dgvDiscount = New Krypton.Toolkit.KryptonDataGridView()
-        KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
-        KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
-        btnNew = New Krypton.Toolkit.KryptonButton()
-        txtSearch = New TextBox()
-        KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
-        CType(dgvDiscount, ComponentModel.ISupportInitialize).BeginInit()
-        CType(KryptonPanel1, ComponentModel.ISupportInitialize).BeginInit()
-        KryptonPanel1.SuspendLayout()
-        CType(KryptonPanel2, ComponentModel.ISupportInitialize).BeginInit()
-        KryptonPanel2.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' dgvDiscount
-        ' 
-        dgvDiscount.AllowUserToAddRows = False
-        dgvDiscount.AllowUserToDeleteRows = False
-        dgvDiscount.AllowUserToOrderColumns = True
-        dgvDiscount.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells
-        dgvDiscount.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedHeaders
-        dgvDiscount.BorderStyle = BorderStyle.None
-        dgvDiscount.Dock = DockStyle.Fill
-        dgvDiscount.Location = New Point(0, 42)
-        dgvDiscount.MultiSelect = False
-        dgvDiscount.Name = "dgvDiscount"
-        dgvDiscount.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
-        dgvDiscount.ReadOnly = True
-        dgvDiscount.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        dgvDiscount.Size = New Size(1564, 669)
-        dgvDiscount.StateCommon.Background.Color1 = Color.White
-        dgvDiscount.StateCommon.Background.Color2 = Color.White
-        dgvDiscount.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
-        dgvDiscount.StateCommon.HeaderColumn.Back.Color1 = Color.FromArgb(CByte(98), CByte(168), CByte(126))
-        dgvDiscount.StateCommon.HeaderColumn.Back.Color2 = Color.White
-        dgvDiscount.StateCommon.HeaderColumn.Content.Font = New Font("Microsoft Sans Serif", 9.75F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        dgvDiscount.StateCommon.HeaderRow.Back.Color1 = Color.FromArgb(CByte(210), CByte(240), CByte(225))
-        dgvDiscount.StateCommon.HeaderRow.Back.Color2 = Color.White
-        dgvDiscount.StateSelected.DataCell.Back.Color1 = Color.FromArgb(CByte(210), CByte(240), CByte(225))
-        dgvDiscount.StateSelected.DataCell.Back.Color2 = Color.White
-        dgvDiscount.TabIndex = 0
-        ' 
-        ' KryptonPanel1
-        ' 
-        KryptonPanel1.Controls.Add(dgvDiscount)
-        KryptonPanel1.Controls.Add(KryptonPanel2)
-        KryptonPanel1.Dock = DockStyle.Fill
-        KryptonPanel1.Location = New Point(0, 0)
-        KryptonPanel1.Name = "KryptonPanel1"
-        KryptonPanel1.Size = New Size(1564, 711)
-        KryptonPanel1.TabIndex = 4
-        ' 
-        ' KryptonPanel2
-        ' 
-        KryptonPanel2.Controls.Add(btnNew)
-        KryptonPanel2.Controls.Add(txtSearch)
-        KryptonPanel2.Controls.Add(KryptonLabel1)
-        KryptonPanel2.Dock = DockStyle.Top
-        KryptonPanel2.Location = New Point(0, 0)
-        KryptonPanel2.Name = "KryptonPanel2"
-        KryptonPanel2.Size = New Size(1564, 42)
-        KryptonPanel2.StateCommon.Color1 = Color.FromArgb(CByte(210), CByte(240), CByte(225))
-        KryptonPanel2.TabIndex = 1
-        ' 
-        ' btnNew
-        ' 
-        btnNew.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        btnNew.Location = New Point(1419, 9)
-        btnNew.Name = "btnNew"
-        btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
-        btnNew.Size = New Size(90, 25)
-        btnNew.StateCommon.Back.Color1 = Color.White
-        btnNew.StateCommon.Back.Color2 = Color.White
-        btnNew.StateCommon.Border.Color1 = Color.FromArgb(CByte(180), CByte(220), CByte(200))
-        btnNew.StateCommon.Border.Color2 = Color.FromArgb(CByte(180), CByte(220), CByte(200))
-        btnNew.StateCommon.Border.Rounding = 8F
-        btnNew.StateCommon.Content.ShortText.Color1 = Color.FromArgb(CByte(60), CByte(60), CByte(60))
-        btnNew.StateCommon.Content.ShortText.Color2 = Color.FromArgb(CByte(60), CByte(60), CByte(60))
-        btnNew.StateCommon.Content.ShortText.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        btnNew.StatePressed.Back.Color1 = Color.FromArgb(CByte(220), CByte(240), CByte(230))
-        btnNew.StatePressed.Back.Color2 = Color.FromArgb(CByte(220), CByte(240), CByte(230))
-        btnNew.StateTracking.Back.Color1 = Color.FromArgb(CByte(245), CByte(252), CByte(248))
-        btnNew.StateTracking.Back.Color2 = Color.FromArgb(CByte(245), CByte(252), CByte(248))
-        btnNew.TabIndex = 3
-        btnNew.Values.DropDownArrowColor = Color.Empty
-        btnNew.Values.Text = "NEW"
-        ' 
-        ' txtSearch
-        ' 
-        txtSearch.Location = New Point(73, 12)
-        txtSearch.Name = "txtSearch"
-        'txtSearch.PlaceholderText = "SEARCH"
-        txtSearch.Size = New Size(301, 23)
-        txtSearch.TabIndex = 2
-        ' 
-        ' KryptonLabel1
-        ' 
-        KryptonLabel1.Location = New Point(0, 12)
-        KryptonLabel1.Name = "KryptonLabel1"
-        KryptonLabel1.Size = New Size(90, 25)
-        KryptonLabel1.StateCommon.ShortText.Font = New Font("Microsoft Sans Serif", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        KryptonLabel1.TabIndex = 1
-        KryptonLabel1.Values.Text = "SEARCH : "
-        ' 
-        ' Search_Discount
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1564, 711)
-        Controls.Add(KryptonPanel1)
-        Name = "Search_Discount"
-        Text = "Search_Discount"
-        CType(dgvDiscount, ComponentModel.ISupportInitialize).EndInit()
-        CType(KryptonPanel1, ComponentModel.ISupportInitialize).EndInit()
-        KryptonPanel1.ResumeLayout(False)
-        CType(KryptonPanel2, ComponentModel.ISupportInitialize).EndInit()
-        KryptonPanel2.ResumeLayout(False)
-        KryptonPanel2.PerformLayout()
-        ResumeLayout(False)
+        Me.dgvDiscount = New Krypton.Toolkit.KryptonDataGridView()
+        Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
+        Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
+        Me.btnNew = New Krypton.Toolkit.KryptonButton()
+        Me.txtSearch = New System.Windows.Forms.TextBox()
+        Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
+        CType(Me.dgvDiscount, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.KryptonPanel1.SuspendLayout()
+        CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.KryptonPanel2.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'dgvDiscount
+        '
+        Me.dgvDiscount.AllowUserToAddRows = False
+        Me.dgvDiscount.AllowUserToDeleteRows = False
+        Me.dgvDiscount.AllowUserToOrderColumns = True
+        Me.dgvDiscount.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells
+        Me.dgvDiscount.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.DisplayedHeaders
+        Me.dgvDiscount.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.dgvDiscount.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.dgvDiscount.Location = New System.Drawing.Point(0, 36)
+        Me.dgvDiscount.MultiSelect = False
+        Me.dgvDiscount.Name = "dgvDiscount"
+        Me.dgvDiscount.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
+        Me.dgvDiscount.ReadOnly = True
+        Me.dgvDiscount.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvDiscount.Size = New System.Drawing.Size(1341, 580)
+        Me.dgvDiscount.StateCommon.Background.Color1 = System.Drawing.Color.White
+        Me.dgvDiscount.StateCommon.Background.Color2 = System.Drawing.Color.White
+        Me.dgvDiscount.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
+        Me.dgvDiscount.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(98, Byte), Integer), CType(CType(168, Byte), Integer), CType(CType(126, Byte), Integer))
+        Me.dgvDiscount.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.White
+        Me.dgvDiscount.StateCommon.HeaderColumn.Content.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvDiscount.StateCommon.HeaderRow.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.dgvDiscount.StateCommon.HeaderRow.Back.Color2 = System.Drawing.Color.White
+        Me.dgvDiscount.StateSelected.DataCell.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.dgvDiscount.StateSelected.DataCell.Back.Color2 = System.Drawing.Color.White
+        Me.dgvDiscount.TabIndex = 0
+        '
+        'KryptonPanel1
+        '
+        Me.KryptonPanel1.Controls.Add(Me.dgvDiscount)
+        Me.KryptonPanel1.Controls.Add(Me.KryptonPanel2)
+        Me.KryptonPanel1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.KryptonPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.KryptonPanel1.Name = "KryptonPanel1"
+        Me.KryptonPanel1.Size = New System.Drawing.Size(1341, 616)
+        Me.KryptonPanel1.TabIndex = 4
+        '
+        'KryptonPanel2
+        '
+        Me.KryptonPanel2.Controls.Add(Me.btnNew)
+        Me.KryptonPanel2.Controls.Add(Me.txtSearch)
+        Me.KryptonPanel2.Controls.Add(Me.KryptonLabel1)
+        Me.KryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.KryptonPanel2.Location = New System.Drawing.Point(0, 0)
+        Me.KryptonPanel2.Name = "KryptonPanel2"
+        Me.KryptonPanel2.Size = New System.Drawing.Size(1341, 36)
+        Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.KryptonPanel2.TabIndex = 1
+        '
+        'btnNew
+        '
+        Me.btnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnNew.Location = New System.Drawing.Point(1216, 8)
+        Me.btnNew.Name = "btnNew"
+        Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.btnNew.Size = New System.Drawing.Size(77, 22)
+        Me.btnNew.StateCommon.Back.Color1 = System.Drawing.Color.White
+        Me.btnNew.StateCommon.Back.Color2 = System.Drawing.Color.White
+        Me.btnNew.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(CType(CType(180, Byte), Integer), CType(CType(220, Byte), Integer), CType(CType(200, Byte), Integer))
+        Me.btnNew.StateCommon.Border.Color2 = System.Drawing.Color.FromArgb(CType(CType(180, Byte), Integer), CType(CType(220, Byte), Integer), CType(CType(200, Byte), Integer))
+        Me.btnNew.StateCommon.Border.Rounding = 8.0!
+        Me.btnNew.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnNew.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnNew.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnNew.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnNew.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnNew.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnNew.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnNew.TabIndex = 3
+        Me.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnNew.Values.Text = "NEW"
+        '
+        'txtSearch
+        '
+        Me.txtSearch.Location = New System.Drawing.Point(63, 10)
+        Me.txtSearch.Name = "txtSearch"
+        Me.txtSearch.Size = New System.Drawing.Size(259, 20)
+        Me.txtSearch.TabIndex = 2
+        '
+        'KryptonLabel1
+        '
+        Me.KryptonLabel1.Location = New System.Drawing.Point(0, 10)
+        Me.KryptonLabel1.Name = "KryptonLabel1"
+        Me.KryptonLabel1.Size = New System.Drawing.Size(77, 22)
+        Me.KryptonLabel1.StateCommon.ShortText.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonLabel1.TabIndex = 1
+        Me.KryptonLabel1.Values.Text = "SEARCH : "
+        '
+        'Search_Discount
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1341, 616)
+        Me.Controls.Add(Me.KryptonPanel1)
+        Me.Name = "Search_Discount"
+        Me.Text = "Search_Discount"
+        CType(Me.dgvDiscount, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.KryptonPanel1.ResumeLayout(False)
+        CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.KryptonPanel2.ResumeLayout(False)
+        Me.KryptonPanel2.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
 
     Friend WithEvents dgvDiscount As Krypton.Toolkit.KryptonDataGridView

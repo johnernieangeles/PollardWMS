@@ -19,6 +19,11 @@
         objProductCategory.Load_ProductCategory(dgvProductCategory)
     End Sub
 
+    Private Sub LoadData()
+        Dim obj As New ProductCategory_Class
+        obj.Load_ProductCategory(dgvProductCategory)
+    End Sub
+
     Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
         Dim objProductCategory As New ProductCategory_Class
 
@@ -31,9 +36,30 @@
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
-        With CreateProductCategory
-            .ShowDialog()
-            .StartPosition = FormStartPosition.CenterScreen
-        End With
+        Using frm As New CreateProductCategory
+
+            frm.isNewCategory = True
+            frm.StartPosition = FormStartPosition.CenterScreen
+            frm.ShowDialog()
+
+        End Using
+
+        LoadData()
+    End Sub
+
+    Private Sub dgvProductCategory_CellDoubleClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvProductCategory.CellDoubleClick
+        If e.RowIndex >= 0 Then
+
+            Using frm As New CreateProductCategory
+
+                frm.isNewCategory = False
+                frm.CategoryCode = dgvProductCategory.Rows(e.RowIndex).Cells("K_CODE").Value.ToString()
+                frm.StartPosition = FormStartPosition.CenterScreen
+                frm.ShowDialog()
+
+            End Using
+
+            LoadData()
+        End If
     End Sub
 End Class
