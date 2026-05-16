@@ -22,99 +22,100 @@ Partial Class Search_Product
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        dgvProduct = New Krypton.Toolkit.KryptonDataGridView()
-        KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
-        KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
-        btnNew = New Krypton.Toolkit.KryptonButton()
-        txtSearch = New TextBox()
-        KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
-        CType(dgvProduct, ComponentModel.ISupportInitialize).BeginInit()
-        CType(KryptonPanel1, ComponentModel.ISupportInitialize).BeginInit()
-        KryptonPanel1.SuspendLayout()
-        CType(KryptonPanel2, ComponentModel.ISupportInitialize).BeginInit()
-        KryptonPanel2.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' dgvProduct
-        ' 
-        dgvProduct.AllowUserToAddRows = False
-        dgvProduct.AllowUserToDeleteRows = False
-        dgvProduct.AllowUserToOrderColumns = True
-        dgvProduct.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells
-        dgvProduct.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.DisplayedHeaders
-        dgvProduct.BorderStyle = BorderStyle.None
-        dgvProduct.Dock = DockStyle.Fill
-        dgvProduct.Location = New Point(0, 42)
-        dgvProduct.MultiSelect = False
-        dgvProduct.Name = "dgvProduct"
-        dgvProduct.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
-        dgvProduct.ReadOnly = True
-        dgvProduct.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        dgvProduct.Size = New Size(1564, 669)
-        dgvProduct.TabIndex = 0
-        ' 
-        ' KryptonPanel1
-        ' 
-        KryptonPanel1.Controls.Add(dgvProduct)
-        KryptonPanel1.Controls.Add(KryptonPanel2)
-        KryptonPanel1.Dock = DockStyle.Fill
-        KryptonPanel1.Location = New Point(0, 0)
-        KryptonPanel1.Name = "KryptonPanel1"
-        KryptonPanel1.Size = New Size(1564, 711)
-        KryptonPanel1.TabIndex = 1
-        ' 
-        ' KryptonPanel2
-        ' 
-        KryptonPanel2.Controls.Add(btnNew)
-        KryptonPanel2.Controls.Add(txtSearch)
-        KryptonPanel2.Controls.Add(KryptonLabel1)
-        KryptonPanel2.Dock = DockStyle.Top
-        KryptonPanel2.Location = New Point(0, 0)
-        KryptonPanel2.Name = "KryptonPanel2"
-        KryptonPanel2.Size = New Size(1564, 42)
-        KryptonPanel2.TabIndex = 1
-        ' 
-        ' btnNew
-        ' 
-        btnNew.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        btnNew.Location = New Point(1419, 9)
-        btnNew.Name = "btnNew"
-        btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
-        btnNew.Size = New Size(90, 25)
-        btnNew.TabIndex = 3
-        btnNew.Values.DropDownArrowColor = Color.Empty
-        btnNew.Values.Text = "NEW"
-        ' 
-        ' txtSearch
-        ' 
-        txtSearch.Location = New Point(63, 11)
-        txtSearch.Name = "txtSearch"
-        txtSearch.Size = New Size(301, 23)
-        txtSearch.TabIndex = 2
-        ' 
-        ' KryptonLabel1
-        ' 
-        KryptonLabel1.Location = New Point(0, 12)
-        KryptonLabel1.Name = "KryptonLabel1"
-        KryptonLabel1.Size = New Size(90, 25)
-        KryptonLabel1.TabIndex = 1
-        KryptonLabel1.Values.Text = "SEARCH : "
-        ' 
-        ' Search_Product
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1564, 711)
-        Controls.Add(KryptonPanel1)
-        Name = "Search_Product"
-        Text = "Search_Product"
-        CType(dgvProduct, ComponentModel.ISupportInitialize).EndInit()
-        CType(KryptonPanel1, ComponentModel.ISupportInitialize).EndInit()
-        KryptonPanel1.ResumeLayout(False)
-        CType(KryptonPanel2, ComponentModel.ISupportInitialize).EndInit()
-        KryptonPanel2.ResumeLayout(False)
-        KryptonPanel2.PerformLayout()
-        ResumeLayout(False)
+        Me.dgvProduct = New Krypton.Toolkit.KryptonDataGridView()
+        Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
+        Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
+        Me.btnNew = New Krypton.Toolkit.KryptonButton()
+        Me.txtSearch = New System.Windows.Forms.TextBox()
+        Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
+        CType(Me.dgvProduct, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.KryptonPanel1.SuspendLayout()
+        CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.KryptonPanel2.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'dgvProduct
+        '
+        Me.dgvProduct.AllowUserToAddRows = False
+        Me.dgvProduct.AllowUserToDeleteRows = False
+        Me.dgvProduct.AllowUserToOrderColumns = True
+        Me.dgvProduct.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells
+        Me.dgvProduct.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.DisplayedHeaders
+        Me.dgvProduct.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.dgvProduct.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.dgvProduct.Location = New System.Drawing.Point(0, 36)
+        Me.dgvProduct.MultiSelect = False
+        Me.dgvProduct.Name = "dgvProduct"
+        Me.dgvProduct.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
+        Me.dgvProduct.ReadOnly = True
+        Me.dgvProduct.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.dgvProduct.Size = New System.Drawing.Size(1341, 580)
+        Me.dgvProduct.TabIndex = 0
+        '
+        'KryptonPanel1
+        '
+        Me.KryptonPanel1.Controls.Add(Me.dgvProduct)
+        Me.KryptonPanel1.Controls.Add(Me.KryptonPanel2)
+        Me.KryptonPanel1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.KryptonPanel1.Location = New System.Drawing.Point(0, 0)
+        Me.KryptonPanel1.Name = "KryptonPanel1"
+        Me.KryptonPanel1.Size = New System.Drawing.Size(1341, 616)
+        Me.KryptonPanel1.TabIndex = 1
+        '
+        'KryptonPanel2
+        '
+        Me.KryptonPanel2.Controls.Add(Me.btnNew)
+        Me.KryptonPanel2.Controls.Add(Me.txtSearch)
+        Me.KryptonPanel2.Controls.Add(Me.KryptonLabel1)
+        Me.KryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.KryptonPanel2.Location = New System.Drawing.Point(0, 0)
+        Me.KryptonPanel2.Name = "KryptonPanel2"
+        Me.KryptonPanel2.Size = New System.Drawing.Size(1341, 36)
+        Me.KryptonPanel2.TabIndex = 1
+        '
+        'btnNew
+        '
+        Me.btnNew.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnNew.Location = New System.Drawing.Point(1216, 8)
+        Me.btnNew.Name = "btnNew"
+        Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.btnNew.Size = New System.Drawing.Size(77, 22)
+        Me.btnNew.TabIndex = 3
+        Me.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnNew.Values.Text = "NEW"
+        '
+        'txtSearch
+        '
+        Me.txtSearch.Location = New System.Drawing.Point(54, 10)
+        Me.txtSearch.Name = "txtSearch"
+        Me.txtSearch.Size = New System.Drawing.Size(259, 20)
+        Me.txtSearch.TabIndex = 2
+        '
+        'KryptonLabel1
+        '
+        Me.KryptonLabel1.Location = New System.Drawing.Point(0, 10)
+        Me.KryptonLabel1.Name = "KryptonLabel1"
+        Me.KryptonLabel1.Size = New System.Drawing.Size(77, 22)
+        Me.KryptonLabel1.TabIndex = 1
+        Me.KryptonLabel1.Values.Text = "SEARCH : "
+        '
+        'Search_Product
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(1341, 616)
+        Me.Controls.Add(Me.KryptonPanel1)
+        Me.Name = "Search_Product"
+        Me.Text = "Search_Product"
+        CType(Me.dgvProduct, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.KryptonPanel1.ResumeLayout(False)
+        CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.KryptonPanel2.ResumeLayout(False)
+        Me.KryptonPanel2.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
 
     Friend WithEvents dgvProduct As Krypton.Toolkit.KryptonDataGridView

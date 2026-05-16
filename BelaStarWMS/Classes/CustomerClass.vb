@@ -69,6 +69,21 @@ Public Class CustomerClass
         Return lastCode
     End Function
 
+    Public Function deleteCustomer(cusCode As String) As Boolean
+
+        Dim isDeleted As Boolean = False
+        Dim con As New DB_Class
+
+        Dim query As String = "DELETE FROM CUSTOMER WHERE C_Code = '" & cusCode & "'"
+
+        If con.ExecuteNonQuery(query, CommandType.Text) > 0 Then
+            isDeleted = True
+        End If
+
+        Return isDeleted
+
+    End Function
+
     Public Function addNewCustomer(cuscode As Integer, custName As String, custaddress As String, custareacode As String, custareaname As String,
                                    custroutecode As String, custroutename As String, custSRcode As String, cusrSRName As String, custdiscount As Decimal,
                                    custterms As Decimal, custFlour As Decimal, custsugar As Decimal, custoil As Decimal, custing As Decimal, custcreditlimit As Decimal,
