@@ -145,4 +145,8 @@ Public Class Menu_Form
             .ShowDialog()
         End With
     End Sub
+
+    Private Sub RETURNEDCHECKSToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RETURNEDCHECKSToolStripMenuItem.Click
+        Load_MDI(CreateReturnedChecks)
+    End Sub
 End Class
