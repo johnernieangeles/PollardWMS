@@ -146,6 +146,10 @@ Public Class Menu_Form
         End With
     End Sub
 
+    Private Sub RETURNEDCHECKSToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RETURNEDCHECKSToolStripMenuItem.Click
+        Load_MDI(CreateReturnedChecks)
+    End Sub
+
     Private Sub RECEIVABLEREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEREPORTToolStripMenuItem.Click
         Load_MDI(Recivable_PerAgent_Report_Form)
     End Sub

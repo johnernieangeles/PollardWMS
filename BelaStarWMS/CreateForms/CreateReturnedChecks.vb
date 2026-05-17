@@ -1,0 +1,198 @@
+﻿Imports System.ComponentModel
+Imports System.Data.Common
+Imports System.Data.OleDb
+
+Public Class CreateReturnedChecks
+    Private Sub CreateReturnedChecks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+    End Sub
+
+    Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtMemoNum.KeyPress
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
+            e.Handled = True
+        End If
+    End Sub
+
+    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            txtScode.Focus()
+        ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
+            e.Handled = True
+        End If
+    End Sub
+
+    Private Sub Select_Customer()
+        Try
+            Dim DB As New DB_Class
+            Dim sql As String = "SELECT TOP 1 C_NAME, C_SRCODE, C_SRNAME, C_TERMS FROM CUSTOMER WHERE C_CODE = ?"
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@CustCode", txtCustCode.Text)
+            }
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+            If dt.Rows.Count > 0 Then
+                For Each row In dt.Rows
+                    txtCustName.Text = row("C_NAME")
+                    txtScode.Text = row("C_SRCODE")
+                    txtSname.Text = row("C_SRNAME")
+                    txtTerm.Text = row("C_TERMS")
+                    dtpDue.Value = dtpTransDate.Value.AddDays(CInt(row("C_TERMS")) - 1)
+                Next
+            Else
+                MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtCustName.Text = ""
+                txtScode.Text = ""
+                txtSname.Text = ""
+                txtTerm.Text = ""
+                dtpDue.Value = Date.Now
+                txtCustCode.Focus()
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+    End Sub
+
+    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
+        If txtCustCode.Text <> "" Then
+            Select_Customer()
+        Else
+            txtCustName.Text = ""
+            txtScode.Text = ""
+            txtSname.Text = ""
+            txtTerm.Text = ""
+            dtpDue.Value = Date.Now
+            txtCustCode.Focus()
+        End If
+    End Sub
+
+    Private Sub txtAmount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtAmount.KeyPress
+        If Char.IsDigit(e.KeyChar) OrElse
+       e.KeyChar = ChrW(Keys.Back) Then
+            e.Handled = False
+
+        ElseIf e.KeyChar = "."c Then
+
+            ' allow only one decimal point
+            If txtAmount.Text.Contains(".") Then
+                e.Handled = True
+            End If
+
+        Else
+            e.Handled = True
+        End If
+    End Sub
+
+
+    Private Sub Select_Salesman()
+        Try
+            Dim DB As New DB_Class
+            Dim sql As String = "SELECT TOP 1 ASALESMAN FROM AGENT WHERE ACODE = ?"
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@SCode", txtScode.Text)
+            }
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+            If dt.Rows.Count > 0 Then
+                For Each row In dt.Rows
+                    txtSname.Text = row("ASALESMAN")
+                Next
+            Else
+                MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtSname.Text = ""
+                txtScode.Focus()
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+    End Sub
+
+    Private Sub txtScode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtScode.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            txtScode.Focus()
+        ElseIf Not Char.IsLetterOrDigit(e.KeyChar) AndAlso Not Char.IsControl(e.KeyChar) Then
+            e.Handled = True
+        End If
+    End Sub
+
+    Private Sub txtScode_Validating(sender As Object, e As CancelEventArgs) Handles txtScode.Validating
+        If txtScode.Text <> "" Then
+            Select_Salesman()
+        Else
+            txtSname.Text = ""
+        End If
+    End Sub
+
+    Private Sub txtAmount_Validating(sender As Object, e As CancelEventArgs) Handles txtAmount.Validating
+        If txtAmount.Text <> "" Then
+            txtAmount.Text = CDbl(txtAmount.Text.Replace(",", "")).ToString("N2")
+        End If
+    End Sub
+
+    Private Sub btnReset_Click(sender As Object, e As EventArgs) Handles btnReset.Click
+        Reset_RC()
+    End Sub
+
+    Private Sub Reset_RC()
+        txtMemoNum.Text = ""
+        dtpTransDate.Value = Date.Now
+        txtCustCode.Text = ""
+        txtCustName.Text = ""
+        txtScode.Text = ""
+        txtSname.Text = ""
+        txtTerm.Text = ""
+        txtAmount.Text = ""
+        txtRemark.Text = ""
+        txtMemoNum.Focus()
+    End Sub
+
+    Private Sub dtpTransDate_ValueChanged(sender As Object, e As EventArgs) Handles dtpTransDate.ValueChanged
+        If txtTerm.Text <> "" Then
+            dtpDue.Value = dtpTransDate.Value.AddDays(CInt(txtTerm.Text) - 1)
+        End If
+    End Sub
+
+    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+
+        If txtMemoNum.Text = "" Then
+            MessageBox.Show("Please enter a Memo Number.", "Memo Number", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtMemoNum.Focus()
+            Exit Sub
+        End If
+
+        If txtCustName.Text = "" Then
+            MessageBox.Show("Please enter a Customer.", "Customer", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtCustCode.Focus()
+            Exit Sub
+        End If
+
+        If txtSname.Text = "" Then
+            MessageBox.Show("Please enter a Salesman.", "Salesman", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtScode.Focus()
+            Exit Sub
+        End If
+
+        If CDbl(txtAmount.Text).ToString("N2") = 0 Then
+            MessageBox.Show("Please enter a valid collection amount greater than zero.", "Invalid Amount", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtAmount.Focus()
+            Exit Sub
+        End If
+
+        If txtRemark.Text = "" Then
+            MessageBox.Show("Please enter a Remark.", "Remark", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtScode.Focus()
+            Exit Sub
+        End If
+
+        If MessageBox.Show("All entries are correct. Continue saving?", "Returned Checks", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
+
+
+        Try
+
+
+            MessageBox.Show("Collection saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Reset_RC()
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+    End Sub
+End Class

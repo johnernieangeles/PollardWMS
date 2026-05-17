@@ -51,6 +51,7 @@ Public Class CreateCollection
             Else
                 MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 txtPROR.Enabled = False
+                txtCustName.Text = ""
                 txtCustCode.Focus()
             End If
         Catch ex As Exception
@@ -61,6 +62,8 @@ Public Class CreateCollection
     Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
         If txtCustCode.Text <> "" Then
             Select_Customer()
+        Else
+            txtCustName.Text = ""
         End If
     End Sub
 
