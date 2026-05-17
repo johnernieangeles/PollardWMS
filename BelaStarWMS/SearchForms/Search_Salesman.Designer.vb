@@ -51,16 +51,8 @@ Partial Class Search_Salesman
         Me.dgvSalesman.ReadOnly = True
         Me.dgvSalesman.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgvSalesman.Size = New System.Drawing.Size(1341, 580)
-        Me.dgvSalesman.StateCommon.Background.Color1 = System.Drawing.Color.White
-        Me.dgvSalesman.StateCommon.Background.Color2 = System.Drawing.Color.White
         Me.dgvSalesman.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
-        Me.dgvSalesman.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(98, Byte), Integer), CType(CType(168, Byte), Integer), CType(CType(126, Byte), Integer))
-        Me.dgvSalesman.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.White
         Me.dgvSalesman.StateCommon.HeaderColumn.Content.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dgvSalesman.StateCommon.HeaderRow.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
-        Me.dgvSalesman.StateCommon.HeaderRow.Back.Color2 = System.Drawing.Color.White
-        Me.dgvSalesman.StateSelected.DataCell.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
-        Me.dgvSalesman.StateSelected.DataCell.Back.Color2 = System.Drawing.Color.White
         Me.dgvSalesman.TabIndex = 0
         '
         'KryptonPanel1
@@ -82,7 +74,6 @@ Partial Class Search_Salesman
         Me.KryptonPanel2.Location = New System.Drawing.Point(0, 0)
         Me.KryptonPanel2.Name = "KryptonPanel2"
         Me.KryptonPanel2.Size = New System.Drawing.Size(1341, 36)
-        Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
         Me.KryptonPanel2.TabIndex = 1
         '
         'btnNew
@@ -110,14 +101,14 @@ Partial Class Search_Salesman
         '
         'txtSearch
         '
-        Me.txtSearch.Location = New System.Drawing.Point(63, 10)
+        Me.txtSearch.Location = New System.Drawing.Point(83, 8)
         Me.txtSearch.Name = "txtSearch"
         Me.txtSearch.Size = New System.Drawing.Size(259, 20)
         Me.txtSearch.TabIndex = 2
         '
         'KryptonLabel1
         '
-        Me.KryptonLabel1.Location = New System.Drawing.Point(0, 10)
+        Me.KryptonLabel1.Location = New System.Drawing.Point(3, 6)
         Me.KryptonLabel1.Name = "KryptonLabel1"
         Me.KryptonLabel1.Size = New System.Drawing.Size(77, 22)
         Me.KryptonLabel1.StateCommon.ShortText.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
