@@ -7,19 +7,16 @@ Public Class warehouse_inv
     Private Sub warehouse_inv_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadInventoryReport()
         Me.rvInventory.RefreshReport()
-        Me.rvInventory.RefreshReport()
     End Sub
 
     Private Sub LoadInventoryReport()
 
         Try
 
-            ' CONNECTION STRING FROM SETTINGS
             Dim connString As String = My.Settings.ConnString
 
             Dim dt As New DataTable()
 
-            ' GET DATA FROM STORED PROCEDURE
             Using conn As New OleDbConnection(connString)
 
                 conn.Open()
