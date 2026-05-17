@@ -134,4 +134,8 @@ Public Class Menu_Form
     Private Sub COLLECTIONToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONToolStripMenuItem.Click
         Load_MDI(CreateCollection)
     End Sub
+
+    Private Sub ADJUSTRECEIVABLESToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ADJUSTRECEIVABLESToolStripMenuItem.Click
+        Load_MDI(Adjustment_Receivable_Report_Form)
+    End Sub
 End Class
