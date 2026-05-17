@@ -237,6 +237,12 @@
     <Compile Include="SearchForms\PurchaseAdjustment.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="SearchForms\Recivable_PerAgent_Report_Form.Designer.vb">
+      <DependentUpon>Recivable_PerAgent_Report_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Recivable_PerAgent_Report_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="SearchForms\Search_Customer.Designer.vb">
       <DependentUpon>Search_Customer.vb</DependentUpon>
     </Compile>
@@ -299,20 +305,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="SqlServerTypes\Loader.cs" />
-    <Content Include="SqlServerTypes\readme.htm" />
-    <Content Include="SqlServerTypes\x64\msvcr120.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SqlServerTypes\x86\msvcr120.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <EmbeddedResource Include="CreateForms\CreateCollection.resx">
       <DependentUpon>CreateCollection.vb</DependentUpon>
     </EmbeddedResource>
@@ -358,6 +350,9 @@
     <Content Include="Reports\Collection_Report.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Reports\Receivable_PerAgent_Report.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -369,6 +364,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\PurchaseAdjustment.resx">
       <DependentUpon>PurchaseAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Recivable_PerAgent_Report_Form.resx">
+      <DependentUpon>Recivable_PerAgent_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Search_Customer.resx">
       <DependentUpon>Search_Customer.vb</DependentUpon>
