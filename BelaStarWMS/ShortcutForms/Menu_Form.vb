@@ -138,4 +138,11 @@ Public Class Menu_Form
     Private Sub ADJUSTRECEIVABLESToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ADJUSTRECEIVABLESToolStripMenuItem.Click
         Load_MDI(Adjustment_Receivable_Report_Form)
     End Sub
+
+    Private Sub COLLECTIONREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONREPORTToolStripMenuItem.Click
+        With Collection_Report_Form
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
 End Class
