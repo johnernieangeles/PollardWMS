@@ -51,8 +51,16 @@ Partial Class Search_Discount
         Me.dgvDiscount.ReadOnly = True
         Me.dgvDiscount.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgvDiscount.Size = New System.Drawing.Size(1341, 580)
+        Me.dgvDiscount.StateCommon.Background.Color1 = System.Drawing.Color.White
+        Me.dgvDiscount.StateCommon.Background.Color2 = System.Drawing.Color.White
         Me.dgvDiscount.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
+        Me.dgvDiscount.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(98, Byte), Integer), CType(CType(168, Byte), Integer), CType(CType(126, Byte), Integer))
+        Me.dgvDiscount.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.White
         Me.dgvDiscount.StateCommon.HeaderColumn.Content.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvDiscount.StateCommon.HeaderRow.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.dgvDiscount.StateCommon.HeaderRow.Back.Color2 = System.Drawing.Color.White
+        Me.dgvDiscount.StateSelected.DataCell.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
+        Me.dgvDiscount.StateSelected.DataCell.Back.Color2 = System.Drawing.Color.White
         Me.dgvDiscount.TabIndex = 0
         '
         'KryptonPanel1
@@ -74,6 +82,7 @@ Partial Class Search_Discount
         Me.KryptonPanel2.Location = New System.Drawing.Point(0, 0)
         Me.KryptonPanel2.Name = "KryptonPanel2"
         Me.KryptonPanel2.Size = New System.Drawing.Size(1341, 36)
+        Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.FromArgb(CType(CType(210, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(225, Byte), Integer))
         Me.KryptonPanel2.TabIndex = 1
         '
         'btnNew
