@@ -22,6 +22,7 @@ Partial Class SelectAccountReceivables
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.dgvARList = New Krypton.Toolkit.KryptonDataGridView()
         CType(Me.dgvARList, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -40,6 +41,8 @@ Partial Class SelectAccountReceivables
         Me.dgvARList.Name = "dgvARList"
         Me.dgvARList.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
         Me.dgvARList.ReadOnly = True
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvARList.RowsDefaultCellStyle = DataGridViewCellStyle1
         Me.dgvARList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgvARList.Size = New System.Drawing.Size(910, 450)
         Me.dgvARList.StateCommon.Background.Color1 = System.Drawing.Color.White

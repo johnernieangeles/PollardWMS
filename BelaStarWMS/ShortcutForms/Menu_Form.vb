@@ -139,6 +139,24 @@ Public Class Menu_Form
         With Search_SalesAdjustment
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
+        end with
+    end sub
+    Private Sub ADJUSTRECEIVABLESToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ADJUSTRECEIVABLESToolStripMenuItem.Click
+        Load_MDI(Adjustment_Receivable_Report_Form)
+    End Sub
+
+    Private Sub COLLECTIONREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONREPORTToolStripMenuItem.Click
+        With Collection_Report_Form
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
         End With
+    End Sub
+
+    Private Sub RETURNEDCHECKSToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RETURNEDCHECKSToolStripMenuItem.Click
+        Load_MDI(CreateReturnedChecks)
+    End Sub
+
+    Private Sub RECEIVABLEREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEREPORTToolStripMenuItem.Click
+        Load_MDI(Recivable_PerAgent_Report_Form)
     End Sub
 End Class

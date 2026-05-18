@@ -3,19 +3,13 @@ Imports System.Data.OleDb
 Imports System.Reflection
 
 Public Class CreateCollection
+    Public SManCode As String
+    Public InvDate As Date
 
     Private Sub CreateCollection_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Dim con As New DB_Class
-        'con.Load_to_combo(cboCustCode, "SELECT C_NAME, C_CODE FROM CUSTOMER")
+        dtpCollection.Focus()
 
     End Sub
-
-    'Private Sub cboCustCode_SelectedIndexChanged(sender As Object, e As EventArgs)
-    '    txtCustName.Text = cboCustCode.SelectedValue
-    '    txtPROR.Enabled = True
-    '    btnSelectAR.Visible = True
-    '    txtPROR.Focus()
-    'End Sub
 
     Private Sub btnSelectAR_Click(sender As Object, e As EventArgs) Handles btnSelectAR.Click
         Dim frm As New SelectAccountReceivables(Me)
@@ -25,6 +19,7 @@ Public Class CreateCollection
             .ShowDialog()
 
         End With
+        txtAmountCollected.Focus()
     End Sub
 
     Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
@@ -56,6 +51,7 @@ Public Class CreateCollection
             Else
                 MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 txtPROR.Enabled = False
+                txtCustName.Text = ""
                 txtCustCode.Focus()
             End If
         Catch ex As Exception
@@ -66,6 +62,8 @@ Public Class CreateCollection
     Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
         If txtCustCode.Text <> "" Then
             Select_Customer()
+        Else
+            txtCustName.Text = ""
         End If
     End Sub
 
@@ -91,5 +89,121 @@ Public Class CreateCollection
             txtAmountCollected.Text = CDbl(txtAmountCollected.Text.Replace(",", "")).ToString("N2")
             txtEndingBalance.Text = (CDbl(txtPrevBalance.Text).ToString("N2") - CDbl(txtAmountCollected.Text).ToString("N2")).ToString("N2")
         End If
+    End Sub
+
+    Private Sub cboFormPayment_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboFormPayment.SelectedIndexChanged
+        If cboFormPayment.Text = "CASH" Or cboFormPayment.Text = "DISCOUNT" Or cboFormPayment.Text = "EWT" Then
+            txtCheckNum.Text = ""
+            txtBankName.Text = ""
+            txtCheckNum.Enabled = False
+            txtBankName.Enabled = False
+        Else
+            txtCheckNum.Enabled = True
+            txtBankName.Enabled = True
+        End If
+    End Sub
+
+    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+        If CDbl(txtAmountCollected.Text).ToString("N2") = 0 Then
+            MessageBox.Show("Please enter a valid collection amount greater than zero.", "Invalid Amount", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtAmountCollected.Focus()
+            Exit Sub
+        ElseIf CDbl(txtEndingBalance.Text).ToString("N2") < 0 Then
+            MessageBox.Show("Collection amount exceeds the invoice balance amount.", "Invalid Amount", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtAmountCollected.Focus()
+            Exit Sub
+        End If
+
+        If Not (cboFormPayment.Text = "CASH" Or cboFormPayment.Text = "DISCOUNT" Or cboFormPayment.Text = "EWT") Then
+            If txtCheckNum.Text = "" Then
+                MessageBox.Show("Please enter a Check Number.", "Check Number", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtCheckNum.Focus()
+                Exit Sub
+            ElseIf txtBankName.Text = "" Then
+                MessageBox.Show("Please enter a Bank Name.", "Bank Name", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtBankName.Focus()
+                Exit Sub
+            End If
+        End If
+
+        If txtPROR.Text = "" Then
+            MessageBox.Show("Please enter a PR/OR Number.", "PR OR Number", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtPROR.Focus()
+            Exit Sub
+        End If
+        If cboFormPayment.Text = "" Then
+            MessageBox.Show("Please select form of payment.", "Form Payment", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            cboFormPayment.Focus()
+            Exit Sub
+        End If
+
+        If MessageBox.Show("All entries are correct. Continue saving?", "COLLECTION", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
+
+            Try
+            Dim objCollection As New Collection_Class
+
+            objCollection.Insert_Collection(
+                InvDate,
+                dtpCollection.Value,
+                CInt(txtTerms.Text),
+                SManCode,
+                CDbl(txtInvoiceno.Text),
+                txtCustCode.Text,
+                txtCustName.Text,
+                CDbl(txtPROR.Text),
+                CDbl(txtAmountCollected.Text),
+                cboFormPayment.Text,
+                txtCheckNum.Text,
+                dtpCheck.Value,
+                txtBankName.Text
+                )
+            objCollection.Update_AR_Balance(CDbl(txtInvoiceno.Text), CDbl(txtEndingBalance.Text))
+
+            MessageBox.Show("Collection saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+            Reset_Collection()
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+
+
+    End Sub
+
+    Private Sub txtPROR_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPROR.KeyPress
+        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
+            e.Handled = True
+        End If
+    End Sub
+
+    Private Sub Reset_Collection()
+        dtpCollection.Value = DateTime.Now
+        txtCustCode.Enabled = True
+        txtCustCode.Text = ""
+        txtCustName.Text = ""
+        txtTerms.Text = ""
+        dtpDue.Value = DateTime.Now
+        txtPROR.Enabled = False
+        txtPROR.Text = ""
+        txtInvoiceno.Text = ""
+        btnSelectAR.Visible = False
+        txtAmountCollected.Text = ""
+        txtAmountCollected.Enabled = False
+        cboFormPayment.SelectedIndex = -1
+        cboFormPayment.Enabled = False
+        dtpCheck.Value = DateTime.Now
+        dtpCheck.Enabled = False
+        txtCheckNum.Text = ""
+        txtCheckNum.Enabled = False
+        txtBankName.Text = ""
+        txtBankName.Enabled = False
+        txtInvoiceAmount.Text = ""
+        txtPrevBalance.Text = ""
+        txtEndingBalance.Text = ""
+        btnSave.Enabled = False
+        dtpCollection.Focus()
+    End Sub
+
+    Private Sub btnReset_Click(sender As Object, e As EventArgs) Handles btnReset.Click
+        Reset_Collection()
     End Sub
 End Class

@@ -45,7 +45,7 @@
                 txtCSTelNo.Text = dt.Rows(0)("C_TELNO").ToString()
 
                 btnChange.Enabled = True
-
+                btnDelete.Enabled = True
             End If
 
         End If

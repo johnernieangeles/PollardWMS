@@ -68,11 +68,11 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BelaStarWMS;Initial Catalog=Belastar;Persist Security Info=True;Use"& _ 
-            "r ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")>  _
-        Public ReadOnly Property BelastarConnectionString() As String
+         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BelaStarWMS;Initial Catalog=BelaStar;User ID=aerrbusers;Password=ae"& _ 
+            "rrb;TrustServerCertificate=True")>  _
+        Public ReadOnly Property BelaStarConnectionString() As String
             Get
-                Return CType(Me("BelastarConnectionString"),String)
+                Return CType(Me("BelaStarConnectionString"),String)
             End Get
         End Property
     End Class
