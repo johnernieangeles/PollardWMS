@@ -134,4 +134,11 @@ Public Class Menu_Form
     Private Sub COLLECTIONToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONToolStripMenuItem.Click
         Load_MDI(CreateCollection)
     End Sub
+
+    Private Sub SalesAdjustmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesAdjustmentToolStripMenuItem.Click
+        With Search_SalesAdjustment
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
 End Class

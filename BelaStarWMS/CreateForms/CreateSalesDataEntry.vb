@@ -5,6 +5,7 @@
 
     Private Sub TextBox1_KeyDown(sender As Object, e As KeyEventArgs) Handles txtCustomerCode.KeyDown
 
+
         If e.KeyCode = Keys.Enter Or e.KeyCode = Keys.Tab Then
             Dim geCustomer As New CustomerClass
             Dim dt As DataTable = geCustomer.loadByCode(txtCustomerCode.Text)
@@ -15,21 +16,52 @@
                 txtRoute.Text = row("C_RouteNam").ToString()
                 txtSalesmanCode.Text = row("C_SRname").ToString()
                 txtCRLimit.Text = row("C_Crlimit").ToString()
-                txtAr.Text = ""
-                txtPdc.Text = ""
-                txtCRLbal.Text = ""
+                txtAr.Text = load_Balance(txtCustomerCode.Text)
+                txtPdc.Text = load_PDC(txtCustomerCode.Text)
+                txtCRLbal.Text = CDec(txtCRLimit.Text) - CDec(txtAr.Text)
                 txtSalesInvoice.Text = ""
                 txtDiscountRate.Text = row("s_Discount").ToString()
                 txtTerms.Text = row("C_Terms").ToString()
-                txtDueDate.Value = DateTime.Now
-
+                txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text))
             Next
 
 
 
         End If
     End Sub
+    Private Function load_Balance(custcode As String) As Decimal
+        Dim con As New DB_Class
+        Dim balance As Decimal = 0
+        Dim dt As DataTable = con.ExecuteReader("SELECT AR_BALANCE FROM AR WHERE AR_CODE = '" & custcode & "' AND AR_BALANCE <> 0", CommandType.Text)
+        If dt.Rows.Count > 0 Then
 
+            For Each row In dt.Rows
+                balance = balance + row("AR_BALANCE").ToString()
+            Next
+
+        Else
+            balance = 0
+        End If
+        Return balance
+
+    End Function
+    Private Function load_PDC(custcode As String) As Decimal
+        Dim con As New DB_Class
+        Dim PDC As Decimal = 0
+        Dim dt As DataTable = con.ExecuteReader("SELECT AR_BALANCE,AR_AMOUNT FROM AR WHERE AR_CODE = '" & custcode & "' AND AR_BALANCE <> 0 ", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+
+            For Each row In dt.Rows
+                Dim amount As Decimal = row("AR_AMOUNT").ToString() - row("AR_BALANCE").ToString()
+                PDC = PDC + amount
+            Next
+
+        Else
+            PDC = 0
+        End If
+        Return PDC
+
+    End Function
     Private Sub KryptonDataGridView1_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles KryptonDataGridView1.CellEndEdit
 
         If KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value = "" Then Exit Sub
@@ -40,8 +72,12 @@
         Dim price_packs As Decimal
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value = row("PRO_DES").ToString()
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = row("PRICE_CASE").ToString()
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = row("DISC").ToString()
+            If KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = 0 Then
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = row("PRICE_CASE").ToString()
+            End If
+            If KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = row("DISC").ToString()
+            End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = 0.00
             lblQuantityCase.Text = CDbl(row("Stock_Case").ToString()).ToString("N2")
@@ -66,7 +102,7 @@
         For Each row2 In KryptonDataGridView1.Rows
 
             lblGrossTotal.Text = (CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")
-            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + (CDbl(row2.cells("discount").Value) / 100 * CDbl(row2.cells("amount").Value))).ToString("N2")
+            lblDiscount.Text = ((CDbl(CDbl(lblDiscount.Text) / 100) * CDbl(row2.cells("amount").Value)).ToString("N2")) + CDbl(row2.cells("discount").Value).ToString("N2")
             lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")
             lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(row2.cells("ProductCase").Value)).ToString("N2")
             lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(row2.cells("packs").Value)).ToString("N2")
@@ -74,44 +110,59 @@
     End Sub
 
     Private Sub CreateSalesDataEntry_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        'TODO: This line of code loads data into the 'BelastarDataSet.PRODUCT' table. You can move, or remove it, as needed.
+        Me.PRODUCTTableAdapter.Fill(Me.BelastarDataSet.PRODUCT)
         clearFields()
         Dim csclass As New CustomerClass
         csclass.load_area(txtAreaName)
         csclass.load_route(txtRoute)
         csclass.load_Agent(txtSalesmanCode)
+        csclass.loadCustomerCode(txtCustomerCode)
+        csclass.loadCustomerName(txtCustomerName)
     End Sub
 
     Private Sub CreateSalesDataEntry_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+
+        If e.KeyCode = Keys.Escape Then
+            If MsgBox("Are you sure you want to Cancel Sales Entry ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+                clearFields()
+                Me.Close()
+                Me.Dispose()
+            End If
+        End If
         If e.KeyCode = Keys.F1 Then
-            If KryptonDataGridView1.Rows.Count > 0 Then
-                Dim newid As Integer = get_lastId()
-                If txtSalesInvoice.Text = "" Then
-                    MessageBox.Show("Please enter sales invoice number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                    Exit Sub
-                End If
-                For Each row In KryptonDataGridView1.Rows
-                    Dim getProduct As New Product_Class
-                    If row.cells("code").Value = "" Then Continue For
-                    Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
-                    Dim salesCat As Integer = dt.Rows(0)("PROD_CAT").ToString()
-                    Dim salesClass As String = dt.Rows(0)("PROD_CLAS").ToString()
-                    Dim pricepack As Decimal = dt.Rows(0)("PRICE_PACK").ToString()
-                    Save_transaction(txtSalesInvoice.Text, txtDueDate.Value, txtCustomerCode.Text, txtSalesmanCode.SelectedValue, txtAreaName.SelectedValue, txtRoute.SelectedValue, row.cells("code").Value, row.cells("ProductDescription").Value,
+            If MsgBox("Are you sure you want to Save Sales Entry ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+
+                If KryptonDataGridView1.Rows.Count > 0 Then
+                    Dim newid As Integer = get_lastId()
+                    If txtSalesInvoice.Text = "" Then
+                        MessageBox.Show("Please enter sales invoice number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        Exit Sub
+                    End If
+                    For Each row In KryptonDataGridView1.Rows
+                        Dim getProduct As New Product_Class
+                        If row.cells("code").Value = "" Then Continue For
+                        Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
+                        Dim salesCat As Integer = dt.Rows(0)("PROD_CAT").ToString()
+                        Dim salesClass As String = dt.Rows(0)("PROD_CLAS").ToString()
+                        Dim pricepack As Decimal = dt.Rows(0)("PRICE_PACK").ToString()
+                        Save_transaction(txtSalesInvoice.Text, InvoiceDate.Value, txtCustomerCode.Text, txtSalesmanCode.SelectedValue, txtAreaName.SelectedValue, txtRoute.SelectedValue, row.cells("code").Value, row.cells("ProductDescription").Value,
                                      row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("amount").Value, row.cells("price").Value, row.cells("discount").Value, salesCat, salesClass, CDbl(lblDiscount.Text))
 
-                    getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
-                Next
-                MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                clearFields()
-            Else
-                MessageBox.Show("No data to save", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        '   getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
+                    Next
+                    MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    clearFields()
+                Else
+                    MessageBox.Show("No data to save", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End If
             End If
         End If
     End Sub
 
     Public Sub clearFields()
-        txtCustomerCode.Text = ""
-        txtCustomerName.Text = ""
+        txtCustomerCode.SelectedIndex = -1
+        txtCustomerName.SelectedIndex = -1
         txtAreaName.Text = ""
         txtRoute.Text = ""
         txtSalesmanCode.Text = ""
@@ -182,5 +233,32 @@
         Return Newid
     End Function
 
+    Private Sub InvoiceDate_ValueChanged(sender As Object, e As EventArgs) Handles InvoiceDate.ValueChanged
+        txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text))
+    End Sub
 
+    Private Sub txtCustomerName_KeyDown(sender As Object, e As KeyEventArgs) Handles txtCustomerName.KeyDown
+        If e.KeyCode = Keys.Enter Or e.KeyCode = Keys.Tab Then
+            Dim geCustomer As New CustomerClass
+            Dim dt As DataTable = geCustomer.loadByName(txtCustomerCode.Text)
+
+            For Each row In dt.Rows
+                txtCustomerCode.Text = row("C_Code").ToString()
+                txtAreaName.Text = row("C_AreaName").ToString()
+                txtRoute.Text = row("C_RouteNam").ToString()
+                txtSalesmanCode.Text = row("C_SRname").ToString()
+                txtCRLimit.Text = row("C_Crlimit").ToString()
+                txtAr.Text = load_Balance(txtCustomerCode.Text)
+                txtPdc.Text = load_PDC(txtCustomerCode.Text)
+                txtCRLbal.Text = CDec(txtCRLimit.Text) - CDec(txtAr.Text)
+                txtSalesInvoice.Text = ""
+                txtDiscountRate.Text = row("s_Discount").ToString()
+                txtTerms.Text = row("C_Terms").ToString()
+
+            Next
+
+
+
+        End If
+    End Sub
 End Class

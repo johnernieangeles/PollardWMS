@@ -114,6 +114,11 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BelastarDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BelastarDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Classes\Collection_Class.vb" />
     <Compile Include="Classes\CustomerClass.vb" />
     <Compile Include="Classes\DB_Class.vb" />
@@ -350,6 +355,17 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="BelastarDataSet.xsc">
+      <DependentUpon>BelastarDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="BelastarDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>BelastarDataSet.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="BelastarDataSet.xss">
+      <DependentUpon>BelastarDataSet.xsd</DependentUpon>
+    </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
       <LastGenOutput>Application.Designer.vb</LastGenOutput>

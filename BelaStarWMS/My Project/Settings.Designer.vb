@@ -64,6 +64,17 @@ Namespace My
                 Return CType(Me("ConnString"),String)
             End Get
         End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BelaStarWMS;Initial Catalog=Belastar;Persist Security Info=True;Use"& _ 
+            "r ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")>  _
+        Public ReadOnly Property BelastarConnectionString() As String
+            Get
+                Return CType(Me("BelastarConnectionString"),String)
+            End Get
+        End Property
     End Class
 End Namespace
 

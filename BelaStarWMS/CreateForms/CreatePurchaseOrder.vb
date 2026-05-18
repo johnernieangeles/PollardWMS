@@ -1,8 +1,28 @@
 ﻿Public Class CreatePurchaseOrder
     Public is_new As Boolean
     Private Sub CreatePurchaseOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
+        'TODO: This line of code loads data into the 'BelastarDataSet.PRODUCT' table. You can move, or remove it, as needed.
+        Me.PRODUCTTableAdapter.Fill(Me.BelastarDataSet.PRODUCT)
+        Dim dt As DataTable = load_Supplier()
+        With cboSupplier
+            .DataSource = Nothing
+            .ValueMember = "CLASS"
+            .DisplayMember = "CLASSNAME"
+            .DataSource = dt
+            .SelectedIndex = -1
+        End With
     End Sub
+
+    Private Function load_Supplier() As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM DISCOUNT ", CommandType.Text)
+        Return dt
+    End Function
+    Private Function load_Supplier_by_cbo(supplier As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM DISCOUNT where CLASS = '" & supplier & "'", CommandType.Text)
+        Return dt
+    End Function
 
     Private Sub KryptonDataGridView1_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles KryptonDataGridView1.CellEndEdit
         If KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value = "" Then Exit Sub
@@ -14,8 +34,10 @@
         Dim price_packs As Decimal
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value = row("PRO_DES").ToString()
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("PRICE_CASE").ToString()
+            If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = "" Then
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("PRICE_CASE").ToString()
 
+            End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = 0.00
 
@@ -51,44 +73,58 @@
     End Sub
 
     Private Sub CreatePurchaseOrder_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+
+        If e.KeyCode = Keys.Escape Then
+            If MsgBox("Are you sure you want to Cancel Purchase Order ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+                Me.Close()
+                Me.Dispose()
+            End If
+        End If
         If e.KeyCode = Keys.F1 Then
-            If KryptonDataGridView1.Rows.Count = 0 Then
-                MessageBox.Show("Please Add Product To Continue", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            If MsgBox("Are you sure you want to Save Purchase Order ?", MsgBoxStyle.YesNo, "Confirm Saved") = MsgBoxResult.Yes Then
+                If KryptonDataGridView1.Rows.Count = 0 Then
+                    MessageBox.Show("Please Add Product To Continue", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
 
 
-            ElseIf txtReceiptNo.Text = "" Then
-                MessageBox.Show("Please enter receipt number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                txtReceiptNo.Focus()
-                Exit Sub
-            ElseIf txtSupplier.Text = "" Then
+                ElseIf txtReceiptNo.Text = "" Then
+                    MessageBox.Show("Please enter receipt number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    txtReceiptNo.Focus()
+                    Exit Sub
+                ElseIf cboSupplier.Text = "" Then
 
-                MessageBox.Show("Please enter supplier code", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                txtSupplier.Focus()
-                Exit Sub
-            ElseIf txtRrno.Text = "" Then
-                MessageBox.Show("Please enter RR number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                txtRrno.Focus()
-                Exit Sub
+                    MessageBox.Show("Please enter supplier code", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    cboSupplier.Focus()
+                    Exit Sub
+                ElseIf txtRrno.Text = "" Then
+                    MessageBox.Show("Please enter RR number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    txtRrno.Focus()
+                    Exit Sub
 
 
-            Else
-                If KryptonDataGridView1.Rows.Count > 0 Then
-                    Dim getProduct As New Product_Class
-                    For Each row In KryptonDataGridView1.Rows
-                        Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
-                        If row.cells("code").Value = "" Then Continue For
-                        Insert_update_purchase_order(txtReceiptNo.Text, dtppodate.Value, row.Cells("Code").Value, txtSupplier.Text, row.Cells("cse").Value, row.Cells("pack").Value, lblFreight.Text, txtDiscount.Text, row.Cells("amount").Value, row.Cells("pricecase").Value, txtRrno.Text)
-                        getProduct.update_product_inv_add(row.cells("code").Value, row.Cells("cse").Value, row.Cells("pack").Value)
-                    Next
-                    MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                    clearFields()
+                Else
+                    If KryptonDataGridView1.Rows.Count > 0 Then
+                        Dim getProduct As New Product_Class
+                        For Each row In KryptonDataGridView1.Rows
+                            Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
+                            If row.cells("code").Value = "" Then Continue For
+                            Insert_update_purchase_order(txtReceiptNo.Text, dtppodate.Value, row.Cells("Code").Value, cboSupplier.SelectedValue, row.Cells("cse").Value, row.Cells("pack").Value, lblFreight.Text, txtDiscount.Text, row.Cells("amount").Value, row.Cells("pricecase").Value, txtRrno.Text)
+
+                        Next
+                        MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                        clearFields()
+                    End If
                 End If
             End If
+        End If
+        If e.KeyCode = Keys.Escape Then
+            clearFields()
+            Me.Close()
+            Me.Dispose()
         End If
     End Sub
     Public Sub clearFields()
         txtReceiptNo.Text = ""
-        txtSupplier.Text = ""
+        cboSupplier.SelectedIndex = -1
         txtRrno.Text = ""
         dtppodate.Value = DateTime.Now
         txtFreight.Text = 0.00
@@ -134,5 +170,21 @@
 
     Private Sub txtReceiptNo_KeyDown(sender As Object, e As KeyEventArgs) Handles txtReceiptNo.KeyDown
 
+    End Sub
+
+    Private Sub cboSupplier_SelectedValueChanged(sender As Object, e As EventArgs) Handles cboSupplier.SelectedValueChanged
+
+        If cboSupplier.SelectedIndex = -1 Then
+            txtDiscount.Text = 0
+        Else
+            Dim dt As DataTable = load_Supplier_by_cbo(cboSupplier.SelectedValue)
+            For Each row In dt.Rows
+                If Not IsDBNull(row("DISCOUNT")) Then
+                    txtDiscount.Text = row("DISCOUNT").ToString
+                Else
+                    txtDiscount.Text = 0
+                End If
+            Next
+        End If
     End Sub
 End Class
