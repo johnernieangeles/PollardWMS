@@ -22,484 +22,500 @@ Partial Class CreatePurchaseOrder
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Panel1 = New Panel()
-        Panel2 = New Panel()
-        KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
-        code = New DataGridViewTextBoxColumn()
-        productdesc = New DataGridViewTextBoxColumn()
-        pricecase = New DataGridViewTextBoxColumn()
-        cse = New DataGridViewTextBoxColumn()
-        pack = New DataGridViewTextBoxColumn()
-        amount = New DataGridViewTextBoxColumn()
-        GroupBox1 = New GroupBox()
-        Button2 = New Button()
-        Button1 = New Button()
-        Label9 = New Label()
-        lblNetTotal = New Label()
-        lblGrossTotal = New Label()
-        lblFreight = New Label()
-        lblDiscount = New Label()
-        Label8 = New Label()
-        Label135 = New Label()
-        Label13 = New Label()
-        Label14 = New Label()
-        GroupBox2 = New GroupBox()
-        dtppodate = New DateTimePicker()
-        txtTotalCase = New TextBox()
-        Label1 = New Label()
-        txtDiscount = New TextBox()
-        Label2 = New Label()
-        Label3 = New Label()
-        Label5 = New Label()
-        txtReceiptNo = New TextBox()
-        Label6 = New Label()
-        txtSupplier = New TextBox()
-        Label7 = New Label()
-        txtFreight = New TextBox()
-        txtRrno = New TextBox()
-        Label4 = New Label()
-        Panel1.SuspendLayout()
-        Panel2.SuspendLayout()
-        CType(KryptonDataGridView1, ComponentModel.ISupportInitialize).BeginInit()
-        GroupBox1.SuspendLayout()
-        GroupBox2.SuspendLayout()
-        SuspendLayout()
-        ' 
-        ' Panel1
-        ' 
-        Panel1.BackColor = Color.White
-        Panel1.Controls.Add(Panel2)
-        Panel1.Dock = DockStyle.Fill
-        Panel1.Location = New Point(0, 0)
-        Panel1.Margin = New Padding(3, 2, 3, 2)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(1059, 470)
-        Panel1.TabIndex = 3
-        ' 
-        ' Panel2
-        ' 
-        Panel2.Controls.Add(KryptonDataGridView1)
-        Panel2.Controls.Add(GroupBox1)
-        Panel2.Controls.Add(GroupBox2)
-        Panel2.Dock = DockStyle.Fill
-        Panel2.Location = New Point(0, 0)
-        Panel2.Margin = New Padding(3, 2, 3, 2)
-        Panel2.Name = "Panel2"
-        Panel2.Size = New Size(1059, 470)
-        Panel2.TabIndex = 16
-        ' 
-        ' KryptonDataGridView1
-        ' 
-        KryptonDataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
-        KryptonDataGridView1.BorderStyle = BorderStyle.None
-        KryptonDataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        KryptonDataGridView1.Columns.AddRange(New DataGridViewColumn() {code, productdesc, pricecase, cse, pack, amount})
-        KryptonDataGridView1.Location = New Point(5, 134)
-        KryptonDataGridView1.Margin = New Padding(3, 2, 3, 2)
-        KryptonDataGridView1.Name = "KryptonDataGridView1"
-        KryptonDataGridView1.RowHeadersWidth = 51
-        KryptonDataGridView1.Size = New Size(1048, 213)
-        KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
-        KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = Color.FromArgb(CByte(17), CByte(70), CByte(74))
-        KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color2 = Color.FromArgb(CByte(17), CByte(70), CByte(74))
-        KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color1 = Color.White
-        KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color2 = Color.White
-        KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
-        KryptonDataGridView1.TabIndex = 16
-        ' 
-        ' code
-        ' 
-        code.HeaderText = "Code"
-        code.MinimumWidth = 6
-        code.Name = "code"
-        ' 
-        ' productdesc
-        ' 
-        productdesc.HeaderText = "Product Description"
-        productdesc.MinimumWidth = 6
-        productdesc.Name = "productdesc"
-        ' 
-        ' pricecase
-        ' 
-        pricecase.HeaderText = "Price / Case"
-        pricecase.MinimumWidth = 6
-        pricecase.Name = "pricecase"
-        ' 
-        ' cse
-        ' 
-        cse.HeaderText = "Case"
-        cse.MinimumWidth = 6
-        cse.Name = "cse"
-        ' 
-        ' pack
-        ' 
-        pack.HeaderText = "Pack"
-        pack.MinimumWidth = 6
-        pack.Name = "pack"
-        ' 
-        ' amount
-        ' 
-        amount.HeaderText = "Amount"
-        amount.MinimumWidth = 6
-        amount.Name = "amount"
-        ' 
-        ' GroupBox1
-        ' 
-        GroupBox1.Controls.Add(Button2)
-        GroupBox1.Controls.Add(Button1)
-        GroupBox1.Controls.Add(Label9)
-        GroupBox1.Controls.Add(lblNetTotal)
-        GroupBox1.Controls.Add(lblGrossTotal)
-        GroupBox1.Controls.Add(lblFreight)
-        GroupBox1.Controls.Add(lblDiscount)
-        GroupBox1.Controls.Add(Label8)
-        GroupBox1.Controls.Add(Label135)
-        GroupBox1.Controls.Add(Label13)
-        GroupBox1.Controls.Add(Label14)
-        GroupBox1.Location = New Point(5, 340)
-        GroupBox1.Margin = New Padding(3, 2, 3, 2)
-        GroupBox1.Name = "GroupBox1"
-        GroupBox1.Padding = New Padding(3, 2, 3, 2)
-        GroupBox1.Size = New Size(1048, 129)
-        GroupBox1.TabIndex = 15
-        GroupBox1.TabStop = False
-        ' 
-        ' Button2
-        ' 
-        Button2.Location = New Point(165, 76)
-        Button2.Margin = New Padding(3, 2, 3, 2)
-        Button2.Name = "Button2"
-        Button2.Size = New Size(178, 22)
-        Button2.TabIndex = 10
-        Button2.Text = "No More"
-        Button2.UseVisualStyleBackColor = True
-        ' 
-        ' Button1
-        ' 
-        Button1.Location = New Point(165, 48)
-        Button1.Margin = New Padding(3, 2, 3, 2)
-        Button1.Name = "Button1"
-        Button1.Size = New Size(178, 22)
-        Button1.TabIndex = 9
-        Button1.Text = "Add More"
-        Button1.UseVisualStyleBackColor = True
-        ' 
-        ' Label9
-        ' 
-        Label9.AutoSize = True
-        Label9.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label9.Location = New Point(165, 31)
-        Label9.Name = "Label9"
-        Label9.Size = New Size(168, 15)
-        Label9.TabIndex = 8
-        Label9.Text = "Add more Record on the list?"
-        ' 
-        ' lblNetTotal
-        ' 
-        lblNetTotal.AutoSize = True
-        lblNetTotal.Font = New Font("Segoe UI", 9F)
-        lblNetTotal.ForeColor = SystemColors.ActiveCaptionText
-        lblNetTotal.Location = New Point(799, 97)
-        lblNetTotal.Name = "lblNetTotal"
-        lblNetTotal.Size = New Size(28, 15)
-        lblNetTotal.TabIndex = 7
-        lblNetTotal.Text = "0.00"
-        ' 
-        ' lblGrossTotal
-        ' 
-        lblGrossTotal.AutoSize = True
-        lblGrossTotal.Font = New Font("Segoe UI", 9F)
-        lblGrossTotal.ForeColor = SystemColors.ActiveCaptionText
-        lblGrossTotal.Location = New Point(799, 17)
-        lblGrossTotal.Name = "lblGrossTotal"
-        lblGrossTotal.Size = New Size(28, 15)
-        lblGrossTotal.TabIndex = 4
-        lblGrossTotal.Text = "0.00"
-        ' 
-        ' lblFreight
-        ' 
-        lblFreight.AutoSize = True
-        lblFreight.Font = New Font("Segoe UI", 9F)
-        lblFreight.ForeColor = SystemColors.ActiveCaptionText
-        lblFreight.Location = New Point(799, 69)
-        lblFreight.Name = "lblFreight"
-        lblFreight.Size = New Size(28, 15)
-        lblFreight.TabIndex = 6
-        lblFreight.Text = "0.00"
-        ' 
-        ' lblDiscount
-        ' 
-        lblDiscount.AutoSize = True
-        lblDiscount.Font = New Font("Segoe UI", 9F)
-        lblDiscount.ForeColor = SystemColors.ActiveCaptionText
-        lblDiscount.Location = New Point(799, 43)
-        lblDiscount.Name = "lblDiscount"
-        lblDiscount.Size = New Size(28, 15)
-        lblDiscount.TabIndex = 5
-        lblDiscount.Text = "0.00"
-        ' 
-        ' Label8
-        ' 
-        Label8.AutoSize = True
-        Label8.Font = New Font("Segoe UI", 9F)
-        Label8.ForeColor = SystemColors.ActiveCaptionText
-        Label8.Location = New Point(671, 97)
-        Label8.Name = "Label8"
-        Label8.Size = New Size(60, 15)
-        Label8.TabIndex = 3
-        Label8.Text = "Net Total :"
-        ' 
-        ' Label135
-        ' 
-        Label135.AutoSize = True
-        Label135.Font = New Font("Segoe UI", 9F)
-        Label135.ForeColor = SystemColors.ActiveCaptionText
-        Label135.Location = New Point(671, 17)
-        Label135.Name = "Label135"
-        Label135.Size = New Size(70, 15)
-        Label135.TabIndex = 0
-        Label135.Text = "Gross Total :"
-        ' 
-        ' Label13
-        ' 
-        Label13.AutoSize = True
-        Label13.Font = New Font("Segoe UI", 9F)
-        Label13.ForeColor = SystemColors.ActiveCaptionText
-        Label13.Location = New Point(671, 69)
-        Label13.Name = "Label13"
-        Label13.Size = New Size(50, 15)
-        Label13.TabIndex = 2
-        Label13.Text = "Freight :"
-        ' 
-        ' Label14
-        ' 
-        Label14.AutoSize = True
-        Label14.Font = New Font("Segoe UI", 9F)
-        Label14.ForeColor = SystemColors.ActiveCaptionText
-        Label14.Location = New Point(671, 43)
-        Label14.Name = "Label14"
-        Label14.Size = New Size(60, 15)
-        Label14.TabIndex = 1
-        Label14.Text = "Discount :"
-        ' 
-        ' GroupBox2
-        ' 
-        GroupBox2.Controls.Add(dtppodate)
-        GroupBox2.Controls.Add(txtTotalCase)
-        GroupBox2.Controls.Add(Label1)
-        GroupBox2.Controls.Add(txtDiscount)
-        GroupBox2.Controls.Add(Label2)
-        GroupBox2.Controls.Add(Label3)
-        GroupBox2.Controls.Add(Label5)
-        GroupBox2.Controls.Add(txtReceiptNo)
-        GroupBox2.Controls.Add(Label6)
-        GroupBox2.Controls.Add(txtSupplier)
-        GroupBox2.Controls.Add(Label7)
-        GroupBox2.Controls.Add(txtFreight)
-        GroupBox2.Controls.Add(txtRrno)
-        GroupBox2.Controls.Add(Label4)
-        GroupBox2.Font = New Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        GroupBox2.Location = New Point(5, 9)
-        GroupBox2.Margin = New Padding(3, 2, 3, 2)
-        GroupBox2.Name = "GroupBox2"
-        GroupBox2.Padding = New Padding(3, 2, 3, 2)
-        GroupBox2.Size = New Size(1048, 121)
-        GroupBox2.TabIndex = 8
-        GroupBox2.TabStop = False
-        GroupBox2.Text = "Purchase Order"
-        ' 
-        ' dtppodate
-        ' 
-        dtppodate.CalendarFont = New Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        dtppodate.Font = New Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        dtppodate.Location = New Point(757, 21)
-        dtppodate.Name = "dtppodate"
-        dtppodate.Size = New Size(267, 27)
-        dtppodate.TabIndex = 15
-        ' 
-        ' txtTotalCase
-        ' 
-        txtTotalCase.BackColor = Color.White
-        txtTotalCase.BorderStyle = BorderStyle.FixedSingle
-        txtTotalCase.Cursor = Cursors.IBeam
-        txtTotalCase.Enabled = False
-        txtTotalCase.ForeColor = SystemColors.ActiveCaptionText
-        txtTotalCase.Location = New Point(757, 86)
-        txtTotalCase.Margin = New Padding(3, 2, 3, 2)
-        txtTotalCase.Name = "txtTotalCase"
-        txtTotalCase.ReadOnly = True
-        txtTotalCase.Size = New Size(267, 26)
-        txtTotalCase.TabIndex = 14
-        txtTotalCase.Text = "0.00"
-        txtTotalCase.TextAlign = HorizontalAlignment.Right
-        ' 
-        ' Label1
-        ' 
-        Label1.AutoSize = True
-        Label1.BackColor = Color.Transparent
-        Label1.Font = New Font("Segoe UI", 9F)
-        Label1.ForeColor = SystemColors.ActiveCaptionText
-        Label1.Location = New Point(16, 24)
-        Label1.Name = "Label1"
-        Label1.Size = New Size(71, 15)
-        Label1.TabIndex = 0
-        Label1.Text = "Receipt No :"
-        ' 
-        ' txtDiscount
-        ' 
-        txtDiscount.BackColor = Color.White
-        txtDiscount.BorderStyle = BorderStyle.FixedSingle
-        txtDiscount.Cursor = Cursors.IBeam
-        txtDiscount.ForeColor = SystemColors.ActiveCaptionText
-        txtDiscount.Location = New Point(757, 55)
-        txtDiscount.Margin = New Padding(3, 2, 3, 2)
-        txtDiscount.Name = "txtDiscount"
-        txtDiscount.Size = New Size(267, 26)
-        txtDiscount.TabIndex = 13
-        txtDiscount.Text = "0.00"
-        txtDiscount.TextAlign = HorizontalAlignment.Right
-        ' 
-        ' Label2
-        ' 
-        Label2.AutoSize = True
-        Label2.BackColor = Color.Transparent
-        Label2.Font = New Font("Segoe UI", 9F)
-        Label2.ForeColor = SystemColors.ActiveCaptionText
-        Label2.Location = New Point(16, 52)
-        Label2.Name = "Label2"
-        Label2.Size = New Size(56, 15)
-        Label2.TabIndex = 1
-        Label2.Text = "Supplier :"
-        ' 
-        ' Label3
-        ' 
-        Label3.AutoSize = True
-        Label3.BackColor = Color.Transparent
-        Label3.Font = New Font("Segoe UI", 9F)
-        Label3.ForeColor = SystemColors.ActiveCaptionText
-        Label3.Location = New Point(16, 82)
-        Label3.Name = "Label3"
-        Label3.Size = New Size(86, 15)
-        Label3.TabIndex = 2
-        Label3.Text = "Freight / Case :"
-        ' 
-        ' Label5
-        ' 
-        Label5.AutoSize = True
-        Label5.Font = New Font("Segoe UI", 9F)
-        Label5.ForeColor = SystemColors.ActiveCaptionText
-        Label5.Location = New Point(607, 28)
-        Label5.Name = "Label5"
-        Label5.Size = New Size(59, 15)
-        Label5.TabIndex = 9
-        Label5.Text = "P.O Date :"
-        ' 
-        ' txtReceiptNo
-        ' 
-        txtReceiptNo.BackColor = Color.White
-        txtReceiptNo.BorderStyle = BorderStyle.FixedSingle
-        txtReceiptNo.Cursor = Cursors.IBeam
-        txtReceiptNo.ForeColor = SystemColors.ActiveCaptionText
-        txtReceiptNo.Location = New Point(165, 22)
-        txtReceiptNo.Margin = New Padding(3, 2, 3, 2)
-        txtReceiptNo.Name = "txtReceiptNo"
-        txtReceiptNo.Size = New Size(428, 26)
-        txtReceiptNo.TabIndex = 4
-        ' 
-        ' Label6
-        ' 
-        Label6.AutoSize = True
-        Label6.Font = New Font("Segoe UI", 9F)
-        Label6.ForeColor = SystemColors.ActiveCaptionText
-        Label6.Location = New Point(607, 86)
-        Label6.Name = "Label6"
-        Label6.Size = New Size(71, 15)
-        Label6.TabIndex = 11
-        Label6.Text = "Total Cases :"
-        ' 
-        ' txtSupplier
-        ' 
-        txtSupplier.BackColor = Color.White
-        txtSupplier.BorderStyle = BorderStyle.FixedSingle
-        txtSupplier.Cursor = Cursors.IBeam
-        txtSupplier.ForeColor = SystemColors.ActiveCaptionText
-        txtSupplier.Location = New Point(165, 51)
-        txtSupplier.Margin = New Padding(3, 2, 3, 2)
-        txtSupplier.Name = "txtSupplier"
-        txtSupplier.Size = New Size(428, 26)
-        txtSupplier.TabIndex = 5
-        ' 
-        ' Label7
-        ' 
-        Label7.AutoSize = True
-        Label7.Font = New Font("Segoe UI", 9F)
-        Label7.ForeColor = SystemColors.ActiveCaptionText
-        Label7.Location = New Point(607, 56)
-        Label7.Name = "Label7"
-        Label7.Size = New Size(86, 15)
-        Label7.TabIndex = 10
-        Label7.Text = "Discount Rate :"
-        ' 
-        ' txtFreight
-        ' 
-        txtFreight.BackColor = Color.White
-        txtFreight.BorderStyle = BorderStyle.FixedSingle
-        txtFreight.Cursor = Cursors.IBeam
-        txtFreight.ForeColor = SystemColors.ActiveCaptionText
-        txtFreight.Location = New Point(165, 82)
-        txtFreight.Margin = New Padding(3, 2, 3, 2)
-        txtFreight.Name = "txtFreight"
-        txtFreight.Size = New Size(267, 26)
-        txtFreight.TabIndex = 6
-        txtFreight.Text = "0.00"
-        txtFreight.TextAlign = HorizontalAlignment.Right
-        ' 
-        ' txtRrno
-        ' 
-        txtRrno.BackColor = Color.White
-        txtRrno.BorderStyle = BorderStyle.FixedSingle
-        txtRrno.Cursor = Cursors.IBeam
-        txtRrno.ForeColor = SystemColors.ActiveCaptionText
-        txtRrno.Location = New Point(500, 82)
-        txtRrno.Margin = New Padding(3, 2, 3, 2)
-        txtRrno.Name = "txtRrno"
-        txtRrno.Size = New Size(92, 26)
-        txtRrno.TabIndex = 8
-        ' 
-        ' Label4
-        ' 
-        Label4.AutoSize = True
-        Label4.Font = New Font("Segoe UI", 9F)
-        Label4.ForeColor = SystemColors.ActiveCaptionText
-        Label4.Location = New Point(445, 87)
-        Label4.Name = "Label4"
-        Label4.Size = New Size(46, 15)
-        Label4.TabIndex = 7
-        Label4.Text = "RR No :"
-        ' 
-        ' CreatePurchaseOrder
-        ' 
-        AutoScaleDimensions = New SizeF(7F, 15F)
-        AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1059, 470)
-        Controls.Add(Panel1)
-        FormBorderStyle = FormBorderStyle.Fixed3D
-        KeyPreview = True
-        Margin = New Padding(3, 2, 3, 2)
-        MaximizeBox = False
-        MinimizeBox = False
-        Name = "CreatePurchaseOrder"
-        SizeGripStyle = SizeGripStyle.Hide
-        StartPosition = FormStartPosition.CenterScreen
-        Text = "CreatePurchaseOrder"
-        Panel1.ResumeLayout(False)
-        Panel2.ResumeLayout(False)
-        CType(KryptonDataGridView1, ComponentModel.ISupportInitialize).EndInit()
-        GroupBox1.ResumeLayout(False)
-        GroupBox1.PerformLayout()
-        GroupBox2.ResumeLayout(False)
-        GroupBox2.PerformLayout()
-        ResumeLayout(False)
+        Me.components = New System.ComponentModel.Container()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.code = New System.Windows.Forms.DataGridViewComboBoxColumn()
+        Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.productdesc = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.pricecase = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.cse = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.pack = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.lblNetTotal = New System.Windows.Forms.Label()
+        Me.lblGrossTotal = New System.Windows.Forms.Label()
+        Me.lblFreight = New System.Windows.Forms.Label()
+        Me.lblDiscount = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Label135 = New System.Windows.Forms.Label()
+        Me.Label13 = New System.Windows.Forms.Label()
+        Me.Label14 = New System.Windows.Forms.Label()
+        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
+        Me.cboSupplier = New System.Windows.Forms.ComboBox()
+        Me.dtppodate = New System.Windows.Forms.DateTimePicker()
+        Me.txtTotalCase = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.txtDiscount = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.txtReceiptNo = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label7 = New System.Windows.Forms.Label()
+        Me.txtFreight = New System.Windows.Forms.TextBox()
+        Me.txtRrno = New System.Windows.Forms.TextBox()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
+        Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
+        Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
+        Me.Panel1.SuspendLayout()
+        Me.Panel2.SuspendLayout()
+        CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.GroupBox1.SuspendLayout()
+        Me.GroupBox2.SuspendLayout()
+        Me.SuspendLayout()
+        '
+        'Panel1
+        '
+        Me.Panel1.BackColor = System.Drawing.Color.White
+        Me.Panel1.Controls.Add(Me.Panel2)
+        Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(908, 483)
+        Me.Panel1.TabIndex = 3
+        '
+        'Panel2
+        '
+        Me.Panel2.Controls.Add(Me.KryptonDataGridView1)
+        Me.Panel2.Controls.Add(Me.GroupBox1)
+        Me.Panel2.Controls.Add(Me.GroupBox2)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel2.Location = New System.Drawing.Point(0, 0)
+        Me.Panel2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(908, 483)
+        Me.Panel2.TabIndex = 16
+        '
+        'KryptonDataGridView1
+        '
+        Me.KryptonDataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.KryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None
+        Me.KryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.code, Me.productdesc, Me.pricecase, Me.cse, Me.pack, Me.amount})
+        Me.KryptonDataGridView1.Location = New System.Drawing.Point(4, 140)
+        Me.KryptonDataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
+        Me.KryptonDataGridView1.RowHeadersWidth = 51
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(898, 216)
+        Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
+        Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color1 = System.Drawing.Color.White
+        Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color2 = System.Drawing.Color.White
+        Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
+        Me.KryptonDataGridView1.TabIndex = 1
+        '
+        'code
+        '
+        Me.code.DataSource = Me.PRODUCTBindingSource
+        Me.code.DisplayMember = "PROD_CODE"
+        Me.code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
+        Me.code.HeaderText = "Code"
+        Me.code.MinimumWidth = 6
+        Me.code.Name = "code"
+        Me.code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
+        Me.code.ValueMember = "PROD_CODE"
+        '
+        'PRODUCTBindingSource
+        '
+        Me.PRODUCTBindingSource.DataMember = "PRODUCT"
+        Me.PRODUCTBindingSource.DataSource = Me.BelastarDataSet
+        '
+        'BelastarDataSet
+        '
+        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
+        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
+        'productdesc
+        '
+        Me.productdesc.HeaderText = "Product Description"
+        Me.productdesc.MinimumWidth = 6
+        Me.productdesc.Name = "productdesc"
+        Me.productdesc.ReadOnly = True
+        '
+        'pricecase
+        '
+        Me.pricecase.HeaderText = "Price / Case"
+        Me.pricecase.MinimumWidth = 6
+        Me.pricecase.Name = "pricecase"
+        '
+        'cse
+        '
+        Me.cse.HeaderText = "Case"
+        Me.cse.MinimumWidth = 6
+        Me.cse.Name = "cse"
+        '
+        'pack
+        '
+        Me.pack.HeaderText = "Pack"
+        Me.pack.MinimumWidth = 6
+        Me.pack.Name = "pack"
+        '
+        'amount
+        '
+        Me.amount.HeaderText = "Amount"
+        Me.amount.MinimumWidth = 6
+        Me.amount.Name = "amount"
+        Me.amount.ReadOnly = True
+        '
+        'GroupBox1
+        '
+        Me.GroupBox1.Controls.Add(Me.KryptonLabel2)
+        Me.GroupBox1.Controls.Add(Me.KryptonLabel1)
+        Me.GroupBox1.Controls.Add(Me.lblNetTotal)
+        Me.GroupBox1.Controls.Add(Me.lblGrossTotal)
+        Me.GroupBox1.Controls.Add(Me.lblFreight)
+        Me.GroupBox1.Controls.Add(Me.lblDiscount)
+        Me.GroupBox1.Controls.Add(Me.Label8)
+        Me.GroupBox1.Controls.Add(Me.Label135)
+        Me.GroupBox1.Controls.Add(Me.Label13)
+        Me.GroupBox1.Controls.Add(Me.Label14)
+        Me.GroupBox1.Location = New System.Drawing.Point(4, 360)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Name = "GroupBox1"
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Size = New System.Drawing.Size(898, 112)
+        Me.GroupBox1.TabIndex = 2
+        Me.GroupBox1.TabStop = False
+        '
+        'lblNetTotal
+        '
+        Me.lblNetTotal.AutoSize = True
+        Me.lblNetTotal.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.lblNetTotal.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.lblNetTotal.Location = New System.Drawing.Point(685, 84)
+        Me.lblNetTotal.Name = "lblNetTotal"
+        Me.lblNetTotal.Size = New System.Drawing.Size(28, 15)
+        Me.lblNetTotal.TabIndex = 7
+        Me.lblNetTotal.Text = "0.00"
+        '
+        'lblGrossTotal
+        '
+        Me.lblGrossTotal.AutoSize = True
+        Me.lblGrossTotal.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.lblGrossTotal.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.lblGrossTotal.Location = New System.Drawing.Point(685, 15)
+        Me.lblGrossTotal.Name = "lblGrossTotal"
+        Me.lblGrossTotal.Size = New System.Drawing.Size(28, 15)
+        Me.lblGrossTotal.TabIndex = 4
+        Me.lblGrossTotal.Text = "0.00"
+        '
+        'lblFreight
+        '
+        Me.lblFreight.AutoSize = True
+        Me.lblFreight.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.lblFreight.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.lblFreight.Location = New System.Drawing.Point(685, 60)
+        Me.lblFreight.Name = "lblFreight"
+        Me.lblFreight.Size = New System.Drawing.Size(28, 15)
+        Me.lblFreight.TabIndex = 6
+        Me.lblFreight.Text = "0.00"
+        '
+        'lblDiscount
+        '
+        Me.lblDiscount.AutoSize = True
+        Me.lblDiscount.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.lblDiscount.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.lblDiscount.Location = New System.Drawing.Point(685, 37)
+        Me.lblDiscount.Name = "lblDiscount"
+        Me.lblDiscount.Size = New System.Drawing.Size(28, 15)
+        Me.lblDiscount.TabIndex = 5
+        Me.lblDiscount.Text = "0.00"
+        '
+        'Label8
+        '
+        Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label8.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label8.Location = New System.Drawing.Point(575, 84)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(60, 15)
+        Me.Label8.TabIndex = 3
+        Me.Label8.Text = "Net Total :"
+        '
+        'Label135
+        '
+        Me.Label135.AutoSize = True
+        Me.Label135.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label135.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label135.Location = New System.Drawing.Point(575, 15)
+        Me.Label135.Name = "Label135"
+        Me.Label135.Size = New System.Drawing.Size(70, 15)
+        Me.Label135.TabIndex = 0
+        Me.Label135.Text = "Gross Total :"
+        '
+        'Label13
+        '
+        Me.Label13.AutoSize = True
+        Me.Label13.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label13.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label13.Location = New System.Drawing.Point(575, 60)
+        Me.Label13.Name = "Label13"
+        Me.Label13.Size = New System.Drawing.Size(50, 15)
+        Me.Label13.TabIndex = 2
+        Me.Label13.Text = "Freight :"
+        '
+        'Label14
+        '
+        Me.Label14.AutoSize = True
+        Me.Label14.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label14.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label14.Location = New System.Drawing.Point(575, 37)
+        Me.Label14.Name = "Label14"
+        Me.Label14.Size = New System.Drawing.Size(60, 15)
+        Me.Label14.TabIndex = 1
+        Me.Label14.Text = "Discount :"
+        '
+        'GroupBox2
+        '
+        Me.GroupBox2.Controls.Add(Me.cboSupplier)
+        Me.GroupBox2.Controls.Add(Me.dtppodate)
+        Me.GroupBox2.Controls.Add(Me.txtTotalCase)
+        Me.GroupBox2.Controls.Add(Me.Label1)
+        Me.GroupBox2.Controls.Add(Me.txtDiscount)
+        Me.GroupBox2.Controls.Add(Me.Label2)
+        Me.GroupBox2.Controls.Add(Me.Label3)
+        Me.GroupBox2.Controls.Add(Me.Label5)
+        Me.GroupBox2.Controls.Add(Me.txtReceiptNo)
+        Me.GroupBox2.Controls.Add(Me.Label6)
+        Me.GroupBox2.Controls.Add(Me.Label7)
+        Me.GroupBox2.Controls.Add(Me.txtFreight)
+        Me.GroupBox2.Controls.Add(Me.txtRrno)
+        Me.GroupBox2.Controls.Add(Me.Label4)
+        Me.GroupBox2.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.GroupBox2.Location = New System.Drawing.Point(4, 8)
+        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Name = "GroupBox2"
+        Me.GroupBox2.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Size = New System.Drawing.Size(898, 128)
+        Me.GroupBox2.TabIndex = 0
+        Me.GroupBox2.TabStop = False
+        Me.GroupBox2.Text = "Purchase Order"
+        '
+        'cboSupplier
+        '
+        Me.cboSupplier.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cboSupplier.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cboSupplier.FormattingEnabled = True
+        Me.cboSupplier.Location = New System.Drawing.Point(141, 50)
+        Me.cboSupplier.Name = "cboSupplier"
+        Me.cboSupplier.Size = New System.Drawing.Size(367, 27)
+        Me.cboSupplier.TabIndex = 2
+        '
+        'dtppodate
+        '
+        Me.dtppodate.CalendarFont = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtppodate.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtppodate.Location = New System.Drawing.Point(649, 18)
+        Me.dtppodate.Name = "dtppodate"
+        Me.dtppodate.Size = New System.Drawing.Size(229, 25)
+        Me.dtppodate.TabIndex = 4
+        '
+        'txtTotalCase
+        '
+        Me.txtTotalCase.BackColor = System.Drawing.Color.White
+        Me.txtTotalCase.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtTotalCase.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtTotalCase.Enabled = False
+        Me.txtTotalCase.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.txtTotalCase.Location = New System.Drawing.Point(649, 83)
+        Me.txtTotalCase.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtTotalCase.Name = "txtTotalCase"
+        Me.txtTotalCase.ReadOnly = True
+        Me.txtTotalCase.Size = New System.Drawing.Size(229, 26)
+        Me.txtTotalCase.TabIndex = 8
+        Me.txtTotalCase.Text = "0.00"
+        Me.txtTotalCase.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.Transparent
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label1.Location = New System.Drawing.Point(14, 21)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(71, 15)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Receipt No :"
+        '
+        'txtDiscount
+        '
+        Me.txtDiscount.BackColor = System.Drawing.Color.White
+        Me.txtDiscount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtDiscount.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtDiscount.Enabled = False
+        Me.txtDiscount.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.txtDiscount.Location = New System.Drawing.Point(649, 51)
+        Me.txtDiscount.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtDiscount.Name = "txtDiscount"
+        Me.txtDiscount.Size = New System.Drawing.Size(229, 26)
+        Me.txtDiscount.TabIndex = 5
+        Me.txtDiscount.Text = "0.00"
+        Me.txtDiscount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label2.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label2.Location = New System.Drawing.Point(14, 51)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(56, 15)
+        Me.Label2.TabIndex = 0
+        Me.Label2.Text = "Supplier :"
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.BackColor = System.Drawing.Color.Transparent
+        Me.Label3.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label3.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label3.Location = New System.Drawing.Point(14, 83)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(86, 15)
+        Me.Label3.TabIndex = 0
+        Me.Label3.Text = "Freight / Case :"
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label5.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label5.Location = New System.Drawing.Point(520, 24)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(59, 15)
+        Me.Label5.TabIndex = 0
+        Me.Label5.Text = "P.O Date :"
+        '
+        'txtReceiptNo
+        '
+        Me.txtReceiptNo.BackColor = System.Drawing.Color.White
+        Me.txtReceiptNo.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtReceiptNo.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtReceiptNo.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.txtReceiptNo.Location = New System.Drawing.Point(141, 19)
+        Me.txtReceiptNo.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtReceiptNo.Name = "txtReceiptNo"
+        Me.txtReceiptNo.Size = New System.Drawing.Size(367, 26)
+        Me.txtReceiptNo.TabIndex = 1
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label6.Location = New System.Drawing.Point(520, 83)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(71, 15)
+        Me.Label6.TabIndex = 0
+        Me.Label6.Text = "Total Cases :"
+        '
+        'Label7
+        '
+        Me.Label7.AutoSize = True
+        Me.Label7.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label7.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label7.Location = New System.Drawing.Point(520, 52)
+        Me.Label7.Name = "Label7"
+        Me.Label7.Size = New System.Drawing.Size(86, 15)
+        Me.Label7.TabIndex = 0
+        Me.Label7.Text = "Discount Rate :"
+        '
+        'txtFreight
+        '
+        Me.txtFreight.BackColor = System.Drawing.Color.White
+        Me.txtFreight.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtFreight.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtFreight.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.txtFreight.Location = New System.Drawing.Point(141, 83)
+        Me.txtFreight.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtFreight.Name = "txtFreight"
+        Me.txtFreight.Size = New System.Drawing.Size(229, 26)
+        Me.txtFreight.TabIndex = 3
+        Me.txtFreight.Text = "0.00"
+        Me.txtFreight.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
+        '
+        'txtRrno
+        '
+        Me.txtRrno.BackColor = System.Drawing.Color.White
+        Me.txtRrno.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtRrno.Cursor = System.Windows.Forms.Cursors.IBeam
+        Me.txtRrno.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.txtRrno.Location = New System.Drawing.Point(429, 83)
+        Me.txtRrno.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.txtRrno.Name = "txtRrno"
+        Me.txtRrno.Size = New System.Drawing.Size(79, 26)
+        Me.txtRrno.TabIndex = 7
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Label4.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
+        Me.Label4.Location = New System.Drawing.Point(381, 87)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(46, 15)
+        Me.Label4.TabIndex = 0
+        Me.Label4.Text = "RR No :"
+        '
+        'PRODUCTTableAdapter
+        '
+        Me.PRODUCTTableAdapter.ClearBeforeFill = True
+        '
+        'KryptonLabel2
+        '
+        Me.KryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel2.Location = New System.Drawing.Point(8, 58)
+        Me.KryptonLabel2.Name = "KryptonLabel2"
+        Me.KryptonLabel2.Size = New System.Drawing.Size(126, 25)
+        Me.KryptonLabel2.TabIndex = 9
+        Me.KryptonLabel2.Values.Text = "ESC : CLOSE FORM"
+        '
+        'KryptonLabel1
+        '
+        Me.KryptonLabel1.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel1.Location = New System.Drawing.Point(8, 27)
+        Me.KryptonLabel1.Name = "KryptonLabel1"
+        Me.KryptonLabel1.Size = New System.Drawing.Size(184, 25)
+        Me.KryptonLabel1.TabIndex = 8
+        Me.KryptonLabel1.Values.Text = "F1 : SAVE PURCHASED ENTRY"
+        '
+        'CreatePurchaseOrder
+        '
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.ClientSize = New System.Drawing.Size(908, 483)
+        Me.Controls.Add(Me.Panel1)
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
+        Me.KeyPreview = True
+        Me.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
+        Me.Name = "CreatePurchaseOrder"
+        Me.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide
+        Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
+        Me.Text = "CreatePurchaseOrder"
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel2.ResumeLayout(False)
+        CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.GroupBox1.ResumeLayout(False)
+        Me.GroupBox1.PerformLayout()
+        Me.GroupBox2.ResumeLayout(False)
+        Me.GroupBox2.PerformLayout()
+        Me.ResumeLayout(False)
+
     End Sub
 
     Friend WithEvents Panel1 As Panel
@@ -514,7 +530,6 @@ Partial Class CreatePurchaseOrder
     Friend WithEvents txtRrno As TextBox
     Friend WithEvents Label4 As Label
     Friend WithEvents txtFreight As TextBox
-    Friend WithEvents txtSupplier As TextBox
     Friend WithEvents txtReceiptNo As TextBox
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents TextBox4 As TextBox
@@ -534,16 +549,19 @@ Partial Class CreatePurchaseOrder
     Friend WithEvents lblFreight As Label
     Friend WithEvents lblDiscount As Label
     Friend WithEvents GroupBox2 As GroupBox
-    Friend WithEvents Label9 As Label
-    Friend WithEvents Button2 As Button
-    Friend WithEvents Button1 As Button
     Friend WithEvents Panel2 As Panel
     Friend WithEvents KryptonDataGridView1 As Krypton.Toolkit.KryptonDataGridView
-    Friend WithEvents code As DataGridViewTextBoxColumn
+    Friend WithEvents dtppodate As DateTimePicker
+    Friend WithEvents cboSupplier As ComboBox
+    Friend WithEvents BelastarDataSet As BelastarDataSet
+    Friend WithEvents PRODUCTBindingSource As BindingSource
+    Friend WithEvents PRODUCTTableAdapter As BelastarDataSetTableAdapters.PRODUCTTableAdapter
+    Friend WithEvents code As DataGridViewComboBoxColumn
     Friend WithEvents productdesc As DataGridViewTextBoxColumn
     Friend WithEvents pricecase As DataGridViewTextBoxColumn
     Friend WithEvents cse As DataGridViewTextBoxColumn
     Friend WithEvents pack As DataGridViewTextBoxColumn
     Friend WithEvents amount As DataGridViewTextBoxColumn
-    Friend WithEvents dtppodate As DateTimePicker
+    Friend WithEvents KryptonLabel2 As Krypton.Toolkit.KryptonLabel
+    Friend WithEvents KryptonLabel1 As Krypton.Toolkit.KryptonLabel
 End Class

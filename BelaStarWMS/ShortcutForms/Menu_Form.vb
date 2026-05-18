@@ -135,6 +135,12 @@ Public Class Menu_Form
         Load_MDI(CreateCollection)
     End Sub
 
+    Private Sub SalesAdjustmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesAdjustmentToolStripMenuItem.Click
+        With Search_SalesAdjustment
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        end with
+    end sub
     Private Sub ADJUSTRECEIVABLESToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ADJUSTRECEIVABLESToolStripMenuItem.Click
         Load_MDI(Adjustment_Receivable_Report_Form)
     End Sub
@@ -152,5 +158,9 @@ Public Class Menu_Form
 
     Private Sub RECEIVABLEREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEREPORTToolStripMenuItem.Click
         Load_MDI(Recivable_PerAgent_Report_Form)
+    End Sub
+
+    Private Sub RECEIVABLEPDCToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEPDCToolStripMenuItem.Click
+        Load_MDI(Receivable_PerAgent_PDC_Report_Form)
     End Sub
 End Class
