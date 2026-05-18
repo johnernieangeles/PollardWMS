@@ -22,7 +22,7 @@
                 txtSalesInvoice.Text = ""
                 txtDiscountRate.Text = row("s_Discount").ToString()
                 txtTerms.Text = row("C_Terms").ToString()
-                txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text))
+                txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text) - 1)
             Next
 
 
@@ -102,7 +102,7 @@
         For Each row2 In KryptonDataGridView1.Rows
 
             lblGrossTotal.Text = (CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")
-            lblDiscount.Text = ((CDbl(CDbl(lblDiscount.Text) / 100) * CDbl(row2.cells("amount").Value)).ToString("N2")) + CDbl(row2.cells("discount").Value).ToString("N2")
+            lblDiscount.Text = ((CDbl(lblDiscount.Text) / 100) * CDbl(row2.cells("amount").Value).ToString("N2")) + CDbl(row2.cells("discount").Value).ToString("N2")
             lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")
             lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(row2.cells("ProductCase").Value)).ToString("N2")
             lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(row2.cells("packs").Value)).ToString("N2")
