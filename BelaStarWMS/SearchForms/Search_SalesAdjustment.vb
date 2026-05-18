@@ -74,7 +74,8 @@
                     For Each row In KryptonDataGridView1.Rows
                         If row.cells("SALES_INV").value = "" Then Continue For
                         Save_transaction(CInt(txtPoNumber.Text), dtpInvDate.Value, CsCode.Text, KryptonDataGridView1.Rows(0).Cells("SCODE_PROD").Value)
-
+                        Dim prodClass As New Product_Class
+                        prodClass.update_product_inv(row.cells("SCODE_PROD").Value, row.cells("SALES_CASE").Value, row.cells("SALES_PACKS").Value)
                     Next
                     KryptonDataGridView1.Rows.Clear()
                     txtPoNumber.Enabled = True
@@ -136,5 +137,51 @@
 
     Private Sub Search_SalesAdjustment_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Me.Dispose()
+    End Sub
+
+    Private Sub dtpInvDate_KeyDown(sender As Object, e As KeyEventArgs) Handles dtpInvDate.KeyDown
+        If e.KeyCode = Keys.Enter And txtPoNumber.Text <> "" Then
+
+            txtPoNumber.Enabled = False
+            CsCode.Enabled = False
+            KryptonDataGridView1.Rows.Clear()
+            Dim dt As DataTable = load_summary_by_SalesInVoice()
+            If dt.Rows.Count > 0 Then
+                For Each row In dt.Rows
+                    If CsCode.Text = "" Then
+                        CsCode.Text = row("CUSTCODE").ToString()
+                    End If
+                    KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
+                Next
+            Else
+                txtPoNumber.Enabled = True
+                CsCode.Enabled = True
+                MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+
+        Else
+
+            txtPoNumber.Enabled = False
+            CsCode.Enabled = False
+            KryptonDataGridView1.Rows.Clear()
+            Dim dt As DataTable = load_summary_by_SalesInVoice()
+            If dt.Rows.Count > 0 Then
+                For Each row In dt.Rows
+                    If txtPoNumber.Text = "" Then
+                        txtPoNumber.Text = row("SALES_INV").ToString()
+                    End If
+                    KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
+                Next
+            Else
+                txtPoNumber.Enabled = True
+                CsCode.Enabled = True
+                MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+
+        End If
+
+
+
+
     End Sub
 End Class

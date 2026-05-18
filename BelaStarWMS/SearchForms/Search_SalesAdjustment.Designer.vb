@@ -23,15 +23,6 @@ Partial Class Search_SalesAdjustment
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.CsCode = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.dtpInvDate = New System.Windows.Forms.DateTimePicker()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.txtPoNumber = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
         Me.SALES_INV = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.SALES_DATE = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.CUSTCODE = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -43,10 +34,19 @@ Partial Class Search_SalesAdjustment
         Me.SALES_CASE = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.SALES_PACK = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.SALES_AMT = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.CsCode = New System.Windows.Forms.TextBox()
+        Me.Label4 = New System.Windows.Forms.Label()
+        Me.dtpInvDate = New System.Windows.Forms.DateTimePicker()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.txtPoNumber = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.KryptonLabel3 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
-        Me.KryptonLabel3 = New Krypton.Toolkit.KryptonLabel()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -71,6 +71,93 @@ Partial Class Search_SalesAdjustment
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color2 = System.Drawing.Color.White
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 6
+        '
+        'SALES_INV
+        '
+        Me.SALES_INV.FillWeight = 9.148726!
+        Me.SALES_INV.HeaderText = "SALES_INV"
+        Me.SALES_INV.MinimumWidth = 6
+        Me.SALES_INV.Name = "SALES_INV"
+        Me.SALES_INV.ReadOnly = True
+        '
+        'SALES_DATE
+        '
+        Me.SALES_DATE.FillWeight = 9.148726!
+        Me.SALES_DATE.HeaderText = "SALES_DATE"
+        Me.SALES_DATE.MinimumWidth = 6
+        Me.SALES_DATE.Name = "SALES_DATE"
+        Me.SALES_DATE.ReadOnly = True
+        Me.SALES_DATE.Width = 150
+        '
+        'CUSTCODE
+        '
+        Me.CUSTCODE.FillWeight = 9.148726!
+        Me.CUSTCODE.HeaderText = "CUSTCODE"
+        Me.CUSTCODE.MinimumWidth = 6
+        Me.CUSTCODE.Name = "CUSTCODE"
+        Me.CUSTCODE.ReadOnly = True
+        Me.CUSTCODE.Width = 150
+        '
+        'S_SRCODE
+        '
+        Me.S_SRCODE.FillWeight = 9.148726!
+        Me.S_SRCODE.HeaderText = "S_SRCODE"
+        Me.S_SRCODE.MinimumWidth = 6
+        Me.S_SRCODE.Name = "S_SRCODE"
+        Me.S_SRCODE.ReadOnly = True
+        '
+        'S_AREACODE
+        '
+        Me.S_AREACODE.FillWeight = 9.148726!
+        Me.S_AREACODE.HeaderText = "S_AREACODE"
+        Me.S_AREACODE.MinimumWidth = 6
+        Me.S_AREACODE.Name = "S_AREACODE"
+        Me.S_AREACODE.ReadOnly = True
+        '
+        'S_ROUTCODE
+        '
+        Me.S_ROUTCODE.FillWeight = 9.148726!
+        Me.S_ROUTCODE.HeaderText = "S_ROUTCODE"
+        Me.S_ROUTCODE.MinimumWidth = 6
+        Me.S_ROUTCODE.Name = "S_ROUTCODE"
+        Me.S_ROUTCODE.ReadOnly = True
+        '
+        'SCODE_PROD
+        '
+        Me.SCODE_PROD.FillWeight = 230.3518!
+        Me.SCODE_PROD.HeaderText = "SCODE_PROD"
+        Me.SCODE_PROD.Name = "SCODE_PROD"
+        Me.SCODE_PROD.ReadOnly = True
+        Me.SCODE_PROD.Width = 150
+        '
+        'S_DESC
+        '
+        Me.S_DESC.FillWeight = 787.3096!
+        Me.S_DESC.HeaderText = "S_DESC"
+        Me.S_DESC.Name = "S_DESC"
+        Me.S_DESC.ReadOnly = True
+        Me.S_DESC.Width = 200
+        '
+        'SALES_CASE
+        '
+        Me.SALES_CASE.FillWeight = 9.148726!
+        Me.SALES_CASE.HeaderText = "SALES_CASE"
+        Me.SALES_CASE.Name = "SALES_CASE"
+        Me.SALES_CASE.ReadOnly = True
+        '
+        'SALES_PACK
+        '
+        Me.SALES_PACK.FillWeight = 9.148726!
+        Me.SALES_PACK.HeaderText = "SALES_PACK"
+        Me.SALES_PACK.Name = "SALES_PACK"
+        Me.SALES_PACK.ReadOnly = True
+        '
+        'SALES_AMT
+        '
+        Me.SALES_AMT.FillWeight = 9.148726!
+        Me.SALES_AMT.HeaderText = "SALES_AMT"
+        Me.SALES_AMT.Name = "SALES_AMT"
+        Me.SALES_AMT.ReadOnly = True
         '
         'Panel1
         '
@@ -162,93 +249,6 @@ Partial Class Search_SalesAdjustment
         Me.Label2.TabIndex = 0
         Me.Label2.Text = "Invoice No. :"
         '
-        'SALES_INV
-        '
-        Me.SALES_INV.FillWeight = 9.148726!
-        Me.SALES_INV.HeaderText = "SALES_INV"
-        Me.SALES_INV.MinimumWidth = 6
-        Me.SALES_INV.Name = "SALES_INV"
-        Me.SALES_INV.ReadOnly = True
-        '
-        'SALES_DATE
-        '
-        Me.SALES_DATE.FillWeight = 9.148726!
-        Me.SALES_DATE.HeaderText = "SALES_DATE"
-        Me.SALES_DATE.MinimumWidth = 6
-        Me.SALES_DATE.Name = "SALES_DATE"
-        Me.SALES_DATE.ReadOnly = True
-        Me.SALES_DATE.Width = 150
-        '
-        'CUSTCODE
-        '
-        Me.CUSTCODE.FillWeight = 9.148726!
-        Me.CUSTCODE.HeaderText = "CUSTCODE"
-        Me.CUSTCODE.MinimumWidth = 6
-        Me.CUSTCODE.Name = "CUSTCODE"
-        Me.CUSTCODE.ReadOnly = True
-        Me.CUSTCODE.Width = 150
-        '
-        'S_SRCODE
-        '
-        Me.S_SRCODE.FillWeight = 9.148726!
-        Me.S_SRCODE.HeaderText = "S_SRCODE"
-        Me.S_SRCODE.MinimumWidth = 6
-        Me.S_SRCODE.Name = "S_SRCODE"
-        Me.S_SRCODE.ReadOnly = True
-        '
-        'S_AREACODE
-        '
-        Me.S_AREACODE.FillWeight = 9.148726!
-        Me.S_AREACODE.HeaderText = "S_AREACODE"
-        Me.S_AREACODE.MinimumWidth = 6
-        Me.S_AREACODE.Name = "S_AREACODE"
-        Me.S_AREACODE.ReadOnly = True
-        '
-        'S_ROUTCODE
-        '
-        Me.S_ROUTCODE.FillWeight = 9.148726!
-        Me.S_ROUTCODE.HeaderText = "S_ROUTCODE"
-        Me.S_ROUTCODE.MinimumWidth = 6
-        Me.S_ROUTCODE.Name = "S_ROUTCODE"
-        Me.S_ROUTCODE.ReadOnly = True
-        '
-        'SCODE_PROD
-        '
-        Me.SCODE_PROD.FillWeight = 230.3518!
-        Me.SCODE_PROD.HeaderText = "SCODE_PROD"
-        Me.SCODE_PROD.Name = "SCODE_PROD"
-        Me.SCODE_PROD.ReadOnly = True
-        Me.SCODE_PROD.Width = 150
-        '
-        'S_DESC
-        '
-        Me.S_DESC.FillWeight = 787.3096!
-        Me.S_DESC.HeaderText = "S_DESC"
-        Me.S_DESC.Name = "S_DESC"
-        Me.S_DESC.ReadOnly = True
-        Me.S_DESC.Width = 200
-        '
-        'SALES_CASE
-        '
-        Me.SALES_CASE.FillWeight = 9.148726!
-        Me.SALES_CASE.HeaderText = "SALES_CASE"
-        Me.SALES_CASE.Name = "SALES_CASE"
-        Me.SALES_CASE.ReadOnly = True
-        '
-        'SALES_PACK
-        '
-        Me.SALES_PACK.FillWeight = 9.148726!
-        Me.SALES_PACK.HeaderText = "SALES_PACK"
-        Me.SALES_PACK.Name = "SALES_PACK"
-        Me.SALES_PACK.ReadOnly = True
-        '
-        'SALES_AMT
-        '
-        Me.SALES_AMT.FillWeight = 9.148726!
-        Me.SALES_AMT.HeaderText = "SALES_AMT"
-        Me.SALES_AMT.Name = "SALES_AMT"
-        Me.SALES_AMT.ReadOnly = True
-        '
         'Panel3
         '
         Me.Panel3.Controls.Add(Me.KryptonLabel3)
@@ -259,6 +259,15 @@ Partial Class Search_SalesAdjustment
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(898, 55)
         Me.Panel3.TabIndex = 9
+        '
+        'KryptonLabel3
+        '
+        Me.KryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel3.Location = New System.Drawing.Point(281, 18)
+        Me.KryptonLabel3.Name = "KryptonLabel3"
+        Me.KryptonLabel3.Size = New System.Drawing.Size(126, 25)
+        Me.KryptonLabel3.TabIndex = 4
+        Me.KryptonLabel3.Values.Text = "ESC : CLOSE FORM"
         '
         'KryptonLabel2
         '
@@ -277,15 +286,6 @@ Partial Class Search_SalesAdjustment
         Me.KryptonLabel1.Size = New System.Drawing.Size(126, 25)
         Me.KryptonLabel1.TabIndex = 2
         Me.KryptonLabel1.Values.Text = "F1 : RECEIVE ORDER"
-        '
-        'KryptonLabel3
-        '
-        Me.KryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel3.Location = New System.Drawing.Point(281, 18)
-        Me.KryptonLabel3.Name = "KryptonLabel3"
-        Me.KryptonLabel3.Size = New System.Drawing.Size(126, 25)
-        Me.KryptonLabel3.TabIndex = 4
-        Me.KryptonLabel3.Values.Text = "ESC : CLOSE FORM"
         '
         'Search_SalesAdjustment
         '

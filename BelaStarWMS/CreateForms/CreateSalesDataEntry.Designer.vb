@@ -54,6 +54,9 @@ Partial Class CreateSalesDataEntry
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
@@ -71,9 +74,6 @@ Partial Class CreateSalesDataEntry
         Me.lblQuantityPacks = New System.Windows.Forms.Label()
         Me.lblQuantityCase = New System.Windows.Forms.Label()
         Me.Label16 = New System.Windows.Forms.Label()
-        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
-        Me.BelastarDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
         Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
         Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -84,13 +84,13 @@ Partial Class CreateSalesDataEntry
         Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.BelastarDataSetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel4.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.Panel2.SuspendLayout()
-        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.BelastarDataSetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'GroupBox1
@@ -127,7 +127,7 @@ Partial Class CreateSalesDataEntry
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.Location = New System.Drawing.Point(1, 9)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(847, 195)
+        Me.GroupBox1.Size = New System.Drawing.Size(928, 195)
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Sales Data Entry"
@@ -155,7 +155,7 @@ Partial Class CreateSalesDataEntry
         'InvoiceDate
         '
         Me.InvoiceDate.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.InvoiceDate.Location = New System.Drawing.Point(663, 55)
+        Me.InvoiceDate.Location = New System.Drawing.Point(719, 60)
         Me.InvoiceDate.Name = "InvoiceDate"
         Me.InvoiceDate.Size = New System.Drawing.Size(178, 25)
         Me.InvoiceDate.TabIndex = 33
@@ -191,21 +191,21 @@ Partial Class CreateSalesDataEntry
         '
         Me.txtDueDate.Enabled = False
         Me.txtDueDate.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtDueDate.Location = New System.Drawing.Point(663, 157)
+        Me.txtDueDate.Location = New System.Drawing.Point(719, 162)
         Me.txtDueDate.Name = "txtDueDate"
         Me.txtDueDate.Size = New System.Drawing.Size(178, 25)
         Me.txtDueDate.TabIndex = 29
         '
         'txtTerms
         '
-        Me.txtTerms.Location = New System.Drawing.Point(663, 120)
+        Me.txtTerms.Location = New System.Drawing.Point(719, 125)
         Me.txtTerms.Name = "txtTerms"
         Me.txtTerms.Size = New System.Drawing.Size(178, 27)
         Me.txtTerms.TabIndex = 28
         '
         'txtDiscountRate
         '
-        Me.txtDiscountRate.Location = New System.Drawing.Point(663, 87)
+        Me.txtDiscountRate.Location = New System.Drawing.Point(719, 92)
         Me.txtDiscountRate.Name = "txtDiscountRate"
         Me.txtDiscountRate.Size = New System.Drawing.Size(178, 27)
         Me.txtDiscountRate.TabIndex = 27
@@ -214,7 +214,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label11.AutoSize = True
         Me.Label11.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label11.Location = New System.Drawing.Point(563, 159)
+        Me.Label11.Location = New System.Drawing.Point(619, 164)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(65, 17)
         Me.Label11.TabIndex = 14
@@ -224,7 +224,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label12.AutoSize = True
         Me.Label12.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label12.Location = New System.Drawing.Point(563, 125)
+        Me.Label12.Location = New System.Drawing.Point(619, 130)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(46, 17)
         Me.Label12.TabIndex = 13
@@ -234,7 +234,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label13.AutoSize = True
         Me.Label13.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label13.Location = New System.Drawing.Point(563, 92)
+        Me.Label13.Location = New System.Drawing.Point(619, 97)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(91, 17)
         Me.Label13.TabIndex = 12
@@ -244,7 +244,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label14.Location = New System.Drawing.Point(562, 58)
+        Me.Label14.Location = New System.Drawing.Point(618, 63)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(82, 17)
         Me.Label14.TabIndex = 11
@@ -252,7 +252,7 @@ Partial Class CreateSalesDataEntry
         '
         'txtSalesInvoice
         '
-        Me.txtSalesInvoice.Location = New System.Drawing.Point(663, 19)
+        Me.txtSalesInvoice.Location = New System.Drawing.Point(719, 24)
         Me.txtSalesInvoice.Name = "txtSalesInvoice"
         Me.txtSalesInvoice.Size = New System.Drawing.Size(178, 27)
         Me.txtSalesInvoice.TabIndex = 21
@@ -261,7 +261,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label15.AutoSize = True
         Me.Label15.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label15.Location = New System.Drawing.Point(562, 24)
+        Me.Label15.Location = New System.Drawing.Point(618, 29)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(85, 17)
         Me.Label15.TabIndex = 10
@@ -270,21 +270,21 @@ Partial Class CreateSalesDataEntry
         'txtCRLbal
         '
         Me.txtCRLbal.Enabled = False
-        Me.txtCRLbal.Location = New System.Drawing.Point(376, 121)
+        Me.txtCRLbal.Location = New System.Drawing.Point(414, 124)
         Me.txtCRLbal.Name = "txtCRLbal"
         Me.txtCRLbal.Size = New System.Drawing.Size(178, 27)
         Me.txtCRLbal.TabIndex = 9
         '
         'txtPdc
         '
-        Me.txtPdc.Location = New System.Drawing.Point(376, 87)
+        Me.txtPdc.Location = New System.Drawing.Point(414, 90)
         Me.txtPdc.Name = "txtPdc"
         Me.txtPdc.Size = New System.Drawing.Size(178, 27)
         Me.txtPdc.TabIndex = 8
         '
         'txtAr
         '
-        Me.txtAr.Location = New System.Drawing.Point(376, 53)
+        Me.txtAr.Location = New System.Drawing.Point(414, 56)
         Me.txtAr.Name = "txtAr"
         Me.txtAr.Size = New System.Drawing.Size(178, 27)
         Me.txtAr.TabIndex = 7
@@ -293,7 +293,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label6.Location = New System.Drawing.Point(312, 164)
+        Me.Label6.Location = New System.Drawing.Point(341, 164)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(97, 17)
         Me.Label6.TabIndex = 15
@@ -303,7 +303,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label7.Location = New System.Drawing.Point(313, 131)
+        Me.Label7.Location = New System.Drawing.Point(342, 131)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(59, 17)
         Me.Label7.TabIndex = 14
@@ -313,7 +313,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label8.Location = New System.Drawing.Point(316, 96)
+        Me.Label8.Location = New System.Drawing.Point(345, 96)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(35, 17)
         Me.Label8.TabIndex = 13
@@ -323,7 +323,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label9.Location = New System.Drawing.Point(316, 63)
+        Me.Label9.Location = New System.Drawing.Point(345, 63)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(32, 17)
         Me.Label9.TabIndex = 12
@@ -332,7 +332,7 @@ Partial Class CreateSalesDataEntry
         'txtCRLimit
         '
         Me.txtCRLimit.Enabled = False
-        Me.txtCRLimit.Location = New System.Drawing.Point(376, 19)
+        Me.txtCRLimit.Location = New System.Drawing.Point(414, 22)
         Me.txtCRLimit.Name = "txtCRLimit"
         Me.txtCRLimit.Size = New System.Drawing.Size(178, 27)
         Me.txtCRLimit.TabIndex = 6
@@ -341,7 +341,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label10.Location = New System.Drawing.Point(312, 29)
+        Me.Label10.Location = New System.Drawing.Point(341, 29)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(58, 17)
         Me.Label10.TabIndex = 10
@@ -399,13 +399,12 @@ Partial Class CreateSalesDataEntry
         '
         'KryptonDataGridView1
         '
-        Me.KryptonDataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
         Me.KryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.KryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Code, Me.ProductDescription, Me.ProductCase, Me.Packs, Me.Price, Me.Discount, Me.Amount})
         Me.KryptonDataGridView1.Location = New System.Drawing.Point(2, 210)
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
-        Me.KryptonDataGridView1.Size = New System.Drawing.Size(846, 186)
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(927, 186)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -414,6 +413,21 @@ Partial Class CreateSalesDataEntry
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
         '
+        'PRODUCTBindingSource
+        '
+        Me.PRODUCTBindingSource.DataMember = "PRODUCT"
+        Me.PRODUCTBindingSource.DataSource = Me.BelastarDataSetBindingSource
+        '
+        'BelastarDataSetBindingSource
+        '
+        Me.BelastarDataSetBindingSource.DataSource = Me.BelastarDataSet
+        Me.BelastarDataSetBindingSource.Position = 0
+        '
+        'BelastarDataSet
+        '
+        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
+        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
         'Panel1
         '
         Me.Panel1.Controls.Add(Me.Panel4)
@@ -421,7 +435,7 @@ Partial Class CreateSalesDataEntry
         Me.Panel1.Controls.Add(Me.Panel2)
         Me.Panel1.Location = New System.Drawing.Point(2, 402)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(846, 81)
+        Me.Panel1.Size = New System.Drawing.Size(927, 81)
         Me.Panel1.TabIndex = 2
         '
         'Panel4
@@ -432,7 +446,7 @@ Partial Class CreateSalesDataEntry
         Me.Panel4.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel4.Location = New System.Drawing.Point(275, 0)
         Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(316, 81)
+        Me.Panel4.Size = New System.Drawing.Size(397, 81)
         Me.Panel4.TabIndex = 2
         '
         'KryptonLabel2
@@ -463,7 +477,7 @@ Partial Class CreateSalesDataEntry
         Me.Panel3.Controls.Add(Me.lblDiscount)
         Me.Panel3.Controls.Add(Me.Label22)
         Me.Panel3.Dock = System.Windows.Forms.DockStyle.Right
-        Me.Panel3.Location = New System.Drawing.Point(591, 0)
+        Me.Panel3.Location = New System.Drawing.Point(672, 0)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(255, 81)
         Me.Panel3.TabIndex = 1
@@ -592,28 +606,13 @@ Partial Class CreateSalesDataEntry
         Me.Label16.TabIndex = 0
         Me.Label16.Text = "Warehouse Stocks"
         '
-        'BelastarDataSet
-        '
-        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
-        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
-        '
-        'BelastarDataSetBindingSource
-        '
-        Me.BelastarDataSetBindingSource.DataSource = Me.BelastarDataSet
-        Me.BelastarDataSetBindingSource.Position = 0
-        '
-        'PRODUCTBindingSource
-        '
-        Me.PRODUCTBindingSource.DataMember = "PRODUCT"
-        Me.PRODUCTBindingSource.DataSource = Me.BelastarDataSetBindingSource
-        '
         'PRODUCTTableAdapter
         '
         Me.PRODUCTTableAdapter.ClearBeforeFill = True
         '
         'Code
         '
-        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.ColumnHeader
+        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
         Me.Code.DataSource = Me.PRODUCTBindingSource
         Me.Code.DisplayMember = "PROD_CODE"
         Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
@@ -622,43 +621,48 @@ Partial Class CreateSalesDataEntry
         Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
         Me.Code.ValueMember = "PROD_CODE"
-        Me.Code.Width = 64
         '
         'ProductDescription
         '
         Me.ProductDescription.HeaderText = "Product Description"
         Me.ProductDescription.Name = "ProductDescription"
+        Me.ProductDescription.Width = 132
         '
         'ProductCase
         '
         Me.ProductCase.HeaderText = "Case"
         Me.ProductCase.Name = "ProductCase"
+        Me.ProductCase.Width = 132
         '
         'Packs
         '
         Me.Packs.HeaderText = "Packs"
         Me.Packs.Name = "Packs"
+        Me.Packs.Width = 132
         '
         'Price
         '
         Me.Price.HeaderText = "Price"
         Me.Price.Name = "Price"
+        Me.Price.Width = 133
         '
         'Discount
         '
         Me.Discount.HeaderText = "Discount"
         Me.Discount.Name = "Discount"
+        Me.Discount.Width = 132
         '
         'Amount
         '
         Me.Amount.HeaderText = "Amount"
         Me.Amount.Name = "Amount"
+        Me.Amount.Width = 132
         '
         'CreateSalesDataEntry
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(849, 485)
+        Me.ClientSize = New System.Drawing.Size(931, 485)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.KryptonDataGridView1)
         Me.Controls.Add(Me.GroupBox1)
@@ -673,6 +677,9 @@ Partial Class CreateSalesDataEntry
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.BelastarDataSetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel4.ResumeLayout(False)
         Me.Panel4.PerformLayout()
@@ -680,9 +687,6 @@ Partial Class CreateSalesDataEntry
         Me.Panel3.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
-        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.BelastarDataSetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
