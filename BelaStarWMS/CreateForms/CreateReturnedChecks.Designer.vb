@@ -127,6 +127,7 @@ Partial Class CreateReturnedChecks
         Me.txtRemark.Name = "txtRemark"
         Me.txtRemark.Size = New System.Drawing.Size(277, 26)
         Me.txtRemark.TabIndex = 6
+        Me.txtRemark.Text = "RC"
         '
         'Label10
         '

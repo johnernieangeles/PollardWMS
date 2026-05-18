@@ -44,4 +44,29 @@ Public Class Collection_Class
         }
         con.ExecuteNonQuery(sql, CommandType.Text, params)
     End Sub
+
+
+    Public Sub Insert_Returned_Check(AR_INVNO As Double, AR_DATE As Date, AR_CODE As String, AR_CNAME As String, AR_SRCODE As String, AR_TERMS As Integer, AR_DUEDATE As Date,
+                                     AR_AMOUNT As Double, AR_BALANCE As Double, RC_REMARK As String, AR_ROUTE As String)
+        Dim con As New DB_Class
+        Dim sql As String = "INSERT INTO AR " &
+"(AR_INVNO, AR_DATE, AR_CODE, AR_CNAME, AR_SRCODE, AR_TERMS, AR_DUEDATE, AR_AMOUNT, AR_BALANCE, RC_REMARK, AR_ROUTE) " &
+"VALUES " &
+"(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+
+        Dim params As New List(Of OleDbParameter) From {
+            New OleDbParameter("@AR_INVNO", AR_INVNO),
+            New OleDbParameter("@AR_DATE", AR_DATE),
+            New OleDbParameter("@AR_CODE", AR_CODE),
+            New OleDbParameter("@AR_CNAME", AR_CNAME),
+            New OleDbParameter("@AR_SRCODE", AR_SRCODE),
+            New OleDbParameter("@AR_TERMS", AR_TERMS),
+            New OleDbParameter("@AR_DUEDATE", AR_DUEDATE),
+            New OleDbParameter("@AR_AMOUNT", AR_AMOUNT),
+            New OleDbParameter("@AR_BALANCE", AR_BALANCE),
+            New OleDbParameter("@RC_REMARK", RC_REMARK),
+            New OleDbParameter("@AR_ROUTE", AR_ROUTE)
+        }
+        con.ExecuteNonQuery(sql, CommandType.Text, params)
+    End Sub
 End Class
