@@ -12,6 +12,32 @@ Public Class CustomerClass
         dgv.DataSource = dt
 
     End Sub
+    Public Sub loadCustomerCode(cboCustomer As ComboBox)
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer", CommandType.Text)
+        With cboCustomer
+            .DataSource = Nothing
+            .DisplayMember = "C_Code"
+            .ValueMember = "C_Name"
+            .DataSource = dt
+            .SelectedIndex = -1
+        End With
+    End Sub
+    Public Sub loadCustomerName(cboCustomer As ComboBox)
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer", CommandType.Text)
+        With cboCustomer
+            .DataSource = Nothing
+            .DisplayMember = "C_Name"
+            .ValueMember = "C_Code"
+            .DataSource = dt
+            .SelectedIndex = -1
+        End With
+    End Sub
 
     Public Sub loadBySearch(dgv As DataGridView, search As String)
         Dim con As New DB_Class
@@ -22,6 +48,12 @@ Public Class CustomerClass
     Public Function loadByCode(search As String) As DataTable
         Dim con As New DB_Class
         Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer WHERE C_Code = '" & search & "'", CommandType.Text)
+
+        Return dt
+    End Function
+    Public Function loadByName(search As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer WHERE C_Name = '" & search & "'", CommandType.Text)
 
         Return dt
     End Function
@@ -131,4 +163,10 @@ Public Class CustomerClass
     End Function
 
 
+    Public Function load_AR(customerCode As String) As DataTable
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * from AR Where  ", CommandType.Text)
+
+    End Function
 End Class
