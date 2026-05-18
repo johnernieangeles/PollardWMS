@@ -3,8 +3,10 @@ Imports System.Data.Common
 Imports System.Data.OleDb
 
 Public Class CreateReturnedChecks
-    Private Sub CreateReturnedChecks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+    Public Route As String
+    Private Sub CreateReturnedChecks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        txtMemoNum.Focus()
     End Sub
 
     Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtMemoNum.KeyPress
@@ -24,7 +26,7 @@ Public Class CreateReturnedChecks
     Private Sub Select_Customer()
         Try
             Dim DB As New DB_Class
-            Dim sql As String = "SELECT TOP 1 C_NAME, C_SRCODE, C_SRNAME, C_TERMS FROM CUSTOMER WHERE C_CODE = ?"
+            Dim sql As String = "SELECT TOP 1 C_NAME, C_SRCODE, C_SRNAME, C_TERMS, C_ROUTECOD FROM CUSTOMER WHERE C_CODE = ?"
             Dim params As New List(Of OleDbParameter) From {
                 New OleDbParameter("@CustCode", txtCustCode.Text)
             }
@@ -37,6 +39,7 @@ Public Class CreateReturnedChecks
                     txtSname.Text = row("C_SRNAME")
                     txtTerm.Text = row("C_TERMS")
                     dtpDue.Value = dtpTransDate.Value.AddDays(CInt(row("C_TERMS")) - 1)
+                    Route = row("C_ROUTECOD")
                 Next
             Else
                 MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -45,6 +48,7 @@ Public Class CreateReturnedChecks
                 txtSname.Text = ""
                 txtTerm.Text = ""
                 dtpDue.Value = Date.Now
+                Route = ""
                 txtCustCode.Focus()
             End If
         Catch ex As Exception
@@ -141,7 +145,8 @@ Public Class CreateReturnedChecks
         txtSname.Text = ""
         txtTerm.Text = ""
         txtAmount.Text = ""
-        txtRemark.Text = ""
+        txtRemark.Text = "RC"
+        Route = ""
         txtMemoNum.Focus()
     End Sub
 
@@ -187,8 +192,21 @@ Public Class CreateReturnedChecks
 
 
         Try
+            Dim objCollection As New Collection_Class
 
-
+            objCollection.Insert_Returned_Check(
+                txtMemoNum.Text,
+                dtpTransDate.Value,
+                txtCustCode.Text,
+                txtCustName.Text,
+                txtScode.Text,
+                CInt(txtTerm.Text),
+                dtpDue.Value,
+                CDbl(txtAmount.Text),
+                CDbl(txtAmount.Text),
+                txtRemark.Text,
+                Route
+            )
             MessageBox.Show("Collection saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Reset_RC()
         Catch ex As Exception
