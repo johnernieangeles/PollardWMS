@@ -92,7 +92,7 @@ Public Class CreateCollection
     End Sub
 
     Private Sub cboFormPayment_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboFormPayment.SelectedIndexChanged
-        If cboFormPayment.Text = "CASH" Or cboFormPayment.Text = "DISCOUNT" Or cboFormPayment.Text = "EWT" Then
+        If cboFormPayment.Text <> "CHECK" Then
             txtCheckNum.Text = ""
             txtBankName.Text = ""
             txtCheckNum.Enabled = False
@@ -114,7 +114,7 @@ Public Class CreateCollection
             Exit Sub
         End If
 
-        If Not (cboFormPayment.Text = "CASH" Or cboFormPayment.Text = "DISCOUNT" Or cboFormPayment.Text = "EWT") Then
+        If cboFormPayment.Text = "CHECK" Then
             If txtCheckNum.Text = "" Then
                 MessageBox.Show("Please enter a Check Number.", "Check Number", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 txtCheckNum.Focus()
