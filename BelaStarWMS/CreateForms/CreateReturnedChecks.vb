@@ -7,6 +7,7 @@ Public Class CreateReturnedChecks
     Public Route As String
     Private Sub CreateReturnedChecks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         txtMemoNum.Focus()
+        txtMemoNum.Text = Select_NewAR()
     End Sub
 
     Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtMemoNum.KeyPress
@@ -126,6 +127,24 @@ Public Class CreateReturnedChecks
         End If
     End Sub
 
+    Private Function Select_NewAR()
+        Dim LastInvno As Integer
+        Try
+            Dim DB As New DB_Class
+            Dim sql As String = "SELECT ISNULL(MAX(AR_INVNO), 0) AS LastInvNo FROM AR"
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text)
+
+            If dt.Rows.Count > 0 Then
+                For Each row In dt.Rows
+                    LastInvno = CInt(row("LastInvNo")) + 1
+                Next
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+        Return LastInvno
+    End Function
+
     Private Sub txtAmount_Validating(sender As Object, e As CancelEventArgs) Handles txtAmount.Validating
         If txtAmount.Text <> "" Then
             txtAmount.Text = CDbl(txtAmount.Text.Replace(",", "")).ToString("N2")
@@ -137,7 +156,7 @@ Public Class CreateReturnedChecks
     End Sub
 
     Private Sub Reset_RC()
-        txtMemoNum.Text = ""
+        txtMemoNum.Text = Select_NewAR()
         dtpTransDate.Value = Date.Now
         txtCustCode.Text = ""
         txtCustName.Text = ""
@@ -190,6 +209,7 @@ Public Class CreateReturnedChecks
 
         If MessageBox.Show("All entries are correct. Continue saving?", "Returned Checks", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
 
+        txtMemoNum.Text = Select_NewAR()
 
         Try
             Dim objCollection As New Collection_Class

@@ -122,6 +122,7 @@ Partial Class CreateReturnedChecks
         '
         'txtRemark
         '
+        Me.txtRemark.Enabled = False
         Me.txtRemark.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtRemark.Location = New System.Drawing.Point(697, 290)
         Me.txtRemark.Name = "txtRemark"
@@ -169,6 +170,7 @@ Partial Class CreateReturnedChecks
         '
         'txtMemoNum
         '
+        Me.txtMemoNum.Enabled = False
         Me.txtMemoNum.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtMemoNum.Location = New System.Drawing.Point(284, 7)
         Me.txtMemoNum.Name = "txtMemoNum"
