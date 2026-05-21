@@ -135,6 +135,12 @@
     <Compile Include="CreateForms\CreateCollection.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CreateForms\CreateCollectionAdjustment.Designer.vb">
+      <DependentUpon>CreateCollectionAdjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateCollectionAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="CreateForms\CreateCustomerForm.Designer.vb">
       <DependentUpon>CreateCustomerForm.vb</DependentUpon>
     </Compile>
@@ -319,6 +325,9 @@
   <ItemGroup>
     <EmbeddedResource Include="CreateForms\CreateCollection.resx">
       <DependentUpon>CreateCollection.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateCollectionAdjustment.resx">
+      <DependentUpon>CreateCollectionAdjustment.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\CreateCustomerForm.resx">
       <DependentUpon>CreateCustomerForm.vb</DependentUpon>

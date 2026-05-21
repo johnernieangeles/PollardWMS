@@ -163,4 +163,18 @@ Public Class Menu_Form
     Private Sub RECEIVABLEPDCToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEPDCToolStripMenuItem.Click
         Load_MDI(Receivable_PerAgent_PDC_Report_Form)
     End Sub
+
+    Private Sub COLLECTIONADJUSTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONADJUSTToolStripMenuItem.Click
+        Dim frm As New CreateCollectionAdjustment()
+
+        If frm.ShowDialog() = DialogResult.OK Then
+
+            Dim invDate As Date = frm.InvoiceDate
+            Dim invNo As String = frm.InvoiceNumber
+            Dim custCode As String = frm.CustomerCode
+
+            'LoadFilteredData(invDate, invNo, custCode)
+
+        End If
+    End Sub
 End Class
