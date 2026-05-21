@@ -165,43 +165,43 @@ Partial Class Menu_Form
         'PurchaseOrderToolStripMenuItem
         '
         Me.PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
-        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
         '
         'WarehouseReceivingToolStripMenuItem
         '
         Me.WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
-        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
         '
         'PurchaseAdjustmentToolStripMenuItem
         '
         Me.PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
-        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
         '
         'SalesDataEntryToolStripMenuItem
         '
         Me.SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
-        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
         '
         'InvoicingPrintingToolStripMenuItem
         '
         Me.InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
-        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
         '
         'SalesAdjustmentToolStripMenuItem
         '
         Me.SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
-        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
         '
         'LoadingSummaryToolStripMenuItem
         '
         Me.LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
-        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
         '
         'ReceivablesToolStripMenuItem
