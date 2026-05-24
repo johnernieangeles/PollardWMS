@@ -54,6 +54,17 @@ Public Class Product_Class
         con.ExecuteNonQuery("UPDATE PRODUCT SET Stock_Case = Stock_Case + " & qtyCase & ", Stock_Pack = Stock_Pack + " & qtyPack & " WHERE PROD_CODE = '" & productCode & "'", CommandType.Text)
     End Sub
 
+    Public Sub load_productcategory(cboProductCategory As ComboBox)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT K_CODE,K_DES FROM CATEGORY ", CommandType.Text)
 
+        With cboProductCategory
+            .DataSource = dt
+            .DisplayMember = "K_DES"
+            .ValueMember = "K_CODE"
+            .SelectedIndex = -1
+        End With
+
+    End Sub
 
 End Class
