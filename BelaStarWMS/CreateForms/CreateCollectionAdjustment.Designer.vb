@@ -40,7 +40,7 @@ Partial Class CreateCollectionAdjustment
         Me.txtInvNo.Location = New System.Drawing.Point(220, 75)
         Me.txtInvNo.Name = "txtInvNo"
         Me.txtInvNo.Size = New System.Drawing.Size(277, 26)
-        Me.txtInvNo.TabIndex = 5
+        Me.txtInvNo.TabIndex = 2
         '
         'GroupBox1
         '
@@ -69,7 +69,7 @@ Partial Class CreateCollectionAdjustment
         Me.dtpInvDate.Location = New System.Drawing.Point(220, 31)
         Me.dtpInvDate.Name = "dtpInvDate"
         Me.dtpInvDate.Size = New System.Drawing.Size(277, 26)
-        Me.dtpInvDate.TabIndex = 16
+        Me.dtpInvDate.TabIndex = 1
         '
         'txtCustCode
         '
@@ -77,7 +77,7 @@ Partial Class CreateCollectionAdjustment
         Me.txtCustCode.Location = New System.Drawing.Point(220, 119)
         Me.txtCustCode.Name = "txtCustCode"
         Me.txtCustCode.Size = New System.Drawing.Size(277, 26)
-        Me.txtCustCode.TabIndex = 15
+        Me.txtCustCode.TabIndex = 3
         '
         'Label3
         '
@@ -112,7 +112,7 @@ Partial Class CreateCollectionAdjustment
         Me.btnCancel.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.btnCancel.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.btnCancel.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCancel.TabIndex = 13
+        Me.btnCancel.TabIndex = 5
         Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnCancel.Values.Text = "Cancel"
         '
@@ -139,7 +139,7 @@ Partial Class CreateCollectionAdjustment
         Me.btnSearch.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.btnSearch.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.btnSearch.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSearch.TabIndex = 12
+        Me.btnSearch.TabIndex = 4
         Me.btnSearch.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnSearch.Values.Text = "Search"
         '
