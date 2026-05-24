@@ -165,16 +165,6 @@ Public Class Menu_Form
     End Sub
 
     Private Sub COLLECTIONADJUSTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONADJUSTToolStripMenuItem.Click
-        Dim frm As New CreateCollectionAdjustment()
-
-        If frm.ShowDialog() = DialogResult.OK Then
-
-            Dim invDate As Date = frm.InvoiceDate
-            Dim invNo As String = frm.InvoiceNumber
-            Dim custCode As String = frm.CustomerCode
-
-            'LoadFilteredData(invDate, invNo, custCode)
-
-        End If
+        Load_MDI(SelectCollectionAdjustment)
     End Sub
 End Class

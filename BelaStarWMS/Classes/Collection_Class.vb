@@ -1,5 +1,6 @@
 ﻿Imports System.Data.OleDb
 Imports System.Data.SqlClient
+Imports System.Runtime.CompilerServices.RuntimeHelpers
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement.Button
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel
 Public Class Collection_Class
@@ -69,4 +70,47 @@ Public Class Collection_Class
         }
         con.ExecuteNonQuery(sql, CommandType.Text, params)
     End Sub
+
+    Public Sub Load_Collection_Adjustment(dgv As DataGridView, invdate As Date, invNo As String, custcode As String)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT 
+        COL_INVNO AS 'Invoice No',
+        COL_ORNO AS 'OR No',
+        FORMAT(INV_DATE,'MM/dd/yyyy') AS 'Invoice Date',
+        FORMAT(COL_DATE,'MM/dd/yyyy') AS 'Collection Date',
+        COL_CODE AS 'Customer Code',
+        COL_NAME AS 'Customer Name',
+        COL_AMT as 'Amount',
+        COL_TYPE as 'Collect Type',
+        ISNULL(CHECKNO,'') AS 'Check No',
+        ISNULL(BANK, '') AS 'Bank',
+        FORMAT(CAST(CHECKDATE AS DATE),'MM/dd/yyyy') AS 'Check Date',
+        SMANCODE AS 'Salesman Code',
+        ISNULL(AGENT.ASALESMAN,'') AS 'Salesman Name'
+        FROM COLLECT
+        LEFT JOIN AGENT ON COLLECT.SMANCODE = AGENT.ACODE
+        WHERE CAST(INV_DATE AS DATE) = '" & invdate.ToString("MM/dd/yyyy") & "' AND COL_INVNO = " & invNo & " AND COL_CODE = '" & custcode & "'", CommandType.Text)
+        dgv.DataSource = dt
+    End Sub
+
+    Public Function Remove_Collection(InvDate As Date, ColDate As Date, InvNo As String, CustCode As String, ColORno As String, colAmount As Double, ColType As String)
+        Dim isSuccess As Boolean
+        Try
+            Dim con As New DB_Class
+            Dim sql As String = "DELETE FROM COLLECT WHERE CAST(INV_DATE AS DATE) = '" & InvDate.ToString("MM/dd/yyyy") & "' 
+            AND CAST(COL_DATE AS DATE) = '" & ColDate.ToString("MM/dd/yyyy") & "' 
+            AND COL_INVNO =" & InvNo & " AND COL_CODE = '" & CustCode & "' 
+            AND COL_ORNO =" & ColORno & " AND COL_AMT = " & colAmount & "
+            AND COL_TYPE = '" & ColType & "'; 
+
+            UPDATE AR SET AR_BALANCE = AR_BALANCE + " & colAmount & " WHERE AR_INVNO = " & InvNo & " 
+            AND CAST(AR_DATE AS DATE) = '" & InvDate.ToString("MM/dd/yyyy") & "' 
+            AND AR_CODE = '" & CustCode & "';"
+            con.ExecuteNonQuery(sql, CommandType.Text)
+            isSuccess = True
+        Catch ex As Exception
+            isSuccess = False
+        End Try
+        Return isSuccess
+    End Function
 End Class

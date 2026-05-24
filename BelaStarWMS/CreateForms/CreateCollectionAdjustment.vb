@@ -9,7 +9,10 @@
 
     Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
-
+            btnSearch.PerformClick()
+        ElseIf e.KeyChar = ChrW(Keys.Escape) Then
+            Me.DialogResult = DialogResult.Cancel
+            Me.Close()
         ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
@@ -17,7 +20,10 @@
 
     Private Sub txtInvNo_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtInvNo.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
-
+            btnSearch.PerformClick()
+        ElseIf e.KeyChar = ChrW(Keys.Escape) Then
+            Me.DialogResult = DialogResult.Cancel
+            Me.Close()
         ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
@@ -47,5 +53,13 @@
 
         Me.DialogResult = DialogResult.OK
         Me.Close()
+    End Sub
+
+    Private Sub dtpInvDate_KeyPress(sender As Object, e As KeyPressEventArgs) Handles dtpInvDate.KeyPress
+        If e.KeyChar = ChrW(Keys.Escape) Then
+            Me.DialogResult = DialogResult.Cancel
+            Me.Close()
+        End If
+
     End Sub
 End Class
