@@ -167,4 +167,8 @@ Public Class Menu_Form
     Private Sub COLLECTIONADJUSTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONADJUSTToolStripMenuItem.Click
         Load_MDI(SelectCollectionAdjustment)
     End Sub
+
+    Private Sub STATEMENTOFACCOUNTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles STATEMENTOFACCOUNTToolStripMenuItem.Click
+        Load_MDI(SOA_Report)
+    End Sub
 End Class
