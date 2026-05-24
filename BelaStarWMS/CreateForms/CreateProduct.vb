@@ -5,6 +5,7 @@ Public Class CreateProduct
     Public Property ProductCode As String
     Private Sub CreateProduct_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        loadCombo()
         Dim obj As New Product_Class
 
         If isNewProduct = True Then
@@ -21,10 +22,11 @@ Public Class CreateProduct
 
             btnChange.Enabled = True
             btnDelete.Enabled = True
+            txtProdCode.Enabled = False
 
             txtProdCode.Text = dt.Rows(0)("PROD_CODE").ToString()
             txtProdDesc.Text = dt.Rows(0)("PRO_DES").ToString()
-            txtProdCat.Text = dt.Rows(0)("PROD_CAT").ToString()
+            cboProductCategory.Text = dt.Rows(0)("PROD_CAT").ToString()
             txtProdClass.Text = dt.Rows(0)("PROD_CLAS").ToString()
 
             txtProdQtyperCase.Text = dt.Rows(0)("QTY_CASE").ToString()
@@ -46,7 +48,7 @@ Public Class CreateProduct
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim obj As New Product_Class
 
-        If obj.addProduct(txtProdCode.Text, txtProdDesc.Text, txtProdCat.Text, txtProdClass.Text, CDec(txtProdQtyperCase.Text), CDec(txtProdPriceperCase.Text), CDec(txtProdPriceperPack.Text), CDec(txtProdCostperCase.Text), CDec(txtProdSOHperCase.Text), CDec(txtProdSOHperPack.Text), txtProdKoP.Text, txtProdDTG.Text, CDec(txtProdMinStock.Text)
+        If obj.addProduct(txtProdCode.Text, txtProdDesc.Text, cboProductCategory.SelectedValue.Text, txtProdClass.Text, CDec(txtProdQtyperCase.Text), CDec(txtProdPriceperCase.Text), CDec(txtProdPriceperPack.Text), CDec(txtProdCostperCase.Text), CDec(txtProdSOHperCase.Text), CDec(txtProdSOHperPack.Text), txtProdKoP.Text, txtProdDTG.Text, CDec(txtProdMinStock.Text)
         ) Then
 
             MessageBox.Show("Product Added Successfully")
@@ -65,7 +67,7 @@ Public Class CreateProduct
         If obj.updateProduct(
             txtProdCode.Text,
             txtProdDesc.Text,
-            txtProdCat.Text,
+            cboProductCategory.Text,
             txtProdClass.Text,
             CDec(txtProdQtyperCase.Text),
             CDec(txtProdPriceperCase.Text),
@@ -184,5 +186,21 @@ Public Class CreateProduct
             Exit Sub
         End If
         e.Handled = True
+    End Sub
+
+    Private Sub cboProductCategory_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboProductCategory.SelectedIndexChanged
+        If cboProductCategory.SelectedValue IsNot Nothing AndAlso
+       Not TypeOf cboProductCategory.SelectedValue Is DataRowView Then
+
+            txtProdKoP.Text = cboProductCategory.SelectedValue.ToString()
+
+        End If
+    End Sub
+
+    Private Sub loadCombo()
+        Dim objProduct As New Product_Class
+        objProduct.load_productcategory(cboProductCategory)
+
+
     End Sub
 End Class
