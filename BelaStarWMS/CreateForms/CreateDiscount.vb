@@ -13,6 +13,7 @@
         Else
             btnSave.Text = "Add"
             Me.Text = "Add Discount"
+            btnDelete.Visible = False
         End If
     End Sub
     Private Sub LoadDiscount()
@@ -31,6 +32,13 @@
     End Sub
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+        Dim obj As New Discount_Class
+
+
+        If obj.CheckIfExists(txtClass.Text) AndAlso isNew = True Then
+            MessageBox.Show("Class id already exists.")
+            Exit Sub
+        End If
 
         If txtClass.Text = "" Or txtClassname.Text = "" Or txtDiscount.Text = "" Then
             MessageBox.Show("Please fill all fields.")
@@ -44,13 +52,39 @@
             Exit Sub
         End If
 
-        Dim obj As New Discount_Class
-
         If obj.addUpdateDiscount(txtClass.Text, txtClassname.Text, discountValue) Then
             MessageBox.Show("Saved successfully.")
             Me.Close()
         Else
             MessageBox.Show("Failed to save.")
+        End If
+    End Sub
+
+    Private Sub txtDiscount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtDiscount.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtDiscount.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        Dim result As DialogResult = MessageBox.Show(
+"Are you sure you want to delete this discount?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+
+        If result = DialogResult.Yes Then
+
+            Dim obj As New Discount_Class
+
+            If obj.deleteDiscount(ClassCode) Then
+                MessageBox.Show("discount deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Me.Close()
+            Else
+                MessageBox.Show("Failed to delete discount.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+
         End If
     End Sub
 End Class

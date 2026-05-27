@@ -8,10 +8,14 @@
             btnSave.Text = "Update"
             txtAcode.Enabled = False
             Me.Text = "Update Salesman"
-
         Else
+            Dim obj As New Salesman_Class
+            Dim newCode As String = obj.GenerateSalesmanCode()
+
             btnSave.Text = "Add"
             Me.Text = "Add Salesman"
+            txtAcode.Text = newCode
+            btnDelete.Visible = False
         End If
     End Sub
 
@@ -45,4 +49,21 @@
         End If
     End Sub
 
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        Dim result As DialogResult = MessageBox.Show(
+"Are you sure you want to delete this Salesman?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+
+        If result = DialogResult.Yes Then
+
+            Dim obj As New Salesman_Class
+
+            If obj.deleteSalesMan(Acode) Then
+                MessageBox.Show("Salesman deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Me.Close()
+            Else
+                MessageBox.Show("Failed to delete Salesman.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+
+        End If
+    End Sub
 End Class

@@ -127,5 +127,73 @@
         End If
     End Sub
 
+    Private Sub txtCSDiscount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSDiscount.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSDiscount.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
 
+    Private Sub txtCSTerms_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSTerms.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSTerms.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtCSFlour_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSFlour.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSFlour.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtCSSugar_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSSugar.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSSugar.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtCSOil_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSOil.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSOil.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtCSing_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSing.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSing.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtCSCreditLimit_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSCreditLimit.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSCreditLimit.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
 End Class

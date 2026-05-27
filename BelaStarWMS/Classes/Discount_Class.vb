@@ -39,6 +39,16 @@ Public Class Discount_Class
 
         Return isOkay
     End Function
+
+    Public Function CheckIfExists(code As String) As Boolean
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM DISCOUNT WHERE CLASS = '" & code & "'", CommandType.Text)
+
+        Return dt.Rows.Count > 0
+
+    End Function
     Public Function getDiscountByClass(cls As String) As DataTable
         Using conn As New OleDbConnection(My.Settings.ConnString)
             Using cmd As New OleDbCommand("SELECT * FROM DISCOUNT WHERE CLASS = ?", conn)
@@ -53,5 +63,20 @@ Public Class Discount_Class
 
             End Using
         End Using
+    End Function
+
+    Public Function deleteDiscount(classcode As String) As Boolean
+
+        Dim isDeleted As Boolean = False
+        Dim con As New DB_Class
+
+        Dim query As String = "DELETE FROM DISCOUNT WHERE CLASS = '" & classcode & "'"
+
+        If con.ExecuteNonQuery(query, CommandType.Text) > 0 Then
+            isDeleted = True
+        End If
+
+        Return isDeleted
+
     End Function
 End Class

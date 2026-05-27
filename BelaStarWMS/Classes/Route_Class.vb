@@ -38,6 +38,31 @@ Public Class Route_Class
         Return isOkay
     End Function
 
+    Public Function CheckIfExists(code As String) As Boolean
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM ROUTE WHERE ROUTE_CODE = '" & code & "'", CommandType.Text)
+
+        Return dt.Rows.Count > 0
+
+    End Function
+
+    Public Function deleteRoute(routecode As String) As Boolean
+
+        Dim isDeleted As Boolean = False
+        Dim con As New DB_Class
+
+        Dim query As String = "DELETE FROM ROUTE WHERE ROUTE_CODE = '" & routecode & "'"
+
+        If con.ExecuteNonQuery(query, CommandType.Text) > 0 Then
+            isDeleted = True
+        End If
+
+        Return isDeleted
+
+    End Function
+
     Public Function getRouteByCode(code As String) As DataTable
         Using conn As New OleDbConnection(My.Settings.ConnString)
             Using cmd As New OleDbCommand("SELECT * FROM ROUTE WHERE ROUTE_CODE = ?", conn)
