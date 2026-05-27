@@ -1,4 +1,8 @@
-﻿Public Class SOA_Report
+﻿Imports System.Data.OleDb
+Imports Microsoft.Reporting.WinForms
+Imports System.IO
+
+Public Class SOA_Report
     Private Sub SOA_Report_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Center_Label()
         Me.ReportViewer1.RefreshReport()
@@ -11,9 +15,72 @@
 
     Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
-
+            btnNew.PerformClick()
         ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
+    End Sub
+
+    Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
+        Dim custcode As String
+        Try
+            Dim DB As New DB_Class
+            Dim sql As String = "SELECT TOP 1 C_CODE FROM CUSTOMER WHERE C_CODE = ?"
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@CustCode", txtCustCode.Text)
+            }
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+            If dt.Rows.Count > 0 Then
+                For Each row In dt.Rows
+                    custcode = row("C_CODE")
+                    Load_Report(custcode)
+                Next
+            Else
+                MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtCustCode.Focus()
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+    End Sub
+
+    Private Sub Load_Report(CustCode As String)
+        Try
+            Dim con As New DB_Class
+            Dim dt As DataTable = con.ExecuteReader("SELECT AR.AR_CODE, AR.AR_CNAME, AR.AR_DATE, AR.AR_INVNO, AR.AR_DUEDATE, AR.AR_AMOUNT, ISNULL(SUM (COLLECT.COL_AMT),0) AS 'PAYMENT', AR.AR_BALANCE, 
+ISNULL(SUM(
+        CASE 
+            WHEN COLLECT.COL_TYPE = 'CHECK'
+                 AND COLLECT.CHECKDATE > GETDATE()
+            THEN COLLECT.COL_AMT
+            ELSE 0
+        END
+    ),0) AS 'PDC'  FROM AR
+LEFT JOIN COLLECT ON AR.AR_INVNO = COLLECT.COL_INVNO AND AR.AR_CODE = COLLECT.COL_CODE
+WHERE AR.AR_CODE = '" & CustCode & "' AND AR.AR_BALANCE <> 0
+GROUP BY AR_DATE,AR_DATE,AR_DUEDATE,AR_AMOUNT,AR_BALANCE,AR_INVNO,AR_CODE,AR_CNAME", CommandType.Text)
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "SOA_Report.rdlc")
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath)
+                Exit Sub
+            End If
+
+            ReportViewer1.Reset()
+
+            ReportViewer1.LocalReport.ReportPath = reportPath
+            ReportViewer1.LocalReport.DataSources.Clear()
+
+            ReportViewer1.LocalReport.DataSources.Add(
+                New ReportDataSource("DataSet1", dt)
+            )
+
+            ReportViewer1.RefreshReport()
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message)
+        End Try
     End Sub
 End Class
