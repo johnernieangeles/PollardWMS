@@ -54,6 +54,16 @@ Public Class Product_Class
         con.ExecuteNonQuery("UPDATE PRODUCT SET Stock_Case = Stock_Case + " & qtyCase & ", Stock_Pack = Stock_Pack + " & qtyPack & " WHERE PROD_CODE = '" & productCode & "'", CommandType.Text)
     End Sub
 
+    Public Function CheckIfExists(code As String) As Boolean
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE PROD_CODE = '" & code & "'", CommandType.Text)
+
+        Return dt.Rows.Count > 0
+
+    End Function
+
     Public Sub load_productcategory(cboProductCategory As ComboBox)
         Dim con As New DB_Class
         Dim dt As DataTable = con.ExecuteReader("SELECT K_CODE,K_DES FROM CATEGORY ", CommandType.Text)
