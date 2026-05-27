@@ -396,6 +396,7 @@
     <EmbeddedResource Include="ReportForms\SOA_Report.resx">
       <DependentUpon>SOA_Report.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>

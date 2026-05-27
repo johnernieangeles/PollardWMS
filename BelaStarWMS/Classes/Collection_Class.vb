@@ -19,8 +19,8 @@ Public Class Collection_Class
 "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 
         Dim params As New List(Of OleDbParameter) From {
-            New OleDbParameter("@INV_DATE", Invdate),
-            New OleDbParameter("@COL_DATE", Coldate),
+            New OleDbParameter("@INV_DATE", Invdate.Date),
+            New OleDbParameter("@COL_DATE", Coldate.Date),
             New OleDbParameter("@DAYS", Days),
             New OleDbParameter("@SMANCODE", Smancode),
             New OleDbParameter("@COL_INVNO", InvNo),
@@ -30,7 +30,7 @@ Public Class Collection_Class
             New OleDbParameter("@COL_AMT", ColAmount),
             New OleDbParameter("@COL_TYPE", ColType),
             New OleDbParameter("@CHECKNO", CheckNo),
-            New OleDbParameter("@CHECKDATE", Checkdate),
+            New OleDbParameter("@CHECKDATE", Checkdate.Date),
             New OleDbParameter("@BANK", Bank)
         }
         con.ExecuteNonQuery(sql, CommandType.Text, params)
