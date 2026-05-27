@@ -29,7 +29,7 @@
                 cboRouteName.Text = dt.Rows(0)("C_ROUTENAM").ToString()
 
                 txtCSSRCode.Text = dt.Rows(0)("C_SRCODE").ToString()
-                txtCSSRName.Text = dt.Rows(0)("C_SRNAME").ToString()
+                cboSRname.Text = dt.Rows(0)("C_SRNAME").ToString()
 
                 txtCSDiscount.Text = dt.Rows(0)("S_DISCOUNT").ToString()
                 txtCSTerms.Text = dt.Rows(0)("C_TERMS").ToString()
@@ -57,6 +57,8 @@
         Dim objCustomer As New CustomerClass
         objCustomer.load_area(cboAreaName)
         objCustomer.load_route(cboRouteName)
+        objCustomer.load_Agent(cboSRname)
+
 
     End Sub
 
@@ -76,9 +78,17 @@
         End If
     End Sub
 
+    Private Sub cboSRname_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboSRname.SelectedIndexChanged
+        If cboSRname.SelectedIndex = -1 Then
+            txtCSSRCode.Text = ""
+        Else
+            txtCSSRCode.Text = cboSRname.SelectedValue.ToString()
+        End If
+    End Sub
+
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim objCustomer As New CustomerClass
-        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, txtCSSRName.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
+        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, cboSRname.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
         If True Then
             MessageBox.Show("Customer Added Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Me.Close()
@@ -89,7 +99,7 @@
 
     Private Sub btnChange_Click(sender As Object, e As EventArgs) Handles btnChange.Click
         Dim objCustomer As New CustomerClass
-        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, txtCSSRName.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
+        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, cboSRname.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
         If True Then
             MessageBox.Show("Customer Updated Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Me.Close()
@@ -116,5 +126,6 @@
 
         End If
     End Sub
+
 
 End Class

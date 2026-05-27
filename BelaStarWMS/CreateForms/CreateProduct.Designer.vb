@@ -117,7 +117,7 @@ Partial Class CreateProduct
         Me.cboProductCategory.Margin = New System.Windows.Forms.Padding(4)
         Me.cboProductCategory.Name = "cboProductCategory"
         Me.cboProductCategory.Size = New System.Drawing.Size(319, 33)
-        Me.cboProductCategory.TabIndex = 37
+        Me.cboProductCategory.TabIndex = 3
         '
         'GroupBox4
         '
@@ -258,7 +258,7 @@ Partial Class CreateProduct
         Me.txtProdSOHperPack.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtProdSOHperPack.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtProdSOHperPack.ForeColor = System.Drawing.SystemColors.Control
-        Me.txtProdSOHperPack.Location = New System.Drawing.Point(261, 397)
+        Me.txtProdSOHperPack.Location = New System.Drawing.Point(261, 436)
         Me.txtProdSOHperPack.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.txtProdSOHperPack.Name = "txtProdSOHperPack"
         Me.txtProdSOHperPack.Size = New System.Drawing.Size(319, 30)
@@ -280,7 +280,7 @@ Partial Class CreateProduct
         Me.txtProdSOHperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtProdSOHperCase.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtProdSOHperCase.ForeColor = System.Drawing.SystemColors.Control
-        Me.txtProdSOHperCase.Location = New System.Drawing.Point(261, 358)
+        Me.txtProdSOHperCase.Location = New System.Drawing.Point(261, 397)
         Me.txtProdSOHperCase.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.txtProdSOHperCase.Name = "txtProdSOHperCase"
         Me.txtProdSOHperCase.Size = New System.Drawing.Size(319, 30)
@@ -302,7 +302,7 @@ Partial Class CreateProduct
         Me.txtProdCostperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtProdCostperCase.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtProdCostperCase.ForeColor = System.Drawing.SystemColors.Control
-        Me.txtProdCostperCase.Location = New System.Drawing.Point(261, 319)
+        Me.txtProdCostperCase.Location = New System.Drawing.Point(261, 358)
         Me.txtProdCostperCase.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.txtProdCostperCase.Name = "txtProdCostperCase"
         Me.txtProdCostperCase.Size = New System.Drawing.Size(319, 30)
@@ -324,7 +324,7 @@ Partial Class CreateProduct
         Me.txtProdPriceperPack.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtProdPriceperPack.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtProdPriceperPack.ForeColor = System.Drawing.SystemColors.Control
-        Me.txtProdPriceperPack.Location = New System.Drawing.Point(261, 280)
+        Me.txtProdPriceperPack.Location = New System.Drawing.Point(261, 317)
         Me.txtProdPriceperPack.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.txtProdPriceperPack.Name = "txtProdPriceperPack"
         Me.txtProdPriceperPack.Size = New System.Drawing.Size(319, 30)
@@ -346,7 +346,7 @@ Partial Class CreateProduct
         Me.txtProdPriceperCase.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtProdPriceperCase.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtProdPriceperCase.ForeColor = System.Drawing.SystemColors.Control
-        Me.txtProdPriceperCase.Location = New System.Drawing.Point(261, 436)
+        Me.txtProdPriceperCase.Location = New System.Drawing.Point(261, 280)
         Me.txtProdPriceperCase.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.txtProdPriceperCase.Name = "txtProdPriceperCase"
         Me.txtProdPriceperCase.Size = New System.Drawing.Size(319, 30)

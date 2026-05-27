@@ -37,7 +37,6 @@ Partial Class CreateCustomerForm
         Me.txtCSFlour = New System.Windows.Forms.TextBox()
         Me.txtCSTerms = New System.Windows.Forms.TextBox()
         Me.txtCSDiscount = New System.Windows.Forms.TextBox()
-        Me.txtCSSRName = New System.Windows.Forms.TextBox()
         Me.txtCSSRCode = New System.Windows.Forms.TextBox()
         Me.txtCSRouteCode = New System.Windows.Forms.TextBox()
         Me.txtCSAreaCode = New System.Windows.Forms.TextBox()
@@ -71,6 +70,7 @@ Partial Class CreateCustomerForm
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.cboSRname = New System.Windows.Forms.ComboBox()
         Me.Panel1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
@@ -81,6 +81,7 @@ Partial Class CreateCustomerForm
         'Panel1
         '
         Me.Panel1.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.Panel1.Controls.Add(Me.cboSRname)
         Me.Panel1.Controls.Add(Me.cboRouteName)
         Me.Panel1.Controls.Add(Me.cboAreaName)
         Me.Panel1.Controls.Add(Me.GroupBox2)
@@ -93,7 +94,6 @@ Partial Class CreateCustomerForm
         Me.Panel1.Controls.Add(Me.txtCSFlour)
         Me.Panel1.Controls.Add(Me.txtCSTerms)
         Me.Panel1.Controls.Add(Me.txtCSDiscount)
-        Me.Panel1.Controls.Add(Me.txtCSSRName)
         Me.Panel1.Controls.Add(Me.txtCSSRCode)
         Me.Panel1.Controls.Add(Me.txtCSRouteCode)
         Me.Panel1.Controls.Add(Me.txtCSAreaCode)
@@ -125,7 +125,7 @@ Partial Class CreateCustomerForm
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(989, 779)
+        Me.Panel1.Size = New System.Drawing.Size(989, 802)
         Me.Panel1.TabIndex = 18
         '
         'cboRouteName
@@ -157,7 +157,7 @@ Partial Class CreateCustomerForm
         Me.GroupBox2.Controls.Add(Me.Label21)
         Me.GroupBox2.Controls.Add(Me.Label22)
         Me.GroupBox2.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.GroupBox2.Location = New System.Drawing.Point(0, 695)
+        Me.GroupBox2.Location = New System.Drawing.Point(0, 718)
         Me.GroupBox2.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.GroupBox2.Name = "GroupBox2"
         Me.GroupBox2.Padding = New System.Windows.Forms.Padding(4, 2, 4, 2)
@@ -285,17 +285,6 @@ Partial Class CreateCustomerForm
         Me.txtCSDiscount.Name = "txtCSDiscount"
         Me.txtCSDiscount.Size = New System.Drawing.Size(408, 30)
         Me.txtCSDiscount.TabIndex = 27
-        '
-        'txtCSSRName
-        '
-        Me.txtCSSRName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.txtCSSRName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCSSRName.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSSRName.Location = New System.Drawing.Point(243, 351)
-        Me.txtCSSRName.Margin = New System.Windows.Forms.Padding(4)
-        Me.txtCSSRName.Name = "txtCSSRName"
-        Me.txtCSSRName.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSSRName.TabIndex = 26
         '
         'txtCSSRCode
         '
@@ -674,11 +663,23 @@ Partial Class CreateCustomerForm
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Customer Code : "
         '
+        'cboSRname
+        '
+        Me.cboSRname.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.cboSRname.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSRname.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.cboSRname.FormattingEnabled = True
+        Me.cboSRname.Location = New System.Drawing.Point(243, 349)
+        Me.cboSRname.Margin = New System.Windows.Forms.Padding(4)
+        Me.cboSRname.Name = "cboSRname"
+        Me.cboSRname.Size = New System.Drawing.Size(408, 33)
+        Me.cboSRname.TabIndex = 38
+        '
         'CreateCustomerForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(989, 779)
+        Me.ClientSize = New System.Drawing.Size(989, 802)
         Me.Controls.Add(Me.Panel1)
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.MaximizeBox = False
@@ -723,7 +724,6 @@ Partial Class CreateCustomerForm
     Friend WithEvents txtCSFlour As TextBox
     Friend WithEvents txtCSTerms As TextBox
     Friend WithEvents txtCSDiscount As TextBox
-    Friend WithEvents txtCSSRName As TextBox
     Friend WithEvents txtCSSRCode As TextBox
     Friend WithEvents txtCSRouteCode As TextBox
     Friend WithEvents txtCSAreaCode As TextBox
@@ -743,4 +743,5 @@ Partial Class CreateCustomerForm
     Friend WithEvents Label22 As Label
     Friend WithEvents cboRouteName As ComboBox
     Friend WithEvents cboAreaName As ComboBox
+    Friend WithEvents cboSRname As ComboBox
 End Class

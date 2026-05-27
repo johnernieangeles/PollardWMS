@@ -48,7 +48,55 @@ Public Class CreateProduct
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim obj As New Product_Class
 
-        If obj.addProduct(txtProdCode.Text, txtProdDesc.Text, cboProductCategory.SelectedValue.Text, txtProdClass.Text, CDec(txtProdQtyperCase.Text), CDec(txtProdPriceperCase.Text), CDec(txtProdPriceperPack.Text), CDec(txtProdCostperCase.Text), CDec(txtProdSOHperCase.Text), CDec(txtProdSOHperPack.Text), txtProdKoP.Text, txtProdDTG.Text, CDec(txtProdMinStock.Text)
+        If obj.CheckIfExists(txtProdCode.Text) Then
+            MessageBox.Show("Product already exists.")
+            Exit Sub
+        End If
+
+        If txtProdQtyperCase.Text = "" OrElse CDec(txtProdQtyperCase.Text) <= 0 Then
+            MessageBox.Show("Quantity per Case is required.")
+            txtProdQtyperCase.Focus()
+            Exit Sub
+        End If
+
+        If txtProdPriceperCase.Text = "" OrElse CDec(txtProdPriceperCase.Text) <= 0 Then
+            MessageBox.Show("Price per Case is required.")
+            txtProdPriceperCase.Focus()
+            Exit Sub
+        End If
+
+        If txtProdPriceperPack.Text = "" OrElse CDec(txtProdPriceperPack.Text) <= 0 Then
+            MessageBox.Show("Price per Pack is required.")
+            txtProdPriceperPack.Focus()
+            Exit Sub
+        End If
+
+        If txtProdCostperCase.Text = "" OrElse CDec(txtProdCostperCase.Text) <= 0 Then
+            MessageBox.Show("Cost per Case is required.")
+            txtProdCostperCase.Focus()
+            Exit Sub
+        End If
+
+        If txtProdMinStock.Text = "" OrElse CDec(txtProdMinStock.Text) <= 0 Then
+            MessageBox.Show("Minimum Stocks is required.")
+            txtProdMinStock.Focus()
+            Exit Sub
+        End If
+
+
+        If obj.addProduct(txtProdCode.Text,
+                          txtProdDesc.Text,
+                          cboProductCategory.SelectedValue,
+                          txtProdClass.Text,
+                          txtProdKoP.Text,
+                          Val(txtProdPriceperCase.Text),
+                          Val(txtProdQtyperCase.Text),
+                          Val(txtProdPriceperPack.Text),
+                          Val(txtProdCostperCase.Text),
+                          Val(txtProdSOHperCase.Text),
+                          Val(txtProdSOHperPack.Text),
+                          Val(txtProdDTG.Text),
+                          Val(txtProdMinStock.Text)
         ) Then
 
             MessageBox.Show("Product Added Successfully")
