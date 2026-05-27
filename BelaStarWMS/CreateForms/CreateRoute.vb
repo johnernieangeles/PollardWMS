@@ -6,14 +6,13 @@
     Private Sub CreateRoute_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         If isNew = False Then
             LoadRoute()
-
             btnsave.Text = "Update"
             txtRouteCode.Enabled = False
             Me.Text = "Update"
-
         Else
             btnsave.Text = "Add"
             Me.Text = "Add Route"
+            btnDelete.Visible = False
         End If
     End Sub
     Private Sub LoadRoute()
@@ -27,12 +26,20 @@
     End Sub
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
+
+        Dim obj As New Route_Class
+
+        If obj.CheckIfExists(txtRouteCode.Text) AndAlso isNew = True Then
+            MessageBox.Show("Route id already exists.")
+            Exit Sub
+        End If
+
         If txtRouteCode.Text = "" Or txtRoutename.Text = "" Then
             MessageBox.Show("Please fill all fields.")
             Exit Sub
         End If
 
-        Dim obj As New Route_Class
+
 
         If obj.addUpdateRoute(txtRouteCode.Text, txtRoutename.Text) Then
             MessageBox.Show("Saved successfully.")
@@ -43,5 +50,23 @@
     End Sub
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
         Me.Close()
+    End Sub
+
+    Private Sub btnDelete_Click(sender As Object, e As EventArgs) Handles btnDelete.Click
+        Dim result As DialogResult = MessageBox.Show(
+"Are you sure you want to delete this Route?", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+
+        If result = DialogResult.Yes Then
+
+            Dim obj As New Route_Class
+
+            If obj.deleteRoute(RouteCode) Then
+                MessageBox.Show("Route deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Me.Close()
+            Else
+                MessageBox.Show("Failed to delete Route.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End If
+
+        End If
     End Sub
 End Class

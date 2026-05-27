@@ -55,6 +55,20 @@ Public Class ProductCategory_Class
         Return isOkay
     End Function
 
+    Public Function deleteProductCat(kcode As String) As Boolean
+
+        Dim isDeleted As Boolean = False
+        Dim con As New DB_Class
+
+        Dim query As String = "DELETE FROM CATEGORY WHERE K_CODE = '" & kcode & "'"
+
+        If con.ExecuteNonQuery(query, CommandType.Text) > 0 Then
+            isDeleted = True
+        End If
+
+        Return isDeleted
+
+    End Function
     Public Function getCategoryByCode(code As String) As DataTable
         Using conn As New OleDbConnection(My.Settings.ConnString)
             Using cmd As New OleDbCommand("SELECT * FROM CATEGORY WHERE K_CODE = ?", conn)

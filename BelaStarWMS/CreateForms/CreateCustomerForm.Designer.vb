@@ -23,6 +23,7 @@ Partial Class CreateCustomerForm
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.cboSRname = New System.Windows.Forms.ComboBox()
         Me.cboRouteName = New System.Windows.Forms.ComboBox()
         Me.cboAreaName = New System.Windows.Forms.ComboBox()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
@@ -70,7 +71,6 @@ Partial Class CreateCustomerForm
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.cboSRname = New System.Windows.Forms.ComboBox()
         Me.Panel1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
@@ -127,6 +127,18 @@ Partial Class CreateCustomerForm
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(989, 802)
         Me.Panel1.TabIndex = 18
+        '
+        'cboSRname
+        '
+        Me.cboSRname.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.cboSRname.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboSRname.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.cboSRname.FormattingEnabled = True
+        Me.cboSRname.Location = New System.Drawing.Point(243, 349)
+        Me.cboSRname.Margin = New System.Windows.Forms.Padding(4)
+        Me.cboSRname.Name = "cboSRname"
+        Me.cboSRname.Size = New System.Drawing.Size(408, 33)
+        Me.cboSRname.TabIndex = 38
         '
         'cboRouteName
         '
@@ -496,7 +508,7 @@ Partial Class CreateCustomerForm
         Me.Label16.Name = "Label16"
         Me.Label16.Size = New System.Drawing.Size(211, 25)
         Me.Label16.TabIndex = 13
-        Me.Label16.Text = "Customer Credit Lmit : "
+        Me.Label16.Text = "Customer Credit Limit : "
         '
         'Label15
         '
@@ -505,9 +517,9 @@ Partial Class CreateCustomerForm
         Me.Label15.Location = New System.Drawing.Point(0, 526)
         Me.Label15.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(142, 25)
+        Me.Label15.Size = New System.Drawing.Size(217, 25)
         Me.Label15.TabIndex = 12
-        Me.Label15.Text = "Customer Oil : "
+        Me.Label15.Text = "Fats and Oil Discount : "
         '
         'Label14
         '
@@ -516,9 +528,9 @@ Partial Class CreateCustomerForm
         Me.Label14.Location = New System.Drawing.Point(0, 561)
         Me.Label14.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(145, 25)
+        Me.Label14.Size = New System.Drawing.Size(213, 25)
         Me.Label14.TabIndex = 12
-        Me.Label14.Text = "Customer Ing : "
+        Me.Label14.Text = "Ingredients Discount : "
         '
         'Label13
         '
@@ -529,7 +541,7 @@ Partial Class CreateCustomerForm
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(162, 25)
         Me.Label13.TabIndex = 11
-        Me.Label13.Text = "Customer Flour : "
+        Me.Label13.Text = "Flour Discount: "
         '
         'Label12
         '
@@ -540,7 +552,7 @@ Partial Class CreateCustomerForm
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(171, 25)
         Me.Label12.TabIndex = 11
-        Me.Label12.Text = "Customer Sugar : "
+        Me.Label12.Text = "Sugar Discount: "
         '
         'Label11
         '
@@ -551,7 +563,7 @@ Partial Class CreateCustomerForm
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(174, 25)
         Me.Label11.TabIndex = 10
-        Me.Label11.Text = "Customer Terms : "
+        Me.Label11.Text = "Terms : "
         '
         'Label10
         '
@@ -662,18 +674,6 @@ Partial Class CreateCustomerForm
         Me.Label1.Size = New System.Drawing.Size(166, 25)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Customer Code : "
-        '
-        'cboSRname
-        '
-        Me.cboSRname.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.cboSRname.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboSRname.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.cboSRname.FormattingEnabled = True
-        Me.cboSRname.Location = New System.Drawing.Point(243, 349)
-        Me.cboSRname.Margin = New System.Windows.Forms.Padding(4)
-        Me.cboSRname.Name = "cboSRname"
-        Me.cboSRname.Size = New System.Drawing.Size(408, 33)
-        Me.cboSRname.TabIndex = 38
         '
         'CreateCustomerForm
         '

@@ -53,6 +53,12 @@ Public Class CreateProduct
             Exit Sub
         End If
 
+        If txtProdCode.Text = "" Then
+            MessageBox.Show("Product Code is required.")
+            txtProdCode.Focus()
+            Exit Sub
+        End If
+
         If txtProdQtyperCase.Text = "" OrElse CDec(txtProdQtyperCase.Text) <= 0 Then
             MessageBox.Show("Quantity per Case is required.")
             txtProdQtyperCase.Focus()

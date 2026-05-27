@@ -31,11 +31,13 @@ Partial Class CreateDiscount
         Me.txtClass = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.btnDelete = New Krypton.Toolkit.KryptonButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.btnDelete)
         Me.GroupBox1.Controls.Add(Me.txtDiscount)
         Me.GroupBox1.Controls.Add(Me.Label3)
         Me.GroupBox1.Controls.Add(Me.btnCancel)
@@ -46,35 +48,40 @@ Partial Class CreateDiscount
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.ForeColor = System.Drawing.Color.White
-        Me.GroupBox1.Location = New System.Drawing.Point(10, 10)
+        Me.GroupBox1.Location = New System.Drawing.Point(13, 12)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(379, 176)
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4)
+        Me.GroupBox1.Size = New System.Drawing.Size(505, 217)
         Me.GroupBox1.TabIndex = 4
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Discount"
         '
         'txtDiscount
         '
-        Me.txtDiscount.Location = New System.Drawing.Point(117, 102)
+        Me.txtDiscount.Location = New System.Drawing.Point(156, 126)
+        Me.txtDiscount.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDiscount.Name = "txtDiscount"
-        Me.txtDiscount.Size = New System.Drawing.Size(242, 23)
+        Me.txtDiscount.Size = New System.Drawing.Size(321, 27)
         Me.txtDiscount.TabIndex = 15
         '
         'Label3
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(11, 101)
+        Me.Label3.Location = New System.Drawing.Point(15, 124)
+        Me.Label3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(85, 20)
+        Me.Label3.Size = New System.Drawing.Size(109, 25)
         Me.Label3.TabIndex = 14
         Me.Label3.Text = "DISCOUNT"
         '
         'btnCancel
         '
-        Me.btnCancel.Location = New System.Drawing.Point(280, 131)
+        Me.btnCancel.Location = New System.Drawing.Point(373, 161)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(79, 32)
+        Me.btnCancel.Size = New System.Drawing.Size(105, 39)
         Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
         Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.btnCancel.StateNormal.Border.Rounding = 20.0!
@@ -99,9 +106,10 @@ Partial Class CreateDiscount
         '
         'btnSave
         '
-        Me.btnSave.Location = New System.Drawing.Point(193, 131)
+        Me.btnSave.Location = New System.Drawing.Point(257, 161)
+        Me.btnSave.Margin = New System.Windows.Forms.Padding(4)
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(79, 32)
+        Me.btnSave.Size = New System.Drawing.Size(105, 39)
         Me.btnSave.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
         Me.btnSave.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.btnSave.StateNormal.Border.Rounding = 20.0!
@@ -126,25 +134,29 @@ Partial Class CreateDiscount
         '
         'txtClassname
         '
-        Me.txtClassname.Location = New System.Drawing.Point(117, 69)
+        Me.txtClassname.Location = New System.Drawing.Point(156, 85)
+        Me.txtClassname.Margin = New System.Windows.Forms.Padding(4)
         Me.txtClassname.Name = "txtClassname"
-        Me.txtClassname.Size = New System.Drawing.Size(242, 23)
+        Me.txtClassname.Size = New System.Drawing.Size(321, 27)
         Me.txtClassname.TabIndex = 5
         '
         'txtClass
         '
-        Me.txtClass.Location = New System.Drawing.Point(117, 36)
+        Me.txtClass.Location = New System.Drawing.Point(156, 44)
+        Me.txtClass.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtClass.MaxLength = 3
         Me.txtClass.Name = "txtClass"
-        Me.txtClass.Size = New System.Drawing.Size(241, 23)
+        Me.txtClass.Size = New System.Drawing.Size(320, 27)
         Me.txtClass.TabIndex = 4
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(11, 68)
+        Me.Label2.Location = New System.Drawing.Point(15, 84)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(98, 20)
+        Me.Label2.Size = New System.Drawing.Size(125, 25)
         Me.Label2.TabIndex = 3
         Me.Label2.Text = "CLASSNAME"
         '
@@ -152,19 +164,49 @@ Partial Class CreateDiscount
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(12, 36)
+        Me.Label1.Location = New System.Drawing.Point(16, 44)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(53, 20)
+        Me.Label1.Size = New System.Drawing.Size(69, 25)
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "CLASS"
         '
+        'btnDelete
+        '
+        Me.btnDelete.Location = New System.Drawing.Point(21, 161)
+        Me.btnDelete.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnDelete.Name = "btnDelete"
+        Me.btnDelete.Size = New System.Drawing.Size(105, 39)
+        Me.btnDelete.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnDelete.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnDelete.StateNormal.Border.Rounding = 20.0!
+        Me.btnDelete.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnDelete.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnDelete.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnDelete.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnDelete.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnDelete.StatePressed.Border.Rounding = 15.0!
+        Me.btnDelete.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnDelete.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnDelete.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnDelete.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnDelete.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnDelete.StateTracking.Border.Rounding = 15.0!
+        Me.btnDelete.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnDelete.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnDelete.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnDelete.TabIndex = 15
+        Me.btnDelete.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnDelete.Values.Text = "Delete"
+        '
         'CreateDiscount
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(399, 197)
+        Me.ClientSize = New System.Drawing.Size(532, 242)
         Me.Controls.Add(Me.GroupBox1)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "CreateDiscount"
@@ -185,4 +227,5 @@ Partial Class CreateDiscount
     Friend WithEvents txtClass As TextBox
     Friend WithEvents Label2 As Label
     Friend WithEvents Label1 As Label
+    Friend WithEvents btnDelete As Krypton.Toolkit.KryptonButton
 End Class
