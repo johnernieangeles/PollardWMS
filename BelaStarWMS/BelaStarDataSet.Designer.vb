@@ -65,6 +65,8 @@ Partial Public Class BelastarDataSet
     
     Private tablesp_Select_Inventory_Report As sp_Select_Inventory_ReportDataTable
     
+    Private tablesp_select_invoice As sp_select_invoiceDataTable
+    
     Private _schemaSerializationMode As Global.System.Data.SchemaSerializationMode = Global.System.Data.SchemaSerializationMode.IncludeSchema
     
     <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -153,6 +155,9 @@ Partial Public Class BelastarDataSet
             End If
             If (Not (ds.Tables("sp_Select_Inventory_Report")) Is Nothing) Then
                 MyBase.Tables.Add(New sp_Select_Inventory_ReportDataTable(ds.Tables("sp_Select_Inventory_Report")))
+            End If
+            If (Not (ds.Tables("sp_select_invoice")) Is Nothing) Then
+                MyBase.Tables.Add(New sp_select_invoiceDataTable(ds.Tables("sp_select_invoice")))
             End If
             Me.DataSetName = ds.DataSetName
             Me.Prefix = ds.Prefix
@@ -373,6 +378,16 @@ Partial Public Class BelastarDataSet
     
     <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
      Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+     Global.System.ComponentModel.Browsable(false),  _
+     Global.System.ComponentModel.DesignerSerializationVisibility(Global.System.ComponentModel.DesignerSerializationVisibility.Content)>  _
+    Public ReadOnly Property sp_select_invoice() As sp_select_invoiceDataTable
+        Get
+            Return Me.tablesp_select_invoice
+        End Get
+    End Property
+    
+    <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+     Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
      Global.System.ComponentModel.BrowsableAttribute(true),  _
      Global.System.ComponentModel.DesignerSerializationVisibilityAttribute(Global.System.ComponentModel.DesignerSerializationVisibility.Visible)>  _
     Public Overrides Property SchemaSerializationMode() As Global.System.Data.SchemaSerializationMode
@@ -497,6 +512,9 @@ Partial Public Class BelastarDataSet
             End If
             If (Not (ds.Tables("sp_Select_Inventory_Report")) Is Nothing) Then
                 MyBase.Tables.Add(New sp_Select_Inventory_ReportDataTable(ds.Tables("sp_Select_Inventory_Report")))
+            End If
+            If (Not (ds.Tables("sp_select_invoice")) Is Nothing) Then
+                MyBase.Tables.Add(New sp_select_invoiceDataTable(ds.Tables("sp_select_invoice")))
             End If
             Me.DataSetName = ds.DataSetName
             Me.Prefix = ds.Prefix
@@ -650,6 +668,12 @@ Partial Public Class BelastarDataSet
                 Me.tablesp_Select_Inventory_Report.InitVars
             End If
         End If
+        Me.tablesp_select_invoice = CType(MyBase.Tables("sp_select_invoice"),sp_select_invoiceDataTable)
+        If (initTable = true) Then
+            If (Not (Me.tablesp_select_invoice) Is Nothing) Then
+                Me.tablesp_select_invoice.InitVars
+            End If
+        End If
     End Sub
     
     <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -700,6 +724,8 @@ Partial Public Class BelastarDataSet
         MyBase.Tables.Add(Me.tablesp_Select_Collect)
         Me.tablesp_Select_Inventory_Report = New sp_Select_Inventory_ReportDataTable()
         MyBase.Tables.Add(Me.tablesp_Select_Inventory_Report)
+        Me.tablesp_select_invoice = New sp_select_invoiceDataTable()
+        MyBase.Tables.Add(Me.tablesp_select_invoice)
     End Sub
     
     <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -824,6 +850,12 @@ Partial Public Class BelastarDataSet
     
     <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
      Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+    Private Function ShouldSerializesp_select_invoice() As Boolean
+        Return false
+    End Function
+    
+    <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+     Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
     Private Sub SchemaChanged(ByVal sender As Object, ByVal e As Global.System.ComponentModel.CollectionChangeEventArgs)
         If (e.Action = Global.System.ComponentModel.CollectionChangeAction.Remove) Then
             Me.InitVars
@@ -939,6 +971,9 @@ Partial Public Class BelastarDataSet
     
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
     Public Delegate Sub sp_Select_Inventory_ReportRowChangeEventHandler(ByVal sender As Object, ByVal e As sp_Select_Inventory_ReportRowChangeEvent)
+    
+    <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+    Public Delegate Sub sp_select_invoiceRowChangeEventHandler(ByVal sender As Object, ByVal e As sp_select_invoiceRowChangeEvent)
     
     '''<summary>
     '''Represents the strongly named DataTable class.
@@ -8413,6 +8448,783 @@ Partial Public Class BelastarDataSet
     End Class
     
     '''<summary>
+    '''Represents the strongly named DataTable class.
+    '''</summary>
+    <Global.System.Serializable(),  _
+     Global.System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")>  _
+    Partial Public Class sp_select_invoiceDataTable
+        Inherits Global.System.Data.TypedTableBase(Of sp_select_invoiceRow)
+        
+        Private columnSALES_INV As Global.System.Data.DataColumn
+        
+        Private columnSALES_DATE As Global.System.Data.DataColumn
+        
+        Private columnCUSTCODE As Global.System.Data.DataColumn
+        
+        Private columnS_SRCODE As Global.System.Data.DataColumn
+        
+        Private columnS_AREACODE As Global.System.Data.DataColumn
+        
+        Private columnS_ROUTCODE As Global.System.Data.DataColumn
+        
+        Private columnSCODE_PROD As Global.System.Data.DataColumn
+        
+        Private columnS_DESC As Global.System.Data.DataColumn
+        
+        Private columnSALES_CASE As Global.System.Data.DataColumn
+        
+        Private columnCORRECT1 As Global.System.Data.DataColumn
+        
+        Private columnSALES_PACK As Global.System.Data.DataColumn
+        
+        Private columnCORRECT2 As Global.System.Data.DataColumn
+        
+        Private columnSTAT As Global.System.Data.DataColumn
+        
+        Private columnSALES_AMT As Global.System.Data.DataColumn
+        
+        Private columnPRICE_CSE As Global.System.Data.DataColumn
+        
+        Private columnDISC_CASE As Global.System.Data.DataColumn
+        
+        Private columnSALE_CAT As Global.System.Data.DataColumn
+        
+        Private columnSCLASS As Global.System.Data.DataColumn
+        
+        Private columnDISCOUNT As Global.System.Data.DataColumn
+        
+        Private columnC_CODE As Global.System.Data.DataColumn
+        
+        Private columnC_NAME As Global.System.Data.DataColumn
+        
+        Private columnC_ADDRESS As Global.System.Data.DataColumn
+        
+        Private columnC_AREACODE As Global.System.Data.DataColumn
+        
+        Private columnC_AREANAME As Global.System.Data.DataColumn
+        
+        Private columnC_ROUTECOD As Global.System.Data.DataColumn
+        
+        Private columnC_ROUTENAM As Global.System.Data.DataColumn
+        
+        Private columnC_SRCODE As Global.System.Data.DataColumn
+        
+        Private columnC_SRNAME As Global.System.Data.DataColumn
+        
+        Private columnS_DISCOUNT As Global.System.Data.DataColumn
+        
+        Private columnC_TERMS As Global.System.Data.DataColumn
+        
+        Private columnC_FLOUR As Global.System.Data.DataColumn
+        
+        Private columnC_SUGAR As Global.System.Data.DataColumn
+        
+        Private columnC_OIL As Global.System.Data.DataColumn
+        
+        Private columnC_ING As Global.System.Data.DataColumn
+        
+        Private columnC_CRLIMIT As Global.System.Data.DataColumn
+        
+        Private columnC_CONTACT As Global.System.Data.DataColumn
+        
+        Private columnC_TELNO As Global.System.Data.DataColumn
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub New()
+            MyBase.New
+            Me.TableName = "sp_select_invoice"
+            Me.BeginInit
+            Me.InitClass
+            Me.EndInit
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Friend Sub New(ByVal table As Global.System.Data.DataTable)
+            MyBase.New
+            Me.TableName = table.TableName
+            If (table.CaseSensitive <> table.DataSet.CaseSensitive) Then
+                Me.CaseSensitive = table.CaseSensitive
+            End If
+            If (table.Locale.ToString <> table.DataSet.Locale.ToString) Then
+                Me.Locale = table.Locale
+            End If
+            If (table.Namespace <> table.DataSet.Namespace) Then
+                Me.Namespace = table.Namespace
+            End If
+            Me.Prefix = table.Prefix
+            Me.MinimumCapacity = table.MinimumCapacity
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Sub New(ByVal info As Global.System.Runtime.Serialization.SerializationInfo, ByVal context As Global.System.Runtime.Serialization.StreamingContext)
+            MyBase.New(info, context)
+            Me.InitVars
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SALES_INVColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_INV
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SALES_DATEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_DATE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property CUSTCODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnCUSTCODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property S_SRCODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnS_SRCODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property S_AREACODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnS_AREACODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property S_ROUTCODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnS_ROUTCODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SCODE_PRODColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSCODE_PROD
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property S_DESCColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnS_DESC
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SALES_CASEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_CASE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property CORRECT1Column() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnCORRECT1
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SALES_PACKColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_PACK
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property CORRECT2Column() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnCORRECT2
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property STATColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSTAT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SALES_AMTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_AMT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property PRICE_CSEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnPRICE_CSE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property DISC_CASEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnDISC_CASE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SALE_CATColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALE_CAT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SCLASSColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSCLASS
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property DISCOUNTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnDISCOUNT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_CODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_CODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_NAMEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_NAME
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_ADDRESSColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_ADDRESS
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_AREACODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_AREACODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_AREANAMEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_AREANAME
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_ROUTECODColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_ROUTECOD
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_ROUTENAMColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_ROUTENAM
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_SRCODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_SRCODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_SRNAMEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_SRNAME
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property S_DISCOUNTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnS_DISCOUNT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_TERMSColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_TERMS
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_FLOURColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_FLOUR
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_SUGARColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_SUGAR
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_OILColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_OIL
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_INGColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_ING
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_CRLIMITColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_CRLIMIT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_CONTACTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_CONTACT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property C_TELNOColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_TELNO
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+         Global.System.ComponentModel.Browsable(false)>  _
+        Public ReadOnly Property Count() As Integer
+            Get
+                Return Me.Rows.Count
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Default ReadOnly Property Item(ByVal index As Integer) As sp_select_invoiceRow
+            Get
+                Return CType(Me.Rows(index),sp_select_invoiceRow)
+            End Get
+        End Property
+        
+        <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Event sp_select_invoiceRowChanging As sp_select_invoiceRowChangeEventHandler
+        
+        <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Event sp_select_invoiceRowChanged As sp_select_invoiceRowChangeEventHandler
+        
+        <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Event sp_select_invoiceRowDeleting As sp_select_invoiceRowChangeEventHandler
+        
+        <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Event sp_select_invoiceRowDeleted As sp_select_invoiceRowChangeEventHandler
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Overloads Sub Addsp_select_invoiceRow(ByVal row As sp_select_invoiceRow)
+            Me.Rows.Add(row)
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Overloads Function Addsp_select_invoiceRow( _
+                    ByVal SALES_INV As Double,  _
+                    ByVal SALES_DATE As Date,  _
+                    ByVal CUSTCODE As String,  _
+                    ByVal S_SRCODE As String,  _
+                    ByVal S_AREACODE As String,  _
+                    ByVal S_ROUTCODE As String,  _
+                    ByVal SCODE_PROD As String,  _
+                    ByVal S_DESC As String,  _
+                    ByVal SALES_CASE As Double,  _
+                    ByVal CORRECT1 As Double,  _
+                    ByVal SALES_PACK As Double,  _
+                    ByVal CORRECT2 As Double,  _
+                    ByVal STAT As String,  _
+                    ByVal SALES_AMT As Double,  _
+                    ByVal PRICE_CSE As Double,  _
+                    ByVal DISC_CASE As Double,  _
+                    ByVal SALE_CAT As String,  _
+                    ByVal SCLASS As String,  _
+                    ByVal DISCOUNT As Double,  _
+                    ByVal C_CODE As String,  _
+                    ByVal C_NAME As String,  _
+                    ByVal C_ADDRESS As String,  _
+                    ByVal C_AREACODE As String,  _
+                    ByVal C_AREANAME As String,  _
+                    ByVal C_ROUTECOD As String,  _
+                    ByVal C_ROUTENAM As String,  _
+                    ByVal C_SRCODE As String,  _
+                    ByVal C_SRNAME As String,  _
+                    ByVal S_DISCOUNT As Double,  _
+                    ByVal C_TERMS As Double,  _
+                    ByVal C_FLOUR As Double,  _
+                    ByVal C_SUGAR As Double,  _
+                    ByVal C_OIL As Double,  _
+                    ByVal C_ING As Double,  _
+                    ByVal C_CRLIMIT As Double,  _
+                    ByVal C_CONTACT As String,  _
+                    ByVal C_TELNO As String) As sp_select_invoiceRow
+            Dim rowsp_select_invoiceRow As sp_select_invoiceRow = CType(Me.NewRow,sp_select_invoiceRow)
+            Dim columnValuesArray() As Object = New Object() {SALES_INV, SALES_DATE, CUSTCODE, S_SRCODE, S_AREACODE, S_ROUTCODE, SCODE_PROD, S_DESC, SALES_CASE, CORRECT1, SALES_PACK, CORRECT2, STAT, SALES_AMT, PRICE_CSE, DISC_CASE, SALE_CAT, SCLASS, DISCOUNT, C_CODE, C_NAME, C_ADDRESS, C_AREACODE, C_AREANAME, C_ROUTECOD, C_ROUTENAM, C_SRCODE, C_SRNAME, S_DISCOUNT, C_TERMS, C_FLOUR, C_SUGAR, C_OIL, C_ING, C_CRLIMIT, C_CONTACT, C_TELNO}
+            rowsp_select_invoiceRow.ItemArray = columnValuesArray
+            Me.Rows.Add(rowsp_select_invoiceRow)
+            Return rowsp_select_invoiceRow
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Overrides Function Clone() As Global.System.Data.DataTable
+            Dim cln As sp_select_invoiceDataTable = CType(MyBase.Clone,sp_select_invoiceDataTable)
+            cln.InitVars
+            Return cln
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Function CreateInstance() As Global.System.Data.DataTable
+            Return New sp_select_invoiceDataTable()
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Friend Sub InitVars()
+            Me.columnSALES_INV = MyBase.Columns("SALES_INV")
+            Me.columnSALES_DATE = MyBase.Columns("SALES_DATE")
+            Me.columnCUSTCODE = MyBase.Columns("CUSTCODE")
+            Me.columnS_SRCODE = MyBase.Columns("S_SRCODE")
+            Me.columnS_AREACODE = MyBase.Columns("S_AREACODE")
+            Me.columnS_ROUTCODE = MyBase.Columns("S_ROUTCODE")
+            Me.columnSCODE_PROD = MyBase.Columns("SCODE_PROD")
+            Me.columnS_DESC = MyBase.Columns("S_DESC")
+            Me.columnSALES_CASE = MyBase.Columns("SALES_CASE")
+            Me.columnCORRECT1 = MyBase.Columns("CORRECT1")
+            Me.columnSALES_PACK = MyBase.Columns("SALES_PACK")
+            Me.columnCORRECT2 = MyBase.Columns("CORRECT2")
+            Me.columnSTAT = MyBase.Columns("STAT")
+            Me.columnSALES_AMT = MyBase.Columns("SALES_AMT")
+            Me.columnPRICE_CSE = MyBase.Columns("PRICE_CSE")
+            Me.columnDISC_CASE = MyBase.Columns("DISC_CASE")
+            Me.columnSALE_CAT = MyBase.Columns("SALE_CAT")
+            Me.columnSCLASS = MyBase.Columns("SCLASS")
+            Me.columnDISCOUNT = MyBase.Columns("DISCOUNT")
+            Me.columnC_CODE = MyBase.Columns("C_CODE")
+            Me.columnC_NAME = MyBase.Columns("C_NAME")
+            Me.columnC_ADDRESS = MyBase.Columns("C_ADDRESS")
+            Me.columnC_AREACODE = MyBase.Columns("C_AREACODE")
+            Me.columnC_AREANAME = MyBase.Columns("C_AREANAME")
+            Me.columnC_ROUTECOD = MyBase.Columns("C_ROUTECOD")
+            Me.columnC_ROUTENAM = MyBase.Columns("C_ROUTENAM")
+            Me.columnC_SRCODE = MyBase.Columns("C_SRCODE")
+            Me.columnC_SRNAME = MyBase.Columns("C_SRNAME")
+            Me.columnS_DISCOUNT = MyBase.Columns("S_DISCOUNT")
+            Me.columnC_TERMS = MyBase.Columns("C_TERMS")
+            Me.columnC_FLOUR = MyBase.Columns("C_FLOUR")
+            Me.columnC_SUGAR = MyBase.Columns("C_SUGAR")
+            Me.columnC_OIL = MyBase.Columns("C_OIL")
+            Me.columnC_ING = MyBase.Columns("C_ING")
+            Me.columnC_CRLIMIT = MyBase.Columns("C_CRLIMIT")
+            Me.columnC_CONTACT = MyBase.Columns("C_CONTACT")
+            Me.columnC_TELNO = MyBase.Columns("C_TELNO")
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Private Sub InitClass()
+            Me.columnSALES_INV = New Global.System.Data.DataColumn("SALES_INV", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_INV)
+            Me.columnSALES_DATE = New Global.System.Data.DataColumn("SALES_DATE", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_DATE)
+            Me.columnCUSTCODE = New Global.System.Data.DataColumn("CUSTCODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnCUSTCODE)
+            Me.columnS_SRCODE = New Global.System.Data.DataColumn("S_SRCODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnS_SRCODE)
+            Me.columnS_AREACODE = New Global.System.Data.DataColumn("S_AREACODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnS_AREACODE)
+            Me.columnS_ROUTCODE = New Global.System.Data.DataColumn("S_ROUTCODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnS_ROUTCODE)
+            Me.columnSCODE_PROD = New Global.System.Data.DataColumn("SCODE_PROD", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSCODE_PROD)
+            Me.columnS_DESC = New Global.System.Data.DataColumn("S_DESC", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnS_DESC)
+            Me.columnSALES_CASE = New Global.System.Data.DataColumn("SALES_CASE", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_CASE)
+            Me.columnCORRECT1 = New Global.System.Data.DataColumn("CORRECT1", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnCORRECT1)
+            Me.columnSALES_PACK = New Global.System.Data.DataColumn("SALES_PACK", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_PACK)
+            Me.columnCORRECT2 = New Global.System.Data.DataColumn("CORRECT2", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnCORRECT2)
+            Me.columnSTAT = New Global.System.Data.DataColumn("STAT", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSTAT)
+            Me.columnSALES_AMT = New Global.System.Data.DataColumn("SALES_AMT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_AMT)
+            Me.columnPRICE_CSE = New Global.System.Data.DataColumn("PRICE_CSE", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnPRICE_CSE)
+            Me.columnDISC_CASE = New Global.System.Data.DataColumn("DISC_CASE", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnDISC_CASE)
+            Me.columnSALE_CAT = New Global.System.Data.DataColumn("SALE_CAT", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALE_CAT)
+            Me.columnSCLASS = New Global.System.Data.DataColumn("SCLASS", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSCLASS)
+            Me.columnDISCOUNT = New Global.System.Data.DataColumn("DISCOUNT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnDISCOUNT)
+            Me.columnC_CODE = New Global.System.Data.DataColumn("C_CODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_CODE)
+            Me.columnC_NAME = New Global.System.Data.DataColumn("C_NAME", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_NAME)
+            Me.columnC_ADDRESS = New Global.System.Data.DataColumn("C_ADDRESS", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_ADDRESS)
+            Me.columnC_AREACODE = New Global.System.Data.DataColumn("C_AREACODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_AREACODE)
+            Me.columnC_AREANAME = New Global.System.Data.DataColumn("C_AREANAME", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_AREANAME)
+            Me.columnC_ROUTECOD = New Global.System.Data.DataColumn("C_ROUTECOD", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_ROUTECOD)
+            Me.columnC_ROUTENAM = New Global.System.Data.DataColumn("C_ROUTENAM", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_ROUTENAM)
+            Me.columnC_SRCODE = New Global.System.Data.DataColumn("C_SRCODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_SRCODE)
+            Me.columnC_SRNAME = New Global.System.Data.DataColumn("C_SRNAME", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_SRNAME)
+            Me.columnS_DISCOUNT = New Global.System.Data.DataColumn("S_DISCOUNT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnS_DISCOUNT)
+            Me.columnC_TERMS = New Global.System.Data.DataColumn("C_TERMS", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_TERMS)
+            Me.columnC_FLOUR = New Global.System.Data.DataColumn("C_FLOUR", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_FLOUR)
+            Me.columnC_SUGAR = New Global.System.Data.DataColumn("C_SUGAR", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_SUGAR)
+            Me.columnC_OIL = New Global.System.Data.DataColumn("C_OIL", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_OIL)
+            Me.columnC_ING = New Global.System.Data.DataColumn("C_ING", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_ING)
+            Me.columnC_CRLIMIT = New Global.System.Data.DataColumn("C_CRLIMIT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_CRLIMIT)
+            Me.columnC_CONTACT = New Global.System.Data.DataColumn("C_CONTACT", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_CONTACT)
+            Me.columnC_TELNO = New Global.System.Data.DataColumn("C_TELNO", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_TELNO)
+            Me.columnCUSTCODE.MaxLength = 8
+            Me.columnS_SRCODE.MaxLength = 8
+            Me.columnS_AREACODE.MaxLength = 8
+            Me.columnS_ROUTCODE.MaxLength = 3
+            Me.columnSCODE_PROD.MaxLength = 6
+            Me.columnS_DESC.MaxLength = 30
+            Me.columnSTAT.MaxLength = 1
+            Me.columnSALE_CAT.MaxLength = 3
+            Me.columnSCLASS.MaxLength = 3
+            Me.columnC_CODE.MaxLength = 8
+            Me.columnC_NAME.MaxLength = 25
+            Me.columnC_ADDRESS.MaxLength = 35
+            Me.columnC_AREACODE.MaxLength = 6
+            Me.columnC_AREANAME.MaxLength = 20
+            Me.columnC_ROUTECOD.MaxLength = 3
+            Me.columnC_ROUTENAM.MaxLength = 20
+            Me.columnC_SRCODE.MaxLength = 8
+            Me.columnC_SRNAME.MaxLength = 25
+            Me.columnC_CONTACT.MaxLength = 25
+            Me.columnC_TELNO.MaxLength = 20
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function Newsp_select_invoiceRow() As sp_select_invoiceRow
+            Return CType(Me.NewRow,sp_select_invoiceRow)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Function NewRowFromBuilder(ByVal builder As Global.System.Data.DataRowBuilder) As Global.System.Data.DataRow
+            Return New sp_select_invoiceRow(builder)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Function GetRowType() As Global.System.Type
+            Return GetType(sp_select_invoiceRow)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Sub OnRowChanged(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+            MyBase.OnRowChanged(e)
+            If (Not (Me.sp_select_invoiceRowChangedEvent) Is Nothing) Then
+                RaiseEvent sp_select_invoiceRowChanged(Me, New sp_select_invoiceRowChangeEvent(CType(e.Row,sp_select_invoiceRow), e.Action))
+            End If
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Sub OnRowChanging(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+            MyBase.OnRowChanging(e)
+            If (Not (Me.sp_select_invoiceRowChangingEvent) Is Nothing) Then
+                RaiseEvent sp_select_invoiceRowChanging(Me, New sp_select_invoiceRowChangeEvent(CType(e.Row,sp_select_invoiceRow), e.Action))
+            End If
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Sub OnRowDeleted(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+            MyBase.OnRowDeleted(e)
+            If (Not (Me.sp_select_invoiceRowDeletedEvent) Is Nothing) Then
+                RaiseEvent sp_select_invoiceRowDeleted(Me, New sp_select_invoiceRowChangeEvent(CType(e.Row,sp_select_invoiceRow), e.Action))
+            End If
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Overrides Sub OnRowDeleting(ByVal e As Global.System.Data.DataRowChangeEventArgs)
+            MyBase.OnRowDeleting(e)
+            If (Not (Me.sp_select_invoiceRowDeletingEvent) Is Nothing) Then
+                RaiseEvent sp_select_invoiceRowDeleting(Me, New sp_select_invoiceRowChangeEvent(CType(e.Row,sp_select_invoiceRow), e.Action))
+            End If
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub Removesp_select_invoiceRow(ByVal row As sp_select_invoiceRow)
+            Me.Rows.Remove(row)
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Shared Function GetTypedTableSchema(ByVal xs As Global.System.Xml.Schema.XmlSchemaSet) As Global.System.Xml.Schema.XmlSchemaComplexType
+            Dim type As Global.System.Xml.Schema.XmlSchemaComplexType = New Global.System.Xml.Schema.XmlSchemaComplexType()
+            Dim sequence As Global.System.Xml.Schema.XmlSchemaSequence = New Global.System.Xml.Schema.XmlSchemaSequence()
+            Dim ds As BelastarDataSet = New BelastarDataSet()
+            Dim any1 As Global.System.Xml.Schema.XmlSchemaAny = New Global.System.Xml.Schema.XmlSchemaAny()
+            any1.Namespace = "http://www.w3.org/2001/XMLSchema"
+            any1.MinOccurs = New Decimal(0)
+            any1.MaxOccurs = Decimal.MaxValue
+            any1.ProcessContents = Global.System.Xml.Schema.XmlSchemaContentProcessing.Lax
+            sequence.Items.Add(any1)
+            Dim any2 As Global.System.Xml.Schema.XmlSchemaAny = New Global.System.Xml.Schema.XmlSchemaAny()
+            any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1"
+            any2.MinOccurs = New Decimal(1)
+            any2.ProcessContents = Global.System.Xml.Schema.XmlSchemaContentProcessing.Lax
+            sequence.Items.Add(any2)
+            Dim attribute1 As Global.System.Xml.Schema.XmlSchemaAttribute = New Global.System.Xml.Schema.XmlSchemaAttribute()
+            attribute1.Name = "namespace"
+            attribute1.FixedValue = ds.Namespace
+            type.Attributes.Add(attribute1)
+            Dim attribute2 As Global.System.Xml.Schema.XmlSchemaAttribute = New Global.System.Xml.Schema.XmlSchemaAttribute()
+            attribute2.Name = "tableTypeName"
+            attribute2.FixedValue = "sp_select_invoiceDataTable"
+            type.Attributes.Add(attribute2)
+            type.Particle = sequence
+            Dim dsSchema As Global.System.Xml.Schema.XmlSchema = ds.GetSchemaSerializable
+            If xs.Contains(dsSchema.TargetNamespace) Then
+                Dim s1 As Global.System.IO.MemoryStream = New Global.System.IO.MemoryStream()
+                Dim s2 As Global.System.IO.MemoryStream = New Global.System.IO.MemoryStream()
+                Try 
+                    Dim schema As Global.System.Xml.Schema.XmlSchema = Nothing
+                    dsSchema.Write(s1)
+                    Dim schemas As Global.System.Collections.IEnumerator = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator
+                    Do While schemas.MoveNext
+                        schema = CType(schemas.Current,Global.System.Xml.Schema.XmlSchema)
+                        s2.SetLength(0)
+                        schema.Write(s2)
+                        If (s1.Length = s2.Length) Then
+                            s1.Position = 0
+                            s2.Position = 0
+                            
+                            Do While ((s1.Position <> s1.Length)  _
+                                        AndAlso (s1.ReadByte = s2.ReadByte))
+                                
+                                
+                            Loop
+                            If (s1.Position = s1.Length) Then
+                                Return type
+                            End If
+                        End If
+                        
+                    Loop
+                Finally
+                    If (Not (s1) Is Nothing) Then
+                        s1.Close
+                    End If
+                    If (Not (s2) Is Nothing) Then
+                        s2.Close
+                    End If
+                End Try
+            End If
+            xs.Add(dsSchema)
+            Return type
+        End Function
+    End Class
+    
+    '''<summary>
     '''Represents strongly named DataRow class.
     '''</summary>
     Partial Public Class PRODUCTRow
@@ -13740,6 +14552,1021 @@ Partial Public Class BelastarDataSet
     End Class
     
     '''<summary>
+    '''Represents strongly named DataRow class.
+    '''</summary>
+    Partial Public Class sp_select_invoiceRow
+        Inherits Global.System.Data.DataRow
+        
+        Private tablesp_select_invoice As sp_select_invoiceDataTable
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Friend Sub New(ByVal rb As Global.System.Data.DataRowBuilder)
+            MyBase.New(rb)
+            Me.tablesp_select_invoice = CType(Me.Table,sp_select_invoiceDataTable)
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SALES_INV() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SALES_INVColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_INV' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SALES_INVColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SALES_DATE() As Date
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SALES_DATEColumn),Date)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_DATE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SALES_DATEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property CUSTCODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.CUSTCODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'CUSTCODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.CUSTCODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property S_SRCODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.S_SRCODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'S_SRCODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.S_SRCODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property S_AREACODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.S_AREACODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'S_AREACODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.S_AREACODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property S_ROUTCODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.S_ROUTCODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'S_ROUTCODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.S_ROUTCODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SCODE_PROD() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SCODE_PRODColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SCODE_PROD' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SCODE_PRODColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property S_DESC() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.S_DESCColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'S_DESC' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.S_DESCColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SALES_CASE() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SALES_CASEColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_CASE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SALES_CASEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property CORRECT1() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.CORRECT1Column),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'CORRECT1' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.CORRECT1Column) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SALES_PACK() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SALES_PACKColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_PACK' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SALES_PACKColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property CORRECT2() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.CORRECT2Column),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'CORRECT2' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.CORRECT2Column) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property STAT() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.STATColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'STAT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.STATColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SALES_AMT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SALES_AMTColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_AMT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SALES_AMTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property PRICE_CSE() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.PRICE_CSEColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'PRICE_CSE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.PRICE_CSEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property DISC_CASE() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.DISC_CASEColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'DISC_CASE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.DISC_CASEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SALE_CAT() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SALE_CATColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALE_CAT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SALE_CATColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SCLASS() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.SCLASSColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SCLASS' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.SCLASSColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property DISCOUNT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.DISCOUNTColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'DISCOUNT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.DISCOUNTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_CODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_CODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_CODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_CODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_NAME() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_NAMEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_NAME' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_NAMEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_ADDRESS() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_ADDRESSColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_ADDRESS' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_ADDRESSColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_AREACODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_AREACODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_AREACODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_AREACODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_AREANAME() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_AREANAMEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_AREANAME' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_AREANAMEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_ROUTECOD() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_ROUTECODColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_ROUTECOD' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_ROUTECODColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_ROUTENAM() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_ROUTENAMColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_ROUTENAM' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_ROUTENAMColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_SRCODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_SRCODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_SRCODE' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_SRCODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_SRNAME() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_SRNAMEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_SRNAME' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_SRNAMEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property S_DISCOUNT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.S_DISCOUNTColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'S_DISCOUNT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.S_DISCOUNTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_TERMS() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_TERMSColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_TERMS' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_TERMSColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_FLOUR() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_FLOURColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_FLOUR' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_FLOURColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_SUGAR() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_SUGARColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_SUGAR' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_SUGARColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_OIL() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_OILColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_OIL' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_OILColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_ING() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_INGColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_ING' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_INGColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_CRLIMIT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_CRLIMITColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_CRLIMIT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_CRLIMITColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_CONTACT() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_CONTACTColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_CONTACT' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_CONTACTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property C_TELNO() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_select_invoice.C_TELNOColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_TELNO' in table 'sp_select_invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_select_invoice.C_TELNOColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSALES_INVNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SALES_INVColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSALES_INVNull()
+            Me(Me.tablesp_select_invoice.SALES_INVColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSALES_DATENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SALES_DATEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSALES_DATENull()
+            Me(Me.tablesp_select_invoice.SALES_DATEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsCUSTCODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.CUSTCODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetCUSTCODENull()
+            Me(Me.tablesp_select_invoice.CUSTCODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsS_SRCODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.S_SRCODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetS_SRCODENull()
+            Me(Me.tablesp_select_invoice.S_SRCODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsS_AREACODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.S_AREACODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetS_AREACODENull()
+            Me(Me.tablesp_select_invoice.S_AREACODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsS_ROUTCODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.S_ROUTCODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetS_ROUTCODENull()
+            Me(Me.tablesp_select_invoice.S_ROUTCODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSCODE_PRODNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SCODE_PRODColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSCODE_PRODNull()
+            Me(Me.tablesp_select_invoice.SCODE_PRODColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsS_DESCNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.S_DESCColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetS_DESCNull()
+            Me(Me.tablesp_select_invoice.S_DESCColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSALES_CASENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SALES_CASEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSALES_CASENull()
+            Me(Me.tablesp_select_invoice.SALES_CASEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsCORRECT1Null() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.CORRECT1Column)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetCORRECT1Null()
+            Me(Me.tablesp_select_invoice.CORRECT1Column) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSALES_PACKNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SALES_PACKColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSALES_PACKNull()
+            Me(Me.tablesp_select_invoice.SALES_PACKColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsCORRECT2Null() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.CORRECT2Column)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetCORRECT2Null()
+            Me(Me.tablesp_select_invoice.CORRECT2Column) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSTATNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.STATColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSTATNull()
+            Me(Me.tablesp_select_invoice.STATColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSALES_AMTNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SALES_AMTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSALES_AMTNull()
+            Me(Me.tablesp_select_invoice.SALES_AMTColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsPRICE_CSENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.PRICE_CSEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetPRICE_CSENull()
+            Me(Me.tablesp_select_invoice.PRICE_CSEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsDISC_CASENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.DISC_CASEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetDISC_CASENull()
+            Me(Me.tablesp_select_invoice.DISC_CASEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSALE_CATNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SALE_CATColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSALE_CATNull()
+            Me(Me.tablesp_select_invoice.SALE_CATColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSCLASSNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.SCLASSColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSCLASSNull()
+            Me(Me.tablesp_select_invoice.SCLASSColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsDISCOUNTNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.DISCOUNTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetDISCOUNTNull()
+            Me(Me.tablesp_select_invoice.DISCOUNTColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_CODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_CODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_CODENull()
+            Me(Me.tablesp_select_invoice.C_CODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_NAMENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_NAMEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_NAMENull()
+            Me(Me.tablesp_select_invoice.C_NAMEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_ADDRESSNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_ADDRESSColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_ADDRESSNull()
+            Me(Me.tablesp_select_invoice.C_ADDRESSColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_AREACODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_AREACODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_AREACODENull()
+            Me(Me.tablesp_select_invoice.C_AREACODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_AREANAMENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_AREANAMEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_AREANAMENull()
+            Me(Me.tablesp_select_invoice.C_AREANAMEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_ROUTECODNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_ROUTECODColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_ROUTECODNull()
+            Me(Me.tablesp_select_invoice.C_ROUTECODColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_ROUTENAMNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_ROUTENAMColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_ROUTENAMNull()
+            Me(Me.tablesp_select_invoice.C_ROUTENAMColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_SRCODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_SRCODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_SRCODENull()
+            Me(Me.tablesp_select_invoice.C_SRCODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_SRNAMENull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_SRNAMEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_SRNAMENull()
+            Me(Me.tablesp_select_invoice.C_SRNAMEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsS_DISCOUNTNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.S_DISCOUNTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetS_DISCOUNTNull()
+            Me(Me.tablesp_select_invoice.S_DISCOUNTColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_TERMSNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_TERMSColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_TERMSNull()
+            Me(Me.tablesp_select_invoice.C_TERMSColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_FLOURNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_FLOURColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_FLOURNull()
+            Me(Me.tablesp_select_invoice.C_FLOURColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_SUGARNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_SUGARColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_SUGARNull()
+            Me(Me.tablesp_select_invoice.C_SUGARColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_OILNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_OILColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_OILNull()
+            Me(Me.tablesp_select_invoice.C_OILColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_INGNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_INGColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_INGNull()
+            Me(Me.tablesp_select_invoice.C_INGColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_CRLIMITNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_CRLIMITColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_CRLIMITNull()
+            Me(Me.tablesp_select_invoice.C_CRLIMITColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_CONTACTNull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_CONTACTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_CONTACTNull()
+            Me(Me.tablesp_select_invoice.C_CONTACTColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsC_TELNONull() As Boolean
+            Return Me.IsNull(Me.tablesp_select_invoice.C_TELNOColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetC_TELNONull()
+            Me(Me.tablesp_select_invoice.C_TELNOColumn) = Global.System.Convert.DBNull
+        End Sub
+    End Class
+    
+    '''<summary>
     '''Row event argument class
     '''</summary>
     <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
@@ -14445,6 +16272,42 @@ Partial Public Class BelastarDataSet
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public ReadOnly Property Row() As sp_Select_Inventory_ReportRow
+            Get
+                Return Me.eventRow
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property Action() As Global.System.Data.DataRowAction
+            Get
+                Return Me.eventAction
+            End Get
+        End Property
+    End Class
+    
+    '''<summary>
+    '''Row event argument class
+    '''</summary>
+    <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+    Public Class sp_select_invoiceRowChangeEvent
+        Inherits Global.System.EventArgs
+        
+        Private eventRow As sp_select_invoiceRow
+        
+        Private eventAction As Global.System.Data.DataRowAction
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub New(ByVal row As sp_select_invoiceRow, ByVal action As Global.System.Data.DataRowAction)
+            MyBase.New
+            Me.eventRow = row
+            Me.eventAction = action
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property Row() As sp_select_invoiceRow
             Get
                 Return Me.eventRow
             End Get
@@ -20315,6 +22178,227 @@ Namespace BelastarDataSetTableAdapters
      Global.System.ComponentModel.DesignerAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterDesigner, Microsoft.VSDesigner"& _ 
         ", Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"),  _
      Global.System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")>  _
+    Partial Public Class sp_select_invoiceTableAdapter
+        Inherits Global.System.ComponentModel.Component
+        
+        Private WithEvents _adapter As Global.System.Data.SqlClient.SqlDataAdapter
+        
+        Private _connection As Global.System.Data.SqlClient.SqlConnection
+        
+        Private _transaction As Global.System.Data.SqlClient.SqlTransaction
+        
+        Private _commandCollection() As Global.System.Data.SqlClient.SqlCommand
+        
+        Private _clearBeforeFill As Boolean
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub New()
+            MyBase.New
+            Me.ClearBeforeFill = true
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected Friend ReadOnly Property Adapter() As Global.System.Data.SqlClient.SqlDataAdapter
+            Get
+                If (Me._adapter Is Nothing) Then
+                    Me.InitAdapter
+                End If
+                Return Me._adapter
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Friend Property Connection() As Global.System.Data.SqlClient.SqlConnection
+            Get
+                If (Me._connection Is Nothing) Then
+                    Me.InitConnection
+                End If
+                Return Me._connection
+            End Get
+            Set
+                Me._connection = value
+                If (Not (Me.Adapter.InsertCommand) Is Nothing) Then
+                    Me.Adapter.InsertCommand.Connection = value
+                End If
+                If (Not (Me.Adapter.DeleteCommand) Is Nothing) Then
+                    Me.Adapter.DeleteCommand.Connection = value
+                End If
+                If (Not (Me.Adapter.UpdateCommand) Is Nothing) Then
+                    Me.Adapter.UpdateCommand.Connection = value
+                End If
+                Dim i As Integer = 0
+                Do While (i < Me.CommandCollection.Length)
+                    If (Not (Me.CommandCollection(i)) Is Nothing) Then
+                        CType(Me.CommandCollection(i),Global.System.Data.SqlClient.SqlCommand).Connection = value
+                    End If
+                    i = (i + 1)
+                Loop
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Friend Property Transaction() As Global.System.Data.SqlClient.SqlTransaction
+            Get
+                Return Me._transaction
+            End Get
+            Set
+                Me._transaction = value
+                Dim i As Integer = 0
+                Do While (i < Me.CommandCollection.Length)
+                    Me.CommandCollection(i).Transaction = Me._transaction
+                    i = (i + 1)
+                Loop
+                If ((Not (Me.Adapter) Is Nothing)  _
+                            AndAlso (Not (Me.Adapter.DeleteCommand) Is Nothing)) Then
+                    Me.Adapter.DeleteCommand.Transaction = Me._transaction
+                End If
+                If ((Not (Me.Adapter) Is Nothing)  _
+                            AndAlso (Not (Me.Adapter.InsertCommand) Is Nothing)) Then
+                    Me.Adapter.InsertCommand.Transaction = Me._transaction
+                End If
+                If ((Not (Me.Adapter) Is Nothing)  _
+                            AndAlso (Not (Me.Adapter.UpdateCommand) Is Nothing)) Then
+                    Me.Adapter.UpdateCommand.Transaction = Me._transaction
+                End If
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Protected ReadOnly Property CommandCollection() As Global.System.Data.SqlClient.SqlCommand()
+            Get
+                If (Me._commandCollection Is Nothing) Then
+                    Me.InitCommandCollection
+                End If
+                Return Me._commandCollection
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ClearBeforeFill() As Boolean
+            Get
+                Return Me._clearBeforeFill
+            End Get
+            Set
+                Me._clearBeforeFill = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Private Sub InitAdapter()
+            Me._adapter = New Global.System.Data.SqlClient.SqlDataAdapter()
+            Dim tableMapping As Global.System.Data.Common.DataTableMapping = New Global.System.Data.Common.DataTableMapping()
+            tableMapping.SourceTable = "Table"
+            tableMapping.DataSetTable = "sp_select_invoice"
+            tableMapping.ColumnMappings.Add("SALES_INV", "SALES_INV")
+            tableMapping.ColumnMappings.Add("SALES_DATE", "SALES_DATE")
+            tableMapping.ColumnMappings.Add("CUSTCODE", "CUSTCODE")
+            tableMapping.ColumnMappings.Add("S_SRCODE", "S_SRCODE")
+            tableMapping.ColumnMappings.Add("S_AREACODE", "S_AREACODE")
+            tableMapping.ColumnMappings.Add("S_ROUTCODE", "S_ROUTCODE")
+            tableMapping.ColumnMappings.Add("SCODE_PROD", "SCODE_PROD")
+            tableMapping.ColumnMappings.Add("S_DESC", "S_DESC")
+            tableMapping.ColumnMappings.Add("SALES_CASE", "SALES_CASE")
+            tableMapping.ColumnMappings.Add("CORRECT1", "CORRECT1")
+            tableMapping.ColumnMappings.Add("SALES_PACK", "SALES_PACK")
+            tableMapping.ColumnMappings.Add("CORRECT2", "CORRECT2")
+            tableMapping.ColumnMappings.Add("STAT", "STAT")
+            tableMapping.ColumnMappings.Add("SALES_AMT", "SALES_AMT")
+            tableMapping.ColumnMappings.Add("PRICE_CSE", "PRICE_CSE")
+            tableMapping.ColumnMappings.Add("DISC_CASE", "DISC_CASE")
+            tableMapping.ColumnMappings.Add("SALE_CAT", "SALE_CAT")
+            tableMapping.ColumnMappings.Add("SCLASS", "SCLASS")
+            tableMapping.ColumnMappings.Add("DISCOUNT", "DISCOUNT")
+            tableMapping.ColumnMappings.Add("C_CODE", "C_CODE")
+            tableMapping.ColumnMappings.Add("C_NAME", "C_NAME")
+            tableMapping.ColumnMappings.Add("C_ADDRESS", "C_ADDRESS")
+            tableMapping.ColumnMappings.Add("C_AREACODE", "C_AREACODE")
+            tableMapping.ColumnMappings.Add("C_AREANAME", "C_AREANAME")
+            tableMapping.ColumnMappings.Add("C_ROUTECOD", "C_ROUTECOD")
+            tableMapping.ColumnMappings.Add("C_ROUTENAM", "C_ROUTENAM")
+            tableMapping.ColumnMappings.Add("C_SRCODE", "C_SRCODE")
+            tableMapping.ColumnMappings.Add("C_SRNAME", "C_SRNAME")
+            tableMapping.ColumnMappings.Add("S_DISCOUNT", "S_DISCOUNT")
+            tableMapping.ColumnMappings.Add("C_TERMS", "C_TERMS")
+            tableMapping.ColumnMappings.Add("C_FLOUR", "C_FLOUR")
+            tableMapping.ColumnMappings.Add("C_SUGAR", "C_SUGAR")
+            tableMapping.ColumnMappings.Add("C_OIL", "C_OIL")
+            tableMapping.ColumnMappings.Add("C_ING", "C_ING")
+            tableMapping.ColumnMappings.Add("C_CRLIMIT", "C_CRLIMIT")
+            tableMapping.ColumnMappings.Add("C_CONTACT", "C_CONTACT")
+            tableMapping.ColumnMappings.Add("C_TELNO", "C_TELNO")
+            Me._adapter.TableMappings.Add(tableMapping)
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Private Sub InitConnection()
+            Me._connection = New Global.System.Data.SqlClient.SqlConnection()
+            Me._connection.ConnectionString = Global.BelaStarWMS.My.MySettings.Default.BelaStarConnectionString
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Private Sub InitCommandCollection()
+            Me._commandCollection = New Global.System.Data.SqlClient.SqlCommand(0) {}
+            Me._commandCollection(0) = New Global.System.Data.SqlClient.SqlCommand()
+            Me._commandCollection(0).Connection = Me.Connection
+            Me._commandCollection(0).CommandText = "dbo.sp_select_invoice"
+            Me._commandCollection(0).CommandType = Global.System.Data.CommandType.StoredProcedure
+            Me._commandCollection(0).Parameters.Add(New Global.System.Data.SqlClient.SqlParameter("@RETURN_VALUE", Global.System.Data.SqlDbType.Int, 4, Global.System.Data.ParameterDirection.ReturnValue, 10, 0, Nothing, Global.System.Data.DataRowVersion.Current, false, Nothing, "", "", ""))
+            Me._commandCollection(0).Parameters.Add(New Global.System.Data.SqlClient.SqlParameter("@SALES_INV", Global.System.Data.SqlDbType.Float, 8, Global.System.Data.ParameterDirection.Input, 53, 0, Nothing, Global.System.Data.DataRowVersion.Current, false, Nothing, "", "", ""))
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+         Global.System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter"),  _
+         Global.System.ComponentModel.DataObjectMethodAttribute(Global.System.ComponentModel.DataObjectMethodType.Fill, true)>  _
+        Public Overloads Overridable Function Fill(ByVal dataTable As BelastarDataSet.sp_select_invoiceDataTable, ByVal SALES_INV As Global.System.Nullable(Of Double)) As Integer
+            Me.Adapter.SelectCommand = Me.CommandCollection(0)
+            If (SALES_INV.HasValue = true) Then
+                Me.Adapter.SelectCommand.Parameters(1).Value = CType(SALES_INV.Value,Double)
+            Else
+                Me.Adapter.SelectCommand.Parameters(1).Value = Global.System.DBNull.Value
+            End If
+            If (Me.ClearBeforeFill = true) Then
+                dataTable.Clear
+            End If
+            Dim returnValue As Integer = Me.Adapter.Fill(dataTable)
+            Return returnValue
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
+         Global.System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter"),  _
+         Global.System.ComponentModel.DataObjectMethodAttribute(Global.System.ComponentModel.DataObjectMethodType.[Select], true)>  _
+        Public Overloads Overridable Function GetData(ByVal SALES_INV As Global.System.Nullable(Of Double)) As BelastarDataSet.sp_select_invoiceDataTable
+            Me.Adapter.SelectCommand = Me.CommandCollection(0)
+            If (SALES_INV.HasValue = true) Then
+                Me.Adapter.SelectCommand.Parameters(1).Value = CType(SALES_INV.Value,Double)
+            Else
+                Me.Adapter.SelectCommand.Parameters(1).Value = Global.System.DBNull.Value
+            End If
+            Dim dataTable As BelastarDataSet.sp_select_invoiceDataTable = New BelastarDataSet.sp_select_invoiceDataTable()
+            Me.Adapter.Fill(dataTable)
+            Return dataTable
+        End Function
+    End Class
+    
+    '''<summary>
+    '''Represents the connection and commands used to retrieve and save data.
+    '''</summary>
+    <Global.System.ComponentModel.DesignerCategoryAttribute("code"),  _
+     Global.System.ComponentModel.ToolboxItem(true),  _
+     Global.System.ComponentModel.DataObjectAttribute(true),  _
+     Global.System.ComponentModel.DesignerAttribute("Microsoft.VSDesigner.DataSource.Design.TableAdapterDesigner, Microsoft.VSDesigner"& _ 
+        ", Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"),  _
+     Global.System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter")>  _
     Partial Public Class QueriesTableAdapter
         Inherits Global.System.ComponentModel.Component
         
@@ -21398,15 +23482,6 @@ Namespace BelastarDataSetTableAdapters
                     allChangedRows.AddRange(updatedRows)
                 End If
             End If
-            If (Not (Me._pURHISTTableAdapter) Is Nothing) Then
-                Dim updatedRows() As Global.System.Data.DataRow = dataSet.PURHIST.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.ModifiedCurrent)
-                updatedRows = Me.GetRealUpdatedRows(updatedRows, allAddedRows)
-                If ((Not (updatedRows) Is Nothing)  _
-                            AndAlso (0 < updatedRows.Length)) Then
-                    result = (result + Me._pURHISTTableAdapter.Update(updatedRows))
-                    allChangedRows.AddRange(updatedRows)
-                End If
-            End If
             If (Not (Me._pRODUCT1TableAdapter) Is Nothing) Then
                 Dim updatedRows() As Global.System.Data.DataRow = dataSet.PRODUCT1.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.ModifiedCurrent)
                 updatedRows = Me.GetRealUpdatedRows(updatedRows, allAddedRows)
@@ -21479,6 +23554,15 @@ Namespace BelastarDataSetTableAdapters
                     allChangedRows.AddRange(updatedRows)
                 End If
             End If
+            If (Not (Me._pURHISTTableAdapter) Is Nothing) Then
+                Dim updatedRows() As Global.System.Data.DataRow = dataSet.PURHIST.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.ModifiedCurrent)
+                updatedRows = Me.GetRealUpdatedRows(updatedRows, allAddedRows)
+                If ((Not (updatedRows) Is Nothing)  _
+                            AndAlso (0 < updatedRows.Length)) Then
+                    result = (result + Me._pURHISTTableAdapter.Update(updatedRows))
+                    allChangedRows.AddRange(updatedRows)
+                End If
+            End If
             Return result
         End Function
         
@@ -21534,14 +23618,6 @@ Namespace BelastarDataSetTableAdapters
                 If ((Not (addedRows) Is Nothing)  _
                             AndAlso (0 < addedRows.Length)) Then
                     result = (result + Me._pURHISTTEMPTableAdapter.Update(addedRows))
-                    allAddedRows.AddRange(addedRows)
-                End If
-            End If
-            If (Not (Me._pURHISTTableAdapter) Is Nothing) Then
-                Dim addedRows() As Global.System.Data.DataRow = dataSet.PURHIST.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.Added)
-                If ((Not (addedRows) Is Nothing)  _
-                            AndAlso (0 < addedRows.Length)) Then
-                    result = (result + Me._pURHISTTableAdapter.Update(addedRows))
                     allAddedRows.AddRange(addedRows)
                 End If
             End If
@@ -21609,6 +23685,14 @@ Namespace BelastarDataSetTableAdapters
                     allAddedRows.AddRange(addedRows)
                 End If
             End If
+            If (Not (Me._pURHISTTableAdapter) Is Nothing) Then
+                Dim addedRows() As Global.System.Data.DataRow = dataSet.PURHIST.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.Added)
+                If ((Not (addedRows) Is Nothing)  _
+                            AndAlso (0 < addedRows.Length)) Then
+                    result = (result + Me._pURHISTTableAdapter.Update(addedRows))
+                    allAddedRows.AddRange(addedRows)
+                End If
+            End If
             Return result
         End Function
         
@@ -21619,6 +23703,14 @@ Namespace BelastarDataSetTableAdapters
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Private Function UpdateDeletedRows(ByVal dataSet As BelastarDataSet, ByVal allChangedRows As Global.System.Collections.Generic.List(Of Global.System.Data.DataRow)) As Integer
             Dim result As Integer = 0
+            If (Not (Me._pURHISTTableAdapter) Is Nothing) Then
+                Dim deletedRows() As Global.System.Data.DataRow = dataSet.PURHIST.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.Deleted)
+                If ((Not (deletedRows) Is Nothing)  _
+                            AndAlso (0 < deletedRows.Length)) Then
+                    result = (result + Me._pURHISTTableAdapter.Update(deletedRows))
+                    allChangedRows.AddRange(deletedRows)
+                End If
+            End If
             If (Not (Me._aGENTTableAdapter) Is Nothing) Then
                 Dim deletedRows() As Global.System.Data.DataRow = dataSet.AGENT.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.Deleted)
                 If ((Not (deletedRows) Is Nothing)  _
@@ -21680,14 +23772,6 @@ Namespace BelastarDataSetTableAdapters
                 If ((Not (deletedRows) Is Nothing)  _
                             AndAlso (0 < deletedRows.Length)) Then
                     result = (result + Me._pRODUCT1TableAdapter.Update(deletedRows))
-                    allChangedRows.AddRange(deletedRows)
-                End If
-            End If
-            If (Not (Me._pURHISTTableAdapter) Is Nothing) Then
-                Dim deletedRows() As Global.System.Data.DataRow = dataSet.PURHIST.Select(Nothing, Nothing, Global.System.Data.DataViewRowState.Deleted)
-                If ((Not (deletedRows) Is Nothing)  _
-                            AndAlso (0 < deletedRows.Length)) Then
-                    result = (result + Me._pURHISTTableAdapter.Update(deletedRows))
                     allChangedRows.AddRange(deletedRows)
                 End If
             End If
