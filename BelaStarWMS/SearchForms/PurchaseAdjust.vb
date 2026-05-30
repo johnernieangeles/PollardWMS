@@ -1,9 +1,9 @@
-﻿Public Class PurchaseAdjustment
-    Private Sub PurchaseAdjustment_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+﻿Public Class PurchaseAdjust
+    Private Sub PurchaseAdjust_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
     End Sub
 
-    Private Sub PurchaseAdjustment_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+    Private Sub PurchaseAdjust_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         If e.KeyCode = Keys.Escape Then
             If MsgBox("Are you sure you want to Cancel Purchased Adjustment ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
 
@@ -11,7 +11,7 @@
                 Me.Dispose()
             End If
         End If
-            If e.KeyCode = Keys.Enter Then
+        If e.KeyCode = Keys.Enter Then
             Dim dt As DataTable = load_summary()
             KryptonDataGridView1.Rows.Clear()
             If dt.Rows.Count > 0 Then
@@ -45,7 +45,7 @@
 
                         'getProduct.update_product_inv_add(row.Cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
                         If row.Cells("poNO").Value = "" Then Continue For
-                        Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
+                        '     Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
                         getProduct.update_product_inv_add(row.cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
 
                     Next
@@ -59,12 +59,15 @@
         If e.KeyCode = Keys.F2 Then
             If KryptonDataGridView1.Rows.Count > 0 Then
                 If MsgBox("Are you sure you want to Cancel Purchase Order ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
-                    For Each row In KryptonDataGridView1.Rows
-                        If row.Cells("poNO").Value = "" Then Continue For
-                        Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
+                    'For Each row In KryptonDataGridView1.Rows
+                    '    If row.Cells("poNO").Value = "" Then Continue For
+                    '    Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
+                    With KryptonDataGridView1.SelectedRows.Item(0)
+                        If .Cells("PONo").Value = "" Then Exit Sub
+                        Delete_Order(.Cells("poNO").Value, .Cells("poDate").Value, .Cells("productCod").Value, .Cells("ProdClass").Value)
+                    End With
+                    ' Next
 
-
-                    Next
                 End If
                 MessageBox.Show("Cancel Purchased Succesfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
                 KryptonDataGridView1.Rows.Clear()
@@ -72,29 +75,7 @@
                 MessageBox.Show("No data to save", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             End If
         End If
-        txtPoNumber.Text = ""
-    End Sub
 
-    Private Sub Receive_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String)
-        Dim con As New DB_Class
-
-
-        Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
-        Dim cmd As OleDb.OleDbCommand
-        conn.Open()
-        cmd = New OleDb.OleDbCommand("sp_Insert_update_PurchaseHistory_FROM_TEMP", conn)
-        cmd.CommandType = CommandType.StoredProcedure
-        cmd.Parameters.AddWithValue("@PO_NO", PoNO)
-        cmd.Parameters.AddWithValue("@PO_DATE", PoDate)
-        cmd.Parameters.AddWithValue("@PRODUCTCOD", prodCode)
-        cmd.Parameters.AddWithValue("@PROD_CLASS", prodClass)
-
-        cmd.ExecuteNonQuery()
-
-
-        cmd.Dispose()
-        conn.Close()
-        conn.Dispose()
     End Sub
 
     Private Sub Delete_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String)

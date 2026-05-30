@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class PurchaseAdjustment
+Partial Class PurchaseAdjust
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -35,9 +35,9 @@ Partial Class PurchaseAdjustment
         Me.txtPoNumber = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
-        Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel3 = New Krypton.Toolkit.KryptonLabel()
+        Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
+        Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -50,9 +50,10 @@ Partial Class PurchaseAdjustment
         Me.KryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.KryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.poNo, Me.poDate, Me.productCod, Me.prodClass, Me.quantity, Me.qtyPc})
-        Me.KryptonDataGridView1.Location = New System.Drawing.Point(3, 80)
+        Me.KryptonDataGridView1.Location = New System.Drawing.Point(-45, 80)
         Me.KryptonDataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
+        Me.KryptonDataGridView1.ReadOnly = True
         Me.KryptonDataGridView1.RowHeadersWidth = 51
         Me.KryptonDataGridView1.Size = New System.Drawing.Size(894, 313)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
@@ -61,7 +62,7 @@ Partial Class PurchaseAdjustment
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color1 = System.Drawing.Color.White
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color2 = System.Drawing.Color.White
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
-        Me.KryptonDataGridView1.TabIndex = 0
+        Me.KryptonDataGridView1.TabIndex = 2
         '
         'poNo
         '
@@ -111,8 +112,8 @@ Partial Class PurchaseAdjustment
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(903, 41)
-        Me.Panel1.TabIndex = 0
+        Me.Panel1.Size = New System.Drawing.Size(854, 41)
+        Me.Panel1.TabIndex = 3
         '
         'Label1
         '
@@ -120,7 +121,7 @@ Partial Class PurchaseAdjustment
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(339, 6)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(257, 32)
+        Me.Label1.Size = New System.Drawing.Size(258, 32)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Purchase Adjustment"
         '
@@ -129,11 +130,11 @@ Partial Class PurchaseAdjustment
         Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.Panel2.Controls.Add(Me.txtPoNumber)
         Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Location = New System.Drawing.Point(285, 44)
+        Me.Panel2.Location = New System.Drawing.Point(237, 44)
         Me.Panel2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(357, 31)
-        Me.Panel2.TabIndex = 0
+        Me.Panel2.TabIndex = 4
         '
         'txtPoNumber
         '
@@ -156,32 +157,14 @@ Partial Class PurchaseAdjustment
         'Panel3
         '
         Me.Panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.Panel3.Controls.Add(Me.KryptonLabel3)
         Me.Panel3.Controls.Add(Me.KryptonLabel2)
+        Me.Panel3.Controls.Add(Me.KryptonLabel3)
         Me.Panel3.Controls.Add(Me.KryptonLabel1)
         Me.Panel3.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.Panel3.Location = New System.Drawing.Point(0, 397)
+        Me.Panel3.Location = New System.Drawing.Point(0, 407)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(903, 40)
-        Me.Panel3.TabIndex = 1
-        '
-        'KryptonLabel2
-        '
-        Me.KryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel2.Location = New System.Drawing.Point(144, 3)
-        Me.KryptonLabel2.Name = "KryptonLabel2"
-        Me.KryptonLabel2.Size = New System.Drawing.Size(126, 25)
-        Me.KryptonLabel2.TabIndex = 1
-        Me.KryptonLabel2.Values.Text = "F2 : CANCEL ORDER"
-        '
-        'KryptonLabel1
-        '
-        Me.KryptonLabel1.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel1.Location = New System.Drawing.Point(12, 3)
-        Me.KryptonLabel1.Name = "KryptonLabel1"
-        Me.KryptonLabel1.Size = New System.Drawing.Size(126, 25)
-        Me.KryptonLabel1.TabIndex = 0
-        Me.KryptonLabel1.Values.Text = "F1 : RECEIVE ORDER"
+        Me.Panel3.Size = New System.Drawing.Size(854, 40)
+        Me.Panel3.TabIndex = 5
         '
         'KryptonLabel3
         '
@@ -192,19 +175,35 @@ Partial Class PurchaseAdjustment
         Me.KryptonLabel3.TabIndex = 5
         Me.KryptonLabel3.Values.Text = "ESC : CLOSE FORM"
         '
-        'PurchaseAdjustment
+        'KryptonLabel1
+        '
+        Me.KryptonLabel1.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel1.Location = New System.Drawing.Point(12, 3)
+        Me.KryptonLabel1.Name = "KryptonLabel1"
+        Me.KryptonLabel1.Size = New System.Drawing.Size(126, 25)
+        Me.KryptonLabel1.TabIndex = 0
+        Me.KryptonLabel1.Values.Text = "DEL : DELETE ITEM"
+        '
+        'KryptonLabel2
+        '
+        Me.KryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel2.Location = New System.Drawing.Point(144, 3)
+        Me.KryptonLabel2.Name = "KryptonLabel2"
+        Me.KryptonLabel2.Size = New System.Drawing.Size(126, 25)
+        Me.KryptonLabel2.TabIndex = 6
+        Me.KryptonLabel2.Values.Text = "F1 : UPDATE ITEM"
+        '
+        'PurchaseAdjust
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(903, 437)
-        Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.Panel1)
+        Me.ClientSize = New System.Drawing.Size(854, 447)
         Me.Controls.Add(Me.KryptonDataGridView1)
-        Me.KeyPreview = True
-        Me.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.Name = "PurchaseAdjustment"
-        Me.Text = "PurchaseAdjustment"
+        Me.Controls.Add(Me.Panel1)
+        Me.Controls.Add(Me.Panel2)
+        Me.Controls.Add(Me.Panel3)
+        Me.Name = "PurchaseAdjust"
+        Me.Text = "Purchased Adjustment"
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel1.ResumeLayout(False)
         Me.Panel1.PerformLayout()
@@ -217,19 +216,19 @@ Partial Class PurchaseAdjustment
     End Sub
 
     Friend WithEvents KryptonDataGridView1 As Krypton.Toolkit.KryptonDataGridView
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents Label1 As Label
-    Friend WithEvents Panel2 As Panel
-    Friend WithEvents txtPoNumber As TextBox
-    Friend WithEvents Label2 As Label
     Friend WithEvents poNo As DataGridViewTextBoxColumn
     Friend WithEvents poDate As DataGridViewTextBoxColumn
     Friend WithEvents productCod As DataGridViewTextBoxColumn
     Friend WithEvents prodClass As DataGridViewTextBoxColumn
     Friend WithEvents quantity As DataGridViewTextBoxColumn
     Friend WithEvents qtyPc As DataGridViewTextBoxColumn
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Label1 As Label
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents txtPoNumber As TextBox
+    Friend WithEvents Label2 As Label
     Friend WithEvents Panel3 As Panel
+    Friend WithEvents KryptonLabel3 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel1 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel2 As Krypton.Toolkit.KryptonLabel
-    Friend WithEvents KryptonLabel3 As Krypton.Toolkit.KryptonLabel
 End Class
