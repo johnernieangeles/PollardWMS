@@ -171,4 +171,11 @@ Public Class Menu_Form
     Private Sub STATEMENTOFACCOUNTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles STATEMENTOFACCOUNTToolStripMenuItem.Click
         Load_MDI(SOA_Report)
     End Sub
+
+    Private Sub LoadingSummaryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LoadingSummaryToolStripMenuItem.Click
+        With LoadingSummary
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
 End Class
