@@ -481,6 +481,7 @@
     </None>
     <None Include="App.config" />
     <None Include="packages.config" />
+    <None Include="Reports\Invoice.rdlc" />
     <None Include="Reports\Warehouse_Inv.rdlc" />
   </ItemGroup>
   <ItemGroup />

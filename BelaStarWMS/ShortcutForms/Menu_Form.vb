@@ -121,7 +121,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub PurchaseAdjustmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseAdjustmentToolStripMenuItem.Click
-        With PurchaseAdjustment
+        With PurchaseAdjust
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
         End With
