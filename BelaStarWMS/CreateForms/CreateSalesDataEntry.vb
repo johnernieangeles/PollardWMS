@@ -166,44 +166,35 @@ Public Class CreateSalesDataEntry
                 Exit Sub
             End If
 
-            ' 1. Load Data from SQL (Stored Procedure)
             Dim dt As New DataTable()
                 Dim con As New DB_Class
 
                 dt = con.ExecuteReader("EXEC sp_select_invoice " & txtSalesInvoice.Text, CommandType.Text)
 
-                ' 2. Create ReportViewer Form
-                Dim frm As New Form()
+            Dim frm As New Form()
                 Dim rpt As New Microsoft.Reporting.WinForms.ReportViewer()
 
                 rpt.Dock = DockStyle.Fill
                 rpt.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local
 
-            ' 3. RDLC Path (Reports folder outside bin)
             Dim reportPath As String =
                     Application.StartupPath & "\Reports\Invoice.rdlc"
 
             rpt.LocalReport.ReportPath = reportPath
 
-                ' 4. Bind DataSource
-                rpt.LocalReport.DataSources.Clear()
+            rpt.LocalReport.DataSources.Clear()
 
                 Dim rds As New Microsoft.Reporting.WinForms.ReportDataSource("dsInvoice", dt)
                 rpt.LocalReport.DataSources.Add(rds)
 
-                ' 5. IMPORTANT: Handle RDLC parameter (fix missing value error)
-
-                ' Only set this if you REALLY use it inside RDLC
-                If rpt.LocalReport.GetParameters().Count > 0 Then
+            If rpt.LocalReport.GetParameters().Count > 0 Then
                     Dim param As New Microsoft.Reporting.WinForms.ReportParameter("SALES_INV", txtSalesInvoice.Text)
                     rpt.LocalReport.SetParameters(param)
                 End If
 
-                ' 6. Refresh Report
-                rpt.RefreshReport()
+            rpt.RefreshReport()
 
-                ' 7. Show Preview Window
-                frm.Controls.Add(rpt)
+            frm.Controls.Add(rpt)
                 frm.WindowState = FormWindowState.Maximized
                 frm.ShowDialog()
 

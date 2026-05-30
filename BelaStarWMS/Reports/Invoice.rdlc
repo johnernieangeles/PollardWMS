@@ -534,7 +534,9 @@
                                   <TextRuns>
                                     <TextRun>
                                       <Value>=Fields!PRICE_CSE.Value</Value>
-                                      <Style />
+                                      <Style>
+                                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                                      </Style>
                                     </TextRun>
                                   </TextRuns>
                                   <Style>
@@ -555,6 +557,7 @@
                                 <PaddingRight>2pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
+                                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
                               </Style>
                             </Textbox>
                             <Textbox Name="SALES_AMT">
@@ -565,7 +568,9 @@
                                   <TextRuns>
                                     <TextRun>
                                       <Value>=Fields!SALES_AMT.Value</Value>
-                                      <Style />
+                                      <Style>
+                                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                                      </Style>
                                     </TextRun>
                                   </TextRuns>
                                   <Style>
@@ -586,6 +591,7 @@
                                 <PaddingRight>2pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
+                                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
                               </Style>
                             </Textbox>
                             <Textbox Name="DISCOUNT">
@@ -596,7 +602,9 @@
                                   <TextRuns>
                                     <TextRun>
                                       <Value>=Fields!DISCOUNT.Value</Value>
-                                      <Style />
+                                      <Style>
+                                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                                      </Style>
                                     </TextRun>
                                   </TextRuns>
                                   <Style>
@@ -617,6 +625,7 @@
                                 <PaddingRight>2pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
                                 <PaddingBottom>2pt</PaddingBottom>
+                                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
                               </Style>
                             </Textbox>
                           </ReportItems>
@@ -680,13 +689,13 @@
             </Style>
           </Line>
         </ReportItems>
-        <Height>1.11353in</Height>
+        <Height>2.20728in</Height>
         <Style />
       </Body>
       <Width>6.70255in</Width>
       <Page>
         <PageHeader>
-          <Height>2.97067cm</Height>
+          <Height>1.16956in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -697,7 +706,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Code             :</Value>
+                      <Value>Code             : </Value>
                       <Style />
                     </TextRun>
                     <TextRun>
@@ -730,7 +739,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Customer       :</Value>
+                      <Value>Customer       : </Value>
                       <Style />
                     </TextRun>
                     <TextRun>
@@ -764,7 +773,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Address         :</Value>
+                      <Value>Address         : </Value>
                       <Style />
                     </TextRun>
                     <TextRun>
@@ -798,7 +807,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Date              :</Value>
+                      <Value>Date              : </Value>
                       <Style />
                     </TextRun>
                     <TextRun>
@@ -832,7 +841,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>No.                :</Value>
+                      <Value>No.                : </Value>
                       <Style />
                     </TextRun>
                     <TextRun>
@@ -867,7 +876,7 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>5.3219cm</Height>
+          <Height>1.98065in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -878,7 +887,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Amount before VAT  :</Value>
+                      <Value>Amount before VAT  : </Value>
                       <Style />
                     </TextRun>
                   </TextRuns>
@@ -889,7 +898,7 @@
               <Top>0.29339cm</Top>
               <Left>0.3302cm</Left>
               <Height>0.6cm</Height>
-              <Width>8.21028cm</Width>
+              <Width>3.63299cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -907,7 +916,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>12% VAT                 :</Value>
+                      <Value>12% VAT                 : </Value>
                       <Style />
                     </TextRun>
                   </TextRuns>
@@ -918,7 +927,7 @@
               <Top>0.92867cm</Top>
               <Left>0.3302cm</Left>
               <Height>0.6cm</Height>
-              <Width>8.21028cm</Width>
+              <Width>3.63299cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -979,7 +988,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Net Amount Due (DUE DATE == &gt;</Value>
+                      <Value>Net Amount Due DUE DATE == &gt;</Value>
                       <Style />
                     </TextRun>
                   </TextRuns>
@@ -990,7 +999,7 @@
               <Top>2.55201cm</Top>
               <Left>0.3302cm</Left>
               <Height>0.6cm</Height>
-              <Width>8.21028cm</Width>
+              <Width>5.56445cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
@@ -1098,6 +1107,208 @@
                 </Border>
               </Style>
             </Line>
+            <Textbox Name="SALES_AMT1">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice")</Value>
+                      <Style>
+                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>SALES_AMT1</rd:DefaultName>
+              <Top>0.74073in</Top>
+              <Left>4.61793in</Left>
+              <Height>0.25in</Height>
+              <Width>0.90092in</Width>
+              <ZIndex>10</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
+              </Style>
+            </Textbox>
+            <Textbox Name="DISCOUNT1">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Sum(Fields!DISCOUNT.Value, "dsInvoice")</Value>
+                      <Style>
+                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>DISCOUNT1</rd:DefaultName>
+              <Top>0.74073in</Top>
+              <Left>5.58829in</Left>
+              <Height>0.25in</Height>
+              <Width>0.98425in</Width>
+              <ZIndex>11</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
+              </Style>
+            </Textbox>
+            <Textbox Name="SALES_AMT2">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice") - Sum(Fields!DISCOUNT.Value, "dsInvoice")</Value>
+                      <Style>
+                        <FontWeight>Bold</FontWeight>
+                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>SALES_AMT1</rd:DefaultName>
+              <Top>1.00484in</Top>
+              <Left>4.21621in</Left>
+              <Height>0.25in</Height>
+              <Width>2.35633in</Width>
+              <ZIndex>12</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
+              </Style>
+            </Textbox>
+            <Textbox Name="SALES_AMT3">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice") * 0.88</Value>
+                      <Style>
+                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>SALES_AMT1</rd:DefaultName>
+              <Top>0.11551in</Top>
+              <Left>1.60198in</Left>
+              <Height>0.23622in</Height>
+              <Width>0.90092in</Width>
+              <ZIndex>13</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
+              </Style>
+            </Textbox>
+            <Textbox Name="SALES_AMT4">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice") * 0.12</Value>
+                      <Style>
+                        <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>SALES_AMT1</rd:DefaultName>
+              <Top>0.36562in</Top>
+              <Left>1.58809in</Left>
+              <Height>0.23622in</Height>
+              <Width>0.90092in</Width>
+              <ZIndex>14</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+                <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
+              </Style>
+            </Textbox>
+            <Textbox Name="SALES_AMT5">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=DateAdd("d", 14, First(Fields!SALES_DATE.Value, "dsInvoice"))</Value>
+                      <Style>
+                        <Format>d</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>SALES_AMT1</rd:DefaultName>
+              <Top>0.99095in</Top>
+              <Left>2.3485in</Left>
+              <Height>0.25in</Height>
+              <Width>1.33842in</Width>
+              <ZIndex>15</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
           </ReportItems>
           <Style>
             <Border>
@@ -1105,13 +1316,13 @@
             </Border>
           </Style>
         </PageFooter>
-        <PageHeight>29.7cm</PageHeight>
-        <PageWidth>21cm</PageWidth>
-        <LeftMargin>2cm</LeftMargin>
-        <RightMargin>2cm</RightMargin>
-        <TopMargin>2cm</TopMargin>
-        <BottomMargin>2cm</BottomMargin>
-        <ColumnSpacing>0.13cm</ColumnSpacing>
+        <PageHeight>8.69in</PageHeight>
+        <PageWidth>6.27in</PageWidth>
+        <LeftMargin>0.7874in</LeftMargin>
+        <RightMargin>0.7874in</RightMargin>
+        <TopMargin>0.7874in</TopMargin>
+        <BottomMargin>0.7874in</BottomMargin>
+        <ColumnSpacing>0.05118in</ColumnSpacing>
         <Style />
       </Page>
     </ReportSection>
@@ -1135,6 +1346,6 @@
       </CellDefinitions>
     </GridLayoutDefinition>
   </ReportParametersLayout>
-  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>40fe1f34-99ac-4d7c-92c0-c53fddeb3755</rd:ReportID>
 </Report>
