@@ -48,18 +48,15 @@ Public Class SOA_Report
     Private Sub Load_Report(CustCode As String)
         Try
             Dim con As New DB_Class
-            Dim dt As DataTable = con.ExecuteReader("SELECT AR.AR_CODE, AR.AR_CNAME, AR.AR_DATE, AR.AR_INVNO, AR.AR_DUEDATE, AR.AR_AMOUNT, ISNULL(SUM (COLLECT.COL_AMT),0) AS 'PAYMENT', AR.AR_BALANCE, 
-ISNULL(SUM(
-        CASE 
-            WHEN COLLECT.COL_TYPE = 'CHECK'
-                 AND COLLECT.CHECKDATE > GETDATE()
-            THEN COLLECT.COL_AMT
-            ELSE 0
-        END
-    ),0) AS 'PDC'  FROM AR
-LEFT JOIN COLLECT ON AR.AR_INVNO = COLLECT.COL_INVNO AND AR.AR_CODE = COLLECT.COL_CODE
-WHERE AR.AR_CODE = '" & CustCode & "' AND AR.AR_BALANCE <> 0
-GROUP BY AR_DATE,AR_DATE,AR_DUEDATE,AR_AMOUNT,AR_BALANCE,AR_INVNO,AR_CODE,AR_CNAME", CommandType.Text)
+            Dim dt As DataTable = con.ExecuteReader("SELECT AR.AR_CODE, AR.AR_CNAME,CUSTOMER.C_ADDRESS, ISNULL(CUSTOMER.C_TELNO,'--') AS 'TELNO', AR.AR_DATE, AR.AR_INVNO, AR.AR_DUEDATE, AR.AR_AMOUNT, ISNULL(SUM (COLLECT.COL_AMT),0) AS 'PAYMENT', AR.AR_BALANCE  
+	FROM AR
+	LEFT JOIN COLLECT ON AR.AR_INVNO = COLLECT.COL_INVNO AND AR.AR_CODE = COLLECT.COL_CODE
+	INNER JOIN CUSTOMER ON AR.AR_CODE = CUSTOMER.C_CODE
+	WHERE AR.AR_CODE = '" & CustCode & "' AND AR.AR_BALANCE <> 0
+	GROUP BY AR_DATE,AR_DATE,AR_DUEDATE,AR_AMOUNT,AR_BALANCE,AR_INVNO,AR_CODE,AR_CNAME,C_ADDRESS,C_TELNO", CommandType.Text)
+
+            Dim dt2 As DataTable = con.ExecuteReader("SELECT COL_INVNO, CHECKNO , BANK, FORMAT(CHECKDATE,'MM/dd/yyyy') AS 'CHECKDATE', COL_AMT FROM COLLECT WHERE
+COL_TYPE = 'CHECK' AND COL_CODE = '" & CustCode & "' AND CAST(CHECKDATE AS DATE) >= CAST(GETDATE() AS DATE)", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "SOA_Report.rdlc")
 
@@ -76,11 +73,30 @@ GROUP BY AR_DATE,AR_DATE,AR_DUEDATE,AR_AMOUNT,AR_BALANCE,AR_INVNO,AR_CODE,AR_CNA
             ReportViewer1.LocalReport.DataSources.Add(
                 New ReportDataSource("DataSet1", dt)
             )
+            ReportViewer1.LocalReport.DataSources.Add(
+                New ReportDataSource("DataSet2", dt2)
+            )
+            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
+
+            ' Centers the report within the viewer
+            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
 
             ReportViewer1.RefreshReport()
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        Try
+            ReportViewer1.PrintDialog()
+        Catch ex As Exception
+            MessageBox.Show("Unable to print report." & vbCrLf &
+                            ex.Message,
+                            "Print Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
         End Try
     End Sub
 End Class
