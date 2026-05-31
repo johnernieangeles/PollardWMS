@@ -23,6 +23,9 @@ Partial Class Collection_Report_Form
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.cbAllSalesCode = New System.Windows.Forms.CheckBox()
+        Me.cbSalesmanCode = New System.Windows.Forms.ComboBox()
+        Me.Label6 = New System.Windows.Forms.Label()
         Me.btnCancel = New System.Windows.Forms.Button()
         Me.btnView = New System.Windows.Forms.Button()
         Me.cbCustomerAll = New System.Windows.Forms.CheckBox()
@@ -47,6 +50,9 @@ Partial Class Collection_Report_Form
         'GroupBox1
         '
         Me.GroupBox1.BackColor = System.Drawing.Color.White
+        Me.GroupBox1.Controls.Add(Me.cbAllSalesCode)
+        Me.GroupBox1.Controls.Add(Me.cbSalesmanCode)
+        Me.GroupBox1.Controls.Add(Me.Label6)
         Me.GroupBox1.Controls.Add(Me.btnCancel)
         Me.GroupBox1.Controls.Add(Me.btnView)
         Me.GroupBox1.Controls.Add(Me.cbCustomerAll)
@@ -68,16 +74,45 @@ Partial Class Collection_Report_Form
         Me.GroupBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.Location = New System.Drawing.Point(21, 12)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(471, 300)
+        Me.GroupBox1.Size = New System.Drawing.Size(471, 346)
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Collection Report"
+        '
+        'cbAllSalesCode
+        '
+        Me.cbAllSalesCode.AutoSize = True
+        Me.cbAllSalesCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbAllSalesCode.Location = New System.Drawing.Point(157, 214)
+        Me.cbAllSalesCode.Name = "cbAllSalesCode"
+        Me.cbAllSalesCode.Size = New System.Drawing.Size(149, 20)
+        Me.cbAllSalesCode.TabIndex = 20
+        Me.cbAllSalesCode.Text = "ALL Salesman Code"
+        Me.cbAllSalesCode.UseVisualStyleBackColor = True
+        '
+        'cbSalesmanCode
+        '
+        Me.cbSalesmanCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbSalesmanCode.FormattingEnabled = True
+        Me.cbSalesmanCode.Location = New System.Drawing.Point(157, 184)
+        Me.cbSalesmanCode.Name = "cbSalesmanCode"
+        Me.cbSalesmanCode.Size = New System.Drawing.Size(273, 24)
+        Me.cbSalesmanCode.TabIndex = 19
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Location = New System.Drawing.Point(19, 184)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(114, 16)
+        Me.Label6.TabIndex = 18
+        Me.Label6.Text = "Collection type:"
         '
         'btnCancel
         '
         Me.btnCancel.BackColor = System.Drawing.Color.WhiteSmoke
         Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCancel.Location = New System.Drawing.Point(382, 265)
+        Me.btnCancel.Location = New System.Drawing.Point(382, 315)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(75, 23)
         Me.btnCancel.TabIndex = 17
@@ -88,7 +123,7 @@ Partial Class Collection_Report_Form
         '
         Me.btnView.BackColor = System.Drawing.Color.WhiteSmoke
         Me.btnView.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnView.Location = New System.Drawing.Point(297, 265)
+        Me.btnView.Location = New System.Drawing.Point(297, 315)
         Me.btnView.Name = "btnView"
         Me.btnView.Size = New System.Drawing.Size(75, 23)
         Me.btnView.TabIndex = 16
@@ -110,7 +145,7 @@ Partial Class Collection_Report_Form
         '
         Me.rbAll.AutoSize = True
         Me.rbAll.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbAll.Location = New System.Drawing.Point(336, 224)
+        Me.rbAll.Location = New System.Drawing.Point(336, 274)
         Me.rbAll.Name = "rbAll"
         Me.rbAll.Size = New System.Drawing.Size(48, 20)
         Me.rbAll.TabIndex = 14
@@ -122,7 +157,7 @@ Partial Class Collection_Report_Form
         '
         Me.rbEWT.AutoSize = True
         Me.rbEWT.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbEWT.Location = New System.Drawing.Point(259, 224)
+        Me.rbEWT.Location = New System.Drawing.Point(259, 274)
         Me.rbEWT.Name = "rbEWT"
         Me.rbEWT.Size = New System.Drawing.Size(56, 20)
         Me.rbEWT.TabIndex = 13
@@ -134,7 +169,7 @@ Partial Class Collection_Report_Form
         '
         Me.rbBO.AutoSize = True
         Me.rbBO.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbBO.Location = New System.Drawing.Point(170, 224)
+        Me.rbBO.Location = New System.Drawing.Point(170, 274)
         Me.rbBO.Name = "rbBO"
         Me.rbBO.Size = New System.Drawing.Size(50, 20)
         Me.rbBO.TabIndex = 12
@@ -146,7 +181,7 @@ Partial Class Collection_Report_Form
         '
         Me.rbDiscount.AutoSize = True
         Me.rbDiscount.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbDiscount.Location = New System.Drawing.Point(336, 198)
+        Me.rbDiscount.Location = New System.Drawing.Point(336, 248)
         Me.rbDiscount.Name = "rbDiscount"
         Me.rbDiscount.Size = New System.Drawing.Size(95, 20)
         Me.rbDiscount.TabIndex = 11
@@ -158,7 +193,7 @@ Partial Class Collection_Report_Form
         '
         Me.rbCash.AutoSize = True
         Me.rbCash.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbCash.Location = New System.Drawing.Point(259, 198)
+        Me.rbCash.Location = New System.Drawing.Point(259, 248)
         Me.rbCash.Name = "rbCash"
         Me.rbCash.Size = New System.Drawing.Size(62, 20)
         Me.rbCash.TabIndex = 10
@@ -170,7 +205,7 @@ Partial Class Collection_Report_Form
         '
         Me.rbCheck.AutoSize = True
         Me.rbCheck.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbCheck.Location = New System.Drawing.Point(170, 198)
+        Me.rbCheck.Location = New System.Drawing.Point(170, 248)
         Me.rbCheck.Name = "rbCheck"
         Me.rbCheck.Size = New System.Drawing.Size(70, 20)
         Me.rbCheck.TabIndex = 9
@@ -181,9 +216,9 @@ Partial Class Collection_Report_Form
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(19, 208)
+        Me.Label5.Location = New System.Drawing.Point(19, 258)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(118, 16)
+        Me.Label5.Size = New System.Drawing.Size(114, 16)
         Me.Label5.TabIndex = 8
         Me.Label5.Text = "Collection type:"
         '
@@ -211,7 +246,7 @@ Partial Class Collection_Report_Form
         Me.Label4.AutoSize = True
         Me.Label4.Location = New System.Drawing.Point(19, 132)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(121, 16)
+        Me.Label4.Size = New System.Drawing.Size(117, 16)
         Me.Label4.TabIndex = 5
         Me.Label4.Text = "Customer Name"
         '
@@ -220,7 +255,7 @@ Partial Class Collection_Report_Form
         Me.Label3.AutoSize = True
         Me.Label3.Location = New System.Drawing.Point(19, 101)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(118, 16)
+        Me.Label3.Size = New System.Drawing.Size(113, 16)
         Me.Label3.TabIndex = 4
         Me.Label3.Text = "Customer Code"
         '
@@ -229,7 +264,7 @@ Partial Class Collection_Report_Form
         Me.Label2.AutoSize = True
         Me.Label2.Location = New System.Drawing.Point(19, 69)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(70, 16)
+        Me.Label2.Size = New System.Drawing.Size(67, 16)
         Me.Label2.TabIndex = 3
         Me.Label2.Text = "Date To:"
         '
@@ -238,7 +273,7 @@ Partial Class Collection_Report_Form
         Me.Label1.AutoSize = True
         Me.Label1.Location = New System.Drawing.Point(19, 40)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(87, 16)
+        Me.Label1.Size = New System.Drawing.Size(83, 16)
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "Date From:"
         '
@@ -263,7 +298,7 @@ Partial Class Collection_Report_Form
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(513, 316)
+        Me.ClientSize = New System.Drawing.Size(513, 365)
         Me.Controls.Add(Me.GroupBox1)
         Me.Name = "Collection_Report_Form"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
@@ -293,4 +328,7 @@ Partial Class Collection_Report_Form
     Friend WithEvents rbCash As RadioButton
     Friend WithEvents btnCancel As Button
     Friend WithEvents btnView As Button
+    Friend WithEvents Label6 As Label
+    Friend WithEvents cbAllSalesCode As CheckBox
+    Friend WithEvents cbSalesmanCode As ComboBox
 End Class

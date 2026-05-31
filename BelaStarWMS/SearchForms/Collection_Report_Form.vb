@@ -4,6 +4,7 @@ Imports Microsoft.Reporting.WinForms
 Public Class Collection_Report_Form
     Private Sub Collection_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadCustomerCode()
+        LoadSalesmanCode()
     End Sub
     Private Sub LoadCustomerCode()
 
@@ -15,7 +16,7 @@ Public Class Collection_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT COL_CODE FROM COLLECT"
+                Dim query As String = "SELECT DISTINCT COL_CODE FROM COLLECT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -29,6 +30,41 @@ Public Class Collection_Report_Form
                     cbCustomeCode.ValueMember = "COL_CODE"
 
                     cbCustomeCode.SelectedIndex = -1
+
+                End Using
+
+            End Using
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+
+        End Try
+    End Sub
+
+    Private Sub LoadSalesmanCode()
+
+        Try
+
+            Dim connString As String = My.Settings.ConnString
+
+            Using conn As New OleDbConnection(connString)
+
+                conn.Open()
+
+                Dim query As String = "SELECT DISTINCT SMANCODE FROM COLLECT"
+
+                Using cmd As New OleDbCommand(query, conn)
+
+                    Dim dt As New DataTable()
+                    Dim da As New OleDbDataAdapter(cmd)
+
+                    da.Fill(dt)
+
+                    cbSalesmanCode.DataSource = dt
+                    cbSalesmanCode.DisplayMember = "SMANCODE"
+                    cbSalesmanCode.ValueMember = "SMANCODE"
+
+                    cbSalesmanCode.SelectedIndex = -1
 
                 End Using
 
@@ -96,6 +132,19 @@ Public Class Collection_Report_Form
         End If
 
     End Sub
+    Private Sub cbAllSalesCode_CheckedChanged(sender As Object, e As EventArgs) Handles cbAllSalesCode.CheckedChanged
+
+        If cbAllSalesCode.Checked Then
+
+            cbSalesmanCode.SelectedIndex = -1
+            cbSalesmanCode.Text = ""
+            cbSalesmanCode.Enabled = False
+
+        Else
+            cbSalesmanCode.Enabled = True
+        End If
+
+    End Sub
 
     Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
         Me.Close()
@@ -104,12 +153,26 @@ Public Class Collection_Report_Form
 
     Private Sub btnView_Click(sender As Object, e As EventArgs) Handles btnView.Click
         Try
+            If cbCustomeCode.SelectedIndex = -1 And cbCustomerAll.Checked = False Then
+                MessageBox.Show("Please select a customer or check the 'All Customers' option.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            If cbSalesmanCode.SelectedIndex = -1 And cbAllSalesCode.Checked = False Then
+                MessageBox.Show("Please select a Salesman or check the 'All Salesman Code' option.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Exit Sub
+            End If
 
             Dim CustomerCode As String = ""
+            Dim SalesCode As String = ""
             Dim CollectType As String = "ALL"
 
             If cbCustomerAll.Checked = False Then
                 CustomerCode = cbCustomeCode.Text
+            End If
+
+            If cbAllSalesCode.Checked = False Then
+                SalesCode = cbSalesmanCode.Text
             End If
 
             If rbCheck.Checked Then
@@ -147,6 +210,7 @@ Public Class Collection_Report_Form
                     cmd.Parameters.AddWithValue("@CollectType", CollectType)
                     cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
+                    cmd.Parameters.AddWithValue("@SalesCode", SalesCode)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
@@ -157,15 +221,22 @@ Public Class Collection_Report_Form
 
             Dim frm As New Collection_Report_Viewer_Form
 
+            frm.DateFrom = dtpDateFrom.Value.ToString("MM/dd/yyyy")
+            frm.DateTo = dtpDateTo.Value.ToString("MM/dd/yyyy")
+
+            If cbAllSalesCode.Checked Then
+                frm.SalesCode = "ALL"
+            Else
+                frm.SalesCode = cbSalesmanCode.Text
+            End If
+
+            frm.CollectType = CollectType
+
             frm.rvCollection.LocalReport.ReportPath = Application.StartupPath & "\Reports\Collection_Report.rdlc"
 
             frm.rvCollection.LocalReport.DataSources.Clear()
 
-            frm.rvCollection.LocalReport.DataSources.Add(
-            New ReportDataSource("DataSet1", dt)
-        )
-
-            frm.rvCollection.RefreshReport()
+            frm.rvCollection.LocalReport.DataSources.Add(New ReportDataSource("DataSet1", dt))
 
             frm.ShowDialog()
 
@@ -173,5 +244,8 @@ Public Class Collection_Report_Form
             MessageBox.Show(ex.Message)
 
         End Try
+    End Sub
+    Private Sub Collection_Report_Viewer_Form_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        Me.Dispose()
     End Sub
 End Class

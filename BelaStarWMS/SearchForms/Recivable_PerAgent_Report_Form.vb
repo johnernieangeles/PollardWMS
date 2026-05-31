@@ -1,6 +1,7 @@
 ﻿Imports System.Data.OleDb
 Imports System.IO
 Imports Microsoft.Reporting.WinForms
+Imports System.Drawing.Printing
 
 Public Class Recivable_PerAgent_Report_Form
 
@@ -65,6 +66,9 @@ Public Class Recivable_PerAgent_Report_Form
                     cmd.CommandType = CommandType.StoredProcedure
 
                     cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
+                    cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
+                    cmd.Parameters.AddWithValue("@ExcludeBadDebt", cbBadDebt.Checked)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
@@ -89,9 +93,13 @@ Public Class Recivable_PerAgent_Report_Form
                 New ReportDataSource("DataSet1", dt)
             )
 
-            ' OPTIONAL: PASS PARAMETER TO RDLC TEXTBOX
             Dim rptParam As New ReportParameter("Agent", cboAgent.Text)
             rvReceivable.LocalReport.SetParameters(rptParam)
+
+            Dim pgSettings As New PageSettings()
+            pgSettings.Margins = New Margins(0, 0, 0, 0)
+
+            rvReceivable.SetPageSettings(pgSettings)
 
             rvReceivable.RefreshReport()
 
