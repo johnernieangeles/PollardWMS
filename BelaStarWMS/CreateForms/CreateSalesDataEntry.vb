@@ -150,7 +150,7 @@ Public Class CreateSalesDataEntry
                         Save_transaction(txtSalesInvoice.Text, InvoiceDate.Value, txtCustomerCode.Text, txtSalesmanCode.SelectedValue, txtAreaName.SelectedValue, txtRoute.SelectedValue, row.cells("code").Value, row.cells("ProductDescription").Value,
                                      row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("amount").Value, row.cells("price").Value, row.cells("discount").Value, salesCat, salesClass, CDbl(lblDiscount.Text))
 
-                        '   getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
+                        getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
                     Next
                     MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
                     clearFields()

@@ -202,6 +202,18 @@
     <Compile Include="CreateForms\LogIn.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CreateForms\Purchase_Adjustment.Designer.vb">
+      <DependentUpon>Purchase_Adjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\Purchase_Adjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\SalesAdjustment.Designer.vb">
+      <DependentUpon>SalesAdjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\SalesAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Form1.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -383,6 +395,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\LogIn.resx">
       <DependentUpon>LogIn.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\Purchase_Adjustment.resx">
+      <DependentUpon>Purchase_Adjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\SalesAdjustment.resx">
+      <DependentUpon>SalesAdjustment.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>

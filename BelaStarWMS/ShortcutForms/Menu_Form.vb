@@ -178,4 +178,13 @@ Public Class Menu_Form
             .ShowDialog()
         End With
     End Sub
+
+    Private Sub WarehouseReceivingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles WarehouseReceivingToolStripMenuItem.Click
+        With WareHouseReceiving
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
+
+
 End Class
