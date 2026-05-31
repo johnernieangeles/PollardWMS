@@ -11,12 +11,12 @@ Public Class SelectAccountReceivables
         End Set
     End Property
 
-    Private parentForm As CreateCollection
+    Private parentFormS As CreateCollection
 
     Public Sub New(parent As CreateCollection)
 
         InitializeComponent()
-        parentForm = parent
+        parentFormS = parent
 
     End Sub
 
@@ -73,7 +73,7 @@ Public Class SelectAccountReceivables
 
         If dgvARList.SelectedRows.Count = 0 Then Exit Sub
 
-        With parentForm
+        With parentFormS
             .txtTerms.Text = dgvARList.SelectedRows(0).Cells("AR_TERMS").Value.ToString()
             .dtpDue.Value = CDate(dgvARList.SelectedRows(0).Cells("AR_DUEDATE").Value)
             .txtInvoiceno.Text = dgvARList.SelectedRows(0).Cells("AR_INVNO").Value.ToString()
