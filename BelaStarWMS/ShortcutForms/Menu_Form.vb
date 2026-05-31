@@ -178,4 +178,8 @@ Public Class Menu_Form
             .ShowDialog()
         End With
     End Sub
+
+    Private Sub BADDEBTSToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BADDEBTSToolStripMenuItem.Click
+        Load_MDI(BadDebts_Report_Form)
+    End Sub
 End Class

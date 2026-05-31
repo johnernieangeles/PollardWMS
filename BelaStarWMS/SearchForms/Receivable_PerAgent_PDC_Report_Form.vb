@@ -1,4 +1,5 @@
 ﻿Imports System.Data.OleDb
+Imports System.Drawing.Printing
 Imports System.IO
 Imports Microsoft.Reporting.WinForms
 
@@ -90,6 +91,11 @@ Public Class Receivable_PerAgent_PDC_Report_Form
 
             Dim rptParam As New ReportParameter("Agent", cboAgent.Text)
             rvReceivable.LocalReport.SetParameters(rptParam)
+
+            Dim pgSettings As New PageSettings()
+            pgSettings.Margins = New Margins(0, 0, 0, 0)
+
+            rvReceivable.SetPageSettings(pgSettings)
 
             rvReceivable.RefreshReport()
 
