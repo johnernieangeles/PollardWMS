@@ -1,7 +1,8 @@
-﻿Imports System.Data.OleDb
+﻿Imports System.Collections.ObjectModel
+Imports System.Data.OleDb
+Imports System.Drawing.Printing
 Imports System.IO
 Imports Microsoft.Reporting.WinForms
-Imports System.Drawing.Printing
 Public Class BadDebts_Report_Form
     Private Sub BadDebts_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadSalemanCode()
@@ -99,6 +100,8 @@ Public Class BadDebts_Report_Form
             rvBadDebts.SetPageSettings(pgSettings)
 
             rvBadDebts.RefreshReport()
+            rvBadDebts.SetDisplayMode(DisplayMode.PrintLayout)
+            rvBadDebts.ZoomMode = ZoomMode.PageWidth
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
