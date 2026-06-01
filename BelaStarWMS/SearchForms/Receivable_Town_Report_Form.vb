@@ -1,10 +1,12 @@
 ﻿Imports System.Data.OleDb
+Imports System.Drawing.Printing
+Imports System.IO
+Imports Microsoft.Reporting.WinForms
 
 Public Class Receivable_Town_Report_Form
     Private Sub Receivable_Town_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadSalemanCode()
         LoadRoute()
-        Me.rvTown.RefreshReport()
     End Sub
 
     Private Sub LoadSalemanCode()
@@ -52,7 +54,7 @@ Public Class Receivable_Town_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ROUTE_CODE FROM ROUTE"
+                Dim query As String = "SELECT ROUTE_CODE FROM ROUTE Order by ROUTE_NAME Asc"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -87,4 +89,108 @@ Public Class Receivable_Town_Report_Form
         End Try
     End Sub
 
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        LoadInventoryReport()
+        Me.rvTown.RefreshReport()
+    End Sub
+
+    Private Sub LoadInventoryReport()
+
+        Try
+
+            If cboAgent.SelectedIndex = -1 Then
+                MessageBox.Show("Please select an agent.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                Exit Sub
+            End If
+
+            Dim connString As String = My.Settings.ConnString
+            Dim dt As New DataTable()
+
+            Using conn As New OleDbConnection(connString)
+
+                conn.Open()
+
+                Using cmd As New OleDbCommand("sp_Select_AR_PerRoute", conn)
+
+                    cmd.CommandType = CommandType.StoredProcedure
+
+                    cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
+                    cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
+                    cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+
+                    cmd.Parameters.AddWithValue("@Route1",
+                    If(cbTown1.SelectedIndex = -1,
+                       DBNull.Value,
+                       cbTown1.SelectedValue.ToString()))
+
+                    cmd.Parameters.AddWithValue("@Route2",
+                    If(cbTown2.SelectedIndex = -1,
+                       DBNull.Value,
+                       cbTown2.SelectedValue.ToString()))
+
+                    cmd.Parameters.AddWithValue("@Route3",
+                    If(cbTown3.SelectedIndex = -1,
+                       DBNull.Value,
+                       cbTown3.SelectedValue.ToString()))
+
+                    Dim da As New OleDbDataAdapter(cmd)
+                    da.Fill(dt)
+
+                End Using
+
+            End Using
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Receivable_PerRoute_Report.rdlc")
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            rvTown.Reset()
+
+            rvTown.LocalReport.ReportPath = reportPath
+            rvTown.LocalReport.DataSources.Clear()
+
+            rvTown.LocalReport.DataSources.Add(
+            New ReportDataSource("DataSet1", dt)
+        )
+
+            Dim params As ReportParameter() = {
+            New ReportParameter("Agent", cboAgent.Text),
+            New ReportParameter("DateFrom", dtpDateFrom.Value.ToString("MM/dd/yyyy")),
+            New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy")),
+            New ReportParameter("Route1", cbTown1.Text),
+            New ReportParameter("Route2", cbTown2.Text),
+            New ReportParameter("Route3", cbTown3.Text)
+        }
+
+            rvTown.LocalReport.SetParameters(params)
+
+            rvTown.LocalReport.SetParameters(params)
+
+            Dim pgSettings As New Printing.PageSettings()
+
+            pgSettings.Landscape = True
+            pgSettings.Margins = New Printing.Margins(0, 0, 0, 0)
+
+            For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
+                If ps.PaperName.ToUpper().Contains("A4") Then
+                    pgSettings.PaperSize = ps
+                    Exit For
+                End If
+            Next
+
+            rvTown.SetPageSettings(pgSettings)
+
+            rvTown.RefreshReport()
+
+            rvTown.SetDisplayMode(DisplayMode.PrintLayout)
+            rvTown.ZoomMode = ZoomMode.PageWidth
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+
+    End Sub
 End Class

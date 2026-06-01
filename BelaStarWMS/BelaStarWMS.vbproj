@@ -507,6 +507,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
+    <Content Include="Reports\Receivable_PerRoute_Report.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
+    <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
+    <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
     <EmbeddedResource Include="Reports\Receivable_PerRoute_Report.rdlc" />
     <Content Include="Reports\Sales_PerDay.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
