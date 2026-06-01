@@ -217,4 +217,17 @@ Public Class Menu_Form
     Private Sub SalesReportPerRouteToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerRouteToolStripMenuItem.Click
         Load_MDI(Report_perRoute)
     End Sub
+    Private Sub InvoicingPrintingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles InvoicingPrintingToolStripMenuItem.Click
+        With SelectInvoice
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
+
+    Private Sub UsersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UsersToolStripMenuItem.Click
+        With CreateUser
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
 End Class

@@ -38,34 +38,39 @@ Partial Class LoadingSummary
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.ForeColor = System.Drawing.Color.White
-        Me.GroupBox1.Location = New System.Drawing.Point(12, 12)
+        Me.GroupBox1.Location = New System.Drawing.Point(16, 15)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(390, 115)
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.GroupBox1.Size = New System.Drawing.Size(520, 142)
         Me.GroupBox1.TabIndex = 3
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Product Category"
         '
         'dtDateTo
         '
-        Me.dtDateTo.Location = New System.Drawing.Point(102, 68)
+        Me.dtDateTo.Location = New System.Drawing.Point(136, 84)
+        Me.dtDateTo.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.dtDateTo.Name = "dtDateTo"
-        Me.dtDateTo.Size = New System.Drawing.Size(271, 23)
+        Me.dtDateTo.Size = New System.Drawing.Size(360, 27)
         Me.dtDateTo.TabIndex = 5
         '
         'dtDateFrom
         '
-        Me.dtDateFrom.Location = New System.Drawing.Point(102, 35)
+        Me.dtDateFrom.Location = New System.Drawing.Point(136, 43)
+        Me.dtDateFrom.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.dtDateFrom.Name = "dtDateFrom"
-        Me.dtDateFrom.Size = New System.Drawing.Size(271, 23)
+        Me.dtDateFrom.Size = New System.Drawing.Size(360, 27)
         Me.dtDateFrom.TabIndex = 4
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(12, 68)
+        Me.Label2.Location = New System.Drawing.Point(16, 84)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(63, 20)
+        Me.Label2.Size = New System.Drawing.Size(79, 25)
         Me.Label2.TabIndex = 3
         Me.Label2.Text = "Date To"
         '
@@ -73,19 +78,22 @@ Partial Class LoadingSummary
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(12, 36)
+        Me.Label1.Location = New System.Drawing.Point(16, 44)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(83, 20)
+        Me.Label1.Size = New System.Drawing.Size(105, 25)
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "Date From"
         '
         'LoadingSummary
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(414, 143)
+        Me.ClientSize = New System.Drawing.Size(552, 176)
         Me.Controls.Add(Me.GroupBox1)
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
+        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.Name = "LoadingSummary"
         Me.Text = "LoadingSummary"
         Me.GroupBox1.ResumeLayout(False)
