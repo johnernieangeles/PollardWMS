@@ -211,9 +211,9 @@
     <Compile Include="CreateForms\SalesAdjustment.Designer.vb">
       <DependentUpon>SalesAdjustment.vb</DependentUpon>
     </Compile>
-	  <Compile Include="CreateForms\SalesAdjustment.vb">
-		  <SubType>Form</SubType>
-	  </Compile>
+    <Compile Include="CreateForms\SalesAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ErnieDataSet.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -483,7 +483,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
-    <EmbeddedResource Include="Reports\Receivable_PerRoute_Report.rdlc" />
+    <Content Include="Reports\Receivable_PerRoute_Report.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
     <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />

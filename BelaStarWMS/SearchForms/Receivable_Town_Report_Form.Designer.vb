@@ -65,7 +65,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(576, 43)
+        Me.Label6.Location = New System.Drawing.Point(547, 43)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(83, 15)
         Me.Label6.TabIndex = 22
@@ -75,7 +75,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cbTown3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbTown3.FormattingEnabled = True
-        Me.cbTown3.Location = New System.Drawing.Point(667, 41)
+        Me.cbTown3.Location = New System.Drawing.Point(634, 41)
         Me.cbTown3.Name = "cbTown3"
         Me.cbTown3.Size = New System.Drawing.Size(175, 21)
         Me.cbTown3.TabIndex = 21
@@ -84,7 +84,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(576, 14)
+        Me.Label5.Location = New System.Drawing.Point(547, 14)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(83, 15)
         Me.Label5.TabIndex = 20
@@ -94,7 +94,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cbTown2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbTown2.FormattingEnabled = True
-        Me.cbTown2.Location = New System.Drawing.Point(667, 12)
+        Me.cbTown2.Location = New System.Drawing.Point(634, 12)
         Me.cbTown2.Name = "cbTown2"
         Me.cbTown2.Size = New System.Drawing.Size(175, 21)
         Me.cbTown2.TabIndex = 19
@@ -113,7 +113,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cbTown1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbTown1.FormattingEnabled = True
-        Me.cbTown1.Location = New System.Drawing.Point(397, 41)
+        Me.cbTown1.Location = New System.Drawing.Point(388, 41)
         Me.cbTown1.Name = "cbTown1"
         Me.cbTown1.Size = New System.Drawing.Size(155, 21)
         Me.cbTown1.TabIndex = 17
@@ -154,7 +154,7 @@ Partial Class Receivable_Town_Report_Form
         '
         'Button1
         '
-        Me.Button1.Location = New System.Drawing.Point(896, 16)
+        Me.Button1.Location = New System.Drawing.Point(815, 20)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(75, 23)
         Me.Button1.TabIndex = 12
@@ -175,7 +175,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cboAgent.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAgent.FormattingEnabled = True
-        Me.cboAgent.Location = New System.Drawing.Point(397, 12)
+        Me.cboAgent.Location = New System.Drawing.Point(388, 12)
         Me.cboAgent.Name = "cboAgent"
         Me.cboAgent.Size = New System.Drawing.Size(155, 21)
         Me.cboAgent.TabIndex = 10

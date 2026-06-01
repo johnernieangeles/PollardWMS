@@ -197,6 +197,7 @@ Public Class Menu_Form
 
     Private Sub RECEIVABLESPERTOWNToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLESPERTOWNToolStripMenuItem.Click
         Load_MDI(Receivable_Town_Report_Form)
+    End Sub
     Private Sub SalesSummaryPerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerInvoiceToolStripMenuItem.Click
         Load_MDI(Report_SummaryPerInvoice)
     End Sub
