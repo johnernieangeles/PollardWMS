@@ -1,0 +1,57 @@
+﻿Imports Microsoft.Reporting.WinForms
+Imports System.IO
+
+Public Class Report_perRoute
+    Private Sub Report_perRoute_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Center_Label()
+        Me.ReportViewer1.RefreshReport()
+    End Sub
+    Private Sub Center_Label()
+        Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
+        Label1.Top = (KryptonPanel1.Height - Label1.Height) \ 2
+    End Sub
+
+    Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
+        Try
+            Dim con As New DB_Class
+            Dim dt As DataTable = con.ExecuteReader("SELECT SALEHIST.S_ROUTCODE, ROUTE.ROUTE_NAME, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
+            FROM SALEHIST
+            INNER JOIN ROUTE ON SALEHIST.S_ROUTCODE = ROUTE.ROUTE_CODE
+            WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            GROUP BY S_ROUTCODE, ROUTE_NAME
+            ORDER BY S_ROUTCODE", CommandType.Text)
+
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Sales_PerRoute.rdlc")
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath)
+                Exit Sub
+            End If
+
+            ReportViewer1.Reset()
+
+            Dim params As New List(Of ReportParameter)
+            params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
+            params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
+
+            ReportViewer1.LocalReport.ReportPath = reportPath
+            ReportViewer1.LocalReport.DataSources.Clear()
+
+            ReportViewer1.LocalReport.DataSources.Add(
+                New ReportDataSource("DataSet1", dt)
+            )
+            ReportViewer1.LocalReport.SetParameters(params)
+
+            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
+
+            ' Centers the report within the viewer
+            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+
+            ReportViewer1.RefreshReport()
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message)
+        End Try
+    End Sub
+End Class
