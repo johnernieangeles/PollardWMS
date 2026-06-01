@@ -205,4 +205,22 @@ Public Class Menu_Form
     Private Sub SalesReportPerProductCategoryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerProductCategoryToolStripMenuItem.Click
         Load_MDI(Report_perProductCategory)
     End Sub
+
+    Private Sub SalesSummaryPerDayToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerDayToolStripMenuItem.Click
+        Load_MDI(Report_SalesPerDay)
+    End Sub
+
+    Private Sub InvoicingPrintingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles InvoicingPrintingToolStripMenuItem.Click
+        With SelectInvoice
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
+
+    Private Sub UsersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UsersToolStripMenuItem.Click
+        With CreateUser
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
 End Class

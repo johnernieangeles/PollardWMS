@@ -91,4 +91,37 @@ Public Class User_Class
 
         Return BitConverter.ToString(hash).Replace("-", "").ToLower()
     End Function
+
+    Public Function SaveUser(UserName As String,
+                         Password As String,
+                         UserLName As String,
+                         UserFName As String,
+                         UserMName As String,
+                         CreatedBy As Integer) As Boolean
+
+        Try
+            Dim sql As String = "INSERT INTO Users " &
+                                "(UserName, [Password], UserLname, UserFname, UserMname, CreatedBy, isActive) " &
+                                "VALUES (?, ?, ?, ?, ?, ?, ?)"
+
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@UserName", UserName),
+                New OleDbParameter("@Password", HashMD5(Password)),
+                New OleDbParameter("@UserLname", UserLName),
+                New OleDbParameter("@UserFname", UserFName),
+                New OleDbParameter("@UserMname", UserMName),
+                New OleDbParameter("@CreatedBy", CreatedBy),
+                New OleDbParameter("@isActive", True)
+            }
+
+            DB.ExecuteNonQuery(sql, CommandType.Text, params)
+
+            Return True
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Return False
+        End Try
+
+    End Function
 End Class
