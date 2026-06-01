@@ -196,6 +196,12 @@
     <Compile Include="CreateForms\CreateReturnedChecks.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CreateForms\CreateUser.Designer.vb">
+      <DependentUpon>CreateUser.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateUser.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="CreateForms\LogIn.Designer.vb">
       <DependentUpon>LogIn.vb</DependentUpon>
     </Compile>
@@ -445,6 +451,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\CreateSalesman.resx">
       <DependentUpon>CreateSalesman.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateUser.resx">
+      <DependentUpon>CreateUser.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\LogIn.resx">
       <DependentUpon>LogIn.vb</DependentUpon>

@@ -107,7 +107,7 @@ Partial Class Menu_Form
         Me.ProductToolStripMenuItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ProductToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.ProductToolStripMenuItem.Name = "ProductToolStripMenuItem"
-        Me.ProductToolStripMenuItem.Size = New System.Drawing.Size(224, 28)
+        Me.ProductToolStripMenuItem.Size = New System.Drawing.Size(179, 28)
         Me.ProductToolStripMenuItem.Text = "Product"
         '
         'CustomerToolStripMenuItem
@@ -116,7 +116,7 @@ Partial Class Menu_Form
         Me.CustomerToolStripMenuItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.CustomerToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.CustomerToolStripMenuItem.Name = "CustomerToolStripMenuItem"
-        Me.CustomerToolStripMenuItem.Size = New System.Drawing.Size(224, 28)
+        Me.CustomerToolStripMenuItem.Size = New System.Drawing.Size(179, 28)
         Me.CustomerToolStripMenuItem.Text = "Customer"
         '
         'CategoryToolStripMenuItem
@@ -125,7 +125,7 @@ Partial Class Menu_Form
         Me.CategoryToolStripMenuItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.CategoryToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.CategoryToolStripMenuItem.Name = "CategoryToolStripMenuItem"
-        Me.CategoryToolStripMenuItem.Size = New System.Drawing.Size(224, 28)
+        Me.CategoryToolStripMenuItem.Size = New System.Drawing.Size(179, 28)
         Me.CategoryToolStripMenuItem.Text = "Category"
         '
         'SalesmanToolStripMenuItem
@@ -134,7 +134,7 @@ Partial Class Menu_Form
         Me.SalesmanToolStripMenuItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.SalesmanToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.SalesmanToolStripMenuItem.Name = "SalesmanToolStripMenuItem"
-        Me.SalesmanToolStripMenuItem.Size = New System.Drawing.Size(224, 28)
+        Me.SalesmanToolStripMenuItem.Size = New System.Drawing.Size(179, 28)
         Me.SalesmanToolStripMenuItem.Text = "Salesman"
         '
         'DiscountToolStripMenuItem
@@ -143,7 +143,7 @@ Partial Class Menu_Form
         Me.DiscountToolStripMenuItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.DiscountToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.DiscountToolStripMenuItem.Name = "DiscountToolStripMenuItem"
-        Me.DiscountToolStripMenuItem.Size = New System.Drawing.Size(224, 28)
+        Me.DiscountToolStripMenuItem.Size = New System.Drawing.Size(179, 28)
         Me.DiscountToolStripMenuItem.Text = "Discount"
         '
         'RouteToolStripMenuItem
@@ -152,7 +152,7 @@ Partial Class Menu_Form
         Me.RouteToolStripMenuItem.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.RouteToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.RouteToolStripMenuItem.Name = "RouteToolStripMenuItem"
-        Me.RouteToolStripMenuItem.Size = New System.Drawing.Size(224, 28)
+        Me.RouteToolStripMenuItem.Size = New System.Drawing.Size(179, 28)
         Me.RouteToolStripMenuItem.Text = "Route"
         '
         'TransactionToolStripMenuItem
@@ -168,43 +168,43 @@ Partial Class Menu_Form
         'PurchaseOrderToolStripMenuItem
         '
         Me.PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
-        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
         '
         'WarehouseReceivingToolStripMenuItem
         '
         Me.WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
-        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
         '
         'PurchaseAdjustmentToolStripMenuItem
         '
         Me.PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
-        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
         '
         'SalesDataEntryToolStripMenuItem
         '
         Me.SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
-        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
         '
         'InvoicingPrintingToolStripMenuItem
         '
         Me.InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
-        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
         '
         'SalesAdjustmentToolStripMenuItem
         '
         Me.SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
-        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
         '
         'LoadingSummaryToolStripMenuItem
         '
         Me.LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
-        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(233, 26)
+        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(292, 32)
         Me.LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
         '
         'ReceivablesToolStripMenuItem
