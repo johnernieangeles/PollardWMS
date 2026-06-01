@@ -35,9 +35,10 @@ Partial Class PurchaseAdjust
         Me.txtPoNumber = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel3 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
-        Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
+        Me.KryptonLabel4 = New Krypton.Toolkit.KryptonLabel()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -50,12 +51,13 @@ Partial Class PurchaseAdjust
         Me.KryptonDataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.None
         Me.KryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.poNo, Me.poDate, Me.productCod, Me.prodClass, Me.quantity, Me.qtyPc})
-        Me.KryptonDataGridView1.Location = New System.Drawing.Point(-45, 80)
+        Me.KryptonDataGridView1.Location = New System.Drawing.Point(0, 89)
         Me.KryptonDataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
         Me.KryptonDataGridView1.ReadOnly = True
         Me.KryptonDataGridView1.RowHeadersWidth = 51
-        Me.KryptonDataGridView1.Size = New System.Drawing.Size(894, 313)
+        Me.KryptonDataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(854, 313)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -97,12 +99,14 @@ Partial Class PurchaseAdjust
         Me.quantity.HeaderText = "Quantity"
         Me.quantity.MinimumWidth = 6
         Me.quantity.Name = "quantity"
+        Me.quantity.ReadOnly = True
         '
         'qtyPc
         '
         Me.qtyPc.HeaderText = "QTY_PC"
         Me.qtyPc.MinimumWidth = 6
         Me.qtyPc.Name = "qtyPc"
+        Me.qtyPc.ReadOnly = True
         '
         'Panel1
         '
@@ -121,7 +125,7 @@ Partial Class PurchaseAdjust
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(339, 6)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(258, 32)
+        Me.Label1.Size = New System.Drawing.Size(257, 32)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Purchase Adjustment"
         '
@@ -157,6 +161,7 @@ Partial Class PurchaseAdjust
         'Panel3
         '
         Me.Panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel3.Controls.Add(Me.KryptonLabel4)
         Me.Panel3.Controls.Add(Me.KryptonLabel2)
         Me.Panel3.Controls.Add(Me.KryptonLabel3)
         Me.Panel3.Controls.Add(Me.KryptonLabel1)
@@ -166,10 +171,19 @@ Partial Class PurchaseAdjust
         Me.Panel3.Size = New System.Drawing.Size(854, 40)
         Me.Panel3.TabIndex = 5
         '
+        'KryptonLabel2
+        '
+        Me.KryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel2.Location = New System.Drawing.Point(11, 3)
+        Me.KryptonLabel2.Name = "KryptonLabel2"
+        Me.KryptonLabel2.Size = New System.Drawing.Size(126, 25)
+        Me.KryptonLabel2.TabIndex = 6
+        Me.KryptonLabel2.Values.Text = "F1 : UPDATE ITEM"
+        '
         'KryptonLabel3
         '
         Me.KryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel3.Location = New System.Drawing.Point(276, 3)
+        Me.KryptonLabel3.Location = New System.Drawing.Point(427, 3)
         Me.KryptonLabel3.Name = "KryptonLabel3"
         Me.KryptonLabel3.Size = New System.Drawing.Size(126, 25)
         Me.KryptonLabel3.TabIndex = 5
@@ -178,20 +192,20 @@ Partial Class PurchaseAdjust
         'KryptonLabel1
         '
         Me.KryptonLabel1.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel1.Location = New System.Drawing.Point(12, 3)
+        Me.KryptonLabel1.Location = New System.Drawing.Point(295, 3)
         Me.KryptonLabel1.Name = "KryptonLabel1"
         Me.KryptonLabel1.Size = New System.Drawing.Size(126, 25)
         Me.KryptonLabel1.TabIndex = 0
         Me.KryptonLabel1.Values.Text = "DEL : DELETE ITEM"
         '
-        'KryptonLabel2
+        'KryptonLabel4
         '
-        Me.KryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel2.Location = New System.Drawing.Point(144, 3)
-        Me.KryptonLabel2.Name = "KryptonLabel2"
-        Me.KryptonLabel2.Size = New System.Drawing.Size(126, 25)
-        Me.KryptonLabel2.TabIndex = 6
-        Me.KryptonLabel2.Values.Text = "F1 : UPDATE ITEM"
+        Me.KryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel4.Location = New System.Drawing.Point(132, 3)
+        Me.KryptonLabel4.Name = "KryptonLabel4"
+        Me.KryptonLabel4.Size = New System.Drawing.Size(157, 25)
+        Me.KryptonLabel4.TabIndex = 7
+        Me.KryptonLabel4.Values.Text = "F2 : CANCEL PURCHASED"
         '
         'PurchaseAdjust
         '
@@ -202,6 +216,7 @@ Partial Class PurchaseAdjust
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel3)
+        Me.KeyPreview = True
         Me.Name = "PurchaseAdjust"
         Me.Text = "Purchased Adjustment"
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -231,4 +246,5 @@ Partial Class PurchaseAdjust
     Friend WithEvents KryptonLabel3 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel1 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel2 As Krypton.Toolkit.KryptonLabel
+    Friend WithEvents KryptonLabel4 As Krypton.Toolkit.KryptonLabel
 End Class

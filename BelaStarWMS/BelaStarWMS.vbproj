@@ -202,6 +202,23 @@
     <Compile Include="CreateForms\LogIn.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CreateForms\Purchase_Adjustment.Designer.vb">
+      <DependentUpon>Purchase_Adjustment.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\Purchase_Adjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\SalesAdjustment.Designer.vb">
+      <DependentUpon>SalesAdjustment.vb</DependentUpon>
+    </Compile>
+	  <Compile Include="CreateForms\SalesAdjustment.vb">
+		  <SubType>Form</SubType>
+	  </Compile>
+    <Compile Include="ErnieDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ErnieDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Form1.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -230,6 +247,18 @@
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </Compile>
     <Compile Include="ReportForms\LoadingSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_perProductCategory.Designer.vb">
+      <DependentUpon>Report_perProductCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perProductCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_SummaryPerInvoice.Designer.vb">
+      <DependentUpon>Report_SummaryPerInvoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_SummaryPerInvoice.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ReportForms\SOA_Report.Designer.vb">
@@ -408,6 +437,12 @@
     <EmbeddedResource Include="CreateForms\LogIn.resx">
       <DependentUpon>LogIn.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\Purchase_Adjustment.resx">
+      <DependentUpon>Purchase_Adjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\SalesAdjustment.resx">
+      <DependentUpon>SalesAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
@@ -432,6 +467,12 @@
     <EmbeddedResource Include="ReportForms\LoadingSummary.resx">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perProductCategory.resx">
+      <DependentUpon>Report_perProductCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_SummaryPerInvoice.resx">
+      <DependentUpon>Report_SummaryPerInvoice.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\SOA_Report.resx">
       <DependentUpon>SOA_Report.vb</DependentUpon>
     </EmbeddedResource>
@@ -443,7 +484,9 @@
     </Content>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
     <EmbeddedResource Include="Reports\Receivable_PerRoute_Report.rdlc" />
+    <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
+    <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -519,6 +562,17 @@
     </None>
     <None Include="BelaStarDataSet.xss">
       <DependentUpon>BelaStarDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="ErnieDataSet.xsc">
+      <DependentUpon>ErnieDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="ErnieDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ErnieDataSet.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="ErnieDataSet.xss">
+      <DependentUpon>ErnieDataSet.xsd</DependentUpon>
     </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>

@@ -47,6 +47,7 @@ Partial Class Search_SalesAdjustment
         Me.KryptonLabel3 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
+        Me.KryptonLabel4 = New Krypton.Toolkit.KryptonLabel()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -60,9 +61,11 @@ Partial Class Search_SalesAdjustment
         Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.SALES_INV, Me.SALES_DATE, Me.CUSTCODE, Me.S_SRCODE, Me.S_AREACODE, Me.S_ROUTCODE, Me.SCODE_PROD, Me.S_DESC, Me.SALES_CASE, Me.SALES_PACK, Me.SALES_AMT})
         Me.KryptonDataGridView1.Location = New System.Drawing.Point(3, 80)
         Me.KryptonDataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.KryptonDataGridView1.MultiSelect = False
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
         Me.KryptonDataGridView1.ReadOnly = True
         Me.KryptonDataGridView1.RowHeadersWidth = 51
+        Me.KryptonDataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.KryptonDataGridView1.Size = New System.Drawing.Size(894, 302)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -251,6 +254,7 @@ Partial Class Search_SalesAdjustment
         '
         'Panel3
         '
+        Me.Panel3.Controls.Add(Me.KryptonLabel4)
         Me.Panel3.Controls.Add(Me.KryptonLabel3)
         Me.Panel3.Controls.Add(Me.KryptonLabel2)
         Me.Panel3.Controls.Add(Me.KryptonLabel1)
@@ -263,7 +267,7 @@ Partial Class Search_SalesAdjustment
         'KryptonLabel3
         '
         Me.KryptonLabel3.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel3.Location = New System.Drawing.Point(281, 18)
+        Me.KryptonLabel3.Location = New System.Drawing.Point(415, 18)
         Me.KryptonLabel3.Name = "KryptonLabel3"
         Me.KryptonLabel3.Size = New System.Drawing.Size(126, 25)
         Me.KryptonLabel3.TabIndex = 4
@@ -272,20 +276,29 @@ Partial Class Search_SalesAdjustment
         'KryptonLabel2
         '
         Me.KryptonLabel2.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel2.Location = New System.Drawing.Point(149, 18)
+        Me.KryptonLabel2.Location = New System.Drawing.Point(283, 18)
         Me.KryptonLabel2.Name = "KryptonLabel2"
         Me.KryptonLabel2.Size = New System.Drawing.Size(126, 25)
         Me.KryptonLabel2.TabIndex = 3
-        Me.KryptonLabel2.Values.Text = "F2 : CANCEL ORDER"
+        Me.KryptonLabel2.Values.Text = "DEL : DELETE ITEM"
         '
         'KryptonLabel1
         '
         Me.KryptonLabel1.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
         Me.KryptonLabel1.Location = New System.Drawing.Point(17, 18)
         Me.KryptonLabel1.Name = "KryptonLabel1"
-        Me.KryptonLabel1.Size = New System.Drawing.Size(126, 25)
+        Me.KryptonLabel1.Size = New System.Drawing.Size(127, 25)
         Me.KryptonLabel1.TabIndex = 2
-        Me.KryptonLabel1.Values.Text = "F1 : RECEIVE ORDER"
+        Me.KryptonLabel1.Values.Text = "F1 : UPDATE ORDER"
+        '
+        'KryptonLabel4
+        '
+        Me.KryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel4.Location = New System.Drawing.Point(150, 18)
+        Me.KryptonLabel4.Name = "KryptonLabel4"
+        Me.KryptonLabel4.Size = New System.Drawing.Size(127, 25)
+        Me.KryptonLabel4.TabIndex = 5
+        Me.KryptonLabel4.Values.Text = "F2 : CANCEL ORDER"
         '
         'Search_SalesAdjustment
         '
@@ -336,4 +349,5 @@ Partial Class Search_SalesAdjustment
     Friend WithEvents KryptonLabel3 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel2 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel1 As Krypton.Toolkit.KryptonLabel
+    Friend WithEvents KryptonLabel4 As Krypton.Toolkit.KryptonLabel
 End Class
