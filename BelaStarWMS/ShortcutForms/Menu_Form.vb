@@ -187,4 +187,15 @@ Public Class Menu_Form
     End Sub
 
 
+    Private Sub BADDEBTSToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BADDEBTSToolStripMenuItem.Click
+        Load_MDI(BadDebts_Report_Form)
+    End Sub
+
+    Private Sub SalesSummaryPerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerInvoiceToolStripMenuItem.Click
+        Load_MDI(Report_SummaryPerInvoice)
+    End Sub
+
+    Private Sub SalesReportPerProductCategoryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerProductCategoryToolStripMenuItem.Click
+        Load_MDI(Report_perProductCategory)
+    End Sub
 End Class

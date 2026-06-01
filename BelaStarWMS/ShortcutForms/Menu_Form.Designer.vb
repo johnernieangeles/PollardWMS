@@ -52,6 +52,7 @@ Partial Class Menu_Form
         Me.RECEIVABLESPERTOWNToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.RECEIVABLEAGINGToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Report1ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesSummaryPerInvoiceToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Report2ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.InventoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.WAREHOUSEINVENTORYToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -65,6 +66,7 @@ Partial Class Menu_Form
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.SalesReportPerProductCategoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -165,43 +167,43 @@ Partial Class Menu_Form
         'PurchaseOrderToolStripMenuItem
         '
         Me.PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
-        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
         '
         'WarehouseReceivingToolStripMenuItem
         '
         Me.WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
-        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
         '
         'PurchaseAdjustmentToolStripMenuItem
         '
         Me.PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
-        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
         '
         'SalesDataEntryToolStripMenuItem
         '
         Me.SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
-        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
         '
         'InvoicingPrintingToolStripMenuItem
         '
         Me.InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
-        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
         '
         'SalesAdjustmentToolStripMenuItem
         '
         Me.SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
-        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
         '
         'LoadingSummaryToolStripMenuItem
         '
         Me.LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
-        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
         '
         'ReceivablesToolStripMenuItem
@@ -288,12 +290,19 @@ Partial Class Menu_Form
         '
         'Report1ToolStripMenuItem
         '
+        Me.Report1ToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SalesSummaryPerInvoiceToolStripMenuItem, Me.SalesReportPerProductCategoryToolStripMenuItem})
         Me.Report1ToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Report1ToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.Report1ToolStripMenuItem.Name = "Report1ToolStripMenuItem"
         Me.Report1ToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
         Me.Report1ToolStripMenuItem.Size = New System.Drawing.Size(85, 41)
         Me.Report1ToolStripMenuItem.Text = "Report1"
+        '
+        'SalesSummaryPerInvoiceToolStripMenuItem
+        '
+        Me.SalesSummaryPerInvoiceToolStripMenuItem.Name = "SalesSummaryPerInvoiceToolStripMenuItem"
+        Me.SalesSummaryPerInvoiceToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesSummaryPerInvoiceToolStripMenuItem.Text = "Sales Summary per Invoice"
         '
         'Report2ToolStripMenuItem
         '
@@ -439,6 +448,12 @@ Partial Class Menu_Form
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '
+        'SalesReportPerProductCategoryToolStripMenuItem
+        '
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Name = "SalesReportPerProductCategoryToolStripMenuItem"
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Text = "Sales Report per Product Category"
+        '
         'Menu_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 18.0!)
@@ -512,4 +527,6 @@ Partial Class Menu_Form
     Friend WithEvents BADDEBTSToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RECEIVABLESPERTOWNToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RECEIVABLEAGINGToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents SalesSummaryPerInvoiceToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents SalesReportPerProductCategoryToolStripMenuItem As ToolStripMenuItem
 End Class

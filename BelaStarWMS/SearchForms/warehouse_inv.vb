@@ -41,6 +41,12 @@ Public Class warehouse_inv
 
             rvInventory.Reset()
 
+            Dim ps As New System.Drawing.Printing.PageSettings()
+
+            ps.Margins = New System.Drawing.Printing.Margins(0, 0, 0, 0)
+
+            rvInventory.SetPageSettings(ps)
+
             rvInventory.LocalReport.ReportPath = reportPath
             rvInventory.LocalReport.DataSources.Clear()
 

@@ -213,6 +213,10 @@
     </Compile>
     <Compile Include="CreateForms\SalesAdjustment.vb">
       <SubType>Form</SubType>
+    <Compile Include="ErnieDataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ErnieDataSet.xsd</DependentUpon>
     </Compile>
     <Compile Include="Form1.vb">
       <SubType>Form</SubType>
@@ -244,6 +248,18 @@
     <Compile Include="ReportForms\LoadingSummary.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ReportForms\Report_perProductCategory.Designer.vb">
+      <DependentUpon>Report_perProductCategory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perProductCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_SummaryPerInvoice.Designer.vb">
+      <DependentUpon>Report_SummaryPerInvoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_SummaryPerInvoice.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ReportForms\SOA_Report.Designer.vb">
       <DependentUpon>SOA_Report.vb</DependentUpon>
     </Compile>
@@ -254,6 +270,12 @@
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </Compile>
     <Compile Include="SearchForms\Adjustment_Receivable_Report_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\BadDebts_Report_Form.Designer.vb">
+      <DependentUpon>BadDebts_Report_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\BadDebts_Report_Form.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SearchForms\Collection_Report_Form.Designer.vb">
@@ -426,13 +448,27 @@
     <EmbeddedResource Include="ReportForms\LoadingSummary.resx">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perProductCategory.resx">
+      <DependentUpon>Report_perProductCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_SummaryPerInvoice.resx">
+      <DependentUpon>Report_SummaryPerInvoice.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\SOA_Report.resx">
       <DependentUpon>SOA_Report.vb</DependentUpon>
     </EmbeddedResource>
+    <Content Include="Reports\BadDebts_Report.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
+    <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
+    <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\BadDebts_Report_Form.resx">
+      <DependentUpon>BadDebts_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Collection_Report_Form.resx">
       <DependentUpon>Collection_Report_Form.vb</DependentUpon>
@@ -497,6 +533,17 @@
     </None>
     <None Include="BelaStarDataSet.xss">
       <DependentUpon>BelaStarDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="ErnieDataSet.xsc">
+      <DependentUpon>ErnieDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="ErnieDataSet.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>ErnieDataSet.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="ErnieDataSet.xss">
+      <DependentUpon>ErnieDataSet.xsd</DependentUpon>
     </None>
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
