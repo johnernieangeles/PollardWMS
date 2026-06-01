@@ -171,7 +171,7 @@ Public Class CreateReturnedChecks
 
     Private Sub dtpTransDate_ValueChanged(sender As Object, e As EventArgs) Handles dtpTransDate.ValueChanged
         If txtTerm.Text <> "" Then
-            dtpDue.Value = dtpTransDate.Value.AddDays(CInt(txtTerm.Text) - 1)
+            dtpDue.Value = dtpTransDate.Value.AddDays(CInt(txtTerm.Text))
         End If
     End Sub
 

@@ -48,6 +48,7 @@
                         Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
                         getProduct.update_product_inv_add(row.cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
 
+                        '   Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
                     Next
                 End If
                 MessageBox.Show("Received Order Succesfully Sync Into Inventory", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)

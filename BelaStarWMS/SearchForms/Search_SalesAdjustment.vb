@@ -1,19 +1,46 @@
-﻿Public Class Search_SalesAdjustment
+﻿Imports System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar
+
+Public Class Search_SalesAdjustment
     Private Sub Search_SalesAdjustment_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
     End Sub
 
 
-    Public Function load_summary_by_SalesInVoice() As DataTable
+    Public Sub load_summary_by_SalesInVoice()
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHISTTEMP WHERE SALES_INV = '" & txtPoNumber.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
-        Return dt
-    End Function
-    Public Function load_summary_by_CustomerCode() As DataTable
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE SALES_INV = '" & txtPoNumber.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
+
+        If dt.Rows.Count > 0 Then
+            For Each row In dt.Rows
+                If txtPoNumber.Text = "" Then
+                    txtPoNumber.Text = row("SALES_INV").ToString()
+                End If
+                KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
+            Next
+        Else
+            txtPoNumber.Enabled = True
+            CsCode.Enabled = True
+            MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End If
+    End Sub
+    Public Sub load_summary_by_CustomerCode()
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHISTTEMP WHERE CUSTCODE = '" & CsCode.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
-        Return dt
-    End Function
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE CUSTCODE = '" & CsCode.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
+
+
+        If dt.Rows.Count > 0 Then
+            For Each row In dt.Rows
+                If txtPoNumber.Text = "" Then
+                    txtPoNumber.Text = row("SALES_INV").ToString()
+                End If
+                KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
+            Next
+        Else
+            txtPoNumber.Enabled = True
+            CsCode.Enabled = True
+            MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End If
+    End Sub
 
     Private Sub txtPoNumber_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPoNumber.KeyDown
         If e.KeyCode = Keys.Enter Then
@@ -21,19 +48,8 @@
             txtPoNumber.Enabled = False
             CsCode.Enabled = False
             KryptonDataGridView1.Rows.Clear()
-            Dim dt As DataTable = load_summary_by_SalesInVoice()
-            If dt.Rows.Count > 0 Then
-                For Each row In dt.Rows
-                    If CsCode.Text = "" Then
-                        CsCode.Text = row("CUSTCODE").ToString()
-                    End If
-                    KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
-                Next
-            Else
-                txtPoNumber.Enabled = True
-                CsCode.Enabled = True
-                MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
+            load_summary_by_SalesInVoice()
+
         End If
 
 
@@ -44,19 +60,8 @@
             txtPoNumber.Enabled = False
             CsCode.Enabled = False
             KryptonDataGridView1.Rows.Clear()
-            Dim dt As DataTable = load_summary_by_SalesInVoice()
-            If dt.Rows.Count > 0 Then
-                For Each row In dt.Rows
-                    If txtPoNumber.Text = "" Then
-                        txtPoNumber.Text = row("SALES_INV").ToString()
-                    End If
-                    KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
-                Next
-            Else
-                txtPoNumber.Enabled = True
-                CsCode.Enabled = True
-                MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
+            load_summary_by_CustomerCode()
+
         End If
     End Sub
 
@@ -70,18 +75,41 @@
 
         If e.KeyCode = Keys.F1 Then
             If MsgBox("Are you sure you want to Save Sales Data Entry ?", MsgBoxStyle.YesNo, "Confirm Receive") = MsgBoxResult.Yes Then
-                If KryptonDataGridView1.Rows.Count > 0 Then
-                    For Each row In KryptonDataGridView1.Rows
-                        If row.cells("SALES_INV").value = "" Then Continue For
-                        Save_transaction(CInt(txtPoNumber.Text), dtpInvDate.Value, CsCode.Text, KryptonDataGridView1.Rows(0).Cells("SCODE_PROD").Value)
-                        Dim prodClass As New Product_Class
-                        prodClass.update_product_inv(row.cells("SCODE_PROD").Value, row.cells("SALES_CASE").Value, row.cells("SALES_PACKS").Value)
-                    Next
-                    KryptonDataGridView1.Rows.Clear()
-                    txtPoNumber.Enabled = True
-                    CsCode.Enabled = True
+                'If KryptonDataGridView1.Rows.Count > 0 Then
+                '    For Each row In KryptonDataGridView1.Rows
+                '        If row.cells("SALES_INV").value = "" Then Continue For
+                '        Save_transaction(CInt(txtPoNumber.Text), dtpInvDate.Value, CsCode.Text, KryptonDataGridView1.Rows(0).Cells("SCODE_PROD").Value)
+                '        Dim prodClass As New Product_Class
+                '        prodClass.update_product_inv(row.cells("SCODE_PROD").Value, row.cells("SALES_CASE").Value, row.cells("SALES_PACKS").Value)
+                '    Next
+                '    KryptonDataGridView1.Rows.Clear()
+                '    txtPoNumber.Enabled = True
+                '    CsCode.Enabled = True
+                'Else
+                '    MessageBox.Show("No data to adjust", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                'End If
+
+                If KryptonDataGridView1.SelectedRows.Count > 0 Then
+                    With KryptonDataGridView1.SelectedRows.Item(0)
+                        If .Cells("SALES_INV").Value = "" Then Exit Sub
+                        Dim salesinv As String = .Cells("SALES_INV").Value
+                        Dim invDate As Date = CDate(.Cells("SALES_DATE").Value)
+                        Dim custNo As String = .Cells("CUSTCODE").Value
+                        Dim prodCode As String = .Cells("SCODE_PROD").Value
+
+                        With SalesAdjustment
+                            ._salesInv = salesinv
+                            ._salesDate = CDate(invDate)
+                            ._custCode = custNo
+                            ._prodCode = prodCode
+                            .StartPosition = FormStartPosition.CenterScreen
+                            .ShowDialog()
+                        End With
+                    End With
+
                 Else
                     MessageBox.Show("No data to adjust", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+
                 End If
             End If
         End If
@@ -90,8 +118,9 @@
                 If KryptonDataGridView1.Rows.Count > 0 Then
                     For Each row In KryptonDataGridView1.Rows
                         If row.cells("SALES_INV").value = "" Then Continue For
-                        Cancel_Adjustment(txtPoNumber.Text, dtpInvDate.Value, CsCode.Text, KryptonDataGridView1.Rows(0).Cells("SCODE_PROD").Value)
-
+                        Cancel_Adjustment(txtPoNumber.Text, dtpInvDate.Value, CsCode.Text, row.Cells("SCODE_PROD").Value)
+                        Dim getProduct As New Product_Class
+                        getProduct.update_product_inv_add(row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
                     Next
                     KryptonDataGridView1.Rows.Clear()
                     txtPoNumber.Enabled = True
@@ -101,11 +130,31 @@
                 End If
             End If
         End If
+
+        If e.KeyCode = Keys.Delete Then
+            If MsgBox("Are you sure you want to Delete Item from Sales ?", MsgBoxStyle.YesNo, "Confirm Delete") = MsgBoxResult.Yes Then
+                If KryptonDataGridView1.Rows.Count > 0 Then
+                    With KryptonDataGridView1.SelectedRows.Item(0)
+                        If .Cells("SALES_INV").Value = "" Then Exit Sub
+                        Dim salesInv As String = .Cells("SALES_INV").Value
+                        Dim invDate As Date = .Cells("SALES_DATE").Value
+                        Dim custNo As String = .Cells("CUSTCODE").Value
+                        Dim prodCode As String = .Cells("SCODE_PROD").Value
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+                        Dim getProduct As New Product_Class
+                        getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
+                    End With
+                Else
+                    MessageBox.Show("No data to Delete", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End If
+            End If
+        End If
+
     End Sub
 
     Private Sub Cancel_Adjustment(salesInv As String, invDate As Date, custNo As String, prodCode As String)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM SALEHISTTEMP  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "'", CommandType.Text)
+        con.ExecuteNonQuery("DELETE FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "'", CommandType.Text)
 
     End Sub
 
@@ -145,38 +194,15 @@
             txtPoNumber.Enabled = False
             CsCode.Enabled = False
             KryptonDataGridView1.Rows.Clear()
-            Dim dt As DataTable = load_summary_by_SalesInVoice()
-            If dt.Rows.Count > 0 Then
-                For Each row In dt.Rows
-                    If CsCode.Text = "" Then
-                        CsCode.Text = row("CUSTCODE").ToString()
-                    End If
-                    KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
-                Next
-            Else
-                txtPoNumber.Enabled = True
-                CsCode.Enabled = True
-                MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
+            load_summary_by_SalesInVoice()
 
         Else
 
             txtPoNumber.Enabled = False
             CsCode.Enabled = False
             KryptonDataGridView1.Rows.Clear()
-            Dim dt As DataTable = load_summary_by_SalesInVoice()
-            If dt.Rows.Count > 0 Then
-                For Each row In dt.Rows
-                    If txtPoNumber.Text = "" Then
-                        txtPoNumber.Text = row("SALES_INV").ToString()
-                    End If
-                    KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
-                Next
-            Else
-                txtPoNumber.Enabled = True
-                CsCode.Enabled = True
-                MessageBox.Show("No data found", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            End If
+            load_summary_by_CustomerCode()
+
 
         End If
 
@@ -184,4 +210,6 @@
 
 
     End Sub
+
+
 End Class
