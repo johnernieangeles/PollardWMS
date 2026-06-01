@@ -21,5 +21,7 @@ Public Class Collection_Report_Viewer_Form
 
         rvCollection.SetPageSettings(pgSettings)
         rvCollection.RefreshReport()
+        rvCollection.SetDisplayMode(DisplayMode.PrintLayout)
+        rvCollection.ZoomMode = ZoomMode.PageWidth
     End Sub
 End Class

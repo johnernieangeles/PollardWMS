@@ -55,6 +55,8 @@ Public Class warehouse_inv
 )
 
             rvInventory.RefreshReport()
+            rvInventory.SetDisplayMode(DisplayMode.PrintLayout)
+            rvInventory.ZoomMode = ZoomMode.PageWidth
 
         Catch ex As Exception
 

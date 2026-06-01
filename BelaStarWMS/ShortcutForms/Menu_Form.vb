@@ -191,6 +191,12 @@ Public Class Menu_Form
         Load_MDI(BadDebts_Report_Form)
     End Sub
 
+    Private Sub COLLECTIONAGINGToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONAGINGToolStripMenuItem.Click
+        Load_MDI(Collection_Aging_Report_Form)
+    End Sub
+
+    Private Sub RECEIVABLESPERTOWNToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLESPERTOWNToolStripMenuItem.Click
+        Load_MDI(Receivable_Town_Report_Form)
     Private Sub SalesSummaryPerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerInvoiceToolStripMenuItem.Click
         Load_MDI(Report_SummaryPerInvoice)
     End Sub
