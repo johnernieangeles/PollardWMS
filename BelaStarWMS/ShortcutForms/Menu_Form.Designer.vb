@@ -55,6 +55,7 @@ Partial Class Menu_Form
         Me.SalesSummaryPerInvoiceToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SalesReportPerProductCategoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SalesSummaryPerDayToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesReportPerCustomerSKUToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Report2ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.InventoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.WAREHOUSEINVENTORYToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -68,6 +69,7 @@ Partial Class Menu_Form
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.SalesReportPerRouteToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -291,7 +293,7 @@ Partial Class Menu_Form
         '
         'Report1ToolStripMenuItem
         '
-        Me.Report1ToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SalesSummaryPerInvoiceToolStripMenuItem, Me.SalesReportPerProductCategoryToolStripMenuItem, Me.SalesSummaryPerDayToolStripMenuItem})
+        Me.Report1ToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SalesSummaryPerInvoiceToolStripMenuItem, Me.SalesReportPerProductCategoryToolStripMenuItem, Me.SalesSummaryPerDayToolStripMenuItem, Me.SalesReportPerCustomerSKUToolStripMenuItem, Me.SalesReportPerRouteToolStripMenuItem})
         Me.Report1ToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Report1ToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.Report1ToolStripMenuItem.Name = "Report1ToolStripMenuItem"
@@ -314,6 +316,15 @@ Partial Class Menu_Form
         'SalesSummaryPerDayToolStripMenuItem
         '
         Me.SalesSummaryPerDayToolStripMenuItem.Name = "SalesSummaryPerDayToolStripMenuItem"
+        Me.SalesSummaryPerDayToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesSummaryPerDayToolStripMenuItem.Text = "Sales Summary per Day"
+        '
+        'SalesReportPerCustomerSKUToolStripMenuItem
+        '
+        Me.SalesReportPerCustomerSKUToolStripMenuItem.Name = "SalesReportPerCustomerSKUToolStripMenuItem"
+        Me.SalesReportPerCustomerSKUToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerCustomerSKUToolStripMenuItem.Text = "Sales Report per Customer SKU"
+        '
         Me.SalesSummaryPerDayToolStripMenuItem.Size = New System.Drawing.Size(412, 32)
         Me.SalesSummaryPerDayToolStripMenuItem.Text = "Sales Summary per Day"
         '
@@ -461,6 +472,12 @@ Partial Class Menu_Form
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '
+        'SalesReportPerRouteToolStripMenuItem
+        '
+        Me.SalesReportPerRouteToolStripMenuItem.Name = "SalesReportPerRouteToolStripMenuItem"
+        Me.SalesReportPerRouteToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerRouteToolStripMenuItem.Text = "Sales Report per Route"
+        '
         'Menu_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(11.0!, 24.0!)
@@ -518,7 +535,6 @@ Partial Class Menu_Form
     Friend WithEvents SalesAdjustmentToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents LoadingSummaryToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents Panel4 As Panel
-    Friend WithEvents PictureBox2 As PictureBox
     Friend WithEvents Label3 As Label
     Friend WithEvents UserLabel As Label
     Friend WithEvents WAREHOUSEINVENTORYToolStripMenuItem As ToolStripMenuItem
@@ -534,7 +550,10 @@ Partial Class Menu_Form
     Friend WithEvents BADDEBTSToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RECEIVABLESPERTOWNToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RECEIVABLEAGINGToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents SalesSummaryPerInvoiceToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents SalesReportPerProductCategoryToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents SalesSummaryPerDayToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents SalesSummaryPerInvoiceToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents SalesReportPerCustomerSKUToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents PictureBox2 As PictureBox
+    Friend WithEvents SalesReportPerRouteToolStripMenuItem As ToolStripMenuItem
 End Class

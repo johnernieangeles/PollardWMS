@@ -255,10 +255,22 @@
     <Compile Include="ReportForms\LoadingSummary.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ReportForms\Report_perCustomerSKU.Designer.vb">
+      <DependentUpon>Report_perCustomerSKU.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perCustomerSKU.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ReportForms\Report_perProductCategory.Designer.vb">
       <DependentUpon>Report_perProductCategory.vb</DependentUpon>
     </Compile>
     <Compile Include="ReportForms\Report_perProductCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_perRoute.Designer.vb">
+      <DependentUpon>Report_perRoute.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perRoute.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ReportForms\Report_SalesPerDay.Designer.vb">
@@ -488,8 +500,14 @@
     <EmbeddedResource Include="ReportForms\LoadingSummary.resx">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perCustomerSKU.resx">
+      <DependentUpon>Report_perCustomerSKU.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\Report_perProductCategory.resx">
       <DependentUpon>Report_perProductCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perRoute.resx">
+      <DependentUpon>Report_perRoute.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\Report_SalesPerDay.resx">
       <DependentUpon>Report_SalesPerDay.vb</DependentUpon>
@@ -524,6 +542,12 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Reports\Summary_PerInvoice.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Sales_PerCustomerSKU.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Sales_PerRoute.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">

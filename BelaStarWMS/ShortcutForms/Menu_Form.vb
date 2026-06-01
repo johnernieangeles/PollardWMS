@@ -210,6 +210,13 @@ Public Class Menu_Form
         Load_MDI(Report_SalesPerDay)
     End Sub
 
+    Private Sub SalesReportPerCustomerSKUToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerCustomerSKUToolStripMenuItem.Click
+        Load_MDI(Report_perCustomerSKU)
+    End Sub
+
+    Private Sub SalesReportPerRouteToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerRouteToolStripMenuItem.Click
+        Load_MDI(Report_perRoute)
+    End Sub
     Private Sub InvoicingPrintingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles InvoicingPrintingToolStripMenuItem.Click
         With SelectInvoice
             .StartPosition = FormStartPosition.CenterScreen
