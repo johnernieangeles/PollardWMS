@@ -205,4 +205,8 @@ Public Class Menu_Form
     Private Sub SalesReportPerProductCategoryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerProductCategoryToolStripMenuItem.Click
         Load_MDI(Report_perProductCategory)
     End Sub
+
+    Private Sub SalesSummaryPerDayToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerDayToolStripMenuItem.Click
+        Load_MDI(Report_SalesPerDay)
+    End Sub
 End Class

@@ -53,6 +53,7 @@ Partial Class Menu_Form
         Me.RECEIVABLEAGINGToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Report1ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SalesSummaryPerInvoiceToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesReportPerProductCategoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Report2ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.InventoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.WAREHOUSEINVENTORYToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -66,7 +67,7 @@ Partial Class Menu_Form
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.SalesReportPerProductCategoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesSummaryPerDayToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -290,7 +291,7 @@ Partial Class Menu_Form
         '
         'Report1ToolStripMenuItem
         '
-        Me.Report1ToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SalesSummaryPerInvoiceToolStripMenuItem, Me.SalesReportPerProductCategoryToolStripMenuItem})
+        Me.Report1ToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SalesSummaryPerInvoiceToolStripMenuItem, Me.SalesReportPerProductCategoryToolStripMenuItem, Me.SalesSummaryPerDayToolStripMenuItem})
         Me.Report1ToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Report1ToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.Report1ToolStripMenuItem.Name = "Report1ToolStripMenuItem"
@@ -303,6 +304,12 @@ Partial Class Menu_Form
         Me.SalesSummaryPerInvoiceToolStripMenuItem.Name = "SalesSummaryPerInvoiceToolStripMenuItem"
         Me.SalesSummaryPerInvoiceToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
         Me.SalesSummaryPerInvoiceToolStripMenuItem.Text = "Sales Summary per Invoice"
+        '
+        'SalesReportPerProductCategoryToolStripMenuItem
+        '
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Name = "SalesReportPerProductCategoryToolStripMenuItem"
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Text = "Sales Report per Product Category"
         '
         'Report2ToolStripMenuItem
         '
@@ -448,11 +455,11 @@ Partial Class Menu_Form
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '
-        'SalesReportPerProductCategoryToolStripMenuItem
+        'SalesSummaryPerDayToolStripMenuItem
         '
-        Me.SalesReportPerProductCategoryToolStripMenuItem.Name = "SalesReportPerProductCategoryToolStripMenuItem"
-        Me.SalesReportPerProductCategoryToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
-        Me.SalesReportPerProductCategoryToolStripMenuItem.Text = "Sales Report per Product Category"
+        Me.SalesSummaryPerDayToolStripMenuItem.Name = "SalesSummaryPerDayToolStripMenuItem"
+        Me.SalesSummaryPerDayToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesSummaryPerDayToolStripMenuItem.Text = "Sales Summary per Day"
         '
         'Menu_Form
         '
@@ -529,4 +536,5 @@ Partial Class Menu_Form
     Friend WithEvents RECEIVABLEAGINGToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents SalesSummaryPerInvoiceToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents SalesReportPerProductCategoryToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents SalesSummaryPerDayToolStripMenuItem As ToolStripMenuItem
 End Class
