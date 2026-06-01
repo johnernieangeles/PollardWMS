@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="radieDataset" targetNamespace="http://tempuri.org/radieDataset.xsd" xmlns:mstns="http://tempuri.org/radieDataset.xsd" xmlns="http://tempuri.org/radieDataset.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" GeneratorFunctionsComponentClassName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" UserFunctionsComponentName="QueriesTableAdapter" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="MySettings" AppSettingsPropertyName="BelaStarConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="BelaStarConnectionString (MySettings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.BelaStarWMS.My.MySettings.GlobalReference.Default.BelaStarConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="SALEHISTTableAdapter" GeneratorDataComponentClassName="SALEHISTTableAdapter" Name="SALEHIST" UserDataComponentName="SALEHISTTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BelaStarConnectionString (MySettings)" DbObjectName="Belastar.dbo.SALEHIST" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT        SCODE_PROD, S_DESC, SUM(SALES_CASE) AS SALES_CASE, SUM(SALES_PACK) AS SALES_PACK
+FROM            SALEHIST
+
+GROUP BY SCODE_PROD, S_DESC
+ORDER BY SCODE_PROD</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="SCODE_PROD" DataSetColumn="SCODE_PROD" />
+              <Mapping SourceColumn="S_DESC" DataSetColumn="S_DESC" />
+              <Mapping SourceColumn="SALES_CASE" DataSetColumn="SALES_CASE" />
+              <Mapping SourceColumn="SALES_PACK" DataSetColumn="SALES_PACK" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+        </Tables>
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="radieDataset" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="radieDataset" msprop:Generator_DataSetName="radieDataset">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="SALEHIST" msprop:Generator_RowEvHandlerName="SALEHISTRowChangeEventHandler" msprop:Generator_RowDeletedName="SALEHISTRowDeleted" msprop:Generator_RowDeletingName="SALEHISTRowDeleting" msprop:Generator_RowEvArgName="SALEHISTRowChangeEvent" msprop:Generator_TablePropName="SALEHIST" msprop:Generator_RowChangedName="SALEHISTRowChanged" msprop:Generator_RowChangingName="SALEHISTRowChanging" msprop:Generator_TableClassName="SALEHISTDataTable" msprop:Generator_RowClassName="SALEHISTRow" msprop:Generator_TableVarName="tableSALEHIST" msprop:Generator_UserTableName="SALEHIST">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="SCODE_PROD" msprop:Generator_ColumnPropNameInRow="SCODE_PROD" msprop:Generator_ColumnPropNameInTable="SCODE_PRODColumn" msprop:Generator_ColumnVarNameInTable="columnSCODE_PROD" msprop:Generator_UserColumnName="SCODE_PROD" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="S_DESC" msprop:Generator_ColumnPropNameInRow="S_DESC" msprop:Generator_ColumnPropNameInTable="S_DESCColumn" msprop:Generator_ColumnVarNameInTable="columnS_DESC" msprop:Generator_UserColumnName="S_DESC" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="SALES_CASE" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="SALES_CASE" msprop:Generator_ColumnPropNameInTable="SALES_CASEColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_CASE" msprop:Generator_UserColumnName="SALES_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="SALES_PACK" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="SALES_PACK" msprop:Generator_ColumnPropNameInTable="SALES_PACKColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_PACK" msprop:Generator_UserColumnName="SALES_PACK" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

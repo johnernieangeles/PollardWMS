@@ -211,9 +211,9 @@
     <Compile Include="CreateForms\SalesAdjustment.Designer.vb">
       <DependentUpon>SalesAdjustment.vb</DependentUpon>
     </Compile>
-	  <Compile Include="CreateForms\SalesAdjustment.vb">
-		  <SubType>Form</SubType>
-	  </Compile>
+    <Compile Include="CreateForms\SalesAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ErnieDataSet.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -243,6 +243,14 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="radieDataset.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="radieDataset.vb">
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </Compile>
     <Compile Include="ReportForms\LoadingSummary.Designer.vb">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </Compile>
@@ -265,6 +273,12 @@
       <DependentUpon>SOA_Report.vb</DependentUpon>
     </Compile>
     <Compile Include="ReportForms\SOA_Report.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\TruckLoadingSummary.Designer.vb">
+      <DependentUpon>TruckLoadingSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\TruckLoadingSummary.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SearchForms\Adjustment_Receivable_Report_Form.Designer.vb">
@@ -295,6 +309,12 @@
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
     </Compile>
     <Compile Include="SearchForms\PurchaseAdjust.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\SearchLoadingSummary.Designer.vb">
+      <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\SearchLoadingSummary.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SearchForms\WarehouseReceiving.Designer.vb">
@@ -461,10 +481,14 @@
     <Content Include="Reports\BadDebts_Report.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="ReportForms\TruckLoadingSummary.resx">
+      <DependentUpon>TruckLoadingSummary.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
     <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
     <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
+    <EmbeddedResource Include="Reports\TruckLoadingSummary.rdlc" />
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -479,6 +503,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\PurchaseAdjust.resx">
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\SearchLoadingSummary.resx">
+      <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\WarehouseReceiving.resx">
       <DependentUpon>WarehouseReceiving.vb</DependentUpon>
@@ -557,6 +584,17 @@
     </None>
     <None Include="App.config" />
     <None Include="packages.config" />
+    <None Include="radieDataset.xsc">
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </None>
+    <None Include="radieDataset.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>radieDataset.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="radieDataset.xss">
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </None>
     <None Include="Reports\Invoice.rdlc" />
     <None Include="Reports\Warehouse_Inv.rdlc" />
   </ItemGroup>
