@@ -249,6 +249,14 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <Compile Include="radieDataset.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="radieDataset.vb">
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </Compile>
     <Compile Include="ReportForms\LoadingSummary.Designer.vb">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </Compile>
@@ -291,6 +299,12 @@
     <Compile Include="ReportForms\SOA_Report.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ReportForms\TruckLoadingSummary.Designer.vb">
+      <DependentUpon>TruckLoadingSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\TruckLoadingSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="SearchForms\Adjustment_Receivable_Report_Form.Designer.vb">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </Compile>
@@ -325,6 +339,12 @@
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
     </Compile>
     <Compile Include="SearchForms\PurchaseAdjust.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\SearchLoadingSummary.Designer.vb">
+      <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\SearchLoadingSummary.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SearchForms\Receivable_Aging_Report_Form.Designer.vb">
@@ -521,9 +541,6 @@
     <Content Include="Reports\BadDebts_Report.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="Reports\Collection_Aging_Report.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
     <Content Include="Reports\Receivable_PerRoute_Report.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -531,25 +548,6 @@
     <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
     <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
-    <EmbeddedResource Include="Reports\Receivable_PerRoute_Report.rdlc" />
-    <Content Include="Reports\Sales_PerDay.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Reports\Sales_PerProductCateg.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Reports\SOA_Report.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Reports\Summary_PerInvoice.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Reports\Sales_PerCustomerSKU.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Reports\Sales_PerRoute.rdlc">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -567,12 +565,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\PurchaseAdjust.resx">
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="SearchForms\Receivable_Town_Report_Form.resx">
-      <DependentUpon>Receivable_Town_Report_Form.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="SearchForms\SelectInvoice.resx">
-      <DependentUpon>SelectInvoice.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\WarehouseReceiving.resx">
       <DependentUpon>WarehouseReceiving.vb</DependentUpon>
@@ -651,6 +643,17 @@
     </None>
     <None Include="App.config" />
     <None Include="packages.config" />
+    <None Include="radieDataset.xsc">
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </None>
+    <None Include="radieDataset.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>radieDataset.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="radieDataset.xss">
+      <DependentUpon>radieDataset.xsd</DependentUpon>
+    </None>
     <None Include="Reports\Invoice.rdlc" />
     <None Include="Reports\Warehouse_Inv.rdlc" />
   </ItemGroup>

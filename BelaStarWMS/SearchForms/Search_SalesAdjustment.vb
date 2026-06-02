@@ -13,7 +13,7 @@ Public Class Search_SalesAdjustment
         If dt.Rows.Count > 0 Then
             For Each row In dt.Rows
                 If txtPoNumber.Text = "" Then
-                    txtPoNumber.Text = row("SALES_INV").ToString()
+                    txtPoNumber.Text = row("CUSTCODE").ToString()
                 End If
                 KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
             Next

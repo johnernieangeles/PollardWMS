@@ -1,0 +1,60 @@
+﻿Imports System.IO
+Imports Microsoft.Reporting.WinForms
+
+Public Class TruckLoadingSummary
+
+
+    Public _dt As DataTable
+    Public _datefrom As Date
+    Public _dateto As Date
+    Private Sub TruckLoadingSummary_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+        Me.ReportViewer1.RefreshReport()
+        loadreport()
+    End Sub
+
+
+    Public Sub loadreport()
+        Dim con As New DB_Class
+        Try
+            Dim invoices = _dt.AsEnumerable().
+                  Select(Function(r) "'" & r("CS_INV").ToString().Replace("'", "''") & "'")
+            Dim dt As DataTable = con.ExecuteReader("
+            
+                     SELECT SCODE_PROD , S_DESC,sum(SALES_CASE) as SALES_CASE,sum(SALES_PACK) as  SALES_PACK FROM SALEHIST WHERE SALES_INV IN (" & String.Join(",", invoices) & ")
+                     GROUP BY SCODE_PROD,S_DESC ORDER BY SCODE_PROD
+            ", CommandType.Text)
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "TruckLoadingSummary.rdlc")
+
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath)
+                Exit Sub
+            End If
+
+            ReportViewer1.Reset()
+
+            Dim params As New List(Of ReportParameter)
+            params.Add(New ReportParameter("datefrom", CDate(_datefrom).ToString("MM - dd - yyyy")))
+            params.Add(New ReportParameter("dateto", CDate(_dateto).ToString("MM - dd - yyyy")))
+
+
+            ReportViewer1.LocalReport.ReportPath = reportPath
+            ReportViewer1.LocalReport.DataSources.Clear()
+
+            ReportViewer1.LocalReport.DataSources.Add(
+                New ReportDataSource("DataSet1", dt)
+            )
+            ReportViewer1.LocalReport.SetParameters(params)
+
+
+            ReportViewer1.RefreshReport()
+
+
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message)
+        End Try
+    End Sub
+End Class
