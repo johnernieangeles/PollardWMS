@@ -30,33 +30,226 @@ ORDER BY SCODE_PROD</CommandText>
             </Mappings>
             <Sources />
           </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="PurChase_per_InvoiceTableAdapter" GeneratorDataComponentClassName="PurChase_per_InvoiceTableAdapter" Name="PurChase_per_Invoice" UserDataComponentName="PurChase_per_InvoiceTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BelaStarConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="CLASSNAME" DataSetColumn="CLASSNAME" />
+              <Mapping SourceColumn="PRODUCTCOD" DataSetColumn="PRODUCTCOD" />
+              <Mapping SourceColumn="PRO_DES" DataSetColumn="PRO_DES" />
+              <Mapping SourceColumn="QUANTITY" DataSetColumn="QUANTITY" />
+              <Mapping SourceColumn="QTY_PC" DataSetColumn="QTY_PC" />
+              <Mapping SourceColumn="AMOUNT" DataSetColumn="AMOUNT" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="Total_per_InvoiceTableAdapter" GeneratorDataComponentClassName="Total_per_InvoiceTableAdapter" Name="Total_per_Invoice" UserDataComponentName="Total_per_InvoiceTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BelaStarConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,SUM(PURHIST.AMOUNT) as purchase,SUM(PURHIST.AMOUNT) *.12 as VAT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE 
+	GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME</CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="PO_DATE" DataSetColumn="PO_DATE" />
+              <Mapping SourceColumn="PO_NO" DataSetColumn="PO_NO" />
+              <Mapping SourceColumn="RRNO" DataSetColumn="RRNO" />
+              <Mapping SourceColumn="CLASSNAME" DataSetColumn="CLASSNAME" />
+              <Mapping SourceColumn="purchase" DataSetColumn="purchase" />
+              <Mapping SourceColumn="VAT" DataSetColumn="VAT" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="Report_per_ItemTableAdapter" GeneratorDataComponentClassName="Report_per_ItemTableAdapter" Name="Report_per_Item" UserDataComponentName="Report_per_ItemTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BelaStarConnectionString (MySettings)" DbObjectType="Unknown" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="true" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE </CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="CLASSNAME" DataSetColumn="CLASSNAME" />
+              <Mapping SourceColumn="PRODUCTCOD" DataSetColumn="PRODUCTCOD" />
+              <Mapping SourceColumn="PRO_DES" DataSetColumn="PRO_DES" />
+              <Mapping SourceColumn="PER_CASE" DataSetColumn="PER_CASE" />
+              <Mapping SourceColumn="QUANTITY" DataSetColumn="QUANTITY" />
+              <Mapping SourceColumn="QTY_PC" DataSetColumn="QTY_PC" />
+              <Mapping SourceColumn="AMOUNT" DataSetColumn="AMOUNT" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
+          <TableAdapter BaseClass="System.ComponentModel.Component" DataAccessorModifier="AutoLayout, AnsiClass, Class, Public" DataAccessorName="yearTableAdapter" GeneratorDataComponentClassName="yearTableAdapter" Name="year" UserDataComponentName="yearTableAdapter">
+            <MainSource>
+              <DbSource ConnectionRef="BelaStarConnectionString (MySettings)" DbObjectName="Belastar.dbo.PURHIST" DbObjectType="Table" FillMethodModifier="Public" FillMethodName="Fill" GenerateMethods="Both" GenerateShortCommands="false" GeneratorGetMethodName="GetData" GeneratorSourceName="Fill" GetMethodModifier="Public" GetMethodName="GetData" QueryType="Rowset" ScalarCallRetval="System.Object, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" UseOptimisticConcurrency="false" UserGetMethodName="GetData" UserSourceName="Fill">
+                <SelectCommand>
+                  <DbCommand CommandType="Text" ModifiedByUser="true">
+                    <CommandText>SELECT DATENAME(MONTH,PURHIST.PO_DATE) as date,DATENAME(YEAR,PURHIST.PO_DATE) as _year,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE </CommandText>
+                    <Parameters />
+                  </DbCommand>
+                </SelectCommand>
+              </DbSource>
+            </MainSource>
+            <Mappings>
+              <Mapping SourceColumn="date" DataSetColumn="date" />
+              <Mapping SourceColumn="_year" DataSetColumn="Year_Summary" />
+              <Mapping SourceColumn="PER_CASE" DataSetColumn="PER_CASE" />
+              <Mapping SourceColumn="QUANTITY" DataSetColumn="QUANTITY" />
+              <Mapping SourceColumn="QTY_PC" DataSetColumn="QTY_PC" />
+              <Mapping SourceColumn="AMOUNT" DataSetColumn="AMOUNT" />
+            </Mappings>
+            <Sources />
+          </TableAdapter>
         </Tables>
         <Sources />
       </DataSource>
     </xs:appinfo>
   </xs:annotation>
-  <xs:element name="radieDataset" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_UserDSName="radieDataset" msprop:Generator_DataSetName="radieDataset">
+  <xs:element name="radieDataset" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="radieDataset" msprop:Generator_UserDSName="radieDataset">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="SALEHIST" msprop:Generator_RowEvHandlerName="SALEHISTRowChangeEventHandler" msprop:Generator_RowDeletedName="SALEHISTRowDeleted" msprop:Generator_RowDeletingName="SALEHISTRowDeleting" msprop:Generator_RowEvArgName="SALEHISTRowChangeEvent" msprop:Generator_TablePropName="SALEHIST" msprop:Generator_RowChangedName="SALEHISTRowChanged" msprop:Generator_RowChangingName="SALEHISTRowChanging" msprop:Generator_TableClassName="SALEHISTDataTable" msprop:Generator_RowClassName="SALEHISTRow" msprop:Generator_TableVarName="tableSALEHIST" msprop:Generator_UserTableName="SALEHIST">
+        <xs:element name="SALEHIST" msprop:Generator_TableClassName="SALEHISTDataTable" msprop:Generator_RowEvArgName="SALEHISTRowChangeEvent" msprop:Generator_TableVarName="tableSALEHIST" msprop:Generator_TablePropName="SALEHIST" msprop:Generator_RowDeletingName="SALEHISTRowDeleting" msprop:Generator_RowChangingName="SALEHISTRowChanging" msprop:Generator_RowDeletedName="SALEHISTRowDeleted" msprop:Generator_RowEvHandlerName="SALEHISTRowChangeEventHandler" msprop:Generator_UserTableName="SALEHIST" msprop:Generator_RowChangedName="SALEHISTRowChanged" msprop:Generator_RowClassName="SALEHISTRow">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="SCODE_PROD" msprop:Generator_ColumnPropNameInRow="SCODE_PROD" msprop:Generator_ColumnPropNameInTable="SCODE_PRODColumn" msprop:Generator_ColumnVarNameInTable="columnSCODE_PROD" msprop:Generator_UserColumnName="SCODE_PROD" minOccurs="0">
+              <xs:element name="SCODE_PROD" msprop:Generator_ColumnVarNameInTable="columnSCODE_PROD" msprop:Generator_ColumnPropNameInRow="SCODE_PROD" msprop:Generator_ColumnPropNameInTable="SCODE_PRODColumn" msprop:Generator_UserColumnName="SCODE_PROD" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="6" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="S_DESC" msprop:Generator_ColumnPropNameInRow="S_DESC" msprop:Generator_ColumnPropNameInTable="S_DESCColumn" msprop:Generator_ColumnVarNameInTable="columnS_DESC" msprop:Generator_UserColumnName="S_DESC" minOccurs="0">
+              <xs:element name="S_DESC" msprop:Generator_ColumnVarNameInTable="columnS_DESC" msprop:Generator_ColumnPropNameInRow="S_DESC" msprop:Generator_ColumnPropNameInTable="S_DESCColumn" msprop:Generator_UserColumnName="S_DESC" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="30" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="SALES_CASE" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="SALES_CASE" msprop:Generator_ColumnPropNameInTable="SALES_CASEColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_CASE" msprop:Generator_UserColumnName="SALES_CASE" type="xs:double" minOccurs="0" />
-              <xs:element name="SALES_PACK" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="SALES_PACK" msprop:Generator_ColumnPropNameInTable="SALES_PACKColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_PACK" msprop:Generator_UserColumnName="SALES_PACK" type="xs:double" minOccurs="0" />
+              <xs:element name="SALES_CASE" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSALES_CASE" msprop:Generator_ColumnPropNameInRow="SALES_CASE" msprop:Generator_ColumnPropNameInTable="SALES_CASEColumn" msprop:Generator_UserColumnName="SALES_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="SALES_PACK" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnSALES_PACK" msprop:Generator_ColumnPropNameInRow="SALES_PACK" msprop:Generator_ColumnPropNameInTable="SALES_PACKColumn" msprop:Generator_UserColumnName="SALES_PACK" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="PurChase_per_Invoice" msprop:Generator_TableClassName="PurChase_per_InvoiceDataTable" msprop:Generator_TableVarName="tablePurChase_per_Invoice" msprop:Generator_TablePropName="PurChase_per_Invoice" msprop:Generator_RowDeletingName="PurChase_per_InvoiceRowDeleting" msprop:Generator_RowChangingName="PurChase_per_InvoiceRowChanging" msprop:Generator_RowEvHandlerName="PurChase_per_InvoiceRowChangeEventHandler" msprop:Generator_RowDeletedName="PurChase_per_InvoiceRowDeleted" msprop:Generator_UserTableName="PurChase_per_Invoice" msprop:Generator_RowChangedName="PurChase_per_InvoiceRowChanged" msprop:Generator_RowEvArgName="PurChase_per_InvoiceRowChangeEvent" msprop:Generator_RowClassName="PurChase_per_InvoiceRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CLASSNAME" msprop:Generator_ColumnVarNameInTable="columnCLASSNAME" msprop:Generator_ColumnPropNameInRow="CLASSNAME" msprop:Generator_ColumnPropNameInTable="CLASSNAMEColumn" msprop:Generator_UserColumnName="CLASSNAME" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PRODUCTCOD" msprop:Generator_ColumnVarNameInTable="columnPRODUCTCOD" msprop:Generator_ColumnPropNameInRow="PRODUCTCOD" msprop:Generator_ColumnPropNameInTable="PRODUCTCODColumn" msprop:Generator_UserColumnName="PRODUCTCOD" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PRO_DES" msprop:Generator_ColumnVarNameInTable="columnPRO_DES" msprop:Generator_ColumnPropNameInRow="PRO_DES" msprop:Generator_ColumnPropNameInTable="PRO_DESColumn" msprop:Generator_UserColumnName="PRO_DES" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="40" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="QUANTITY" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_UserColumnName="QUANTITY" type="xs:double" minOccurs="0" />
+              <xs:element name="QTY_PC" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_UserColumnName="QTY_PC" type="xs:double" minOccurs="0" />
+              <xs:element name="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_UserColumnName="AMOUNT" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Total_per_Invoice" msprop:Generator_TableClassName="Total_per_InvoiceDataTable" msprop:Generator_TableVarName="tableTotal_per_Invoice" msprop:Generator_TablePropName="Total_per_Invoice" msprop:Generator_RowDeletingName="Total_per_InvoiceRowDeleting" msprop:Generator_RowChangingName="Total_per_InvoiceRowChanging" msprop:Generator_RowEvHandlerName="Total_per_InvoiceRowChangeEventHandler" msprop:Generator_RowDeletedName="Total_per_InvoiceRowDeleted" msprop:Generator_UserTableName="Total_per_Invoice" msprop:Generator_RowChangedName="Total_per_InvoiceRowChanged" msprop:Generator_RowEvArgName="Total_per_InvoiceRowChangeEvent" msprop:Generator_RowClassName="Total_per_InvoiceRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="PO_DATE" msprop:Generator_ColumnVarNameInTable="columnPO_DATE" msprop:Generator_ColumnPropNameInRow="PO_DATE" msprop:Generator_ColumnPropNameInTable="PO_DATEColumn" msprop:Generator_UserColumnName="PO_DATE" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="PO_NO" msprop:Generator_ColumnVarNameInTable="columnPO_NO" msprop:Generator_ColumnPropNameInRow="PO_NO" msprop:Generator_ColumnPropNameInTable="PO_NOColumn" msprop:Generator_UserColumnName="PO_NO" type="xs:double" minOccurs="0" />
+              <xs:element name="RRNO" msprop:Generator_ColumnVarNameInTable="columnRRNO" msprop:Generator_ColumnPropNameInRow="RRNO" msprop:Generator_ColumnPropNameInTable="RRNOColumn" msprop:Generator_UserColumnName="RRNO" type="xs:double" minOccurs="0" />
+              <xs:element name="CLASSNAME" msprop:Generator_ColumnVarNameInTable="columnCLASSNAME" msprop:Generator_ColumnPropNameInRow="CLASSNAME" msprop:Generator_ColumnPropNameInTable="CLASSNAMEColumn" msprop:Generator_UserColumnName="CLASSNAME" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="purchase" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnpurchase" msprop:Generator_ColumnPropNameInRow="purchase" msprop:Generator_ColumnPropNameInTable="purchaseColumn" msprop:Generator_UserColumnName="purchase" type="xs:double" minOccurs="0" />
+              <xs:element name="VAT" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnVAT" msprop:Generator_ColumnPropNameInRow="VAT" msprop:Generator_ColumnPropNameInTable="VATColumn" msprop:Generator_UserColumnName="VAT" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Report_per_Item" msprop:Generator_TableClassName="Report_per_ItemDataTable" msprop:Generator_TableVarName="tableReport_per_Item" msprop:Generator_TablePropName="Report_per_Item" msprop:Generator_RowDeletingName="Report_per_ItemRowDeleting" msprop:Generator_RowChangingName="Report_per_ItemRowChanging" msprop:Generator_RowEvHandlerName="Report_per_ItemRowChangeEventHandler" msprop:Generator_RowDeletedName="Report_per_ItemRowDeleted" msprop:Generator_UserTableName="Report_per_Item" msprop:Generator_RowChangedName="Report_per_ItemRowChanged" msprop:Generator_RowEvArgName="Report_per_ItemRowChangeEvent" msprop:Generator_RowClassName="Report_per_ItemRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CLASSNAME" msprop:Generator_ColumnVarNameInTable="columnCLASSNAME" msprop:Generator_ColumnPropNameInRow="CLASSNAME" msprop:Generator_ColumnPropNameInTable="CLASSNAMEColumn" msprop:Generator_UserColumnName="CLASSNAME" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PRODUCTCOD" msprop:Generator_ColumnVarNameInTable="columnPRODUCTCOD" msprop:Generator_ColumnPropNameInRow="PRODUCTCOD" msprop:Generator_ColumnPropNameInTable="PRODUCTCODColumn" msprop:Generator_UserColumnName="PRODUCTCOD" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="6" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PRO_DES" msprop:Generator_ColumnVarNameInTable="columnPRO_DES" msprop:Generator_ColumnPropNameInRow="PRO_DES" msprop:Generator_ColumnPropNameInTable="PRO_DESColumn" msprop:Generator_UserColumnName="PRO_DES" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="40" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PER_CASE" msprop:Generator_ColumnVarNameInTable="columnPER_CASE" msprop:Generator_ColumnPropNameInRow="PER_CASE" msprop:Generator_ColumnPropNameInTable="PER_CASEColumn" msprop:Generator_UserColumnName="PER_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="QUANTITY" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_UserColumnName="QUANTITY" type="xs:double" minOccurs="0" />
+              <xs:element name="QTY_PC" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_UserColumnName="QTY_PC" type="xs:double" minOccurs="0" />
+              <xs:element name="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_UserColumnName="AMOUNT" type="xs:double" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="year" msprop:Generator_TableClassName="yearDataTable" msprop:Generator_TableVarName="tableyear" msprop:Generator_TablePropName="year" msprop:Generator_RowDeletingName="yearRowDeleting" msprop:Generator_RowChangingName="yearRowChanging" msprop:Generator_RowEvHandlerName="yearRowChangeEventHandler" msprop:Generator_RowDeletedName="yearRowDeleted" msprop:Generator_UserTableName="year" msprop:Generator_RowChangedName="yearRowChanged" msprop:Generator_RowEvArgName="yearRowChangeEvent" msprop:Generator_RowClassName="yearRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="date" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columndate" msprop:Generator_ColumnPropNameInRow="_date" msprop:Generator_ColumnPropNameInTable="dateColumn" msprop:Generator_UserColumnName="date" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="Year_Summary" msdata:ReadOnly="true" msdata:Caption="_year" msprop:Generator_ColumnVarNameInTable="columnYear_Summary" msprop:Generator_ColumnPropNameInRow="Year_Summary" msprop:Generator_ColumnPropNameInTable="Year_SummaryColumn" msprop:Generator_UserColumnName="Year_Summary" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="30" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="PER_CASE" msprop:Generator_ColumnVarNameInTable="columnPER_CASE" msprop:Generator_ColumnPropNameInRow="PER_CASE" msprop:Generator_ColumnPropNameInTable="PER_CASEColumn" msprop:Generator_UserColumnName="PER_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="QUANTITY" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_UserColumnName="QUANTITY" type="xs:double" minOccurs="0" />
+              <xs:element name="QTY_PC" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_UserColumnName="QTY_PC" type="xs:double" minOccurs="0" />
+              <xs:element name="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_UserColumnName="AMOUNT" type="xs:double" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
