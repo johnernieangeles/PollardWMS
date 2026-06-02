@@ -19,7 +19,8 @@ Public Class Report_SalesPerDay
             DATENAME(WEEKDAY, SALES_DATE) AS DayName,
             SUM(SALES_CASE) AS 'CASE',
             SUM(SALES_PACK) AS 'PACK',
-            SUM(SALES_AMT) AS 'AMOUNT'
+            SUM(SALES_AMT) AS 'AMOUNT',
+            COUNT(DISTINCT CUSTCODE) AS 'CustomerCount'
             FROM SALEHIST
             WHERE (SALES_DATE BETWEEN  '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
             GROUP BY SALES_DATE

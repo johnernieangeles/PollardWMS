@@ -281,6 +281,12 @@
     <Compile Include="ReportForms\Report_perCustomerSKU.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ReportForms\Report_perYear.Designer.vb">
+      <DependentUpon>Report_perYear.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perYear.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ReportForms\Report_perProductCategory.Designer.vb">
       <DependentUpon>Report_perProductCategory.vb</DependentUpon>
     </Compile>
@@ -291,6 +297,12 @@
       <DependentUpon>Report_perRoute.vb</DependentUpon>
     </Compile>
     <Compile Include="ReportForms\Report_perRoute.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_perSalesman.Designer.vb">
+      <DependentUpon>Report_perSalesman.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perSalesman.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ReportForms\Report_SalesPerDay.Designer.vb">
@@ -553,6 +565,12 @@
     <EmbeddedResource Include="ReportForms\Report_perRoute.resx">
       <DependentUpon>Report_perRoute.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perSalesman.resx">
+      <DependentUpon>Report_perSalesman.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perYear.resx">
+      <DependentUpon>Report_perYear.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\Report_SalesPerDay.resx">
       <DependentUpon>Report_SalesPerDay.vb</DependentUpon>
     </EmbeddedResource>
@@ -581,7 +599,17 @@
     <Content Include="Reports\Purchase_Report_per_Year.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Reports\Sales_PerDay.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Reports\Sales_PerCustomerSKU.rdlc" />
     <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
+    <Content Include="Reports\Sales_PerSalesman.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Sales_PerYear.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
     <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
     <Content Include="Reports\Total_Per_Invoice_Report.rdlc">
