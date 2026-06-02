@@ -1,0 +1,118 @@
+﻿Imports System.IO
+Imports Microsoft.Reporting.WinForms
+
+Public Class Total_Per_Invoice_Report
+
+    Public _fromTotalPerInvoiceReport As Boolean = False
+    Public _fromTotalPerItemReport As Boolean = False
+
+    Private Sub Total_Per_Invoice_Report_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.ReportViewer1.RefreshReport()
+    End Sub
+
+    Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
+        If _fromTotalPerInvoiceReport = True Then
+            loadreport_perInvoice()
+        ElseIf _fromTotalPerItemReport Then
+            loadreport_per_Items()
+        End If
+
+    End Sub
+    Public Sub loadreport_perInvoice()
+        Dim con As New DB_Class
+        Try
+
+            Dim dt As DataTable = con.ExecuteReader("
+                    SELECT PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,SUM(PURHIST.AMOUNT) as purchase,SUM(PURHIST.AMOUNT) *.12 as VAT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (PURHIST.PO_DATE BETWEEN '" & datefrom.Value & "' and '" & dateto.Value & "')
+	                GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME
+            ", CommandType.Text)
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_per_Invoice_Report.rdlc")
+
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath)
+                Exit Sub
+            End If
+
+            ReportViewer1.Reset()
+
+            Dim params As New List(Of ReportParameter)
+            params.Add(New ReportParameter("datefrom", CDate(datefrom.Value).ToString("MM - dd - yyyy")))
+            params.Add(New ReportParameter("dateto", CDate(dateto.Value).ToString("MM - dd - yyyy")))
+
+            ReportViewer1.LocalReport.ReportPath = reportPath
+            ReportViewer1.LocalReport.DataSources.Clear()
+
+            ReportViewer1.LocalReport.DataSources.Add(
+                New ReportDataSource("DataSet1", dt)
+            )
+            ReportViewer1.LocalReport.SetParameters(params)
+
+
+            ReportViewer1.RefreshReport()
+
+
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message)
+        End Try
+    End Sub
+
+    Public Sub loadreport_per_Items()
+        Dim con As New DB_Class
+        Try
+
+            Dim dt As DataTable = con.ExecuteReader("
+                  SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+	              INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE (PURHIST.PO_DATE BETWEEN '" & datefrom.Value & "' and '" & dateto.Value & "')
+            ", CommandType.Text)
+
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_Purchase_per_Item_Report.rdlc")
+
+
+            If Not File.Exists(reportPath) Then
+                MessageBox.Show("RDLC file not found: " & reportPath)
+                Exit Sub
+            End If
+
+            ReportViewer1.Reset()
+
+            Dim params As New List(Of ReportParameter)
+            params.Add(New ReportParameter("datefrom", CDate(datefrom.Value).ToString("MM - dd - yyyy")))
+            params.Add(New ReportParameter("dateto", CDate(dateto.Value).ToString("MM - dd - yyyy")))
+
+            ReportViewer1.LocalReport.ReportPath = reportPath
+            ReportViewer1.LocalReport.DataSources.Clear()
+
+            ReportViewer1.LocalReport.DataSources.Add(
+                New ReportDataSource("DataSet1", dt)
+            )
+            ReportViewer1.LocalReport.SetParameters(params)
+
+
+            ReportViewer1.RefreshReport()
+
+
+
+        Catch ex As Exception
+            MessageBox.Show("Error: " & ex.Message)
+        End Try
+    End Sub
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        Try
+            ReportViewer1.PrintDialog()
+        Catch ex As Exception
+            MessageBox.Show("Unable to print report." & vbCrLf &
+                            ex.Message,
+                            "Print Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub Total_per_Invoice_Report(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        Me.Dispose()
+    End Sub
+End Class
