@@ -191,11 +191,43 @@ Public Class Menu_Form
         Load_MDI(BadDebts_Report_Form)
     End Sub
 
+    Private Sub COLLECTIONAGINGToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONAGINGToolStripMenuItem.Click
+        Load_MDI(Collection_Aging_Report_Form)
+    End Sub
+
+    Private Sub RECEIVABLESPERTOWNToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLESPERTOWNToolStripMenuItem.Click
+        Load_MDI(Receivable_Town_Report_Form)
+    End Sub
     Private Sub SalesSummaryPerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerInvoiceToolStripMenuItem.Click
         Load_MDI(Report_SummaryPerInvoice)
     End Sub
 
     Private Sub SalesReportPerProductCategoryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerProductCategoryToolStripMenuItem.Click
         Load_MDI(Report_perProductCategory)
+    End Sub
+
+    Private Sub SalesSummaryPerDayToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesSummaryPerDayToolStripMenuItem.Click
+        Load_MDI(Report_SalesPerDay)
+    End Sub
+
+    Private Sub SalesReportPerCustomerSKUToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerCustomerSKUToolStripMenuItem.Click
+        Load_MDI(Report_perCustomerSKU)
+    End Sub
+
+    Private Sub SalesReportPerRouteToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerRouteToolStripMenuItem.Click
+        Load_MDI(Report_perRoute)
+    End Sub
+    Private Sub InvoicingPrintingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles InvoicingPrintingToolStripMenuItem.Click
+        With SelectInvoice
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
+
+    Private Sub UsersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UsersToolStripMenuItem.Click
+        With CreateUser
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
     End Sub
 End Class

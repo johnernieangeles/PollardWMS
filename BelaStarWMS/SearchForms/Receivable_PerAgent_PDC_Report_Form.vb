@@ -98,6 +98,8 @@ Public Class Receivable_PerAgent_PDC_Report_Form
             rvReceivable.SetPageSettings(pgSettings)
 
             rvReceivable.RefreshReport()
+            rvReceivable.SetDisplayMode(DisplayMode.PrintLayout)
+            rvReceivable.ZoomMode = ZoomMode.PageWidth
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)

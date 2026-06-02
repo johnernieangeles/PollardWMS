@@ -196,6 +196,12 @@
     <Compile Include="CreateForms\CreateReturnedChecks.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CreateForms\CreateUser.Designer.vb">
+      <DependentUpon>CreateUser.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\CreateUser.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="CreateForms\LogIn.Designer.vb">
       <DependentUpon>LogIn.vb</DependentUpon>
     </Compile>
@@ -257,10 +263,28 @@
     <Compile Include="ReportForms\LoadingSummary.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ReportForms\Report_perCustomerSKU.Designer.vb">
+      <DependentUpon>Report_perCustomerSKU.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perCustomerSKU.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ReportForms\Report_perProductCategory.Designer.vb">
       <DependentUpon>Report_perProductCategory.vb</DependentUpon>
     </Compile>
     <Compile Include="ReportForms\Report_perProductCategory.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_perRoute.Designer.vb">
+      <DependentUpon>Report_perRoute.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_perRoute.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_SalesPerDay.Designer.vb">
+      <DependentUpon>Report_SalesPerDay.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_SalesPerDay.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ReportForms\Report_SummaryPerInvoice.Designer.vb">
@@ -293,6 +317,12 @@
     <Compile Include="SearchForms\BadDebts_Report_Form.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="SearchForms\Collection_Aging_Report_Form.Designer.vb">
+      <DependentUpon>Collection_Aging_Report_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Collection_Aging_Report_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="SearchForms\Collection_Report_Form.Designer.vb">
       <DependentUpon>Collection_Report_Form.vb</DependentUpon>
     </Compile>
@@ -315,6 +345,24 @@
       <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
     </Compile>
     <Compile Include="SearchForms\SearchLoadingSummary.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Receivable_Aging_Report_Form.Designer.vb">
+      <DependentUpon>Receivable_Aging_Report_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Receivable_Aging_Report_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\Receivable_Town_Report_Form.Designer.vb">
+      <DependentUpon>Receivable_Town_Report_Form.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\Receivable_Town_Report_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SearchForms\SelectInvoice.Designer.vb">
+      <DependentUpon>SelectInvoice.vb</DependentUpon>
+    </Compile>
+    <Compile Include="SearchForms\SelectInvoice.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SearchForms\WarehouseReceiving.Designer.vb">
@@ -436,6 +484,9 @@
     <EmbeddedResource Include="CreateForms\CreateSalesman.resx">
       <DependentUpon>CreateSalesman.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\CreateUser.resx">
+      <DependentUpon>CreateUser.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\LogIn.resx">
       <DependentUpon>LogIn.vb</DependentUpon>
     </EmbeddedResource>
@@ -469,8 +520,17 @@
     <EmbeddedResource Include="ReportForms\LoadingSummary.resx">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perCustomerSKU.resx">
+      <DependentUpon>Report_perCustomerSKU.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\Report_perProductCategory.resx">
       <DependentUpon>Report_perProductCategory.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_perRoute.resx">
+      <DependentUpon>Report_perRoute.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_SalesPerDay.resx">
+      <DependentUpon>Report_SalesPerDay.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\Report_SummaryPerInvoice.resx">
       <DependentUpon>Report_SummaryPerInvoice.vb</DependentUpon>
@@ -481,19 +541,21 @@
     <Content Include="Reports\BadDebts_Report.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <EmbeddedResource Include="ReportForms\TruckLoadingSummary.resx">
-      <DependentUpon>TruckLoadingSummary.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Reports\LoadingSummary.rdlc" />
+    <Content Include="Reports\Receivable_PerRoute_Report.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
     <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
-    <EmbeddedResource Include="Reports\TruckLoadingSummary.rdlc" />
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\BadDebts_Report_Form.resx">
       <DependentUpon>BadDebts_Report_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Collection_Aging_Report_Form.resx">
+      <DependentUpon>Collection_Aging_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Collection_Report_Form.resx">
       <DependentUpon>Collection_Report_Form.vb</DependentUpon>
@@ -503,9 +565,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\PurchaseAdjust.resx">
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="SearchForms\SearchLoadingSummary.resx">
-      <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\WarehouseReceiving.resx">
       <DependentUpon>WarehouseReceiving.vb</DependentUpon>
