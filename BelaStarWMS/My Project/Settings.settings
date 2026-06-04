@@ -5,10 +5,10 @@
     <Setting Name="BelaStarConnectionString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-  &lt;ConnectionString&gt;Data Source=.\BelaStarWMS;Initial Catalog=BelaStar;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Data Source=.\BelaStarWMS;Initial Catalog=BelaStar2;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True&lt;/ConnectionString&gt;
   &lt;ProviderName&gt;System.Data.SqlClient&lt;/ProviderName&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Data Source=.\BelaStarWMS;Initial Catalog=BelaStar;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True</Value>
+      <Value Profile="(Default)">Data Source=.\BelaStarWMS;Initial Catalog=BelaStar2;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True</Value>
     </Setting>
     <Setting Name="AuditTrailConnection" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
@@ -20,9 +20,9 @@
     <Setting Name="ConnString" Type="(Connection string)" Scope="Application">
       <DesignTimeValue Profile="(Default)">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SerializableConnectionString xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-  &lt;ConnectionString&gt;Provider=SQLOLEDB;Data Source=.\BELASTARWMS;Initial Catalog=BelaStar;User ID=aerrbusers;Password=aerrb&lt;/ConnectionString&gt;
+  &lt;ConnectionString&gt;Provider=SQLOLEDB;Data Source=.\BELASTARWMS;Initial Catalog=BelaStar2;User ID=aerrbusers;Password=aerrb&lt;/ConnectionString&gt;
 &lt;/SerializableConnectionString&gt;</DesignTimeValue>
-      <Value Profile="(Default)">Provider=SQLOLEDB;Data Source=.\BELASTARWMS;Initial Catalog=BelaStar;User ID=aerrbusers;Password=aerrb</Value>
+      <Value Profile="(Default)">Provider=SQLOLEDB;Data Source=.\BELASTARWMS;Initial Catalog=BelaStar2;User ID=aerrbusers;Password=aerrb</Value>
     </Setting>
   </Settings>
 </SettingsFile>

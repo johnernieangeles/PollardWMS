@@ -260,11 +260,16 @@ Public Class Menu_Form
 
             .ShowDialog()
         End With
+    End Sub
     Private Sub SalesReportPerSalesmanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerSalesmanToolStripMenuItem.Click
         Load_MDI(Report_perSalesman)
     End Sub
 
     Private Sub SalesReportPerYearToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesReportPerYearToolStripMenuItem.Click
         Load_MDI(Report_perYear)
+    End Sub
+
+    Private Sub TopAccountsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TopAccountsToolStripMenuItem.Click
+        Load_MDI(Report_TopAccount)
     End Sub
 End Class
