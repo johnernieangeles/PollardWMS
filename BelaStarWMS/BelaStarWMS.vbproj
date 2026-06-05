@@ -615,7 +615,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="Reports\Sales_PerCustomerSKU.rdlc" />
-    <EmbeddedResource Include="Reports\Sales_PerProductCateg.rdlc" />
+    <Content Include="Reports\Sales_PerProductCateg.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Reports\Sales_PerSalesman.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -623,7 +625,9 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="Reports\SOA_Report.rdlc" />
-    <EmbeddedResource Include="Reports\Summary_PerInvoice.rdlc" />
+    <Content Include="Reports\Summary_PerInvoice.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Reports\Total_Per_Invoice_Report.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
