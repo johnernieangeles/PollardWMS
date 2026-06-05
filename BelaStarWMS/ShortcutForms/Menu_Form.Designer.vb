@@ -63,6 +63,7 @@ Partial Class Menu_Form
         Me.SalesReportPerRouteToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SalesReportPerSalesmanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.SalesReportPerYearToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.TopAccountsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Report2ToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.InventoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.WAREHOUSEINVENTORYToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -76,7 +77,6 @@ Partial Class Menu_Form
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
-        Me.TopAccountsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -336,44 +336,50 @@ Partial Class Menu_Form
         'SalesSummaryPerInvoiceToolStripMenuItem
         '
         Me.SalesSummaryPerInvoiceToolStripMenuItem.Name = "SalesSummaryPerInvoiceToolStripMenuItem"
-        Me.SalesSummaryPerInvoiceToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesSummaryPerInvoiceToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesSummaryPerInvoiceToolStripMenuItem.Text = "Sales Summary per Invoice"
         '
         'SalesReportPerProductCategoryToolStripMenuItem
         '
         Me.SalesReportPerProductCategoryToolStripMenuItem.Name = "SalesReportPerProductCategoryToolStripMenuItem"
-        Me.SalesReportPerProductCategoryToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerProductCategoryToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesReportPerProductCategoryToolStripMenuItem.Text = "Sales Report per Product Category"
         '
         'SalesSummaryPerDayToolStripMenuItem
         '
         Me.SalesSummaryPerDayToolStripMenuItem.Name = "SalesSummaryPerDayToolStripMenuItem"
-        Me.SalesSummaryPerDayToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesSummaryPerDayToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesSummaryPerDayToolStripMenuItem.Text = "Sales Summary per Day"
         '
         'SalesReportPerCustomerSKUToolStripMenuItem
         '
         Me.SalesReportPerCustomerSKUToolStripMenuItem.Name = "SalesReportPerCustomerSKUToolStripMenuItem"
-        Me.SalesReportPerCustomerSKUToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerCustomerSKUToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesReportPerCustomerSKUToolStripMenuItem.Text = "Sales Report per Customer SKU"
         '
         'SalesReportPerRouteToolStripMenuItem
         '
         Me.SalesReportPerRouteToolStripMenuItem.Name = "SalesReportPerRouteToolStripMenuItem"
-        Me.SalesReportPerRouteToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerRouteToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesReportPerRouteToolStripMenuItem.Text = "Sales Report per Route"
         '
         'SalesReportPerSalesmanToolStripMenuItem
         '
         Me.SalesReportPerSalesmanToolStripMenuItem.Name = "SalesReportPerSalesmanToolStripMenuItem"
-        Me.SalesReportPerSalesmanToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerSalesmanToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesReportPerSalesmanToolStripMenuItem.Text = "Sales Report per Salesman"
         '
         'SalesReportPerYearToolStripMenuItem
         '
         Me.SalesReportPerYearToolStripMenuItem.Name = "SalesReportPerYearToolStripMenuItem"
-        Me.SalesReportPerYearToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
+        Me.SalesReportPerYearToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
         Me.SalesReportPerYearToolStripMenuItem.Text = "Sales Report per Year"
+        '
+        'TopAccountsToolStripMenuItem
+        '
+        Me.TopAccountsToolStripMenuItem.Name = "TopAccountsToolStripMenuItem"
+        Me.TopAccountsToolStripMenuItem.Size = New System.Drawing.Size(335, 26)
+        Me.TopAccountsToolStripMenuItem.Text = "Top Accounts"
         '
         'Report2ToolStripMenuItem
         '
@@ -519,12 +525,6 @@ Partial Class Menu_Form
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '
-        'TopAccountsToolStripMenuItem
-        '
-        Me.TopAccountsToolStripMenuItem.Name = "TopAccountsToolStripMenuItem"
-        Me.TopAccountsToolStripMenuItem.Size = New System.Drawing.Size(254, 22)
-        Me.TopAccountsToolStripMenuItem.Text = "Top Accounts"
-        '
         'Menu_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 18.0!)
@@ -537,11 +537,10 @@ Partial Class Menu_Form
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
         Me.IsMdiContainer = True
         Me.Margin = New System.Windows.Forms.Padding(4)
-        Me.MaximizeBox = False
-        Me.MinimizeBox = False
         Me.Name = "Menu_Form"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Bela Star Menu"
+        Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         Me.MenuStrip1.ResumeLayout(False)
         Me.MenuStrip1.PerformLayout()
         Me.Panel1.ResumeLayout(False)

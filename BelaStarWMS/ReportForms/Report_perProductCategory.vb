@@ -14,11 +14,14 @@ Public Class Report_perProductCategory
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
             Dim con As New DB_Class
-            Dim dt As DataTable = con.ExecuteReader("SELECT CATEGORY.K_CODE, CATEGORY.K_DES, SALEHIST.SCODE_PROD, PRODUCT.PRO_DES, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT' FROM SALEHIST
+            Dim dt As DataTable = con.ExecuteReader("SELECT CATEGORY.K_CODE, CATEGORY.K_DES, SALEHIST.SCODE_PROD, PRODUCT.PRO_DES,
+            SUM(SALES_CASE) + FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) AS 'CASE', 
+            SUM(SALES_PACK)- (FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) * PRODUCT.QTY_CASE) AS 'PACK', 
+            SUM(SALES_AMT) AS 'AMOUNT' FROM SALEHIST
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
             INNER JOIN CATEGORY ON SALEHIST.SALE_CAT = CATEGORY.K_CODE
             WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
-            GROUP BY K_CODE, K_DES, SCODE_PROD, PRO_DES
+            GROUP BY K_CODE, K_DES, SCODE_PROD, PRO_DES, QTY_CASE
             ORDER BY K_CODE, SCODE_PROD", CommandType.Text)
 
 
