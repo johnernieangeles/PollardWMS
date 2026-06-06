@@ -84,6 +84,9 @@
                     With KryptonDataGridView1.SelectedRows.Item(0)
                         If .Cells("PONo").Value = "" Then Exit Sub
                         Delete_Order(.Cells("poNO").Value, .Cells("poDate").Value, .Cells("productCod").Value, .Cells("ProdClass").Value)
+                        Dim qtyCase As Decimal = .Cells("quantity").Value
+                        Dim qtyPck As Decimal = .Cells("qtypc").Value
+                        getProduct.update_product_inv(.Cells("productCod").Value, qtyCase, qtyPck)
                     End With
                     ' Next
 
@@ -102,6 +105,10 @@
                     For Each row In KryptonDataGridView1.Rows
                         If row.Cells("poNO").Value = "" Then Continue For
                         Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
+                        Dim qtyCase As Decimal = row.Cells("quantity").Value
+                        Dim qtyPck As Decimal = row.Cells("qtypc").Value
+                        getProduct.update_product_inv(row.Cells("productCod").Value, qtyCase, qtyPck)
+
                     Next
                 End If
                 KryptonDataGridView1.Rows.Clear()

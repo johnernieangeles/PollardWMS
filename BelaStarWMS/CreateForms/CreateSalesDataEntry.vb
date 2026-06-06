@@ -103,7 +103,8 @@ Public Class CreateSalesDataEntry
         For Each row2 In KryptonDataGridView1.Rows
 
             lblGrossTotal.Text = (CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")
-            lblDiscount.Text = ((CDbl(lblDiscount.Text) / 100) * CDbl(row2.cells("amount").Value).ToString("N2")) + CDbl(row2.cells("discount").Value).ToString("N2")
+            lblDiscount.Text =cdbl(lblDiscount.Text) +  ((CDbl(txtDiscountRate.text) / 100) * CDbl(row2.cells("amount").Value).ToString("N2")) + (CDbl(row2.cells("discount").Value).ToString("N2") * cdbl(row2.cells("ProductCase").Value).ToString("N2"))
+            
             lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")
             lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(row2.cells("ProductCase").Value)).ToString("N2")
             lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(row2.cells("packs").Value)).ToString("N2")
@@ -140,7 +141,12 @@ Public Class CreateSalesDataEntry
                         MessageBox.Show("Please enter sales invoice number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                         Exit Sub
                     End If
-                    For Each row In KryptonDataGridView1.Rows
+                    If CheckSalesInvoice(txtSalesInvoice.Text) = True Then
+                     MessageBox.Show("Sales Invoice number Already Exists. Please Enter New Sales Invoice", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        Exit Sub
+                    End if
+                        
+                        For Each row In KryptonDataGridView1.Rows
                         Dim getProduct As New Product_Class
                         If row.cells("code").Value = "" Then Continue For
                         Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
@@ -302,4 +308,18 @@ Public Class CreateSalesDataEntry
 
         End If
     End Sub
+
+    Private Function CheckSalesInvoice(search As String) as Boolean
+        Dim con As New DB_Class
+        Dim isExist= False
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALESHIST WHERE SALES_INV = '" & search & "'", CommandType.Text)
+
+        If dt.Rows.Count <> 0 Then
+
+            isExist = True
+
+        End If
+        Return isExist
+    End Function
 End Class

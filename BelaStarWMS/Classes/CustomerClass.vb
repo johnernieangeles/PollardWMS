@@ -60,12 +60,12 @@ Public Class CustomerClass
 
     Public Sub load_area(cboArea As ComboBox)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT CustomerAreaCode,CustomerAreaName FROM CUSTOMERAREA ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT Area_Code,Area_Name FROM AREA ", CommandType.Text)
 
         With cboArea
             .DataSource = dt
-            .DisplayMember = "CustomerAreaName"
-            .ValueMember = "CustomerAreaCode"
+            .DisplayMember = "Area_Name"
+            .ValueMember = "Area_Code"
             .SelectedIndex = -1
         End With
 
