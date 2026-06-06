@@ -56,10 +56,12 @@ Public Class Report_perSalesman
             End If
             Dim con As New DB_Class
             Dim dt As DataTable = con.ExecuteReader("SELECT
-            SCODE_PROD, S_DESC, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
-            FROM SALEHIST
+            SCODE_PROD, S_DESC, SUM(SALES_CASE) + FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) AS 'CASE', 
+            SUM(SALES_PACK)- (FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) * PRODUCT.QTY_CASE) AS 'PACK', 
+            SUM(SALES_AMT) AS 'AMOUNT' FROM SALEHIST
+            INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
             WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') AND S_SRCODE = '" & txtSmanCode.Text & "'
-            GROUP BY SCODE_PROD, S_DESC
+            GROUP BY SCODE_PROD, S_DESC, QTY_CASE
             ORDER BY SCODE_PROD", CommandType.Text)
 
 
