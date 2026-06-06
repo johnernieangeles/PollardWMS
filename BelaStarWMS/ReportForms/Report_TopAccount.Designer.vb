@@ -25,7 +25,10 @@ Partial Class Report_TopAccount
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
+        Me.txtRows = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.txtSmanCode = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -34,11 +37,12 @@ Partial Class Report_TopAccount
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.rbAmount = New System.Windows.Forms.CheckBox()
+        Me.rbVolume = New System.Windows.Forms.CheckBox()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel2.SuspendLayout()
-        CType(Me.NumericUpDown1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'KryptonPanel1
@@ -65,7 +69,12 @@ Partial Class Report_TopAccount
         '
         'KryptonPanel2
         '
-        Me.KryptonPanel2.Controls.Add(Me.NumericUpDown1)
+        Me.KryptonPanel2.Controls.Add(Me.rbVolume)
+        Me.KryptonPanel2.Controls.Add(Me.rbAmount)
+        Me.KryptonPanel2.Controls.Add(Me.txtRows)
+        Me.KryptonPanel2.Controls.Add(Me.Label6)
+        Me.KryptonPanel2.Controls.Add(Me.Label5)
+        Me.KryptonPanel2.Controls.Add(Me.txtSmanCode)
         Me.KryptonPanel2.Controls.Add(Me.Label4)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateTo)
         Me.KryptonPanel2.Controls.Add(Me.Label3)
@@ -76,17 +85,49 @@ Partial Class Report_TopAccount
         Me.KryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.KryptonPanel2.Location = New System.Drawing.Point(0, 33)
         Me.KryptonPanel2.Name = "KryptonPanel2"
-        Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 33)
+        Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 66)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 9
         '
-        'NumericUpDown1
+        'txtRows
         '
-        Me.NumericUpDown1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.NumericUpDown1.Location = New System.Drawing.Point(104, 6)
-        Me.NumericUpDown1.Name = "NumericUpDown1"
-        Me.NumericUpDown1.Size = New System.Drawing.Size(120, 22)
-        Me.NumericUpDown1.TabIndex = 8
+        Me.txtRows.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtRows.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtRows.Location = New System.Drawing.Point(103, 4)
+        Me.txtRows.Name = "txtRows"
+        Me.txtRows.Size = New System.Drawing.Size(134, 26)
+        Me.txtRows.TabIndex = 14
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.BackColor = System.Drawing.Color.Transparent
+        Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.Location = New System.Drawing.Point(396, 36)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(78, 20)
+        Me.Label6.TabIndex = 11
+        Me.Label6.Text = "Sort By: "
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.BackColor = System.Drawing.Color.Transparent
+        Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Location = New System.Drawing.Point(10, 36)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(145, 20)
+        Me.Label5.TabIndex = 10
+        Me.Label5.Text = "Salesman Code: "
+        '
+        'txtSmanCode
+        '
+        Me.txtSmanCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtSmanCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtSmanCode.Location = New System.Drawing.Point(154, 34)
+        Me.txtSmanCode.Name = "txtSmanCode"
+        Me.txtSmanCode.Size = New System.Drawing.Size(236, 26)
+        Me.txtSmanCode.TabIndex = 9
         '
         'Label4
         '
@@ -132,7 +173,7 @@ Partial Class Report_TopAccount
         '
         'KryptonButton1
         '
-        Me.KryptonButton1.Location = New System.Drawing.Point(857, 6)
+        Me.KryptonButton1.Location = New System.Drawing.Point(850, 7)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -156,7 +197,7 @@ Partial Class Report_TopAccount
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(762, 6)
+        Me.btnNew.Location = New System.Drawing.Point(767, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -190,11 +231,37 @@ Partial Class Report_TopAccount
         'ReportViewer1
         '
         Me.ReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ReportViewer1.Location = New System.Drawing.Point(0, 66)
+        Me.ReportViewer1.Location = New System.Drawing.Point(0, 99)
         Me.ReportViewer1.Name = "ReportViewer1"
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
-        Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
+        Me.ReportViewer1.Size = New System.Drawing.Size(1330, 470)
         Me.ReportViewer1.TabIndex = 10
+        '
+        'rbAmount
+        '
+        Me.rbAmount.AutoSize = True
+        Me.rbAmount.BackColor = System.Drawing.Color.Transparent
+        Me.rbAmount.Checked = True
+        Me.rbAmount.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.rbAmount.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.rbAmount.Location = New System.Drawing.Point(480, 38)
+        Me.rbAmount.Name = "rbAmount"
+        Me.rbAmount.Size = New System.Drawing.Size(81, 21)
+        Me.rbAmount.TabIndex = 15
+        Me.rbAmount.Text = "Amount"
+        Me.rbAmount.UseVisualStyleBackColor = False
+        '
+        'rbVolume
+        '
+        Me.rbVolume.AutoSize = True
+        Me.rbVolume.BackColor = System.Drawing.Color.Transparent
+        Me.rbVolume.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.rbVolume.Location = New System.Drawing.Point(578, 39)
+        Me.rbVolume.Name = "rbVolume"
+        Me.rbVolume.Size = New System.Drawing.Size(80, 21)
+        Me.rbVolume.TabIndex = 16
+        Me.rbVolume.Text = "Volume"
+        Me.rbVolume.UseVisualStyleBackColor = False
         '
         'Report_TopAccount
         '
@@ -213,7 +280,6 @@ Partial Class Report_TopAccount
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.KryptonPanel2.ResumeLayout(False)
         Me.KryptonPanel2.PerformLayout()
-        CType(Me.NumericUpDown1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -228,6 +294,11 @@ Partial Class Report_TopAccount
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
     Friend WithEvents Label2 As Label
     Friend WithEvents ReportViewer1 As Microsoft.Reporting.WinForms.ReportViewer
-    Friend WithEvents NumericUpDown1 As NumericUpDown
     Friend WithEvents Label4 As Label
+    Friend WithEvents Label6 As Label
+    Friend WithEvents Label5 As Label
+    Friend WithEvents txtSmanCode As TextBox
+    Friend WithEvents txtRows As TextBox
+    Friend WithEvents rbAmount As CheckBox
+    Friend WithEvents rbVolume As CheckBox
 End Class

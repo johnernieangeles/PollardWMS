@@ -96,15 +96,17 @@ Partial Class Report_perCustomerSKU
         Me.txtSmanCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSmanCode.Location = New System.Drawing.Point(149, 3)
         Me.txtSmanCode.Name = "txtSmanCode"
-        Me.txtSmanCode.Size = New System.Drawing.Size(236, 26)
+        Me.txtSmanCode.Size = New System.Drawing.Size(199, 26)
         Me.txtSmanCode.TabIndex = 1
         '
         'dtpDateTo
         '
+        Me.dtpDateTo.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateTo.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dtpDateTo.Location = New System.Drawing.Point(808, 6)
+        Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpDateTo.Location = New System.Drawing.Point(733, 6)
         Me.dtpDateTo.Name = "dtpDateTo"
-        Me.dtpDateTo.Size = New System.Drawing.Size(213, 21)
+        Me.dtpDateTo.Size = New System.Drawing.Size(159, 21)
         Me.dtpDateTo.TabIndex = 3
         '
         'Label3
@@ -112,7 +114,7 @@ Partial Class Report_perCustomerSKU
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(727, 7)
+        Me.Label3.Location = New System.Drawing.Point(652, 7)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(78, 20)
         Me.Label3.TabIndex = 5
@@ -120,17 +122,18 @@ Partial Class Report_perCustomerSKU
         '
         'dtpDateFrom
         '
+        Me.dtpDateFrom.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateFrom.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dtpDateFrom.Location = New System.Drawing.Point(502, 5)
+        Me.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpDateFrom.Location = New System.Drawing.Point(480, 5)
         Me.dtpDateFrom.Name = "dtpDateFrom"
-        Me.dtpDateFrom.Size = New System.Drawing.Size(213, 21)
+        Me.dtpDateFrom.Size = New System.Drawing.Size(158, 21)
         Me.dtpDateFrom.TabIndex = 2
         '
         'KryptonButton1
         '
-        Me.KryptonButton1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.KryptonButton1.Location = New System.Drawing.Point(1133, 6)
+        Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.KryptonButton1.Location = New System.Drawing.Point(1007, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -153,9 +156,8 @@ Partial Class Report_perCustomerSKU
         '
         'btnNew
         '
-        Me.btnNew.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnNew.Location = New System.Drawing.Point(1038, 6)
+        Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.btnNew.Location = New System.Drawing.Point(912, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -180,7 +182,7 @@ Partial Class Report_perCustomerSKU
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.Transparent
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(391, 6)
+        Me.Label2.Location = New System.Drawing.Point(369, 6)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(104, 20)
         Me.Label2.TabIndex = 1

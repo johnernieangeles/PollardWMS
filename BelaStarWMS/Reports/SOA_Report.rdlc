@@ -39,7 +39,7 @@
                             <TextRun>
                               <Value>DR Date</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>12pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -73,21 +73,7 @@
                             <TextRun>
                               <Value>DR Number</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>.</Value>
-                              <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>12pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -121,7 +107,7 @@
                             <TextRun>
                               <Value>Due Date</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>12pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -155,7 +141,7 @@
                             <TextRun>
                               <Value>Amount</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>12pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -189,7 +175,7 @@
                             <TextRun>
                               <Value>Payment</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>12pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -223,7 +209,7 @@
                             <TextRun>
                               <Value>Balance</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>12pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -249,6 +235,209 @@
               </TablixCells>
             </TablixRow>
             <TablixRow>
+              <Height>0.09375in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontSize>8pt</FontSize>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                        <PaddingLeft>1pt</PaddingLeft>
+                        <PaddingRight>1pt</PaddingRight>
+                        <PaddingTop>1pt</PaddingTop>
+                        <PaddingBottom>1pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox2">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontSize>8pt</FontSize>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox2</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                        <PaddingLeft>1pt</PaddingLeft>
+                        <PaddingRight>1pt</PaddingRight>
+                        <PaddingTop>1pt</PaddingTop>
+                        <PaddingBottom>1pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox3">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontSize>8pt</FontSize>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox3</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                        <PaddingLeft>1pt</PaddingLeft>
+                        <PaddingRight>1pt</PaddingRight>
+                        <PaddingTop>1pt</PaddingTop>
+                        <PaddingBottom>1pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox4">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontSize>8pt</FontSize>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Right</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox4</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                        <PaddingLeft>1pt</PaddingLeft>
+                        <PaddingRight>1pt</PaddingRight>
+                        <PaddingTop>1pt</PaddingTop>
+                        <PaddingBottom>1pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox5">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontSize>8pt</FontSize>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Right</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox5</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                        <PaddingLeft>1pt</PaddingLeft>
+                        <PaddingRight>1pt</PaddingRight>
+                        <PaddingTop>1pt</PaddingTop>
+                        <PaddingBottom>1pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox6">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontSize>8pt</FontSize>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Right</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox6</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                        <PaddingLeft>1pt</PaddingLeft>
+                        <PaddingRight>1pt</PaddingRight>
+                        <PaddingTop>1pt</PaddingTop>
+                        <PaddingBottom>1pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
               <Height>0.18421in</Height>
               <TablixCells>
                 <TablixCell>
@@ -262,7 +451,7 @@
                             <TextRun>
                               <Value>=Fields!AR_DATE.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>MMMM d, yyyy</Format>
                               </Style>
                             </TextRun>
@@ -296,7 +485,7 @@
                             <TextRun>
                               <Value>=Fields!AR_INVNO.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                               </Style>
                             </TextRun>
                           </TextRuns>
@@ -329,7 +518,7 @@
                             <TextRun>
                               <Value>=Fields!AR_DUEDATE.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>MMMM d, yyyy</Format>
                               </Style>
                             </TextRun>
@@ -363,7 +552,7 @@
                             <TextRun>
                               <Value>=Fields!AR_AMOUNT.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>#,0.00;- #,0.00</Format>
                               </Style>
                             </TextRun>
@@ -397,7 +586,7 @@
                             <TextRun>
                               <Value>=Fields!PAYMENT.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>#,0.00</Format>
                               </Style>
                             </TextRun>
@@ -431,7 +620,7 @@
                             <TextRun>
                               <Value>=Fields!AR_BALANCE.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>#,0.00</Format>
                               </Style>
                             </TextRun>
@@ -474,6 +663,9 @@
               <KeepWithGroup>After</KeepWithGroup>
             </TablixMember>
             <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
               <Group Name="Details" />
             </TablixMember>
           </TablixMembers>
@@ -481,8 +673,8 @@
         <KeepTogether>true</KeepTogether>
         <DataSetName>DataSet1</DataSetName>
         <Top>1.9162in</Top>
-        <Left>0.21056in</Left>
-        <Height>0.4671in</Height>
+        <Left>0.47306in</Left>
+        <Height>0.56085in</Height>
         <Width>7.41667in</Width>
         <Style>
           <Border>
@@ -591,8 +783,8 @@
           </Textbox>
         </ReportItems>
         <KeepTogether>true</KeepTogether>
-        <Top>2.55207in</Top>
-        <Left>0.21056in</Left>
+        <Top>2.62707in</Top>
+        <Left>0.47306in</Left>
         <Height>0.41042in</Height>
         <Width>7.41667in</Width>
         <ZIndex>1</ZIndex>
@@ -625,7 +817,7 @@
         </Paragraphs>
         <rd:DefaultName>Textbox1</rd:DefaultName>
         <Top>0.25521in</Top>
-        <Left>2.64533in</Left>
+        <Left>2.90783in</Left>
         <Height>0.34868in</Height>
         <Width>2.86458in</Width>
         <ZIndex>2</ZIndex>
@@ -659,7 +851,7 @@
         </Paragraphs>
         <rd:DefaultName>Textbox2</rd:DefaultName>
         <Top>0.25521in</Top>
-        <Left>0.21056in</Left>
+        <Left>0.47306in</Left>
         <Height>0.25in</Height>
         <Width>1.58004in</Width>
         <ZIndex>3</ZIndex>
@@ -1032,7 +1224,7 @@
         </ReportItems>
         <KeepTogether>true</KeepTogether>
         <Top>0.80729in</Top>
-        <Left>0.21056in</Left>
+        <Left>0.47306in</Left>
         <Height>1.1113in</Height>
         <Width>7.41667in</Width>
         <ZIndex>4</ZIndex>
@@ -1063,8 +1255,8 @@
           </Paragraph>
         </Paragraphs>
         <rd:DefaultName>Textbox1</rd:DefaultName>
-        <Top>3.04759in</Top>
-        <Left>2.64533in</Left>
+        <Top>3.12259in</Top>
+        <Left>2.90783in</Left>
         <Height>0.27193in</Height>
         <Width>2.86458in</Width>
         <ZIndex>5</ZIndex>
@@ -1109,7 +1301,7 @@
                             <TextRun>
                               <Value>Check No.</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>11pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -1144,7 +1336,7 @@
                             <TextRun>
                               <Value>Bank</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>11pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -1179,7 +1371,7 @@
                             <TextRun>
                               <Value>CHECK DATE</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>11pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -1214,7 +1406,7 @@
                             <TextRun>
                               <Value>Check Amount</Value>
                               <Style>
-                                <FontSize>9pt</FontSize>
+                                <FontSize>11pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -1254,7 +1446,7 @@
                             <TextRun>
                               <Value>=Fields!CHECKNO.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                               </Style>
                             </TextRun>
                           </TextRuns>
@@ -1288,7 +1480,7 @@
                             <TextRun>
                               <Value>=Fields!BANK.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                               </Style>
                             </TextRun>
                           </TextRuns>
@@ -1322,7 +1514,7 @@
                             <TextRun>
                               <Value>=Fields!CHECKDATE.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>MMMM d, yyyy</Format>
                               </Style>
                             </TextRun>
@@ -1357,7 +1549,7 @@
                             <TextRun>
                               <Value>=Fields!COL_AMT.Value</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
+                                <FontSize>9pt</FontSize>
                                 <Format>#,0.00</Format>
                               </Style>
                             </TextRun>
@@ -1397,7 +1589,6 @@
                             <TextRun>
                               <Value>TOTAL POSTDATED CHECK:</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -1435,7 +1626,6 @@
                             <TextRun>
                               <Value>=Sum(Fields!COL_AMT.Value)</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
                                 <Format>#,0.00</Format>
                               </Style>
                             </TextRun>
@@ -1475,7 +1665,6 @@
                             <TextRun>
                               <Value>TOTAL AR &amp; POSTDATED CHECK:</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
                                 <FontWeight>Bold</FontWeight>
                               </Style>
                             </TextRun>
@@ -1513,7 +1702,6 @@
                             <TextRun>
                               <Value>=Sum(Fields!COL_AMT.Value, "DataSet2") + Sum(Fields!AR_BALANCE.Value, "DataSet1")</Value>
                               <Style>
-                                <FontSize>8pt</FontSize>
                                 <Format>#,0.00</Format>
                               </Style>
                             </TextRun>
@@ -1569,8 +1757,8 @@
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>DataSet2</DataSetName>
-        <Top>3.34729in</Top>
-        <Left>0.21056in</Left>
+        <Top>3.42229in</Top>
+        <Left>0.47306in</Left>
         <Height>0.93421in</Height>
         <Width>7.41668in</Width>
         <ZIndex>6</ZIndex>
@@ -1584,13 +1772,9 @@
     <Height>4.69518in</Height>
     <Style />
   </Body>
-  <Width>7.87in</Width>
+  <Width>8.5in</Width>
   <Page>
-    <PageHeight>11.69in</PageHeight>
-    <PageWidth>8.27in</PageWidth>
-    <LeftMargin>0.2in</LeftMargin>
-    <RightMargin>0.2in</RightMargin>
-    <BottomMargin>0.5in</BottomMargin>
+    <BottomMargin>0.1in</BottomMargin>
     <Style />
   </Page>
   <AutoRefresh>0</AutoRefresh>

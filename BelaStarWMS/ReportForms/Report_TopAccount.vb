@@ -1,7 +1,11 @@
 ﻿Imports Microsoft.Reporting.WinForms
+Imports System.Data.OleDb
 Imports System.IO
+Imports System.Runtime.Remoting.Metadata.W3cXsd2001
 
 Public Class Report_TopAccount
+    Dim SmanCode As String
+    Dim SManName As String
     Private Sub Report_TopAccount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Center_Label()
         Me.ReportViewer1.RefreshReport()
@@ -13,13 +17,25 @@ Public Class Report_TopAccount
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+            Dim SmancodeQuery As String = ""
+            If txtSmanCode.Text <> "" Then
+                If Not Salesman_Exist(txtSmanCode.Text) Then
+                    Exit Sub
+                End If
+
+                SmancodeQuery = "AND SALEHIST.S_SRCODE = '" & txtSmanCode.Text & "' "
+            Else
+                SmanCode = " "
+                SManName = " "
+            End If
+
             Dim con As New DB_Class
-            Dim dt As DataTable = con.ExecuteReader("SELECT TOP (" & NumericUpDown1.Value & ") SALEHIST.CUSTCODE, CUSTOMER.C_NAME, CUSTOMER.C_ADDRESS , SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
+            Dim dt As DataTable = con.ExecuteReader("SELECT " & IIf(txtRows.Text = "", "", "TOP(" & txtRows.Text & ")") & " SALEHIST.CUSTCODE, CUSTOMER.C_NAME, CUSTOMER.C_ADDRESS , SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
-            WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
             GROUP BY CUSTCODE,C_NAME,C_ADDRESS
-            ORDER BY AMOUNT DESC", CommandType.Text)
+            ORDER BY " & IIf(rbAmount.Checked, "'AMOUNT' DESC, 'CASE' DESC, 'PACK'", "'CASE' DESC, 'PACK' DESC, 'AMOUNT'") & " DESC", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Sales_TopAccounts.rdlc")
 
@@ -29,11 +45,13 @@ Public Class Report_TopAccount
             End If
 
             ReportViewer1.Reset()
-
+            Dim numRow As String = IIf(txtRows.Text = "", "0", txtRows.Text)
             Dim params As New List(Of ReportParameter)
             params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
             params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
-            params.Add(New ReportParameter("Rows", NumericUpDown1.Value))
+            params.Add(New ReportParameter("Rows", numRow))
+            params.Add(New ReportParameter("Scode", SmanCode))
+            params.Add(New ReportParameter("Sname", SManName))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
             ReportViewer1.LocalReport.DataSources.Clear()
@@ -53,5 +71,54 @@ Public Class Report_TopAccount
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtSmanCode.KeyPress
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            btnNew.Focus()
+        ElseIf e.KeyChar = ChrW(Keys.Space) Then
+            e.Handled = True
+        End If
+    End Sub
+    Private Function Salesman_Exist(SalesmanCode As String) As Boolean
+        Dim isExist As Boolean = False
+        Dim DB As New DB_Class
+        Dim sql As String = "SELECT TOP 1 ACODE, ASALESMAN FROM AGENT WHERE ACODE = ?"
+        Dim params As New List(Of OleDbParameter) From {
+            New OleDbParameter("@SalesManCode", txtSmanCode.Text)
+        }
+        Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+        If dt.Rows.Count > 0 Then
+            isExist = True
+            For Each row In dt.Rows
+                SmanCode = row("ACODE")
+                SManName = row("ASALESMAN")
+            Next
+        Else
+            MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            txtSmanCode.Focus()
+        End If
+        Return isExist
+    End Function
+
+
+
+    Private Sub txtRows_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtRows.KeyPress
+        If Not Char.IsControl(e.KeyChar) AndAlso Not Char.IsDigit(e.KeyChar) Then
+            e.Handled = True
+        End If
+    End Sub
+
+    Private Sub rbVolume_CheckedChanged(sender As Object, e As EventArgs) Handles rbVolume.CheckedChanged
+        If rbVolume.Checked Then
+            rbAmount.Checked = False
+        End If
+    End Sub
+
+    Private Sub rbAmount_CheckedChanged(sender As Object, e As EventArgs) Handles rbAmount.CheckedChanged
+        If rbAmount.Checked Then
+            rbVolume.Checked = False
+        End If
     End Sub
 End Class
