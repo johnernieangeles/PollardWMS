@@ -63,6 +63,7 @@
     End Sub
 
     Private Sub Purchase_Adjustment_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        Dim getProduct As New Product_Class
         If KryptonDataGridView1.Rows.Count > 0 Then
             If e.KeyCode = Keys.F1 Then
                 If MsgBox("Are you sure you want to Update Item From Purchase Order?", MsgBoxStyle.YesNo, "Confirm Receive") = MsgBoxResult.Yes Then
@@ -77,6 +78,8 @@
                         Dim qtyPack As Decimal = row.cells("pack").Value
 
                         update_adjustment(_poNo, prodCode, qtyCase, qtyPack, row.cells("amount").Value)
+                        getProduct.update_product_inv(_prodCode, _qtycase, _qytpck)
+                        getProduct.update_product_inv_add(row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value)
                     Next
 
                     MessageBox.Show("Purchase Order Adjustment Updated Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)

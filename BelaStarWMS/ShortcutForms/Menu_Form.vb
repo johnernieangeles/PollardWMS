@@ -231,14 +231,14 @@ Public Class Menu_Form
         End With
     End Sub
 
-    Private Sub PurchasePerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchasePerInvoiceToolStripMenuItem.Click
+    Private Sub PurchasePerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs)
         With Purchase_Per_Invoice_Report
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
         End With
     End Sub
 
-    Private Sub TotalPerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TotalPerInvoiceToolStripMenuItem.Click
+    Private Sub TotalPerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs)
         With Total_Per_Invoice_Report
             .StartPosition = FormStartPosition.CenterScreen
             ._fromTotalPerInvoiceReport = True
@@ -246,7 +246,7 @@ Public Class Menu_Form
         End With
     End Sub
 
-    Private Sub PurchaseReportPerItemToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseReportPerItemToolStripMenuItem.Click
+    Private Sub PurchaseReportPerItemToolStripMenuItem_Click(sender As Object, e As EventArgs)
         With Total_Per_Invoice_Report
             .StartPosition = FormStartPosition.CenterScreen
             ._fromTotalPerItemReport = True
@@ -254,7 +254,7 @@ Public Class Menu_Form
         End With
     End Sub
 
-    Private Sub MonthlyPurchasedSummaryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles MonthlyPurchasedSummaryToolStripMenuItem.Click
+    Private Sub MonthlyPurchasedSummaryToolStripMenuItem_Click(sender As Object, e As EventArgs)
         With Purchase_Report_per_Year
             .StartPosition = FormStartPosition.CenterScreen
 
@@ -271,5 +271,29 @@ Public Class Menu_Form
 
     Private Sub TopAccountsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles TopAccountsToolStripMenuItem.Click
         Load_MDI(Report_TopAccount)
+    End Sub
+
+    Private Sub PurchasePerInvoiceToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles PurchasePerInvoiceToolStripMenuItem1.Click
+        Load_MDI(Purchase_Per_Invoice_Report)
+    End Sub
+
+    Private Sub TotalPerInvoiceToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles TotalPerInvoiceToolStripMenuItem1.Click
+        With Total_Per_Invoice_Report
+
+            ._fromTotalPerInvoiceReport = True
+            Load_MDI(Total_Per_Invoice_Report)
+        End With
+    End Sub
+
+    Private Sub PurchaseReportPerItemToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles PurchaseReportPerItemToolStripMenuItem1.Click
+        With Total_Per_Invoice_Report
+
+            ._fromTotalPerItemReport = True
+            Load_MDI(Total_Per_Invoice_Report)
+        End With
+    End Sub
+
+    Private Sub MonthlyPurchasedSummaryToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles MonthlyPurchasedSummaryToolStripMenuItem1.Click
+        Load_MDI(Purchase_Report_per_Year)
     End Sub
 End Class
