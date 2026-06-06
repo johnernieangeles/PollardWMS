@@ -101,10 +101,12 @@ Partial Class Report_perSalesman
         '
         'dtpDateTo
         '
+        Me.dtpDateTo.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateTo.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dtpDateTo.Location = New System.Drawing.Point(808, 6)
+        Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpDateTo.Location = New System.Drawing.Point(753, 6)
         Me.dtpDateTo.Name = "dtpDateTo"
-        Me.dtpDateTo.Size = New System.Drawing.Size(213, 21)
+        Me.dtpDateTo.Size = New System.Drawing.Size(157, 21)
         Me.dtpDateTo.TabIndex = 3
         '
         'Label3
@@ -112,7 +114,7 @@ Partial Class Report_perSalesman
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(727, 7)
+        Me.Label3.Location = New System.Drawing.Point(672, 7)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(78, 20)
         Me.Label3.TabIndex = 5
@@ -120,17 +122,18 @@ Partial Class Report_perSalesman
         '
         'dtpDateFrom
         '
+        Me.dtpDateFrom.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateFrom.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpDateFrom.Location = New System.Drawing.Point(502, 5)
         Me.dtpDateFrom.Name = "dtpDateFrom"
-        Me.dtpDateFrom.Size = New System.Drawing.Size(213, 21)
+        Me.dtpDateFrom.Size = New System.Drawing.Size(157, 21)
         Me.dtpDateFrom.TabIndex = 2
         '
         'KryptonButton1
         '
-        Me.KryptonButton1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.KryptonButton1.Location = New System.Drawing.Point(1133, 6)
+        Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.KryptonButton1.Location = New System.Drawing.Point(1016, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -153,9 +156,8 @@ Partial Class Report_perSalesman
         '
         'btnNew
         '
-        Me.btnNew.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.btnNew.Location = New System.Drawing.Point(1038, 6)
+        Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.btnNew.Location = New System.Drawing.Point(921, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
