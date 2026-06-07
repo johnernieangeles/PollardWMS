@@ -6,16 +6,16 @@ Public Interface ChildClass
 End Interface
 Public Class Menu_Form
 
-    Protected Overrides Sub WndProc(ByRef m As Message)
-        Const WM_NCLBUTTONDOWN As Integer = &HA1
-        Const HTCAPTION As Integer = 2
+    'Protected Overrides Sub WndProc(ByRef m As Message)
+    '    Const WM_NCLBUTTONDOWN As Integer = &HA1
+    '    Const HTCAPTION As Integer = 2
 
-        If m.Msg = WM_NCLBUTTONDOWN AndAlso m.WParam.ToInt32() = HTCAPTION Then
-            Return ' block moving
-        End If
+    '    If m.Msg = WM_NCLBUTTONDOWN AndAlso m.WParam.ToInt32() = HTCAPTION Then
+    '        Return ' block moving
+    '    End If
 
-        MyBase.WndProc(m)
-    End Sub
+    '    MyBase.WndProc(m)
+    'End Sub
     Private Sub Menu_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         UserLabel.Text = UserLabel.Text + gUsersFName.ToUpper + " " + gUsersLName.ToUpper
         MenuStrip1.Renderer = New Renderer()
@@ -295,5 +295,11 @@ Public Class Menu_Form
 
     Private Sub MonthlyPurchasedSummaryToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles MonthlyPurchasedSummaryToolStripMenuItem1.Click
         Load_MDI(Purchase_Report_per_Year)
+    End Sub
+
+    Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
+        If Me.ActiveMdiChild IsNot Nothing Then
+            Me.ActiveMdiChild.Close()
+        End If
     End Sub
 End Class
