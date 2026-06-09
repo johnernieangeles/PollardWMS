@@ -462,7 +462,7 @@ Partial Class Menu_Form
         Me.Label1.Location = New System.Drawing.Point(0, 5)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(185, 16)
+        Me.Label1.Size = New System.Drawing.Size(186, 16)
         Me.Label1.TabIndex = 3
         Me.Label1.Text = "BELA STAR SYSTEM INC"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopRight
@@ -521,7 +521,7 @@ Partial Class Menu_Form
         Me.Label3.ForeColor = System.Drawing.Color.White
         Me.Label3.Location = New System.Drawing.Point(63, 10)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(112, 16)
+        Me.Label3.Size = New System.Drawing.Size(113, 16)
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '

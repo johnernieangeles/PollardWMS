@@ -94,6 +94,7 @@
       <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -479,6 +480,12 @@
     <Compile Include="SelectForms\SelectCollectionAdjustment.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ShortcutForms\DashBoard.Designer.vb">
+      <DependentUpon>DashBoard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ShortcutForms\DashBoard.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ShortcutForms\Menu_Form.Designer.vb">
       <DependentUpon>Menu_Form.vb</DependentUpon>
     </Compile>
@@ -694,6 +701,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SelectForms\SelectCollectionAdjustment.resx">
       <DependentUpon>SelectCollectionAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ShortcutForms\DashBoard.resx">
+      <DependentUpon>DashBoard.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ShortcutForms\Menu_Form.resx">
       <DependentUpon>Menu_Form.vb</DependentUpon>

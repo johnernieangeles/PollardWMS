@@ -25,11 +25,15 @@
             Me.Close()
         End If
 
+
         If e.KeyCode = Keys.F1 Then
+
+            DataGridView1.EndEdit()
+            DataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
 
             Dim dt As New DataTable()
             dt.Columns.Add("CS_INV")
-            For Each row As DataGridViewRow In DataGridView1.Rows
+            For Each row In DataGridView1.Rows
 
                 If row.Cells("cs_remarks").Value = "C" Or row.Cells("cs_remarks").Value = "c" Then
 
@@ -47,6 +51,17 @@
 
             dt2 = load_Summary(dt)
 
+            For i As Integer = DataGridView1.Rows.Count - 1 To 0 Step -1
+                If Not DataGridView1.Rows(i).IsNewRow Then
+
+                    Dim val As String = DataGridView1.Rows(i).Cells("cs_remarks").Value.ToString()
+
+                    If val.ToUpper() = "C" Or val.ToLower = "C" Then
+                        DataGridView1.Rows.RemoveAt(i)
+                    End If
+
+                End If
+            Next
             With TruckLoadingSummary
                 ' .DataGridView1.DataSource = dt2
                 ._dt = dt
