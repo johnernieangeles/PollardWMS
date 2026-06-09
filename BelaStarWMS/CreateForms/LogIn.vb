@@ -93,6 +93,10 @@ Public Class LogIn
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
         Dim UC As New User_Class
         If UC.User_Login(Trim(Me.txtUsername.Text), UC.HashMD5(Trim(Me.txtPassword.Text))) Then
+
+            With Menu_Form
+                .Load_MDI(DashBoard)
+            End With
             Menu_Form.Show()
             Me.Hide()
         End If
@@ -108,6 +112,10 @@ Public Class LogIn
         ElseIf e.KeyCode = Keys.Enter Then
             Dim UC As New User_Class
             If UC.User_Login(Trim(Me.txtUsername.Text), UC.HashMD5(Trim(Me.txtPassword.Text))) Then
+
+                With Menu_Form
+                    .Load_MDI(DashBoard)
+                End With
                 Menu_Form.Show()
                 Me.Hide()
             End If
@@ -120,6 +128,10 @@ Public Class LogIn
         ElseIf e.KeyCode = Keys.Enter Then
             Dim UC As New User_Class
             If UC.User_Login(Trim(Me.txtUsername.Text), UC.HashMD5(Trim(Me.txtPassword.Text))) Then
+
+                With Menu_Form
+                    .Load_MDI(DashBoard)
+                End With
                 Menu_Form.Show()
                 Me.Hide()
             End If
@@ -132,6 +144,10 @@ Public Class LogIn
         ElseIf e.KeyCode = Keys.Enter Then
             Dim UC As New User_Class
             If UC.User_Login(Trim(Me.txtUsername.Text), UC.HashMD5(Trim(Me.txtPassword.Text))) Then
+
+                With Menu_Form
+                    .Load_MDI(DashBoard)
+                End With
                 Menu_Form.Show()
                 Me.Hide()
             End If

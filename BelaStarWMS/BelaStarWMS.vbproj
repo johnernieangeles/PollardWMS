@@ -486,6 +486,12 @@
     <Compile Include="SelectForms\SelectCollectionAdjustment.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="ShortcutForms\DashBoard.Designer.vb">
+      <DependentUpon>DashBoard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ShortcutForms\DashBoard.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ShortcutForms\Menu_Form.Designer.vb">
       <DependentUpon>Menu_Form.vb</DependentUpon>
     </Compile>
@@ -707,6 +713,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SelectForms\SelectCollectionAdjustment.resx">
       <DependentUpon>SelectCollectionAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ShortcutForms\DashBoard.resx">
+      <DependentUpon>DashBoard.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="ShortcutForms\Menu_Form.resx">
       <DependentUpon>Menu_Form.vb</DependentUpon>
