@@ -225,10 +225,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub UsersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UsersToolStripMenuItem.Click
-        With CreateUser
-            .StartPosition = FormStartPosition.CenterScreen
-            .ShowDialog()
-        End With
+        Load_MDI(Search_User)
     End Sub
 
     Private Sub PurchasePerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs)

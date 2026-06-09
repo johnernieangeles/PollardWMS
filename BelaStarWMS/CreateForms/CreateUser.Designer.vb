@@ -33,76 +33,78 @@ Partial Class CreateUser
         Me.Label11 = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.btnCancel = New Krypton.Toolkit.KryptonButton()
+        Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.CbActive = New System.Windows.Forms.CheckBox()
         Me.btnSave = New Krypton.Toolkit.KryptonButton()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
+        Me.btnCancel = New Krypton.Toolkit.KryptonButton()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.txtUserID = New System.Windows.Forms.TextBox()
+        Me.btnSHOW = New Krypton.Toolkit.KryptonButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
         'txtLName
         '
         Me.txtLName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtLName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtLName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtLName.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtLName.Location = New System.Drawing.Point(251, 164)
-        Me.txtLName.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtLName.Location = New System.Drawing.Point(153, 163)
         Me.txtLName.Name = "txtLName"
-        Me.txtLName.Size = New System.Drawing.Size(408, 30)
-        Me.txtLName.TabIndex = 41
+        Me.txtLName.Size = New System.Drawing.Size(307, 26)
+        Me.txtLName.TabIndex = 5
         '
         'txtMName
         '
         Me.txtMName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtMName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtMName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtMName.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtMName.Location = New System.Drawing.Point(251, 129)
-        Me.txtMName.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtMName.Location = New System.Drawing.Point(153, 135)
         Me.txtMName.Name = "txtMName"
-        Me.txtMName.Size = New System.Drawing.Size(408, 30)
-        Me.txtMName.TabIndex = 40
+        Me.txtMName.Size = New System.Drawing.Size(307, 26)
+        Me.txtMName.TabIndex = 4
         '
         'txtFName
         '
         Me.txtFName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtFName.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtFName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtFName.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtFName.Location = New System.Drawing.Point(251, 94)
-        Me.txtFName.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtFName.Location = New System.Drawing.Point(153, 106)
         Me.txtFName.Name = "txtFName"
-        Me.txtFName.Size = New System.Drawing.Size(408, 30)
-        Me.txtFName.TabIndex = 39
+        Me.txtFName.Size = New System.Drawing.Size(307, 26)
+        Me.txtFName.TabIndex = 3
         '
         'txtPassword
         '
         Me.txtPassword.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtPassword.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtPassword.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtPassword.Location = New System.Drawing.Point(251, 59)
-        Me.txtPassword.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtPassword.Location = New System.Drawing.Point(153, 78)
         Me.txtPassword.Name = "txtPassword"
-        Me.txtPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
-        Me.txtPassword.Size = New System.Drawing.Size(408, 30)
-        Me.txtPassword.TabIndex = 38
+        Me.txtPassword.Size = New System.Drawing.Size(307, 26)
+        Me.txtPassword.TabIndex = 2
+        Me.txtPassword.UseSystemPasswordChar = True
         '
         'txtUsername
         '
         Me.txtUsername.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtUsername.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
         Me.txtUsername.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtUsername.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtUsername.Location = New System.Drawing.Point(251, 24)
-        Me.txtUsername.Margin = New System.Windows.Forms.Padding(4)
+        Me.txtUsername.Location = New System.Drawing.Point(153, 50)
         Me.txtUsername.Name = "txtUsername"
-        Me.txtUsername.Size = New System.Drawing.Size(408, 30)
-        Me.txtUsername.TabIndex = 37
+        Me.txtUsername.Size = New System.Drawing.Size(307, 26)
+        Me.txtUsername.TabIndex = 1
         '
         'Label15
         '
         Me.Label15.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label15.Location = New System.Drawing.Point(8, 164)
-        Me.Label15.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label15.Location = New System.Drawing.Point(6, 163)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(217, 25)
+        Me.Label15.Size = New System.Drawing.Size(163, 20)
         Me.Label15.TabIndex = 36
         Me.Label15.Text = "Last Name : "
         '
@@ -110,10 +112,9 @@ Partial Class CreateUser
         '
         Me.Label13.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label13.Location = New System.Drawing.Point(8, 94)
-        Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label13.Location = New System.Drawing.Point(6, 106)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(162, 25)
+        Me.Label13.Size = New System.Drawing.Size(122, 20)
         Me.Label13.TabIndex = 34
         Me.Label13.Text = "First Name: "
         '
@@ -121,10 +122,9 @@ Partial Class CreateUser
         '
         Me.Label12.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label12.Location = New System.Drawing.Point(8, 129)
-        Me.Label12.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label12.Location = New System.Drawing.Point(6, 135)
         Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(171, 25)
+        Me.Label12.Size = New System.Drawing.Size(128, 20)
         Me.Label12.TabIndex = 35
         Me.Label12.Text = "Middle Name: "
         '
@@ -132,10 +132,9 @@ Partial Class CreateUser
         '
         Me.Label11.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label11.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label11.Location = New System.Drawing.Point(8, 59)
-        Me.Label11.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label11.Location = New System.Drawing.Point(6, 78)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(174, 25)
+        Me.Label11.Size = New System.Drawing.Size(130, 20)
         Me.Label11.TabIndex = 33
         Me.Label11.Text = "Password : "
         '
@@ -143,16 +142,19 @@ Partial Class CreateUser
         '
         Me.Label10.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label10.Location = New System.Drawing.Point(8, 24)
-        Me.Label10.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label10.Location = New System.Drawing.Point(6, 50)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(194, 25)
+        Me.Label10.Size = New System.Drawing.Size(146, 20)
         Me.Label10.TabIndex = 32
         Me.Label10.Text = "Username: "
         '
         'GroupBox1
         '
-        Me.GroupBox1.Controls.Add(Me.CheckBox1)
+        Me.GroupBox1.Controls.Add(Me.btnSHOW)
+        Me.GroupBox1.Controls.Add(Me.Label1)
+        Me.GroupBox1.Controls.Add(Me.txtUserID)
+        Me.GroupBox1.Controls.Add(Me.KryptonButton1)
+        Me.GroupBox1.Controls.Add(Me.CbActive)
         Me.GroupBox1.Controls.Add(Me.btnSave)
         Me.GroupBox1.Controls.Add(Me.btnCancel)
         Me.GroupBox1.Controls.Add(Me.txtLName)
@@ -167,49 +169,59 @@ Partial Class CreateUser
         Me.GroupBox1.Controls.Add(Me.Label15)
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.ForeColor = System.Drawing.Color.White
-        Me.GroupBox1.Location = New System.Drawing.Point(13, 13)
-        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4)
+        Me.GroupBox1.Location = New System.Drawing.Point(10, 11)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4)
-        Me.GroupBox1.Size = New System.Drawing.Size(691, 277)
+        Me.GroupBox1.Size = New System.Drawing.Size(531, 254)
         Me.GroupBox1.TabIndex = 42
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "User Detail"
         '
-        'btnCancel
+        'KryptonButton1
         '
-        Me.btnCancel.Location = New System.Drawing.Point(554, 213)
-        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
-        Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(105, 39)
-        Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnCancel.StateNormal.Border.Rounding = 20.0!
-        Me.btnCancel.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnCancel.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnCancel.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCancel.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnCancel.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnCancel.StatePressed.Border.Rounding = 15.0!
-        Me.btnCancel.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnCancel.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnCancel.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.btnCancel.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnCancel.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnCancel.StateTracking.Border.Rounding = 15.0!
-        Me.btnCancel.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnCancel.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnCancel.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCancel.TabIndex = 13
-        Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.btnCancel.Values.Text = "Cancel"
+        Me.KryptonButton1.Location = New System.Drawing.Point(10, 212)
+        Me.KryptonButton1.Name = "KryptonButton1"
+        Me.KryptonButton1.Size = New System.Drawing.Size(118, 32)
+        Me.KryptonButton1.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton1.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.KryptonButton1.StateNormal.Border.Rounding = 20.0!
+        Me.KryptonButton1.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton1.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton1.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton1.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.KryptonButton1.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton1.StatePressed.Border.Rounding = 15.0!
+        Me.KryptonButton1.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton1.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton1.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.KryptonButton1.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.KryptonButton1.StateTracking.Border.Rounding = 15.0!
+        Me.KryptonButton1.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.KryptonButton1.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.KryptonButton1.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton1.TabIndex = 9
+        Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.KryptonButton1.Values.Text = "User Access"
+        '
+        'CbActive
+        '
+        Me.CbActive.AutoSize = True
+        Me.CbActive.Checked = True
+        Me.CbActive.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.CbActive.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CbActive.Location = New System.Drawing.Point(153, 197)
+        Me.CbActive.Margin = New System.Windows.Forms.Padding(2)
+        Me.CbActive.Name = "CbActive"
+        Me.CbActive.Size = New System.Drawing.Size(89, 25)
+        Me.CbActive.TabIndex = 6
+        Me.CbActive.Text = "isActive"
+        Me.CbActive.UseVisualStyleBackColor = True
         '
         'btnSave
         '
-        Me.btnSave.Location = New System.Drawing.Point(441, 213)
-        Me.btnSave.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnSave.Location = New System.Drawing.Point(331, 212)
         Me.btnSave.Name = "btnSave"
-        Me.btnSave.Size = New System.Drawing.Size(105, 39)
+        Me.btnSave.Size = New System.Drawing.Size(79, 32)
         Me.btnSave.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
         Me.btnSave.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.btnSave.StateNormal.Border.Rounding = 20.0!
@@ -228,31 +240,97 @@ Partial Class CreateUser
         Me.btnSave.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.btnSave.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.btnSave.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.TabIndex = 42
+        Me.btnSave.TabIndex = 7
         Me.btnSave.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnSave.Values.Text = "Save"
         '
-        'CheckBox1
+        'btnCancel
         '
-        Me.CheckBox1.AutoSize = True
-        Me.CheckBox1.Checked = True
-        Me.CheckBox1.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.CheckBox1.Enabled = False
-        Me.CheckBox1.Location = New System.Drawing.Point(251, 213)
-        Me.CheckBox1.Name = "CheckBox1"
-        Me.CheckBox1.Size = New System.Drawing.Size(86, 24)
-        Me.CheckBox1.TabIndex = 43
-        Me.CheckBox1.Text = "isActive"
-        Me.CheckBox1.UseVisualStyleBackColor = True
+        Me.btnCancel.Location = New System.Drawing.Point(416, 212)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(79, 32)
+        Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.StateNormal.Border.Rounding = 20.0!
+        Me.btnCancel.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnCancel.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StatePressed.Border.Rounding = 15.0!
+        Me.btnCancel.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnCancel.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnCancel.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StateTracking.Border.Rounding = 15.0!
+        Me.btnCancel.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.TabIndex = 8
+        Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnCancel.Values.Text = "Cancel"
+        '
+        'Label1
+        '
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label1.Location = New System.Drawing.Point(6, 22)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(146, 20)
+        Me.Label1.TabIndex = 45
+        Me.Label1.Text = "UserID: "
+        '
+        'txtUserID
+        '
+        Me.txtUserID.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtUserID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtUserID.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtUserID.Location = New System.Drawing.Point(153, 22)
+        Me.txtUserID.Name = "txtUserID"
+        Me.txtUserID.ReadOnly = True
+        Me.txtUserID.Size = New System.Drawing.Size(135, 26)
+        Me.txtUserID.TabIndex = 0
+        Me.txtUserID.TabStop = False
+        '
+        'btnSHOW
+        '
+        Me.btnSHOW.Location = New System.Drawing.Point(463, 77)
+        Me.btnSHOW.Name = "btnSHOW"
+        Me.btnSHOW.Size = New System.Drawing.Size(58, 27)
+        Me.btnSHOW.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnSHOW.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSHOW.StateNormal.Border.Rounding = 20.0!
+        Me.btnSHOW.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnSHOW.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnSHOW.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSHOW.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnSHOW.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnSHOW.StatePressed.Border.Rounding = 15.0!
+        Me.btnSHOW.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnSHOW.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnSHOW.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSHOW.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnSHOW.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnSHOW.StateTracking.Border.Rounding = 15.0!
+        Me.btnSHOW.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnSHOW.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnSHOW.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSHOW.TabIndex = 46
+        Me.btnSHOW.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnSHOW.Values.Text = "SHOW"
         '
         'CreateUser
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(724, 308)
+        Me.ClientSize = New System.Drawing.Size(549, 277)
         Me.Controls.Add(Me.GroupBox1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
+        Me.Margin = New System.Windows.Forms.Padding(2)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "CreateUser"
         Me.Text = "CreateUser"
         Me.GroupBox1.ResumeLayout(False)
@@ -272,7 +350,11 @@ Partial Class CreateUser
     Friend WithEvents Label11 As Label
     Friend WithEvents Label10 As Label
     Friend WithEvents GroupBox1 As GroupBox
-    Friend WithEvents CheckBox1 As CheckBox
+    Friend WithEvents CbActive As CheckBox
     Friend WithEvents btnSave As Krypton.Toolkit.KryptonButton
     Friend WithEvents btnCancel As Krypton.Toolkit.KryptonButton
+    Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
+    Friend WithEvents Label1 As Label
+    Friend WithEvents txtUserID As TextBox
+    Friend WithEvents btnSHOW As Krypton.Toolkit.KryptonButton
 End Class

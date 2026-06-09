@@ -92,29 +92,43 @@ Public Class User_Class
         Return BitConverter.ToString(hash).Replace("-", "").ToLower()
     End Function
 
-    Public Function SaveUser(UserName As String,
-                         Password As String,
-                         UserLName As String,
-                         UserFName As String,
-                         UserMName As String,
-                         CreatedBy As Integer) As Boolean
+    Public Function SaveUser(UserName As String, Password As String, UserLName As String, UserFName As String, UserMName As String, CreatedBy As Integer, isActive As Boolean, isNew As Boolean, UserID As Integer) As Boolean
 
         Try
-            Dim sql As String = "INSERT INTO Users " &
-                                "(UserName, [Password], UserLname, UserFname, UserMname, CreatedBy, isActive) " &
+
+            If isNew Then
+
+                Dim sql As String = "INSERT INTO Users " &
+                                "(UserName, [Password], UserLname, UserFname, UserMname, CreatedBy, isActive, UpdatedBy) " &
                                 "VALUES (?, ?, ?, ?, ?, ?, ?)"
 
-            Dim params As New List(Of OleDbParameter) From {
-                New OleDbParameter("@UserName", UserName),
-                New OleDbParameter("@Password", HashMD5(Password)),
-                New OleDbParameter("@UserLname", UserLName),
-                New OleDbParameter("@UserFname", UserFName),
-                New OleDbParameter("@UserMname", UserMName),
-                New OleDbParameter("@CreatedBy", CreatedBy),
-                New OleDbParameter("@isActive", True)
-            }
+                Dim params As New List(Of OleDbParameter) From {
+                    New OleDbParameter("@UserName", UserName),
+                    New OleDbParameter("@Password", HashMD5(Password)),
+                    New OleDbParameter("@UserLname", UserLName),
+                    New OleDbParameter("@UserFname", UserFName),
+                    New OleDbParameter("@UserMname", UserMName),
+                    New OleDbParameter("@CreatedBy", CreatedBy),
+                    New OleDbParameter("@isActive", True),
+                    New OleDbParameter("@UpdatedBy", CreatedBy)
+                }
 
-            DB.ExecuteNonQuery(sql, CommandType.Text, params)
+                DB.ExecuteNonQuery(sql, CommandType.Text, params)
+
+            Else
+
+                Dim sql As String = "UPDATE USERS SET UserName = '" & UserName & "',
+                UserFname = '" & UserFName & "',
+                UserMname = '" & UserMName & "',
+                UserLname ='" & UserLName & "',
+                Password = '" & HashMD5(Password) & "',
+                UpdatedBy = " & CreatedBy & ",
+                UpdatedStamp = '" & DateTime.Now & "'
+                WHERE UserID = " & UserID & ""
+
+                DB.ExecuteNonQuery(sql, CommandType.Text)
+            End If
+
 
             Return True
 
@@ -123,5 +137,74 @@ Public Class User_Class
             Return False
         End Try
 
+    End Function
+
+    Public Sub Load_Users(dgv As DataGridView)
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT USERS.UserId as 'User ID',
+        CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'User Name',
+        USERS.isActive,
+        CONCAT(U1.UserFname, ' ', U1.UserMname, ' ', U1.UserLname) as 'Creted By',
+        USERS.CreatedStamp,
+        CONCAT(U2.UserFname, ' ', U2.UserMname, ' ', U2.UserLname) as 'Updated By',
+        USERS.UpdatedStamp
+        FROM USERS
+        INNER JOIN USERS U1 ON USERS.CreatedBy = U1.UserID
+        INNER JOIN USERS U2 ON USERS.UpdatedBy = U2.UserID
+        ORDER BY 'User Name'", CommandType.Text)
+        dgv.DataSource = dt
+
+    End Sub
+
+    Public Sub loadBySearch(dgv As DataGridView, search As String)
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT USERS.UserId as 'User ID',
+        CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'User Name',
+        USERS.isActive,
+        CONCAT(U1.UserFname, ' ', U1.UserMname, ' ', U1.UserLname) as 'Creted By',
+        USERS.CreatedStamp,
+        CONCAT(U2.UserFname, ' ', U2.UserMname, ' ', U2.UserLname) as 'Updated By',
+        USERS.UpdatedStamp
+        FROM USERS
+        INNER JOIN USERS U1 ON USERS.CreatedBy = U1.UserID
+        INNER JOIN USERS U2 ON USERS.UpdatedBy = U2.UserID
+        WHERE USERS.UserId LIKE '%" & search & "%' OR 'User Name' LIKE '%" & search & "%'
+        ORDER BY 'User Name'", CommandType.Text)
+        dgv.DataSource = dt
+
+    End Sub
+
+    Public Function Load_Selected_User(UserID As Integer)
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT UserID,UserName,UserFname,UserMname, UserLname, isActive FROM USERS
+        WHERE UserID = " & UserID & " ", CommandType.Text)
+        Return dt
+
+    End Function
+
+    Public Function CheckUsername_Availablity(Username As String) As Boolean
+        Dim exist As Boolean = False
+        Try
+            Dim sql As String = "SELECT isActive FROM Users WHERE UserName = ?"
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@Username", Username)
+            }
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+
+            If dt.Rows.Count > 0 Then
+                exist = True
+
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+
+        Return exist
     End Function
 End Class
