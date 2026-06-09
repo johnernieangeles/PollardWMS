@@ -1,5 +1,4 @@
 ﻿Imports System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel
-
 Public Class CreateUser
     Public Property isNewUser As Boolean
     Public Property UserCode As Integer
@@ -38,12 +37,19 @@ Public Class CreateUser
             txtLName.Focus()
             Exit Sub
         End If
-
-        If isNewUser And User.CheckUsername_Availablity(Trim(txtUsername.Text)) Then
-            MessageBox.Show("The username already exists. Please choose a different username.", "Username Already Exists", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtUsername.Focus()
-            Exit Sub
+        If isNewUser Then
+            If User.CheckUsername_Availablity(Trim(txtUsername.Text)) Then
+                MessageBox.Show("The username already exists. Please choose a different username.", "Username Already Exists", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtUsername.Focus()
+                Exit Sub
+            ElseIf txtPassword.Text = "" Then
+                MessageBox.Show("Please enter your Password.", "Password Required", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                txtPassword.Focus()
+                Exit Sub
+            End If
         End If
+
+        If MessageBox.Show("All entries are correct. Continue saving?", "USER", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
 
         If User.SaveUser(
             txtUsername.Text.Trim,
@@ -60,21 +66,29 @@ Public Class CreateUser
                             "Success",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information)
+            Dim objUserLogs As New User_Logs
+            objUserLogs.InsertUser_Logs(IIf(isNewUser, "ENROLL", "UPDATE"), txtUsername.Text.Trim, User.HashMD5(txtPassword.Text), txtLName.Text.Trim, txtFName.Text.Trim, txtMName.Text.Trim, CbActive.Checked, gUsersId)
 
+            Search_User.LoadUser()
             Me.Close()
-
+            Me.Dispose()
         End If
     End Sub
 
-    Private Sub btnSHOW_Click(sender As Object, e As EventArgs) Handles btnSHOW.Click
+    Private Sub btnSHOW_Click(sender As Object, e As EventArgs) Handles btnShow.Click
+        txtPassword.UseSystemPasswordChar = Not txtPassword.UseSystemPasswordChar
+
         If txtPassword.UseSystemPasswordChar Then
-            txtPassword.PasswordChar = "*"c
-            txtPassword.UseSystemPasswordChar = False
-            btnSHOW.Text = "HIDE"
+            btnShow.Text = "SHOW"
         Else
-            txtPassword.PasswordChar = ControlChars.NullChar
-            txtPassword.UseSystemPasswordChar = True
-            btnSHOW.Text = "SHOW"
+            btnShow.Text = "HIDE"
         End If
+    End Sub
+
+    Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
+
+        If MessageBox.Show("Are you sure you want to cancel? Any unsaved changes will be lost.", "Confirm Cancellation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
+        Me.Close()
+        Me.Dispose()
     End Sub
 End Class
