@@ -1,5 +1,9 @@
 ﻿Public Class Search_User
     Private Sub Search_User_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        LoadUser()
+    End Sub
+
+    Public Sub LoadUser()
         Dim objUser As New User_Class
         objUser.Load_Users(dgvUser)
     End Sub
@@ -25,6 +29,17 @@
 
             End Using
 
+        End If
+    End Sub
+
+    Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
+        Dim objUser As New User_Class
+
+        If txtSearch.Text = "" Then
+
+            objUser.Load_Users(dgvUser)
+        Else
+            objUser.loadBySearch(dgvUser, txtSearch.Text)
         End If
     End Sub
 End Class

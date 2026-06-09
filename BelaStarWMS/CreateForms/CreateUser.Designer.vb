@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class CreateUser
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class CreateUser
     'NOTE: The following procedure is required by the Windows Form Designer
     'It can be modified using the Windows Form Designer.  
     'Do not modify it using the code editor.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.txtLName = New System.Windows.Forms.TextBox()
         Me.txtMName = New System.Windows.Forms.TextBox()
@@ -33,13 +33,13 @@ Partial Class CreateUser
         Me.Label11 = New System.Windows.Forms.Label()
         Me.Label10 = New System.Windows.Forms.Label()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.btnShow = New Krypton.Toolkit.KryptonButton()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.txtUserID = New System.Windows.Forms.TextBox()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.CbActive = New System.Windows.Forms.CheckBox()
         Me.btnSave = New Krypton.Toolkit.KryptonButton()
         Me.btnCancel = New Krypton.Toolkit.KryptonButton()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.txtUserID = New System.Windows.Forms.TextBox()
-        Me.btnSHOW = New Krypton.Toolkit.KryptonButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -136,7 +136,7 @@ Partial Class CreateUser
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(130, 20)
         Me.Label11.TabIndex = 33
-        Me.Label11.Text = "Password : "
+        Me.Label11.Text = "New Password : "
         '
         'Label10
         '
@@ -150,7 +150,7 @@ Partial Class CreateUser
         '
         'GroupBox1
         '
-        Me.GroupBox1.Controls.Add(Me.btnSHOW)
+        Me.GroupBox1.Controls.Add(Me.btnShow)
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Controls.Add(Me.txtUserID)
         Me.GroupBox1.Controls.Add(Me.KryptonButton1)
@@ -175,6 +175,51 @@ Partial Class CreateUser
         Me.GroupBox1.TabIndex = 42
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "User Detail"
+        '
+        'btnShow
+        '
+        Me.btnShow.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnShow.Location = New System.Drawing.Point(466, 82)
+        Me.btnShow.Name = "btnShow"
+        Me.btnShow.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.btnShow.Size = New System.Drawing.Size(59, 22)
+        Me.btnShow.StateCommon.Back.Color1 = System.Drawing.Color.White
+        Me.btnShow.StateCommon.Back.Color2 = System.Drawing.Color.White
+        Me.btnShow.StateCommon.Border.Color1 = System.Drawing.Color.FromArgb(CType(CType(180, Byte), Integer), CType(CType(220, Byte), Integer), CType(CType(200, Byte), Integer))
+        Me.btnShow.StateCommon.Border.Color2 = System.Drawing.Color.FromArgb(CType(CType(180, Byte), Integer), CType(CType(220, Byte), Integer), CType(CType(200, Byte), Integer))
+        Me.btnShow.StateCommon.Border.Rounding = 8.0!
+        Me.btnShow.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnShow.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnShow.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnShow.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnShow.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnShow.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnShow.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnShow.TabIndex = 46
+        Me.btnShow.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnShow.Values.Text = "SHOW"
+        '
+        'Label1
+        '
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Label1.Location = New System.Drawing.Point(6, 22)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(146, 20)
+        Me.Label1.TabIndex = 45
+        Me.Label1.Text = "UserID: "
+        '
+        'txtUserID
+        '
+        Me.txtUserID.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.txtUserID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtUserID.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.txtUserID.Location = New System.Drawing.Point(153, 22)
+        Me.txtUserID.Name = "txtUserID"
+        Me.txtUserID.ReadOnly = True
+        Me.txtUserID.Size = New System.Drawing.Size(135, 26)
+        Me.txtUserID.TabIndex = 0
+        Me.txtUserID.TabStop = False
         '
         'KryptonButton1
         '
@@ -271,55 +316,6 @@ Partial Class CreateUser
         Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnCancel.Values.Text = "Cancel"
         '
-        'Label1
-        '
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label1.Location = New System.Drawing.Point(6, 22)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(146, 20)
-        Me.Label1.TabIndex = 45
-        Me.Label1.Text = "UserID: "
-        '
-        'txtUserID
-        '
-        Me.txtUserID.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.txtUserID.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtUserID.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtUserID.Location = New System.Drawing.Point(153, 22)
-        Me.txtUserID.Name = "txtUserID"
-        Me.txtUserID.ReadOnly = True
-        Me.txtUserID.Size = New System.Drawing.Size(135, 26)
-        Me.txtUserID.TabIndex = 0
-        Me.txtUserID.TabStop = False
-        '
-        'btnSHOW
-        '
-        Me.btnSHOW.Location = New System.Drawing.Point(463, 77)
-        Me.btnSHOW.Name = "btnSHOW"
-        Me.btnSHOW.Size = New System.Drawing.Size(58, 27)
-        Me.btnSHOW.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnSHOW.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnSHOW.StateNormal.Border.Rounding = 20.0!
-        Me.btnSHOW.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnSHOW.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnSHOW.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSHOW.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnSHOW.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnSHOW.StatePressed.Border.Rounding = 15.0!
-        Me.btnSHOW.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnSHOW.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnSHOW.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSHOW.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnSHOW.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnSHOW.StateTracking.Border.Rounding = 15.0!
-        Me.btnSHOW.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnSHOW.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnSHOW.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSHOW.TabIndex = 46
-        Me.btnSHOW.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.btnSHOW.Values.Text = "SHOW"
-        '
         'CreateUser
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -356,5 +352,5 @@ Partial Class CreateUser
     Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
     Friend WithEvents Label1 As Label
     Friend WithEvents txtUserID As TextBox
-    Friend WithEvents btnSHOW As Krypton.Toolkit.KryptonButton
+    Friend WithEvents btnShow As Krypton.Toolkit.KryptonButton
 End Class

@@ -99,8 +99,8 @@ Public Class User_Class
             If isNew Then
 
                 Dim sql As String = "INSERT INTO Users " &
-                                "(UserName, [Password], UserLname, UserFname, UserMname, CreatedBy, isActive, UpdatedBy) " &
-                                "VALUES (?, ?, ?, ?, ?, ?, ?)"
+                                "(UserName, Password, UserLname, UserFname, UserMname, CreatedBy, isActive, UpdatedBy) " &
+                                "VALUES (?, ?, ?, ?, ?, ?, ?,?)"
 
                 Dim params As New List(Of OleDbParameter) From {
                     New OleDbParameter("@UserName", UserName),
@@ -116,8 +116,19 @@ Public Class User_Class
                 DB.ExecuteNonQuery(sql, CommandType.Text, params)
 
             Else
+                Dim sql As String
 
-                Dim sql As String = "UPDATE USERS SET UserName = '" & UserName & "',
+                If Password = "" Then
+                    sql = "UPDATE USERS SET UserName = '" & UserName & "',
+                UserFname = '" & UserFName & "',
+                UserMname = '" & UserMName & "',
+                UserLname ='" & UserLName & "',
+                UpdatedBy = " & CreatedBy & ",
+                UpdatedStamp = '" & DateTime.Now & "'
+                WHERE UserID = " & UserID & ""
+
+                Else
+                    sql = "UPDATE USERS SET UserName = '" & UserName & "',
                 UserFname = '" & UserFName & "',
                 UserMname = '" & UserMName & "',
                 UserLname ='" & UserLName & "',
@@ -125,6 +136,8 @@ Public Class User_Class
                 UpdatedBy = " & CreatedBy & ",
                 UpdatedStamp = '" & DateTime.Now & "'
                 WHERE UserID = " & UserID & ""
+                End If
+
 
                 DB.ExecuteNonQuery(sql, CommandType.Text)
             End If
@@ -144,7 +157,8 @@ Public Class User_Class
         Dim con As New DB_Class
 
         Dim dt As DataTable = con.ExecuteReader("SELECT USERS.UserId as 'User ID',
-        CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'User Name',
+        USERS.UserName,
+        CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'User Full Name',
         USERS.isActive,
         CONCAT(U1.UserFname, ' ', U1.UserMname, ' ', U1.UserLname) as 'Creted By',
         USERS.CreatedStamp,
@@ -153,7 +167,7 @@ Public Class User_Class
         FROM USERS
         INNER JOIN USERS U1 ON USERS.CreatedBy = U1.UserID
         INNER JOIN USERS U2 ON USERS.UpdatedBy = U2.UserID
-        ORDER BY 'User Name'", CommandType.Text)
+        ORDER BY USERS.UserName", CommandType.Text)
         dgv.DataSource = dt
 
     End Sub
@@ -163,7 +177,8 @@ Public Class User_Class
         Dim con As New DB_Class
 
         Dim dt As DataTable = con.ExecuteReader("SELECT USERS.UserId as 'User ID',
-        CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'User Name',
+        USERS.UserName,
+        CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'User Full Name',
         USERS.isActive,
         CONCAT(U1.UserFname, ' ', U1.UserMname, ' ', U1.UserLname) as 'Creted By',
         USERS.CreatedStamp,
@@ -172,8 +187,9 @@ Public Class User_Class
         FROM USERS
         INNER JOIN USERS U1 ON USERS.CreatedBy = U1.UserID
         INNER JOIN USERS U2 ON USERS.UpdatedBy = U2.UserID
-        WHERE USERS.UserId LIKE '%" & search & "%' OR 'User Name' LIKE '%" & search & "%'
-        ORDER BY 'User Name'", CommandType.Text)
+        WHERE USERS.UserId LIKE '%" & search & "%' OR USERS.UserName LIKE '%" & search & "%'
+        OR CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) LIKE '%" & search & "%'
+        ORDER BY USERS.UserName", CommandType.Text)
         dgv.DataSource = dt
 
     End Sub

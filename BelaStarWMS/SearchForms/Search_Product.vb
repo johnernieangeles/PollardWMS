@@ -20,7 +20,7 @@
         objProduct.Load_Product(dgvProduct)
     End Sub
 
-    Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs)
+    Private Sub txtSearch_TextChanged(sender As Object, e As EventArgs) Handles txtSearch.TextChanged
         Dim objProduct As New Product_Class
 
         If txtSearch.Text = "" Then
