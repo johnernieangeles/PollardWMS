@@ -57,8 +57,8 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BelaStartWMS;Initial Catalog=BelaStar2;User ID=aerrbusers;Password="& _ 
-            "aerrb;TrustServerCertificate=True")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BelaStarWMS;Initial Catalog=BelaStar2;User ID=aerrbusers;Password=a"& _ 
+            "errb;TrustServerCertificate=True")>  _
         Public ReadOnly Property BelaStarConnectionString() As String
             Get
                 Return CType(Me("BelaStarConnectionString"),String)
@@ -68,8 +68,8 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BELASTARtWMS;Initial Catalog=BelaStarAuditTrail;User ID=aerrbusers;"& _ 
-            "Password=aerrb")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Data Source=.\BELASTARWMS;Initial Catalog=BelaStarAuditTrail;User ID=aerrbusers;P"& _ 
+            "assword=aerrb")>  _
         Public ReadOnly Property AuditTrailConnection() As String
             Get
                 Return CType(Me("AuditTrailConnection"),String)
@@ -79,8 +79,8 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.ConnectionString),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("Provider=SQLOLEDB;Data Source=.\BELASTARtWMS;Initial Catalog=BelaStar2;User ID=ae"& _ 
-            "rrbusers;Password=aerrb")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("Provider=SQLOLEDB;Data Source=.\BELASTARWMS;Initial Catalog=BelaStar2;User ID=aer"& _ 
+            "rbusers;Password=aerrb")>  _
         Public ReadOnly Property ConnString() As String
             Get
                 Return CType(Me("ConnString"),String)
