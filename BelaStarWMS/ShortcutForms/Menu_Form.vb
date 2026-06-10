@@ -22,24 +22,32 @@ Public Class Menu_Form
         'Load_MDI(ChartDashboard)
         Panel4.Left = (Panel3.Width - Panel4.Width) \ 2
         Me.MainMenuStrip = MenuStrip1
+
     End Sub
     Private Sub DrawGradient(pnl As Panel, e As PaintEventArgs)
+        If pnl.Width <= 0 Or pnl.Height <= 0 Then Exit Sub
+
         Dim rect As Rectangle = pnl.ClientRectangle
 
-        Using brush As New LinearGradientBrush(rect, Color.FromArgb(40, 63, 87), Color.FromArgb(140, 139, 115), LinearGradientMode.Horizontal)
+        Using brush As New LinearGradientBrush(
+            rect,
+            Color.FromArgb(40, 63, 87),
+            Color.FromArgb(140, 139, 115),
+            LinearGradientMode.Horizontal)
 
             Dim blend As New ColorBlend()
             blend.Colors = {
-            Color.FromArgb(40, 63, 87),    ' #283f57
-            Color.FromArgb(98, 168, 126),  ' middle
-            Color.FromArgb(140, 139, 115)  ' end
-        }
+                Color.FromArgb(40, 63, 87),
+                Color.FromArgb(98, 168, 126),
+                Color.FromArgb(140, 139, 115)
+            }
 
             blend.Positions = {0.0F, 0.85F, 1.0F}
             brush.InterpolationColors = blend
 
             e.Graphics.FillRectangle(brush, rect)
         End Using
+
     End Sub
 
     Private Sub Panel1_Paint(sender As Object, e As PaintEventArgs) Handles Panel1.Paint
@@ -70,11 +78,12 @@ Public Class Menu_Form
             Me.ActiveMdiChild.Close()
         End If
         Search_FORM.MdiParent = Me
-        Search_FORM.Show()
+
         Search_FORM.WindowState = FormWindowState.Normal
         Search_FORM.StartPosition = FormStartPosition.CenterScreen
         Search_FORM.FormBorderStyle = FormBorderStyle.None
-        Search_FORM.Dock = DockStyle.Fill
+        Search_FORM.Dock = DockStyle.Top
+        Search_FORM.Show()
     End Sub
 
     Private Sub Menu_Form_Closed(sender As Object, e As EventArgs) Handles MyBase.Closed
@@ -102,7 +111,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub SalesDataEntryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesDataEntryToolStripMenuItem.Click
-
+        Load_MDI(DashBoard)
         With CreateSalesDataEntry
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
@@ -111,7 +120,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub PurchaseOrderToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseOrderToolStripMenuItem.Click
-
+        Load_MDI(DashBoard)
         With CreatePurchaseOrder
             .StartPosition = FormStartPosition.CenterScreen
 
@@ -121,6 +130,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub PurchaseAdjustmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseAdjustmentToolStripMenuItem.Click
+        Load_MDI(DashBoard)
         With PurchaseAdjust
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
@@ -136,11 +146,12 @@ Public Class Menu_Form
     End Sub
 
     Private Sub SalesAdjustmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SalesAdjustmentToolStripMenuItem.Click
+        Load_MDI(DashBoard)
         With Search_SalesAdjustment
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
-        end with
-    end sub
+        End With
+    End Sub
     Private Sub ADJUSTRECEIVABLESToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ADJUSTRECEIVABLESToolStripMenuItem.Click
         Load_MDI(Adjustment_Receivable_Report_Form)
     End Sub
@@ -173,6 +184,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub LoadingSummaryToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LoadingSummaryToolStripMenuItem.Click
+        Load_MDI(DashBoard)
         With LoadingSummary
             .StartPosition = FormStartPosition.CenterScreen
             .ShowDialog()
@@ -296,7 +308,7 @@ Public Class Menu_Form
 
     Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
         If Me.ActiveMdiChild IsNot Nothing Then
-            Me.ActiveMdiChild.Close()
+            Load_MDI(DashBoard)
         End If
     End Sub
 End Class

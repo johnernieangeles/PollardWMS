@@ -54,9 +54,16 @@ Partial Class CreateSalesDataEntry
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
         Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Price = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Discount = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
@@ -75,13 +82,6 @@ Partial Class CreateSalesDataEntry
         Me.lblQuantityCase = New System.Windows.Forms.Label()
         Me.Label16 = New System.Windows.Forms.Label()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
-        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
-        Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Price = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Discount = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -413,6 +413,18 @@ Partial Class CreateSalesDataEntry
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
         '
+        'Code
+        '
+        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
+        Me.Code.DataSource = Me.PRODUCTBindingSource
+        Me.Code.DisplayMember = "PROD_CODE"
+        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
+        Me.Code.HeaderText = "Code"
+        Me.Code.Name = "Code"
+        Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Code.ValueMember = "PROD_CODE"
+        '
         'PRODUCTBindingSource
         '
         Me.PRODUCTBindingSource.DataMember = "PRODUCT"
@@ -427,6 +439,42 @@ Partial Class CreateSalesDataEntry
         '
         Me.BelastarDataSet.DataSetName = "BelastarDataSet"
         Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
+        'ProductDescription
+        '
+        Me.ProductDescription.HeaderText = "Product Description"
+        Me.ProductDescription.Name = "ProductDescription"
+        Me.ProductDescription.Width = 132
+        '
+        'ProductCase
+        '
+        Me.ProductCase.HeaderText = "Case"
+        Me.ProductCase.Name = "ProductCase"
+        Me.ProductCase.Width = 132
+        '
+        'Packs
+        '
+        Me.Packs.HeaderText = "Packs"
+        Me.Packs.Name = "Packs"
+        Me.Packs.Width = 132
+        '
+        'Price
+        '
+        Me.Price.HeaderText = "Price"
+        Me.Price.Name = "Price"
+        Me.Price.Width = 133
+        '
+        'Discount
+        '
+        Me.Discount.HeaderText = "Discount"
+        Me.Discount.Name = "Discount"
+        Me.Discount.Width = 132
+        '
+        'Amount
+        '
+        Me.Amount.HeaderText = "Amount"
+        Me.Amount.Name = "Amount"
+        Me.Amount.Width = 132
         '
         'Panel1
         '
@@ -609,54 +657,6 @@ Partial Class CreateSalesDataEntry
         'PRODUCTTableAdapter
         '
         Me.PRODUCTTableAdapter.ClearBeforeFill = True
-        '
-        'Code
-        '
-        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
-        Me.Code.DataSource = Me.PRODUCTBindingSource
-        Me.Code.DisplayMember = "PROD_CODE"
-        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
-        Me.Code.HeaderText = "Code"
-        Me.Code.Name = "Code"
-        Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Code.ValueMember = "PROD_CODE"
-        '
-        'ProductDescription
-        '
-        Me.ProductDescription.HeaderText = "Product Description"
-        Me.ProductDescription.Name = "ProductDescription"
-        Me.ProductDescription.Width = 132
-        '
-        'ProductCase
-        '
-        Me.ProductCase.HeaderText = "Case"
-        Me.ProductCase.Name = "ProductCase"
-        Me.ProductCase.Width = 132
-        '
-        'Packs
-        '
-        Me.Packs.HeaderText = "Packs"
-        Me.Packs.Name = "Packs"
-        Me.Packs.Width = 132
-        '
-        'Price
-        '
-        Me.Price.HeaderText = "Price"
-        Me.Price.Name = "Price"
-        Me.Price.Width = 133
-        '
-        'Discount
-        '
-        Me.Discount.HeaderText = "Discount"
-        Me.Discount.Name = "Discount"
-        Me.Discount.Width = 132
-        '
-        'Amount
-        '
-        Me.Amount.HeaderText = "Amount"
-        Me.Amount.Name = "Amount"
-        Me.Amount.Width = 132
         '
         'CreateSalesDataEntry
         '

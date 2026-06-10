@@ -253,7 +253,7 @@ Public Class CreateSalesDataEntry
         cmd.Parameters.AddWithValue("@discase", discase)
         cmd.Parameters.AddWithValue("@salesCat", salescat)
         cmd.Parameters.AddWithValue("@sclass", sclass)
-        cmd.Parameters.AddWithValue("@discount", discount)
+        cmd.Parameters.AddWithValue("@discount", discase * qtycase)
 
         cmd.ExecuteNonQuery()
 
@@ -313,7 +313,7 @@ Public Class CreateSalesDataEntry
         Dim con As New DB_Class
         Dim isExist= False
 
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALESHIST WHERE SALES_INV = '" & search & "'", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE SALES_INV = '" & search & "'", CommandType.Text)
 
         If dt.Rows.Count <> 0 Then
 
@@ -322,4 +322,6 @@ Public Class CreateSalesDataEntry
         End If
         Return isExist
     End Function
+
+
 End Class

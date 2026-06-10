@@ -35,7 +35,7 @@
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value = row("PRO_DES").ToString()
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = "" Then
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("PRICE_CASE").ToString()
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("COST_CASE").ToString()
 
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
@@ -102,6 +102,17 @@
 
 
                 Else
+                    If Check_PoNumber(txtReceiptNo.Text) = True Then
+                        MessageBox.Show("PO Number Already Exist in Transaction.Please Enter New PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        txtReceiptNo.Focus()
+                        Exit Sub
+                    End If
+                    If Check_PoNumber_From_Purchase(txtReceiptNo.Text) = True Then
+                        MessageBox.Show("PO Number Already Exist in Warehouse Receiving.Please Enter New PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        txtReceiptNo.Focus()
+                        Exit Sub
+                    End If
+
                     If KryptonDataGridView1.Rows.Count > 0 Then
                         Dim getProduct As New Product_Class
                         For Each row In KryptonDataGridView1.Rows
@@ -135,6 +146,33 @@
         txtTotalCase.Text = 0.00
         KryptonDataGridView1.Rows.Clear()
     End Sub
+
+    Private Function Check_PoNumber(search As String) As Boolean
+        Dim con As New DB_Class
+        Dim isExist = False
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURHIST WHERE PO_NO = '" & search & "'", CommandType.Text)
+
+        If dt.Rows.Count <> 0 Then
+
+            isExist = True
+
+        End If
+        Return isExist
+    End Function
+    Private Function Check_PoNumber_From_Purchase(search As String) As Boolean
+        Dim con As New DB_Class
+        Dim isExist = False
+
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURCHASE WHERE PO_NO = '" & search & "'", CommandType.Text)
+
+        If dt.Rows.Count <> 0 Then
+
+            isExist = True
+
+        End If
+        Return isExist
+    End Function
 
     Public Sub Insert_update_purchase_order(receiptno As String, podate As Date, prodcode As String, supplier As String, qtycase As Decimal, qtypck As Decimal, freight As Decimal,
                                             disrate As Decimal, amount As Decimal, pricecase As Decimal, rrno As String)

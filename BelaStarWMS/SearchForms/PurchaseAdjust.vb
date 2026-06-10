@@ -5,7 +5,7 @@
 
     Private Sub PurchaseAdjust_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         If e.KeyCode = Keys.Escape Then
-            If MsgBox("Are you sure you want to Cancel Purchased Adjustment ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+            If MsgBox("Are you sure you want to Exit Purchased Adjustment ?", MsgBoxStyle.YesNo, "Confirm Exit") = MsgBoxResult.Yes Then
 
                 Me.Close()
                 Me.Dispose()

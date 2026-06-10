@@ -3,7 +3,7 @@
         loadSalesHist()
         LoadMonthlySales()
         load_Critical_Product()
-        '    ComboBox1.Text = Date.Now.ToString("MMMM")
+        ComboBox1.Text = Date.Now.ToString("MMMM")
         load_top_Agent()
     End Sub
 
@@ -103,7 +103,7 @@
         Dim dt As DataTable = con.ExecuteReader("SELECT TOP 10 DATENAME(MONTH, SALES_DATE) AS MONTHS,AGENT.ASALESMAN,SUM(SALES_AMT) as SALES_AMT
                                 FROM SALEHIST INNER JOIN AGENT ON  SALEHIST.S_SRCODE = AGENT.ACODE
 
-                                WHERE DATENAME(MONTH, SALES_DATE)  = 'MAY'
+                                WHERE DATENAME(MONTH, SALES_DATE)  = '" & ComboBox1.Text & "' and DATEPART(YEAR,SALES_DATE) = '" & Date.Now.ToString("yyyy") & "'
 
                                 GROUP BY DATENAME(MONTH, SALES_DATE),AGENT.ASALESMAN
                                 ORDER BY SUM(SALES_AMT) DESC
@@ -116,9 +116,10 @@
         '                    ORDER BY PO_DATE
         '                    ", CommandType.Text)
 
-        'Chart1.Series.Clear()
+
         ''    Chart1.Series("SALES").ChartType = DataVisualization.Charting.SeriesChartType.Column
         ''Chart1.Series("PURCHASE").ChartType = DataVisualization.Charting.SeriesChartType.Column
+        Chart3.Series("SALES").Points.Clear()
 
         For Each row As DataRow In dt.Rows
             Chart3.Series("SALES").Points.AddXY(row("ASALESMAN"), CDec(row("SALES_AMT")).ToString("N2"))
@@ -128,7 +129,7 @@
         'Next
     End Sub
 
-    Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs)
+    Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedValueChanged
         load_top_Agent()
     End Sub
 End Class

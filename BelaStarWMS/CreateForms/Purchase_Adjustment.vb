@@ -37,7 +37,7 @@
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value = row("PRO_DES").ToString()
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = 0 Then
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("PRICE_CASE").ToString()
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("COST_CASE").ToString()
 
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
@@ -79,7 +79,7 @@
 
                         update_adjustment(_poNo, prodCode, qtyCase, qtyPack, row.cells("amount").Value)
                         getProduct.update_product_inv(_prodCode, _qtycase, _qytpck)
-                        getProduct.update_product_inv_add(row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value)
+                        getProduct.update_product_inv_add(row.Cells("code").Value, qtyCase, qtyPack)
                     Next
 
                     MessageBox.Show("Purchase Order Adjustment Updated Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)

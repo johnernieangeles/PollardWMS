@@ -30,9 +30,10 @@
             End If
         End If
         If e.KeyCode = Keys.F1 Then
-            If MsgBox("Are you sure you want to Cancel Sales Entry ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+            If MsgBox("Are you sure you want to Update Sales Entry ?", MsgBoxStyle.YesNo, "Confirm Update") = MsgBoxResult.Yes Then
 
                 Update_Sales_Adjustment()
+                update_AR(_salesInv)
                 With Search_SalesAdjustment
                     .KryptonDataGridView1.Rows.Clear()
                     .load_summary_by_SalesInVoice()
@@ -90,20 +91,37 @@
             If row.Cells("code").Value = "" Then Continue For
             Dim amount As Decimal
             Dim price_packs As Decimal = CDbl(row.Cells("price").Value).ToString("N2")
-            amount = CDbl(((row.Cells("ProductCase").Value * row.Cells("price").Value) + (row.Cells("packs").Value * price_packs)) - (row.Cells("ProductCase").Value * row.Cells("discount").Value)).ToString("N2")
-
-            update_adjustment(_salesInv, _salesDate, row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value, amount)
+            amount = CDbl(((row.Cells("ProductCase").Value * row.Cells("price").Value) + (row.Cells("packs").Value * price_packs)) ).ToString("N2")
+            Dim discount As Decimal = (row.Cells("ProductCase").Value * row.Cells("discount").Value)
+            update_adjustment(_salesInv, _salesDate, row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value, amount, row.Cells("discount").Value, discount)
             getProduct.update_product_inv(row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value)
             getProduct.update_product_inv_add(_prodCode, _case, _pack)
         Next
     End Sub
 
-    Private Sub update_adjustment(salesInv As String, salesDate As Date, prodCode As String, qtyCase As Decimal, qtyPack As Decimal, amount As Decimal)
+    Private Sub update_adjustment(salesInv As String, salesDate As Date, prodCode As String, qtyCase As Decimal, qtyPack As Decimal, amount As Decimal,discase As Decimal,discount As decimal)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("UPDATE SALEHIST SET SCODE_PROD = '" & prodCode & "', SALES_CASE = " & qtyCase & ", SALES_PACK = " & qtyPack & ", SALES_AMT = " & amount & " WHERE SALES_INV = '" & salesInv & "' and SALES_DATE = '" & salesDate & "' and SCODE_PROD = '" & _prodCode & "'", CommandType.Text)
+        con.ExecuteNonQuery("UPDATE SALEHIST SET SCODE_PROD = '" & prodCode & "', SALES_CASE = " & qtyCase & ", SALES_PACK = " & qtyPack & ", 
+                                SALES_AMT = " & amount & " ,DISC_CASE = '" & discase & "', DISCOUNT = '" & discount & "'
+                                WHERE SALES_INV = '" & salesInv & "' and SALES_DATE = '" & salesDate & "' and SCODE_PROD = '" & _prodCode & "'", CommandType.Text)
     End Sub
 
     Private Sub SalesAdjustment_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Me.Dispose()
     End Sub
+
+    Private Sub update_AR(salesInv As String)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "' ", CommandType.Text)
+
+        Dim arAmount As Decimal = 0
+
+        For Each row In dt.Rows
+            arAmount = (arAmount) + (row("SALES_AMT") - row("DISCOUNT"))
+        Next
+
+        con.ExecuteNonQuery("UPDATE AR SET AR_AMOUNT = '" & arAmount & "' ,AR_BALANCE =  '" & arAmount & "' WHERE AR_INVNO = '" & salesInv & "'", CommandType.Text)
+
+    End Sub
+
 End Class
