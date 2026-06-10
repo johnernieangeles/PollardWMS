@@ -12,8 +12,8 @@ Public Class Search_SalesAdjustment
 
         If dt.Rows.Count > 0 Then
             For Each row In dt.Rows
-                If txtPoNumber.Text = "" Then
-                    txtPoNumber.Text = row("CUSTCODE").ToString()
+                If CsCode.Text = "" Then
+                    CsCode.Text = row("CUSTCODE").ToString()
                 End If
                 KryptonDataGridView1.Rows.Add(row("SALES_INV").ToString(), CDate(row("SALES_DATE").ToString()).ToString("MM/dd/yyyy"), row("CUSTCODE").ToString(), row("S_SRCODE").ToString(), row("S_AREACODE").ToString(), row("S_ROUTCODE").ToString(), row("SCODE_PROD").ToString(), row("S_DESC").ToString(), row("SALES_CASE").ToString(), row("SALES_PACK").ToString(), row("SALES_AMT").ToString())
             Next
@@ -67,14 +67,14 @@ Public Class Search_SalesAdjustment
 
     Private Sub Search_SalesAdjustment_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         If e.KeyCode = Keys.Escape Then
-            If MsgBox("Are you sure you want to Cancel Sales Adjustment ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+            If MsgBox("Are you sure you want to Exit Sales Adjustment ?", MsgBoxStyle.YesNo, "Confirm Exit") = MsgBoxResult.Yes Then
                 Me.Close()
                 Me.Dispose()
             End If
         End If
 
         If e.KeyCode = Keys.F1 Then
-            If MsgBox("Are you sure you want to Save Sales Data Entry ?", MsgBoxStyle.YesNo, "Confirm Receive") = MsgBoxResult.Yes Then
+            If MsgBox("Are you sure you want to Update Sales Data Entry ?", MsgBoxStyle.YesNo, "Confirm Update") = MsgBoxResult.Yes Then
                 'If KryptonDataGridView1.Rows.Count > 0 Then
                 '    For Each row In KryptonDataGridView1.Rows
                 '        If row.cells("SALES_INV").value = "" Then Continue For
@@ -118,10 +118,16 @@ Public Class Search_SalesAdjustment
                 If KryptonDataGridView1.Rows.Count > 0 Then
                     For Each row In KryptonDataGridView1.Rows
                         If row.cells("SALES_INV").value = "" Then Continue For
-                        Cancel_Adjustment(txtPoNumber.Text, dtpInvDate.Value, CsCode.Text, row.Cells("SCODE_PROD").Value)
+                        Dim salesInv As String = row.Cells("SALES_INV").Value
+                        Dim invDate As Date = row.Cells("SALES_DATE").Value
+                        Dim custNo As String = row.Cells("CUSTCODE").Value
+                        Dim prodCode As String = row.Cells("SCODE_PROD").Value
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
                         Dim getProduct As New Product_Class
                         getProduct.update_product_inv_add(row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
+
                     Next
+                    update_AR(txtPoNumber.Text)
                     KryptonDataGridView1.Rows.Clear()
                     txtPoNumber.Enabled = True
                     CsCode.Enabled = True
@@ -143,7 +149,12 @@ Public Class Search_SalesAdjustment
                         Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
                         Dim getProduct As New Product_Class
                         getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
+
                     End With
+                    update_AR(txtPoNumber.Text)
+                    KryptonDataGridView1.Rows.Clear()
+                    txtPoNumber.Enabled = True
+                    CsCode.Enabled = True
                 Else
                     MessageBox.Show("No data to Delete", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                 End If
@@ -196,20 +207,32 @@ Public Class Search_SalesAdjustment
             KryptonDataGridView1.Rows.Clear()
             load_summary_by_SalesInVoice()
 
-        Else
+        ElseIf e.KeyCode = Keys.Enter And CsCode.Text <> "" Then
 
             txtPoNumber.Enabled = False
             CsCode.Enabled = False
             KryptonDataGridView1.Rows.Clear()
             load_summary_by_CustomerCode()
 
-
         End If
 
+    End Sub
 
 
+    Private Sub update_AR(salesInv As String)
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "' ", CommandType.Text)
+
+        Dim arAmount As Decimal = 0
+
+        For Each row In dt.Rows
+            arAmount = (arAmount) + (row("SALES_AMT") - row("DISCOUNT"))
+        Next
+
+        con.ExecuteNonQuery("UPDATE AR SET AR_AMOUNT = '" & arAmount & "' ,AR_BALANCE =  '" & arAmount & "' WHERE AR_INVNO = '" & salesInv & "'", CommandType.Text)
 
     End Sub
+
 
 
 End Class

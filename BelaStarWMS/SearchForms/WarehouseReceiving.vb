@@ -86,13 +86,13 @@
 
     Private Sub Delete_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM PURHISTTEMP WHERE PO_NO = '" & PoNO & "' AND PRODUCTCOD = '" & prodCode & "'   and PROD_CLASS = '" & prodClass & "'", CommandType.Text)
+        con.ExecuteNonQuery("DELETE FROM PURCHASE WHERE PO_NO = '" & PoNO & "' AND PRODUCTCOD = '" & prodCode & "'   and PROD_CLASS = '" & prodClass & "'", CommandType.Text)
     End Sub
 
 
     Private Function load_summary() As DataTable
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURHISTTEMP WHERE PO_NO = '" & txtPoNumber.Text & "' ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURCHASE WHERE PO_NO = '" & txtPoNumber.Text & "' ", CommandType.Text)
         Return dt
     End Function
     Private Function load_prod_details(prodcode As String, pono As String) As DataTable
