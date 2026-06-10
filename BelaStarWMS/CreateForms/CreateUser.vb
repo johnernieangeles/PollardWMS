@@ -18,6 +18,7 @@ Public Class CreateUser
             End If
         Else
             txtUserID.Enabled = False
+            KryptonButton1.Visible = False
         End If
     End Sub
 
@@ -90,5 +91,13 @@ Public Class CreateUser
         If MessageBox.Show("Are you sure you want to cancel? Any unsaved changes will be lost.", "Confirm Cancellation", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
         Me.Close()
         Me.Dispose()
+    End Sub
+
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        With UserModule_Access
+            .UserCode = UserCode
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
     End Sub
 End Class
