@@ -17,6 +17,22 @@
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -49,6 +65,18 @@
   </PropertyGroup>
   <PropertyGroup>
     <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>B83C1D7C9A79098F5C00DB50B93D2BE33C9A1704</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>BelaStarWMS_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>true</SignManifests>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Krypton.Toolkit, Version=105.26.4.110, Culture=neutral, PublicKeyToken=a87e673e9ecb6e8e, processorArchitecture=MSIL">
@@ -220,6 +248,12 @@
       <DependentUpon>SalesAdjustment.vb</DependentUpon>
     </Compile>
     <Compile Include="CreateForms\SalesAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\UserModule_Access.Designer.vb">
+      <DependentUpon>UserModule_Access.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\UserModule_Access.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ErnieDataSet.Designer.vb">
@@ -546,6 +580,9 @@
     <EmbeddedResource Include="CreateForms\SalesAdjustment.resx">
       <DependentUpon>SalesAdjustment.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\UserModule_Access.resx">
+      <DependentUpon>UserModule_Access.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.vb</DependentUpon>
     </EmbeddedResource>
@@ -734,6 +771,7 @@
     <None Include="BelaStarDataSet.xss">
       <DependentUpon>BelaStarDataSet.xsd</DependentUpon>
     </None>
+    <None Include="BelaStarWMS_TemporaryKey.pfx" />
     <None Include="ErnieDataSet.xsc">
       <DependentUpon>ErnieDataSet.xsd</DependentUpon>
     </None>
@@ -770,7 +808,18 @@
     <None Include="Reports\Invoice.rdlc" />
     <None Include="Reports\Warehouse_Inv.rdlc" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
   <ItemGroup>
     <Content Include="Resources\ChatGPT Image Mar 26, 2026, 04_52_29 PM.png" />
     <Content Include="Resources\download.jpg" />

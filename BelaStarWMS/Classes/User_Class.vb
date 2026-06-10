@@ -223,4 +223,23 @@ Public Class User_Class
 
         Return exist
     End Function
+
+    Public Function CheckUserAccess(UserID As Integer, ModuleAccess As String) As Boolean
+        Dim exist As Boolean = False
+        Try
+            Dim sql As String = "SELECT USERMODULE_ACCESS.UsersModuleAccessId FROM USERMODULE_ACCESS
+            INNER JOIN USERMODULE ON USERMODULE_ACCESS.UsersModuleId = USERMODULE.UsersModuleId
+            WHERE USERMODULE_ACCESS.UsersId = " & UserID & " AND USERMODULE.UsersModuleName='%" & ModuleAccess & "%'"
+            Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text)
+
+            If dt.Rows.Count > 0 Then
+                exist = True
+
+            End If
+        Catch ex As Exception
+            MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+        End Try
+
+        Return exist
+    End Function
 End Class
