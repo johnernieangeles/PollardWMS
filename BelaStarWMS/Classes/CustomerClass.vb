@@ -138,6 +138,7 @@ Public Class CustomerClass
         cmd.Parameters.AddWithValue("@custroutename", custroutename)
         cmd.Parameters.AddWithValue("@custSRcode", custSRcode)
         cmd.Parameters.AddWithValue("@cusrSRName", cusrSRName)
+
         cmd.Parameters.AddWithValue("@custdiscount", custdiscount)
         cmd.Parameters.AddWithValue("@custterms", custterms)
         cmd.Parameters.AddWithValue("@custFlour", custFlour)

@@ -68,6 +68,9 @@ Partial Class Menu_Form
         Me.InventoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.WAREHOUSEINVENTORYToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MasterfileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PriceListToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CustomerListToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SalesmanToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.UsersToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.UserLabel = New System.Windows.Forms.Label()
@@ -77,6 +80,8 @@ Partial Class Menu_Form
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.PictureBox2 = New System.Windows.Forms.PictureBox()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.CategoryToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RouteToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -408,12 +413,31 @@ Partial Class Menu_Form
         '
         'MasterfileToolStripMenuItem
         '
+        Me.MasterfileToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PriceListToolStripMenuItem, Me.CustomerListToolStripMenuItem, Me.SalesmanToolStripMenuItem1, Me.CategoryToolStripMenuItem1, Me.RouteToolStripMenuItem1})
         Me.MasterfileToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.MasterfileToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.MasterfileToolStripMenuItem.Name = "MasterfileToolStripMenuItem"
         Me.MasterfileToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
         Me.MasterfileToolStripMenuItem.Size = New System.Drawing.Size(102, 41)
         Me.MasterfileToolStripMenuItem.Text = "Masterfile"
+        '
+        'PriceListToolStripMenuItem
+        '
+        Me.PriceListToolStripMenuItem.Name = "PriceListToolStripMenuItem"
+        Me.PriceListToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.PriceListToolStripMenuItem.Text = "Price List"
+        '
+        'CustomerListToolStripMenuItem
+        '
+        Me.CustomerListToolStripMenuItem.Name = "CustomerListToolStripMenuItem"
+        Me.CustomerListToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.CustomerListToolStripMenuItem.Text = "Customer List"
+        '
+        'SalesmanToolStripMenuItem1
+        '
+        Me.SalesmanToolStripMenuItem1.Name = "SalesmanToolStripMenuItem1"
+        Me.SalesmanToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
+        Me.SalesmanToolStripMenuItem1.Text = "Salesman"
         '
         'UsersToolStripMenuItem
         '
@@ -462,7 +486,7 @@ Partial Class Menu_Form
         Me.Label1.Location = New System.Drawing.Point(0, 5)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(186, 16)
+        Me.Label1.Size = New System.Drawing.Size(185, 16)
         Me.Label1.TabIndex = 3
         Me.Label1.Text = "BELA STAR SYSTEM INC"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopRight
@@ -521,9 +545,21 @@ Partial Class Menu_Form
         Me.Label3.ForeColor = System.Drawing.Color.White
         Me.Label3.Location = New System.Drawing.Point(63, 10)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(113, 16)
+        Me.Label3.Size = New System.Drawing.Size(112, 16)
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
+        '
+        'CategoryToolStripMenuItem1
+        '
+        Me.CategoryToolStripMenuItem1.Name = "CategoryToolStripMenuItem1"
+        Me.CategoryToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
+        Me.CategoryToolStripMenuItem1.Text = "Category"
+        '
+        'RouteToolStripMenuItem1
+        '
+        Me.RouteToolStripMenuItem1.Name = "RouteToolStripMenuItem1"
+        Me.RouteToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
+        Me.RouteToolStripMenuItem1.Text = "Route"
         '
         'Menu_Form
         '
@@ -609,4 +645,9 @@ Partial Class Menu_Form
     Friend WithEvents TotalPerInvoiceToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents PurchaseReportPerItemToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents MonthlyPurchasedSummaryToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents PriceListToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents CustomerListToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents SalesmanToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents CategoryToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents RouteToolStripMenuItem1 As ToolStripMenuItem
 End Class
