@@ -88,27 +88,49 @@ Public Class CreateSalesDataEntry
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value) = False Then
             Exit Sub
         Else
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value
+            If KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value > CDbl(lblQuantityCase.Text) Then
 
+                MsgBox("Input Case is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = ""
+                Exit Sub
+            Else
+
+                Dim grossTotalCase As Decimal = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value
+
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(grossTotalCase - (grossTotalCase * txtDiscountRate.Text)).ToString("N2")
+                If (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") <> "" Or IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value)) = True Then
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(grossTotalCase - (grossTotalCase * txtDiscountRate.Text)).ToString("N2") - (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") * KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)
+                End If
+            End If
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value) = False Then
             Exit Sub
         Else
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + (price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value)).ToString("N2")
+            If KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > CDbl(lblQuantityPacks.Text) Then
+
+                MsgBox("Input Packs is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = ""
+                Exit Sub
+            Else
+                Dim grossTotalPacks As Decimal = KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value * price_packs
+
+
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + (grossTotalPacks - (grossTotalPacks * txtDiscountRate.Text))).ToString("N2")
+            End If
         End If
         lblGrossTotal.Text = 0.00
         lblDiscount.Text = 0.00
         lblNetTotal.Text = 0.00
         For Each row2 In KryptonDataGridView1.Rows
-
-            lblGrossTotal.Text = (CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")
-            lblDiscount.Text =cdbl(lblDiscount.Text) +  ((CDbl(txtDiscountRate.text) / 100) * CDbl(row2.cells("amount").Value).ToString("N2")) + (CDbl(row2.cells("discount").Value).ToString("N2") * cdbl(row2.cells("ProductCase").Value).ToString("N2"))
-            
+            If row2.Cells("code").Value = "" Then Continue For
+            lblGrossTotal.Text = CDbl(lblGrossTotal.Text) + (CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))
+            lblDiscount.Text = CDbl(lblDiscount.Text) + ((CDbl(txtDiscountRate.Text)) * CDbl((CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))) + (CDbl(row2.cells("discount").Value).ToString("N2") * CDbl(row2.cells("ProductCase").Value).ToString("N2")))
             lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")
-            lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(row2.cells("ProductCase").Value)).ToString("N2")
-            lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(row2.cells("packs").Value)).ToString("N2")
+
         Next
+        lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)).ToString("N2")
+        lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value)).ToString("N2")
     End Sub
 
     Private Sub CreateSalesDataEntry_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -153,8 +175,17 @@ Public Class CreateSalesDataEntry
                         Dim salesCat As Integer = dt.Rows(0)("PROD_CAT").ToString()
                         Dim salesClass As String = dt.Rows(0)("PROD_CLAS").ToString()
                         Dim pricepack As Decimal = dt.Rows(0)("PRICE_PACK").ToString()
+
+
+                        Dim netTotalProduct As Decimal = 0
+
+                        netTotalProduct = ((CDbl(txtDiscountRate.Text)) * CDbl((CDbl((row.cells("ProductCase").value * row.cells("Price").value) + (pricepack * row.cells("packs").value)).ToString("N2"))) + (CDbl(row.cells("discount").Value).ToString("N2") * CDbl(row.cells("ProductCase").Value).ToString("N2")))
+
+
+
+
                         Save_transaction(txtSalesInvoice.Text, InvoiceDate.Value, txtCustomerCode.Text, txtSalesmanCode.SelectedValue, txtAreaName.SelectedValue, txtRoute.SelectedValue, row.cells("code").Value, row.cells("ProductDescription").Value,
-                                     row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("amount").Value, row.cells("price").Value, row.cells("discount").Value, salesCat, salesClass, CDbl(lblDiscount.Text))
+                                     row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("amount").Value, row.cells("price").Value, row.cells("discount").Value, salesCat, salesClass, netTotalProduct)
 
                         getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
                     Next
@@ -253,7 +284,7 @@ Public Class CreateSalesDataEntry
         cmd.Parameters.AddWithValue("@discase", discase)
         cmd.Parameters.AddWithValue("@salesCat", salescat)
         cmd.Parameters.AddWithValue("@sclass", sclass)
-        cmd.Parameters.AddWithValue("@discount", discase * qtycase)
+        cmd.Parameters.AddWithValue("@discount", discount)
 
         cmd.ExecuteNonQuery()
 
@@ -309,9 +340,9 @@ Public Class CreateSalesDataEntry
         End If
     End Sub
 
-    Private Function CheckSalesInvoice(search As String) as Boolean
+    Private Function CheckSalesInvoice(search As String) As Boolean
         Dim con As New DB_Class
-        Dim isExist= False
+        Dim isExist = False
 
         Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE SALES_INV = '" & search & "'", CommandType.Text)
 

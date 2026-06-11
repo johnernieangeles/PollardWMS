@@ -91,7 +91,7 @@
             If row.Cells("code").Value = "" Then Continue For
             Dim amount As Decimal
             Dim price_packs As Decimal = CDbl(row.Cells("price").Value).ToString("N2")
-            amount = CDbl(((row.Cells("ProductCase").Value * row.Cells("price").Value) + (row.Cells("packs").Value * price_packs)) ).ToString("N2")
+            amount = CDbl(((row.Cells("ProductCase").Value * row.Cells("price").Value) + (row.Cells("packs").Value * price_packs))).ToString("N2")
             Dim discount As Decimal = (row.Cells("ProductCase").Value * row.Cells("discount").Value)
             update_adjustment(_salesInv, _salesDate, row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value, amount, row.Cells("discount").Value, discount)
             getProduct.update_product_inv(row.Cells("code").Value, row.Cells("ProductCase").Value, row.Cells("packs").Value)
@@ -99,7 +99,7 @@
         Next
     End Sub
 
-    Private Sub update_adjustment(salesInv As String, salesDate As Date, prodCode As String, qtyCase As Decimal, qtyPack As Decimal, amount As Decimal,discase As Decimal,discount As decimal)
+    Private Sub update_adjustment(salesInv As String, salesDate As Date, prodCode As String, qtyCase As Decimal, qtyPack As Decimal, amount As Decimal, discase As Decimal, discount As Decimal)
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE SALEHIST SET SCODE_PROD = '" & prodCode & "', SALES_CASE = " & qtyCase & ", SALES_PACK = " & qtyPack & ", 
                                 SALES_AMT = " & amount & " ,DISC_CASE = '" & discase & "', DISCOUNT = '" & discount & "'
