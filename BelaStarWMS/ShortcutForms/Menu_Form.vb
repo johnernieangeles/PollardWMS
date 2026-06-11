@@ -311,4 +311,24 @@ Public Class Menu_Form
             Load_MDI(DashBoard)
         End If
     End Sub
+
+    Private Sub PriceListToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PriceListToolStripMenuItem.Click
+        Load_MDI(Report_PriceList)
+    End Sub
+
+    Private Sub CustomerListToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerListToolStripMenuItem.Click
+        Load_MDI(Report_CustomerPerSalesMan)
+    End Sub
+
+    Private Sub SalesmanToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles SalesmanToolStripMenuItem1.Click
+        Load_MDI(Report_salesmanList)
+    End Sub
+
+    Private Sub CategoryToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles CategoryToolStripMenuItem1.Click
+        Load_MDI(Report_Category)
+    End Sub
+
+    Private Sub RouteToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles RouteToolStripMenuItem1.Click
+        Load_MDI(Report_routeList)
+    End Sub
 End Class

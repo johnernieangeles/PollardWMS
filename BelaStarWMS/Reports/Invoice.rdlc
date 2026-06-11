@@ -1293,7 +1293,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=DateAdd("d", 14, First(Fields!SALES_DATE.Value, "dsInvoice"))</Value>
+                      <Value>=DateAdd("d", CInt(Fields!C_TERMS.Value), Fields!SALES_DATE.Value)</Value>
                       <Style>
                         <Format>d</Format>
                       </Style>

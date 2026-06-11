@@ -88,7 +88,25 @@
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim objCustomer As New CustomerClass
-        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, cboSRname.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
+        Dim isAdded As Boolean = objCustomer.addNewCustomer(
+    CInt(txtCSCode.Text),
+    txtCSName.Text,
+    txtCSAddress.Text,
+    txtCSAreaCode.Text,
+    cboAreaName.Text,
+    txtCSRouteCode.Text,
+    cboRouteName.Text,
+    txtCSSRCode.Text,
+    cboSRname.Text,
+    CDec(If(txtCSDiscount.Text = "", "0", txtCSDiscount.Text)),
+    CDec(If(txtCSTerms.Text = "", "0", txtCSTerms.Text)),
+    CDec(If(txtCSFlour.Text = "", "0", txtCSFlour.Text)),
+    CDec(If(txtCSSugar.Text = "", "0", txtCSSugar.Text)),
+    CDec(If(txtCSOil.Text = "", "0", txtCSOil.Text)),
+    CDec(If(txtCSing.Text = "", "0", txtCSing.Text)),
+    CDec(If(txtCSCreditLimit.Text = "", "0", txtCSCreditLimit.Text)),
+    txtCustomerContact.Text,
+    txtCSTelNo.Text)
         If True Then
             MessageBox.Show("Customer Added Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Me.Close()
@@ -99,7 +117,25 @@
 
     Private Sub btnChange_Click(sender As Object, e As EventArgs) Handles btnChange.Click
         Dim objCustomer As New CustomerClass
-        Dim isAdded As Boolean = objCustomer.addNewCustomer(CInt(txtCSCode.Text), txtCSName.Text, txtCSAddress.Text, txtCSAreaCode.Text, cboAreaName.Text, txtCSRouteCode.Text, cboRouteName.Text, txtCSSRCode.Text, cboSRname.Text, CDec(txtCSDiscount.Text), CDec(txtCSTerms.Text), CDec(txtCSFlour.Text), CDec(txtCSSugar.Text), CDec(txtCSOil.Text), CDec(txtCSing.Text), CDec(txtCSCreditLimit.Text), txtCustomerContact.Text, txtCSTelNo.Text)
+        Dim isAdded As Boolean = objCustomer.addNewCustomer(
+    CInt(txtCSCode.Text),
+    txtCSName.Text,
+    txtCSAddress.Text,
+    txtCSAreaCode.Text,
+    cboAreaName.Text,
+    txtCSRouteCode.Text,
+    cboRouteName.Text,
+    txtCSSRCode.Text,
+    cboSRname.Text,
+    CDec(If(txtCSDiscount.Text = "", "0", txtCSDiscount.Text)),
+    CDec(If(txtCSTerms.Text = "", "0", txtCSTerms.Text)),
+    CDec(If(txtCSFlour.Text = "", "0", txtCSFlour.Text)),
+    CDec(If(txtCSSugar.Text = "", "0", txtCSSugar.Text)),
+    CDec(If(txtCSOil.Text = "", "0", txtCSOil.Text)),
+    CDec(If(txtCSing.Text = "", "0", txtCSing.Text)),
+    CDec(If(txtCSCreditLimit.Text = "", "0", txtCSCreditLimit.Text)),
+    txtCustomerContact.Text,
+    txtCSTelNo.Text)
         If True Then
             MessageBox.Show("Customer Updated Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Me.Close()
@@ -192,6 +228,16 @@
             Exit Sub
         End If
         If e.KeyChar = "."c AndAlso Not txtCSCreditLimit.Text.Contains(".") Then
+            Exit Sub
+        End If
+        e.Handled = True
+    End Sub
+
+    Private Sub txtCSTelNo_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCSTelNo.KeyPress
+        If Char.IsControl(e.KeyChar) OrElse Char.IsDigit(e.KeyChar) Then
+            Exit Sub
+        End If
+        If e.KeyChar = "."c AndAlso Not txtCSTelNo.Text.Contains(".") Then
             Exit Sub
         End If
         e.Handled = True
