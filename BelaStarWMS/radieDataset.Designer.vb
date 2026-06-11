@@ -431,6 +431,16 @@ Partial Public Class radieDataset
         
         Private columnSALES_PACK As Global.System.Data.DataColumn
         
+        Private columnSALES_INV As Global.System.Data.DataColumn
+        
+        Private columnSALES_DATE As Global.System.Data.DataColumn
+        
+        Private columnC_CODE As Global.System.Data.DataColumn
+        
+        Private columnC_NAME As Global.System.Data.DataColumn
+        
+        Private columnSALES_AMT As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Sub New()
@@ -499,6 +509,46 @@ Partial Public Class radieDataset
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property SALES_INVColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_INV
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property SALES_DATEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_DATE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property C_CODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_CODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property C_NAMEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnC_NAME
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property SALES_AMTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSALES_AMT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0"),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -535,9 +585,9 @@ Partial Public Class radieDataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
-        Public Overloads Function AddSALEHISTRow(ByVal SCODE_PROD As String, ByVal S_DESC As String, ByVal SALES_CASE As Double, ByVal SALES_PACK As Double) As SALEHISTRow
+        Public Overloads Function AddSALEHISTRow(ByVal SCODE_PROD As String, ByVal S_DESC As String, ByVal SALES_CASE As Double, ByVal SALES_PACK As Double, ByVal SALES_INV As Double, ByVal SALES_DATE As Date, ByVal C_CODE As String, ByVal C_NAME As String, ByVal SALES_AMT As Double) As SALEHISTRow
             Dim rowSALEHISTRow As SALEHISTRow = CType(Me.NewRow,SALEHISTRow)
-            Dim columnValuesArray() As Object = New Object() {SCODE_PROD, S_DESC, SALES_CASE, SALES_PACK}
+            Dim columnValuesArray() As Object = New Object() {SCODE_PROD, S_DESC, SALES_CASE, SALES_PACK, SALES_INV, SALES_DATE, C_CODE, C_NAME, SALES_AMT}
             rowSALEHISTRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowSALEHISTRow)
             Return rowSALEHISTRow
@@ -564,6 +614,11 @@ Partial Public Class radieDataset
             Me.columnS_DESC = MyBase.Columns("S_DESC")
             Me.columnSALES_CASE = MyBase.Columns("SALES_CASE")
             Me.columnSALES_PACK = MyBase.Columns("SALES_PACK")
+            Me.columnSALES_INV = MyBase.Columns("SALES_INV")
+            Me.columnSALES_DATE = MyBase.Columns("SALES_DATE")
+            Me.columnC_CODE = MyBase.Columns("C_CODE")
+            Me.columnC_NAME = MyBase.Columns("C_NAME")
+            Me.columnSALES_AMT = MyBase.Columns("SALES_AMT")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -577,10 +632,22 @@ Partial Public Class radieDataset
             MyBase.Columns.Add(Me.columnSALES_CASE)
             Me.columnSALES_PACK = New Global.System.Data.DataColumn("SALES_PACK", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnSALES_PACK)
+            Me.columnSALES_INV = New Global.System.Data.DataColumn("SALES_INV", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_INV)
+            Me.columnSALES_DATE = New Global.System.Data.DataColumn("SALES_DATE", GetType(Date), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_DATE)
+            Me.columnC_CODE = New Global.System.Data.DataColumn("C_CODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_CODE)
+            Me.columnC_NAME = New Global.System.Data.DataColumn("C_NAME", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnC_NAME)
+            Me.columnSALES_AMT = New Global.System.Data.DataColumn("SALES_AMT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSALES_AMT)
             Me.columnSCODE_PROD.MaxLength = 6
             Me.columnS_DESC.MaxLength = 30
             Me.columnSALES_CASE.ReadOnly = true
             Me.columnSALES_PACK.ReadOnly = true
+            Me.columnC_CODE.MaxLength = 8
+            Me.columnC_NAME.MaxLength = 25
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -2085,6 +2152,81 @@ Partial Public Class radieDataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property SALES_INV() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tableSALEHIST.SALES_INVColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_INV' in table 'SALEHIST' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tableSALEHIST.SALES_INVColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property SALES_DATE() As Date
+            Get
+                Try 
+                    Return CType(Me(Me.tableSALEHIST.SALES_DATEColumn),Date)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_DATE' in table 'SALEHIST' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tableSALEHIST.SALES_DATEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property C_CODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tableSALEHIST.C_CODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_CODE' in table 'SALEHIST' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tableSALEHIST.C_CODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property C_NAME() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tableSALEHIST.C_NAMEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'C_NAME' in table 'SALEHIST' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tableSALEHIST.C_NAMEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property SALES_AMT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tableSALEHIST.SALES_AMTColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SALES_AMT' in table 'SALEHIST' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tableSALEHIST.SALES_AMTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Function IsSCODE_PRODNull() As Boolean
             Return Me.IsNull(Me.tableSALEHIST.SCODE_PRODColumn)
         End Function
@@ -2129,6 +2271,66 @@ Partial Public Class radieDataset
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Sub SetSALES_PACKNull()
             Me(Me.tableSALEHIST.SALES_PACKColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsSALES_INVNull() As Boolean
+            Return Me.IsNull(Me.tableSALEHIST.SALES_INVColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetSALES_INVNull()
+            Me(Me.tableSALEHIST.SALES_INVColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsSALES_DATENull() As Boolean
+            Return Me.IsNull(Me.tableSALEHIST.SALES_DATEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetSALES_DATENull()
+            Me(Me.tableSALEHIST.SALES_DATEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsC_CODENull() As Boolean
+            Return Me.IsNull(Me.tableSALEHIST.C_CODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetC_CODENull()
+            Me(Me.tableSALEHIST.C_CODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsC_NAMENull() As Boolean
+            Return Me.IsNull(Me.tableSALEHIST.C_NAMEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetC_NAMENull()
+            Me(Me.tableSALEHIST.C_NAMEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsSALES_AMTNull() As Boolean
+            Return Me.IsNull(Me.tableSALEHIST.SALES_AMTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetSALES_AMTNull()
+            Me(Me.tableSALEHIST.SALES_AMTColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -3185,6 +3387,11 @@ Namespace radieDatasetTableAdapters
             tableMapping.ColumnMappings.Add("S_DESC", "S_DESC")
             tableMapping.ColumnMappings.Add("SALES_CASE", "SALES_CASE")
             tableMapping.ColumnMappings.Add("SALES_PACK", "SALES_PACK")
+            tableMapping.ColumnMappings.Add("SALES_INV", "SALES_INV")
+            tableMapping.ColumnMappings.Add("SALES_DATE", "SALES_DATE")
+            tableMapping.ColumnMappings.Add("C_CODE", "C_CODE")
+            tableMapping.ColumnMappings.Add("C_NAME", "C_NAME")
+            tableMapping.ColumnMappings.Add("SALES_AMT", "SALES_AMT")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -3201,9 +3408,11 @@ Namespace radieDatasetTableAdapters
             Me._commandCollection = New Global.System.Data.SqlClient.SqlCommand(0) {}
             Me._commandCollection(0) = New Global.System.Data.SqlClient.SqlCommand()
             Me._commandCollection(0).Connection = Me.Connection
-            Me._commandCollection(0).CommandText = "SELECT        SCODE_PROD, S_DESC, SUM(SALES_CASE) AS SALES_CASE, SUM(SALES_PACK) "& _ 
-                "AS SALES_PACK"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"FROM            SALEHIST"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"GROUP BY SCODE_PROD, S_DESC"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"ORDER BY"& _ 
-                " SCODE_PROD"
+            Me._commandCollection(0).CommandText = "SELECT SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCO"& _ 
+                "DE_PROD , S_DESC,sum(SALES_CASE) as SALES_CASE,sum(SALES_PACK) as  SALES_PACK,SA"& _ 
+                "LEHIST.SALES_AMT FROM SALEHIST INNER JOIN"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"CUSTOMER ON SALEHIST.CUSTCODE = CUSTO"& _ 
+                "MER.C_CODE"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"GROUP BY SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CU"& _ 
+                "STOMER.C_NAME,SCODE_PROD,S_DESC,SALEHIST.SALES_AMT ORDER BY SCODE_PROD"
             Me._commandCollection(0).CommandType = Global.System.Data.CommandType.Text
         End Sub
         

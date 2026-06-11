@@ -19,10 +19,12 @@ Public Class TruckLoadingSummary
         Try
             Dim invoices = _dt.AsEnumerable().
                   Select(Function(r) "'" & r("CS_INV").ToString().Replace("'", "''") & "'")
-            Dim dt As DataTable = con.ExecuteReader("
-            
-                     SELECT SCODE_PROD , S_DESC,sum(SALES_CASE) as SALES_CASE,sum(SALES_PACK) as  SALES_PACK FROM SALEHIST WHERE SALES_INV IN (" & String.Join(",", invoices) & ")
-                     GROUP BY SCODE_PROD,S_DESC ORDER BY SCODE_PROD
+            Dim dt As DataTable = con.ExecuteReader("           
+                     SELECT SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCODE_PROD , 
+                     S_DESC,sum(SALES_CASE) as SALES_CASE,sum(SALES_PACK) as  SALES_PACK,SALEHIST.SALES_AMT FROM SALEHIST INNER JOIN
+                     CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
+                     WHERE SALES_INV IN (" & String.Join(",", invoices) & ")
+                     GROUP BY SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCODE_PROD,S_DESC,SALEHIST.SALES_AMT ORDER BY SCODE_PROD
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "TruckLoadingSummary.rdlc")
