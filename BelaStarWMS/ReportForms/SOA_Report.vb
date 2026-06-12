@@ -4,6 +4,7 @@ Imports System.IO
 
 Public Class SOA_Report
     Private Sub SOA_Report_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub

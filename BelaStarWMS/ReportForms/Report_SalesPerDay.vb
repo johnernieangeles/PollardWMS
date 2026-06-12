@@ -2,7 +2,8 @@
 Imports System.IO
 
 Public Class Report_SalesPerDay
-    Private Sub Report_SalesPerDay_Load(sender As Object, e As EventArgs)
+    Private Sub Report_SalesPerDay_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub
@@ -59,4 +60,6 @@ Public Class Report_SalesPerDay
             MessageBox.Show("Error: " & ex.Message)
         End Try
     End Sub
+
+
 End Class

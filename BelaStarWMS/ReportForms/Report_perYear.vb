@@ -3,6 +3,7 @@ Imports Microsoft.Reporting.WinForms
 
 Public Class Report_perYear
     Private Sub Report_perYear_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub

@@ -7,6 +7,7 @@ Public Class Report_perCustomerSKU
     Dim SmanCode As String
     Dim SManName As String
     Private Sub Report_perCustomerSKU_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub
