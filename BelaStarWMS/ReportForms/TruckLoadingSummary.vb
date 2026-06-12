@@ -59,4 +59,9 @@ Public Class TruckLoadingSummary
             MessageBox.Show("Error: " & ex.Message)
         End Try
     End Sub
+
+    Private Sub TruckLoadingSummary_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        Me.Close()
+        Me.Dispose()
+    End Sub
 End Class

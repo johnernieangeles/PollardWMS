@@ -48,14 +48,18 @@
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value) = False Then
             Exit Sub
         Else
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")
+            Dim discount As Decimal = 0
+            discount = (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) * CDbl(txtDiscount.Text)
 
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) - discount).ToString("N2")
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) = False Then
             Exit Sub
         Else
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + (price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value)).ToString("N2")
+            Dim discountpacks As Decimal = 0
+            discountpacks = (CDbl(price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")) * CDbl(txtDiscount.Text)
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + ((price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) - discountpacks)))).ToString("N2")
         End If
         lblGrossTotal.Text = 0.00
         lblDiscount.Text = 0.00
@@ -63,13 +67,14 @@
         lblFreight.Text = 0.00
         txtTotalCase.Text = 0.00
         For Each row2 In KryptonDataGridView1.Rows
-            txtTotalCase.Text = CDbl(txtTotalCase.Text) + CDbl(row2.cells("cse").Value).ToString("N2")
-            lblGrossTotal.Text = (CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")
-            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + (CDbl(txtDiscount.Text) / 100 * CDbl(row2.cells("amount").Value))).ToString("N2")
-
+            If row2.cells("code").value = "" Then Continue For
+            txtTotalCase.Text = CDbl(CDbl(txtTotalCase.Text) + CDbl(row2.cells("cse").Value).ToString("N2")).ToString("N2")
+            lblGrossTotal.Text = CDbl((CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")).ToString("N2")
+            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + (CDbl(txtDiscount.Text) * ((CDbl(row2.Cells("cse").Value * row2.Cells("pricecase").Value).ToString("N2"))) + CDbl(price_packs * row2.Cells("pack").Value)).ToString("N2")).ToString("N2")
+            lblNetTotal.Text = CDbl(lblGrossTotal.Text + (CDbl(row2.cells("amount").Value))).ToString("N2")
         Next
-        lblFreight.Text = CDbl(txtFreight.Text).ToString("N2") * (txtTotalCase.Text)
-        lblNetTotal.Text = CDbl(lblGrossTotal.Text - (CDbl(lblDiscount.Text) + CDbl(lblFreight.Text))).ToString("N2")
+        lblFreight.Text = CDbl(CDbl(txtFreight.Text).ToString("N2") * (txtTotalCase.Text)).ToString("N2")
+        lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblFreight.Text).ToString("N2")
     End Sub
 
     Private Sub CreatePurchaseOrder_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown

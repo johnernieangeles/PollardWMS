@@ -762,6 +762,9 @@
     <Content Include="Reports\Route_List.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="ReportForms\TruckLoadingSummary.resx">
+      <DependentUpon>TruckLoadingSummary.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -779,6 +782,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\PurchaseAdjust.resx">
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\SearchLoadingSummary.resx">
+      <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Search_User.resx">
       <DependentUpon>Search_User.vb</DependentUpon>
