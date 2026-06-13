@@ -24,6 +24,11 @@ Public Class CreateUser
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
         Dim User As New User_Class
+        Dim ModuleName As String = "USER ACCOUNT MANAGEMENT"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        End If
 
         If Trim(txtUsername.Text) = "" Then
             MessageBox.Show("Please enter your Username.", "Username Required", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -94,6 +99,12 @@ Public Class CreateUser
     End Sub
 
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        Dim User As New User_Class
+        Dim ModuleName As String = "USER MODULE ACCESS"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        End If
         With UserModule_Access
             .UserCode = UserCode
             .StartPosition = FormStartPosition.CenterScreen
