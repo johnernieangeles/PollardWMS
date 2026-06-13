@@ -35,10 +35,10 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         'rvReceivable
         '
         Me.rvReceivable.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.rvReceivable.Location = New System.Drawing.Point(0, 47)
+        Me.rvReceivable.Location = New System.Drawing.Point(0, 72)
         Me.rvReceivable.Name = "rvReceivable"
         Me.rvReceivable.ServerReport.BearerToken = Nothing
-        Me.rvReceivable.Size = New System.Drawing.Size(993, 492)
+        Me.rvReceivable.Size = New System.Drawing.Size(993, 499)
         Me.rvReceivable.TabIndex = 2
         '
         'Panel2
@@ -47,7 +47,7 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(993, 47)
+        Me.Panel2.Size = New System.Drawing.Size(993, 72)
         Me.Panel2.TabIndex = 3
         '
         'Panel3
@@ -55,7 +55,7 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         Me.Panel3.Controls.Add(Me.Button1)
         Me.Panel3.Controls.Add(Me.cboAgent)
         Me.Panel3.Controls.Add(Me.Label1)
-        Me.Panel3.Location = New System.Drawing.Point(190, 8)
+        Me.Panel3.Location = New System.Drawing.Point(6, 29)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(517, 36)
         Me.Panel3.TabIndex = 1
@@ -93,7 +93,7 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(993, 539)
+        Me.ClientSize = New System.Drawing.Size(993, 571)
         Me.Controls.Add(Me.rvReceivable)
         Me.Controls.Add(Me.Panel2)
         Me.Name = "Receivable_PerAgent_PDC_Report_Form"

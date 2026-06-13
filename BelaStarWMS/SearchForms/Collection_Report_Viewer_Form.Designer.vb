@@ -33,7 +33,7 @@ Partial Class Collection_Report_Viewer_Form
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1124, 629)
+        Me.Panel1.Size = New System.Drawing.Size(1187, 678)
         Me.Panel1.TabIndex = 0
         '
         'rvCollection
@@ -42,14 +42,14 @@ Partial Class Collection_Report_Viewer_Form
         Me.rvCollection.Location = New System.Drawing.Point(0, 0)
         Me.rvCollection.Name = "rvCollection"
         Me.rvCollection.ServerReport.BearerToken = Nothing
-        Me.rvCollection.Size = New System.Drawing.Size(1124, 629)
+        Me.rvCollection.Size = New System.Drawing.Size(1187, 678)
         Me.rvCollection.TabIndex = 0
         '
         'Collection_Report_Viewer_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1124, 629)
+        Me.ClientSize = New System.Drawing.Size(1187, 678)
         Me.Controls.Add(Me.Panel1)
         Me.Name = "Collection_Report_Viewer_Form"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
