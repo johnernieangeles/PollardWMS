@@ -159,6 +159,9 @@ Public Class Menu_Form
     Private Sub COLLECTIONREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONREPORTToolStripMenuItem.Click
         With Collection_Report_Form
             .StartPosition = FormStartPosition.CenterScreen
+            If Me.ActiveMdiChild IsNot Nothing Then
+                Load_MDI(DashBoard)
+            End If
             .ShowDialog()
         End With
     End Sub

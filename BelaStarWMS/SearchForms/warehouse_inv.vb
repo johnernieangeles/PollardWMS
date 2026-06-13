@@ -5,6 +5,7 @@ Imports System.IO
 Public Class warehouse_inv
 
     Private Sub warehouse_inv_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         LoadInventoryReport()
         Me.rvInventory.RefreshReport()
     End Sub

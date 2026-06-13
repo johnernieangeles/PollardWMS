@@ -24,12 +24,16 @@ Partial Class warehouse_inv
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.rvInventory = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Panel1.SuspendLayout()
+        Me.Panel3.SuspendLayout()
         Me.SuspendLayout()
         '
         'Panel1
         '
-        Me.Panel1.Controls.Add(Me.rvInventory)
+        Me.Panel1.Controls.Add(Me.Panel3)
+        Me.Panel1.Controls.Add(Me.Panel2)
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
@@ -42,8 +46,25 @@ Partial Class warehouse_inv
         Me.rvInventory.Location = New System.Drawing.Point(0, 0)
         Me.rvInventory.Name = "rvInventory"
         Me.rvInventory.ServerReport.BearerToken = Nothing
-        Me.rvInventory.Size = New System.Drawing.Size(1063, 539)
+        Me.rvInventory.Size = New System.Drawing.Size(1063, 510)
         Me.rvInventory.TabIndex = 0
+        '
+        'Panel2
+        '
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(0, 0)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(1063, 29)
+        Me.Panel2.TabIndex = 1
+        '
+        'Panel3
+        '
+        Me.Panel3.Controls.Add(Me.rvInventory)
+        Me.Panel3.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Panel3.Location = New System.Drawing.Point(0, 29)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(1063, 510)
+        Me.Panel3.TabIndex = 2
         '
         'warehouse_inv
         '
@@ -54,10 +75,13 @@ Partial Class warehouse_inv
         Me.Name = "warehouse_inv"
         Me.Text = "warehouse_inv"
         Me.Panel1.ResumeLayout(False)
+        Me.Panel3.ResumeLayout(False)
         Me.ResumeLayout(False)
 
     End Sub
 
     Friend WithEvents Panel1 As Panel
     Friend WithEvents rvInventory As Microsoft.Reporting.WinForms.ReportViewer
+    Friend WithEvents Panel2 As Panel
+    Friend WithEvents Panel3 As Panel
 End Class

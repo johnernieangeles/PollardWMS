@@ -23,14 +23,14 @@ Partial Class Collection_Aging_Report_Form
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.rvCollectionAging = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.cboAgent = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.dtpDateFrom = New System.Windows.Forms.DateTimePicker()
+        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.cboAgent = New System.Windows.Forms.ComboBox()
+        Me.rvCollectionAging = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -46,49 +46,12 @@ Partial Class Collection_Aging_Report_Form
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(993, 54)
+        Me.Panel1.Size = New System.Drawing.Size(993, 82)
         Me.Panel1.TabIndex = 0
-        '
-        'rvCollectionAging
-        '
-        Me.rvCollectionAging.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.rvCollectionAging.Location = New System.Drawing.Point(0, 54)
-        Me.rvCollectionAging.Name = "rvCollectionAging"
-        Me.rvCollectionAging.ServerReport.BearerToken = Nothing
-        Me.rvCollectionAging.Size = New System.Drawing.Size(993, 485)
-        Me.rvCollectionAging.TabIndex = 1
-        '
-        'cboAgent
-        '
-        Me.cboAgent.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cboAgent.FormattingEnabled = True
-        Me.cboAgent.Location = New System.Drawing.Point(377, 16)
-        Me.cboAgent.Name = "cboAgent"
-        Me.cboAgent.Size = New System.Drawing.Size(255, 23)
-        Me.cboAgent.TabIndex = 0
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(301, 18)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(71, 15)
-        Me.Label1.TabIndex = 1
-        Me.Label1.Text = "Salesman"
-        '
-        'Button1
-        '
-        Me.Button1.Location = New System.Drawing.Point(646, 10)
-        Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(75, 23)
-        Me.Button1.TabIndex = 2
-        Me.Button1.Text = "View"
-        Me.Button1.UseVisualStyleBackColor = True
         '
         'dtpDateTo
         '
-        Me.dtpDateTo.Location = New System.Drawing.Point(89, 28)
+        Me.dtpDateTo.Location = New System.Drawing.Point(89, 56)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(200, 20)
         Me.dtpDateTo.TabIndex = 9
@@ -97,7 +60,7 @@ Partial Class Collection_Aging_Report_Form
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(12, 31)
+        Me.Label3.Location = New System.Drawing.Point(12, 59)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(57, 13)
         Me.Label3.TabIndex = 8
@@ -107,7 +70,7 @@ Partial Class Collection_Aging_Report_Form
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(12, 11)
+        Me.Label2.Location = New System.Drawing.Point(12, 39)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(69, 13)
         Me.Label2.TabIndex = 7
@@ -115,10 +78,47 @@ Partial Class Collection_Aging_Report_Form
         '
         'dtpDateFrom
         '
-        Me.dtpDateFrom.Location = New System.Drawing.Point(89, 6)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(89, 34)
         Me.dtpDateFrom.Name = "dtpDateFrom"
         Me.dtpDateFrom.Size = New System.Drawing.Size(200, 20)
         Me.dtpDateFrom.TabIndex = 6
+        '
+        'Button1
+        '
+        Me.Button1.Location = New System.Drawing.Point(646, 38)
+        Me.Button1.Name = "Button1"
+        Me.Button1.Size = New System.Drawing.Size(75, 23)
+        Me.Button1.TabIndex = 2
+        Me.Button1.Text = "View"
+        Me.Button1.UseVisualStyleBackColor = True
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(301, 46)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(71, 15)
+        Me.Label1.TabIndex = 1
+        Me.Label1.Text = "Salesman"
+        '
+        'cboAgent
+        '
+        Me.cboAgent.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboAgent.FormattingEnabled = True
+        Me.cboAgent.Location = New System.Drawing.Point(377, 44)
+        Me.cboAgent.Name = "cboAgent"
+        Me.cboAgent.Size = New System.Drawing.Size(255, 23)
+        Me.cboAgent.TabIndex = 0
+        '
+        'rvCollectionAging
+        '
+        Me.rvCollectionAging.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.rvCollectionAging.Location = New System.Drawing.Point(0, 82)
+        Me.rvCollectionAging.Name = "rvCollectionAging"
+        Me.rvCollectionAging.ServerReport.BearerToken = Nothing
+        Me.rvCollectionAging.Size = New System.Drawing.Size(993, 457)
+        Me.rvCollectionAging.TabIndex = 1
         '
         'Collection_Aging_Report_Form
         '

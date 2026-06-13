@@ -5,6 +5,7 @@ Imports Microsoft.Reporting.WinForms
 
 Public Class Collection_Aging_Report_Form
     Private Sub Collection_Aging_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         LoadSalemanCode()
     End Sub
 

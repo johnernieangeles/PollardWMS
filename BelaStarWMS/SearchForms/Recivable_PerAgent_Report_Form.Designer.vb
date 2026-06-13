@@ -23,14 +23,14 @@ Partial Class Recivable_PerAgent_Report_Form
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.dtpDateFrom = New System.Windows.Forms.DateTimePicker()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Button1 = New System.Windows.Forms.Button()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
-        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.rvReceivable = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.Panel2.SuspendLayout()
@@ -48,8 +48,63 @@ Partial Class Recivable_PerAgent_Report_Form
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(993, 61)
+        Me.Panel2.Size = New System.Drawing.Size(993, 101)
         Me.Panel2.TabIndex = 1
+        '
+        'cbBadDebt
+        '
+        Me.cbBadDebt.AutoSize = True
+        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbBadDebt.Location = New System.Drawing.Point(334, 77)
+        Me.cbBadDebt.Name = "cbBadDebt"
+        Me.cbBadDebt.Size = New System.Drawing.Size(147, 19)
+        Me.cbBadDebt.TabIndex = 6
+        Me.cbBadDebt.Text = "Exclude Bad Debts"
+        Me.cbBadDebt.UseVisualStyleBackColor = True
+        '
+        'dtpDateTo
+        '
+        Me.dtpDateTo.Location = New System.Drawing.Point(89, 68)
+        Me.dtpDateTo.Name = "dtpDateTo"
+        Me.dtpDateTo.Size = New System.Drawing.Size(200, 20)
+        Me.dtpDateTo.TabIndex = 5
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Location = New System.Drawing.Point(12, 72)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(61, 15)
+        Me.Label3.TabIndex = 4
+        Me.Label3.Text = "Date To:"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(12, 46)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(78, 15)
+        Me.Label2.TabIndex = 3
+        Me.Label2.Text = "Date From:"
+        '
+        'dtpDateFrom
+        '
+        Me.dtpDateFrom.Location = New System.Drawing.Point(89, 41)
+        Me.dtpDateFrom.Name = "dtpDateFrom"
+        Me.dtpDateFrom.Size = New System.Drawing.Size(200, 20)
+        Me.dtpDateFrom.TabIndex = 2
+        '
+        'Panel3
+        '
+        Me.Panel3.Controls.Add(Me.Button1)
+        Me.Panel3.Controls.Add(Me.cboAgent)
+        Me.Panel3.Controls.Add(Me.Label1)
+        Me.Panel3.Location = New System.Drawing.Point(295, 40)
+        Me.Panel3.Name = "Panel3"
+        Me.Panel3.Size = New System.Drawing.Size(556, 34)
+        Me.Panel3.TabIndex = 1
         '
         'Button1
         '
@@ -61,50 +116,6 @@ Partial Class Recivable_PerAgent_Report_Form
         Me.Button1.Text = "View"
         Me.Button1.UseVisualStyleBackColor = True
         '
-        'dtpDateTo
-        '
-        Me.dtpDateTo.Location = New System.Drawing.Point(89, 32)
-        Me.dtpDateTo.Name = "dtpDateTo"
-        Me.dtpDateTo.Size = New System.Drawing.Size(200, 20)
-        Me.dtpDateTo.TabIndex = 5
-        '
-        'Label3
-        '
-        Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(12, 36)
-        Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(57, 13)
-        Me.Label3.TabIndex = 4
-        Me.Label3.Text = "Date To:"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(12, 10)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(69, 13)
-        Me.Label2.TabIndex = 3
-        Me.Label2.Text = "Date From:"
-        '
-        'dtpDateFrom
-        '
-        Me.dtpDateFrom.Location = New System.Drawing.Point(89, 5)
-        Me.dtpDateFrom.Name = "dtpDateFrom"
-        Me.dtpDateFrom.Size = New System.Drawing.Size(200, 20)
-        Me.dtpDateFrom.TabIndex = 2
-        '
-        'Panel3
-        '
-        Me.Panel3.Controls.Add(Me.Button1)
-        Me.Panel3.Controls.Add(Me.cboAgent)
-        Me.Panel3.Controls.Add(Me.Label1)
-        Me.Panel3.Location = New System.Drawing.Point(295, 4)
-        Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(556, 34)
-        Me.Panel3.TabIndex = 1
-        '
         'cboAgent
         '
         Me.cboAgent.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -113,17 +124,6 @@ Partial Class Recivable_PerAgent_Report_Form
         Me.cboAgent.Name = "cboAgent"
         Me.cboAgent.Size = New System.Drawing.Size(264, 26)
         Me.cboAgent.TabIndex = 1
-        '
-        'cbBadDebt
-        '
-        Me.cbBadDebt.AutoSize = True
-        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cbBadDebt.Location = New System.Drawing.Point(334, 41)
-        Me.cbBadDebt.Name = "cbBadDebt"
-        Me.cbBadDebt.Size = New System.Drawing.Size(134, 17)
-        Me.cbBadDebt.TabIndex = 6
-        Me.cbBadDebt.Text = "Exclude Bad Debts"
-        Me.cbBadDebt.UseVisualStyleBackColor = True
         '
         'Label1
         '
@@ -138,10 +138,10 @@ Partial Class Recivable_PerAgent_Report_Form
         'rvReceivable
         '
         Me.rvReceivable.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.rvReceivable.Location = New System.Drawing.Point(0, 61)
+        Me.rvReceivable.Location = New System.Drawing.Point(0, 101)
         Me.rvReceivable.Name = "rvReceivable"
         Me.rvReceivable.ServerReport.BearerToken = Nothing
-        Me.rvReceivable.Size = New System.Drawing.Size(993, 478)
+        Me.rvReceivable.Size = New System.Drawing.Size(993, 438)
         Me.rvReceivable.TabIndex = 0
         '
         'Recivable_PerAgent_Report_Form

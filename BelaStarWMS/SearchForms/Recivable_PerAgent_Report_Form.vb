@@ -6,6 +6,7 @@ Imports System.Drawing.Printing
 Public Class Recivable_PerAgent_Report_Form
 
     Private Sub Recivable_PerAgent_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         LoadSalemanCode()
     End Sub
 

@@ -780,6 +780,9 @@
     <EmbeddedResource Include="SearchForms\PurchaseAdjust.resx">
       <DependentUpon>PurchaseAdjust.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Receivable_Town_Report_Form.resx">
+      <DependentUpon>Receivable_Town_Report_Form.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Search_User.resx">
       <DependentUpon>Search_User.vb</DependentUpon>
     </EmbeddedResource>

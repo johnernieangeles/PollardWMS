@@ -5,6 +5,7 @@ Imports Microsoft.Reporting.WinForms
 
 Public Class Receivable_PerAgent_PDC_Report_Form
     Private Sub Receivable_PerAgent_PDC_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         LoadSalemanCode()
     End Sub
 
