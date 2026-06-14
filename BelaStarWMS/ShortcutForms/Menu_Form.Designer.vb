@@ -234,67 +234,67 @@ Partial Class Menu_Form
         'COLLECTIONToolStripMenuItem
         '
         Me.COLLECTIONToolStripMenuItem.Name = "COLLECTIONToolStripMenuItem"
-        Me.COLLECTIONToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.COLLECTIONToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.COLLECTIONToolStripMenuItem.Text = "Collection"
         '
         'RETURNEDCHECKSToolStripMenuItem
         '
         Me.RETURNEDCHECKSToolStripMenuItem.Name = "RETURNEDCHECKSToolStripMenuItem"
-        Me.RETURNEDCHECKSToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.RETURNEDCHECKSToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.RETURNEDCHECKSToolStripMenuItem.Text = "Returned Checks"
         '
         'ADJUSTRECEIVABLESToolStripMenuItem
         '
         Me.ADJUSTRECEIVABLESToolStripMenuItem.Name = "ADJUSTRECEIVABLESToolStripMenuItem"
-        Me.ADJUSTRECEIVABLESToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.ADJUSTRECEIVABLESToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.ADJUSTRECEIVABLESToolStripMenuItem.Text = "Adjust Receivables"
         '
         'COLLECTIONADJUSTToolStripMenuItem
         '
         Me.COLLECTIONADJUSTToolStripMenuItem.Name = "COLLECTIONADJUSTToolStripMenuItem"
-        Me.COLLECTIONADJUSTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.COLLECTIONADJUSTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.COLLECTIONADJUSTToolStripMenuItem.Text = "Collection Adjustment"
         '
         'STATEMENTOFACCOUNTToolStripMenuItem
         '
         Me.STATEMENTOFACCOUNTToolStripMenuItem.Name = "STATEMENTOFACCOUNTToolStripMenuItem"
-        Me.STATEMENTOFACCOUNTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.STATEMENTOFACCOUNTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.STATEMENTOFACCOUNTToolStripMenuItem.Text = "Statement of Account"
         '
         'COLLECTIONREPORTToolStripMenuItem
         '
         Me.COLLECTIONREPORTToolStripMenuItem.Name = "COLLECTIONREPORTToolStripMenuItem"
-        Me.COLLECTIONREPORTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.COLLECTIONREPORTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.COLLECTIONREPORTToolStripMenuItem.Text = "Collection Report"
         '
         'COLLECTIONAGINGToolStripMenuItem
         '
         Me.COLLECTIONAGINGToolStripMenuItem.Name = "COLLECTIONAGINGToolStripMenuItem"
-        Me.COLLECTIONAGINGToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.COLLECTIONAGINGToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.COLLECTIONAGINGToolStripMenuItem.Text = "Collection Aging"
         '
         'RECEIVABLEREPORTToolStripMenuItem
         '
         Me.RECEIVABLEREPORTToolStripMenuItem.Name = "RECEIVABLEREPORTToolStripMenuItem"
-        Me.RECEIVABLEREPORTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.RECEIVABLEREPORTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.RECEIVABLEREPORTToolStripMenuItem.Text = "Receivable Report"
         '
         'RECEIVABLEPDCToolStripMenuItem
         '
         Me.RECEIVABLEPDCToolStripMenuItem.Name = "RECEIVABLEPDCToolStripMenuItem"
-        Me.RECEIVABLEPDCToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.RECEIVABLEPDCToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.RECEIVABLEPDCToolStripMenuItem.Text = "Receivable & PDC"
         '
         'BADDEBTSToolStripMenuItem
         '
         Me.BADDEBTSToolStripMenuItem.Name = "BADDEBTSToolStripMenuItem"
-        Me.BADDEBTSToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.BADDEBTSToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.BADDEBTSToolStripMenuItem.Text = "Bad Debts Report"
         '
         'RECEIVABLESPERTOWNToolStripMenuItem
         '
         Me.RECEIVABLESPERTOWNToolStripMenuItem.Name = "RECEIVABLESPERTOWNToolStripMenuItem"
-        Me.RECEIVABLESPERTOWNToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
+        Me.RECEIVABLESPERTOWNToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
         Me.RECEIVABLESPERTOWNToolStripMenuItem.Text = "Receivable Per Town"
         '
         'RECEIVABLEAGINGToolStripMenuItem

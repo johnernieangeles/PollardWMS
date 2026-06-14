@@ -102,7 +102,7 @@ Public Class Menu_Form
     End Sub
 
     Private Sub Menu_Form_Closed(sender As Object, e As EventArgs) Handles MyBase.Closed
-        Application.Exit
+        Application.Exit()
     End Sub
 
     'Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click
@@ -652,7 +652,7 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-
+            Load_MDI(Receivable_Aging_Report_Form)
         End If
     End Sub
 End Class
