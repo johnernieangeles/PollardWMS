@@ -66,6 +66,8 @@ Public Class Receivable_PerAgent_PDC_Report_Form
                     cmd.CommandType = CommandType.StoredProcedure
 
                     cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
+                    cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
