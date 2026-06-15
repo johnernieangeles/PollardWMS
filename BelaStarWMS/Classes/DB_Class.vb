@@ -71,8 +71,8 @@ Public Class DB_Class
 
         With cboArea
             .DataSource = dt
-            .DisplayMember = dt.Columns(0).ColumnName.ToString
-            .ValueMember = dt.Columns(1).ColumnName.ToString
+            .DisplayMember = dt.Columns(1).ColumnName.ToString
+            .ValueMember = dt.Columns(0).ColumnName.ToString
             .SelectedIndex = -1
         End With
 

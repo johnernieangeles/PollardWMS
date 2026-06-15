@@ -3,6 +3,10 @@
 Public Class UserModule_Access
     Public Property UserCode As Integer
     Private Sub UserModule_Access_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Dim Objuser As New DB_Class
+
+        Objuser.Load_to_combo(cboxUserSync, "SELECT UserID , CONCAT(USERS.UserFname, ' ', USERS.UserMname, ' ', USERS.UserLname) as 'FullName' FROM USERS
+        WHERE UserID <> " & UserCode & " AND isActive = 1")
         LoadUsersModuleSelection()
         LoadUsersModuleAccess()
     End Sub
@@ -175,5 +179,46 @@ Public Class UserModule_Access
         con.ExecuteNonQuery(sql, CommandType.Text, params)
         Dim objUserLogs As New User_Logs
         objUserLogs.InsertUserAccess_Logs(UserID, UserModuleID, gUsersId, "REMOVE")
+    End Sub
+
+    Private Sub btnsync_Click(sender As Object, e As EventArgs) Handles btnsync.Click
+        Dim User As New User_Class
+        Dim ModuleName As String = "COPY USER ACCESS"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        End If
+
+        If cboxUserSync.SelectedIndex = -1 Then
+            MessageBox.Show("Please select a reference user to copy access from.", "Reference User Required", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
+
+        Dim UserSync As Integer = cboxUserSync.SelectedValue
+        Dim con As New DB_Class
+        Dim sql As String = "DECLARE @module int
+	DECLARE Ref_Module CURSOR 
+	FOR SELECT UsersModuleId FROM USERMODULE_ACCESS WHERE UsersId = " & UserSync & ";
+
+	OPEN Ref_Module
+	FETCH Ref_Module INTO @module
+
+		WHILE @@FETCH_STATUS = 0
+		BEGIN
+			IF NOT EXISTS (SELECT * FROM USERMODULE_ACCESS WHERE UsersId = " & UserCode & " AND UsersModuleId = @module)
+				INSERT INTO USERMODULE_ACCESS(UsersId, UsersModuleId)
+				VALUES (" & UserCode & ", @module)
+
+			FETCH Ref_Module INTO @module
+		END
+
+	CLOSE Ref_Module;
+	DEALLOCATE Ref_Module;"
+
+        con.ExecuteNonQuery(sql, CommandType.Text)
+
+        MessageBox.Show("Access permissions have been synchronized successfully.", "Synchronization Complete", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        LoadUsersModuleSelection()
+        LoadUsersModuleAccess()
     End Sub
 End Class

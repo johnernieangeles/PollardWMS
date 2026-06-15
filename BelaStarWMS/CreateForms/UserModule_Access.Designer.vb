@@ -22,8 +22,8 @@ Partial Class UserModule_Access
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle7 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle8 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.btnsync = New System.Windows.Forms.Button()
         Me.cboxUserSync = New System.Windows.Forms.ComboBox()
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
@@ -35,6 +35,7 @@ Partial Class UserModule_Access
         Me.dgvUsersModuleSelection = New Krypton.Toolkit.KryptonDataGridView()
         Me.btnAdd = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.GroupBox2.SuspendLayout()
         CType(Me.dgvUsersModuleAccess, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
@@ -87,8 +88,8 @@ Partial Class UserModule_Access
         Me.dgvUsersModuleAccess.Name = "dgvUsersModuleAccess"
         Me.dgvUsersModuleAccess.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
         Me.dgvUsersModuleAccess.ReadOnly = True
-        DataGridViewCellStyle7.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dgvUsersModuleAccess.RowsDefaultCellStyle = DataGridViewCellStyle7
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvUsersModuleAccess.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.dgvUsersModuleAccess.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgvUsersModuleAccess.Size = New System.Drawing.Size(376, 514)
         Me.dgvUsersModuleAccess.StateCommon.Background.Color1 = System.Drawing.Color.White
@@ -155,8 +156,8 @@ Partial Class UserModule_Access
         Me.dgvUsersModuleSelection.Name = "dgvUsersModuleSelection"
         Me.dgvUsersModuleSelection.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
         Me.dgvUsersModuleSelection.ReadOnly = True
-        DataGridViewCellStyle8.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dgvUsersModuleSelection.RowsDefaultCellStyle = DataGridViewCellStyle8
+        DataGridViewCellStyle4.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvUsersModuleSelection.RowsDefaultCellStyle = DataGridViewCellStyle4
         Me.dgvUsersModuleSelection.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgvUsersModuleSelection.Size = New System.Drawing.Size(376, 514)
         Me.dgvUsersModuleSelection.StateCommon.Background.Color1 = System.Drawing.Color.White
@@ -191,12 +192,24 @@ Partial Class UserModule_Access
         Me.Label1.TabIndex = 24
         Me.Label1.Text = "USERS MODULE ACCESS INFORMATION"
         '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.White
+        Me.Label2.Location = New System.Drawing.Point(123, 63)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(123, 20)
+        Me.Label2.TabIndex = 25
+        Me.Label2.Text = "Reference User :"
+        '
         'UserModule_Access
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.ClientSize = New System.Drawing.Size(824, 647)
+        Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.btnsync)
         Me.Controls.Add(Me.cboxUserSync)
@@ -231,4 +244,5 @@ Partial Class UserModule_Access
     Friend WithEvents Label1 As Label
     Friend WithEvents dgvUsersModuleSelection As Krypton.Toolkit.KryptonDataGridView
     Friend WithEvents dgvUsersModuleAccess As Krypton.Toolkit.KryptonDataGridView
+    Friend WithEvents Label2 As Label
 End Class
