@@ -124,9 +124,9 @@ Public Class CreateSalesDataEntry
         lblNetTotal.Text = 0.00
         For Each row2 In KryptonDataGridView1.Rows
             If row2.Cells("code").Value = "" Then Continue For
-            lblGrossTotal.Text = CDbl(lblGrossTotal.Text) + (CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))
-            lblDiscount.Text = CDbl(lblDiscount.Text) + ((CDbl(txtDiscountRate.Text)) * CDbl((CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))) + (CDbl(row2.cells("discount").Value).ToString("N2") * CDbl(row2.cells("ProductCase").Value).ToString("N2")))
-            lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")
+            lblGrossTotal.Text = CDbl(CDbl(lblGrossTotal.Text) + (CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))).ToString("N2")
+            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + ((CDbl(txtDiscountRate.Text)) * CDbl((CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))) + (CDbl(row2.cells("discount").Value).ToString("N2") * CDbl(row2.cells("ProductCase").Value).ToString("N2")))).ToString("N2")
+            lblNetTotal.Text = CDbl(CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")).ToString("N2")
 
         Next
         lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)).ToString("N2")
