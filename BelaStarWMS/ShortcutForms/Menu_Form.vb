@@ -160,10 +160,10 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-            Load_MDI(DashBoard)
+            Load_MDI(CreateSalesDataEntry)
             With CreateSalesDataEntry
                 .StartPosition = FormStartPosition.CenterScreen
-                .ShowDialog()
+                '    .ShowDialog()
             End With
         End If
 
@@ -176,11 +176,11 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-            Load_MDI(DashBoard)
+            Load_MDI(CreatePurchaseOrder)
             With CreatePurchaseOrder
                 .StartPosition = FormStartPosition.CenterScreen
 
-                .ShowDialog()
+                ' .ShowDialog()
             End With
         End If
     End Sub

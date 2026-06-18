@@ -11,6 +11,7 @@
             .DataSource = dt
             .SelectedIndex = -1
         End With
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 
     Private Function load_Supplier() As DataTable
@@ -35,7 +36,7 @@
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value = row("PRO_DES").ToString()
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = "" Then
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = row("COST_CASE").ToString()
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = CDbl(row("COST_CASE").ToString()).ToString("N2")
 
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
@@ -52,6 +53,7 @@
             discount = (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) * CDbl(txtDiscount.Text)
 
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) - discount).ToString("N2")
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value).ToString("N2")
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) = False Then
@@ -60,6 +62,7 @@
             Dim discountpacks As Decimal = 0
             discountpacks = (CDbl(price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")) * CDbl(txtDiscount.Text)
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + ((price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) - discountpacks)))).ToString("N2")
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")
         End If
         lblGrossTotal.Text = 0.00
         lblDiscount.Text = 0.00
@@ -229,5 +232,9 @@
                 End If
             Next
         End If
+    End Sub
+
+    Private Sub txtFreight_Leave(sender As Object, e As EventArgs) Handles txtFreight.Leave
+        txtFreight.Text = CDbl(txtFreight.Text).ToString("N2")
     End Sub
 End Class
