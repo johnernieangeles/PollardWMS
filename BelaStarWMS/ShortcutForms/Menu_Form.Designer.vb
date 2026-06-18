@@ -182,43 +182,43 @@ Partial Class Menu_Form
         'PurchaseOrderToolStripMenuItem
         '
         Me.PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
-        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
         '
         'WarehouseReceivingToolStripMenuItem
         '
         Me.WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
-        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
         '
         'PurchaseAdjustmentToolStripMenuItem
         '
         Me.PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
-        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
         '
         'SalesDataEntryToolStripMenuItem
         '
         Me.SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
-        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
         '
         'InvoicingPrintingToolStripMenuItem
         '
         Me.InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
-        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
         '
         'SalesAdjustmentToolStripMenuItem
         '
         Me.SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
-        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
         '
         'LoadingSummaryToolStripMenuItem
         '
         Me.LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
-        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
+        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
         '
         'ReceivablesToolStripMenuItem
@@ -234,73 +234,73 @@ Partial Class Menu_Form
         'COLLECTIONToolStripMenuItem
         '
         Me.COLLECTIONToolStripMenuItem.Name = "COLLECTIONToolStripMenuItem"
-        Me.COLLECTIONToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.COLLECTIONToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.COLLECTIONToolStripMenuItem.Text = "Collection"
         '
         'RETURNEDCHECKSToolStripMenuItem
         '
         Me.RETURNEDCHECKSToolStripMenuItem.Name = "RETURNEDCHECKSToolStripMenuItem"
-        Me.RETURNEDCHECKSToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.RETURNEDCHECKSToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.RETURNEDCHECKSToolStripMenuItem.Text = "Returned Checks"
         '
         'ADJUSTRECEIVABLESToolStripMenuItem
         '
         Me.ADJUSTRECEIVABLESToolStripMenuItem.Name = "ADJUSTRECEIVABLESToolStripMenuItem"
-        Me.ADJUSTRECEIVABLESToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.ADJUSTRECEIVABLESToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.ADJUSTRECEIVABLESToolStripMenuItem.Text = "Adjust Receivables"
         '
         'COLLECTIONADJUSTToolStripMenuItem
         '
         Me.COLLECTIONADJUSTToolStripMenuItem.Name = "COLLECTIONADJUSTToolStripMenuItem"
-        Me.COLLECTIONADJUSTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.COLLECTIONADJUSTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.COLLECTIONADJUSTToolStripMenuItem.Text = "Collection Adjustment"
         '
         'STATEMENTOFACCOUNTToolStripMenuItem
         '
         Me.STATEMENTOFACCOUNTToolStripMenuItem.Name = "STATEMENTOFACCOUNTToolStripMenuItem"
-        Me.STATEMENTOFACCOUNTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.STATEMENTOFACCOUNTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.STATEMENTOFACCOUNTToolStripMenuItem.Text = "Statement of Account"
         '
         'COLLECTIONREPORTToolStripMenuItem
         '
         Me.COLLECTIONREPORTToolStripMenuItem.Name = "COLLECTIONREPORTToolStripMenuItem"
-        Me.COLLECTIONREPORTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.COLLECTIONREPORTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.COLLECTIONREPORTToolStripMenuItem.Text = "Collection Report"
         '
         'COLLECTIONAGINGToolStripMenuItem
         '
         Me.COLLECTIONAGINGToolStripMenuItem.Name = "COLLECTIONAGINGToolStripMenuItem"
-        Me.COLLECTIONAGINGToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.COLLECTIONAGINGToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.COLLECTIONAGINGToolStripMenuItem.Text = "Collection Aging"
         '
         'RECEIVABLEREPORTToolStripMenuItem
         '
         Me.RECEIVABLEREPORTToolStripMenuItem.Name = "RECEIVABLEREPORTToolStripMenuItem"
-        Me.RECEIVABLEREPORTToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.RECEIVABLEREPORTToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.RECEIVABLEREPORTToolStripMenuItem.Text = "Receivable Report"
         '
         'RECEIVABLEPDCToolStripMenuItem
         '
         Me.RECEIVABLEPDCToolStripMenuItem.Name = "RECEIVABLEPDCToolStripMenuItem"
-        Me.RECEIVABLEPDCToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.RECEIVABLEPDCToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.RECEIVABLEPDCToolStripMenuItem.Text = "Receivable & PDC"
         '
         'BADDEBTSToolStripMenuItem
         '
         Me.BADDEBTSToolStripMenuItem.Name = "BADDEBTSToolStripMenuItem"
-        Me.BADDEBTSToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.BADDEBTSToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.BADDEBTSToolStripMenuItem.Text = "Bad Debts Report"
         '
         'RECEIVABLESPERTOWNToolStripMenuItem
         '
         Me.RECEIVABLESPERTOWNToolStripMenuItem.Name = "RECEIVABLESPERTOWNToolStripMenuItem"
-        Me.RECEIVABLESPERTOWNToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.RECEIVABLESPERTOWNToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.RECEIVABLESPERTOWNToolStripMenuItem.Text = "Receivable Per Town"
         '
         'RECEIVABLEAGINGToolStripMenuItem
         '
         Me.RECEIVABLEAGINGToolStripMenuItem.Name = "RECEIVABLEAGINGToolStripMenuItem"
-        Me.RECEIVABLEAGINGToolStripMenuItem.Size = New System.Drawing.Size(193, 22)
+        Me.RECEIVABLEAGINGToolStripMenuItem.Size = New System.Drawing.Size(243, 26)
         Me.RECEIVABLEAGINGToolStripMenuItem.Text = "Receivable Aging"
         '
         'Report1ToolStripMenuItem
@@ -498,7 +498,7 @@ Partial Class Menu_Form
         Me.Label1.Location = New System.Drawing.Point(0, 5)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(185, 16)
+        Me.Label1.Size = New System.Drawing.Size(186, 16)
         Me.Label1.TabIndex = 3
         Me.Label1.Text = "BELA STAR SYSTEM INC"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopRight
@@ -557,7 +557,7 @@ Partial Class Menu_Form
         Me.Label3.ForeColor = System.Drawing.Color.White
         Me.Label3.Location = New System.Drawing.Point(63, 10)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(112, 16)
+        Me.Label3.Size = New System.Drawing.Size(113, 16)
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '
