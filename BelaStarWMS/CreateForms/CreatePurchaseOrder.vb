@@ -1,5 +1,6 @@
 ﻿Public Class CreatePurchaseOrder
     Public is_new As Boolean
+    Public itemcode As String = ""
     Private Sub CreatePurchaseOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'TODO: This line of code loads data into the 'BelastarDataSet.PRODUCT' table. You can move, or remove it, as needed.
         Me.PRODUCTTableAdapter.Fill(Me.BelastarDataSet.PRODUCT)
@@ -35,14 +36,21 @@
         Dim price_packs As Decimal
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value = row("PRO_DES").ToString()
-            If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = "" Then
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = CDbl(row("COST_CASE").ToString()).ToString("N2")
+            If itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value Then
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")
+            Else
 
+                If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = "" Then
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = CDbl(row("COST_CASE").ToString()).ToString("N2")
+                Else
+
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = CDbl(row("COST_CASE").ToString()).ToString("N2")
+                End If
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = 0.00
 
-
+            itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value
         Next
 
 
@@ -61,7 +69,7 @@
         Else
             Dim discountpacks As Decimal = 0
             discountpacks = (CDbl(price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")) * CDbl(txtDiscount.Text)
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + ((price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) - discountpacks)))).ToString("N2")
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + ((price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value)) - discountpacks))).ToString("N2")
             KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")
         End If
         lblGrossTotal.Text = 0.00
@@ -72,18 +80,19 @@
         For Each row2 In KryptonDataGridView1.Rows
             If row2.cells("code").value = "" Then Continue For
             txtTotalCase.Text = CDbl(CDbl(txtTotalCase.Text) + CDbl(row2.cells("cse").Value).ToString("N2")).ToString("N2")
-            lblGrossTotal.Text = CDbl((CDbl(row2.cells("amount").Value) + lblGrossTotal.Text).ToString("N2")).ToString("N2")
-            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + (CDbl(txtDiscount.Text) * ((CDbl(row2.Cells("cse").Value * row2.Cells("pricecase").Value).ToString("N2"))) + CDbl(price_packs * row2.Cells("pack").Value)).ToString("N2")).ToString("N2")
+            lblGrossTotal.Text = CDbl((((row2.Cells("cse").Value * row2.Cells("pricecase").Value) + (price_packs * row2.Cells("pack").Value)) + lblGrossTotal.Text)).ToString("N2")
+            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text).ToString("N2") + CDbl(txtDiscount.Text).ToString("N2") * ((row2.Cells("cse").Value * row2.Cells("pricecase").Value) + (price_packs * row2.Cells("pack").Value))).ToString("N2")
             lblNetTotal.Text = CDbl(lblGrossTotal.Text + (CDbl(row2.cells("amount").Value))).ToString("N2")
         Next
         lblFreight.Text = CDbl(CDbl(txtFreight.Text).ToString("N2") * (txtTotalCase.Text)).ToString("N2")
-        lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblFreight.Text).ToString("N2")
+        lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblFreight.Text - lblDiscount.Text).ToString("N2")
     End Sub
 
     Private Sub CreatePurchaseOrder_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
 
         If e.KeyCode = Keys.Escape Then
             If MsgBox("Are you sure you want to Cancel Purchase Order ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
+                clearFields()
                 Me.Close()
                 Me.Dispose()
             End If
@@ -135,11 +144,7 @@
                 End If
             End If
         End If
-        If e.KeyCode = Keys.Escape Then
-            clearFields()
-            Me.Close()
-            Me.Dispose()
-        End If
+
     End Sub
     Public Sub clearFields()
         txtReceiptNo.Text = ""
@@ -226,9 +231,9 @@
             Dim dt As DataTable = load_Supplier_by_cbo(cboSupplier.SelectedValue)
             For Each row In dt.Rows
                 If Not IsDBNull(row("DISCOUNT")) Then
-                    txtDiscount.Text = row("DISCOUNT").ToString
+                    txtDiscount.Text = CDbl(row("DISCOUNT").ToString).ToString("N2")
                 Else
-                    txtDiscount.Text = 0
+                    txtDiscount.Text = CDbl(0.00).ToString("N2")
                 End If
             Next
         End If
@@ -236,5 +241,20 @@
 
     Private Sub txtFreight_Leave(sender As Object, e As EventArgs) Handles txtFreight.Leave
         txtFreight.Text = CDbl(txtFreight.Text).ToString("N2")
+    End Sub
+
+    Private Sub KryptonDataGridView1_CurrentCellDirtyStateChanged(sender As Object, e As EventArgs) Handles KryptonDataGridView1.CurrentCellDirtyStateChanged
+        If KryptonDataGridView1.IsCurrentCellDirty Then
+            KryptonDataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
+            If KryptonDataGridView1.CurrentRow.Cells("code").Value = "" Then Exit Sub
+            Dim cellValue As String = KryptonDataGridView1.CurrentRow.Cells("code").Value
+
+            Dim getProduct As New Product_Class
+            Dim dt As DataTable = getProduct.loadBycode(cellValue)
+            For Each row In dt.Rows
+                KryptonDataGridView1.CurrentRow.Cells("productdesc").Value = row("PRO_DES").ToString()
+            Next
+        End If
+
     End Sub
 End Class
