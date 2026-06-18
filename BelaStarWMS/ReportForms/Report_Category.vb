@@ -3,6 +3,7 @@ Imports Microsoft.Reporting.WinForms
 Public Class Report_Category
 
     Private Sub Report_Category_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         load()
         Center_Label()
         Me.ReportViewer1.RefreshReport()

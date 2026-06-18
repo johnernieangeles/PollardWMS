@@ -6,7 +6,6 @@
             LoadSalesman()
 
             btnSave.Text = "Update"
-            txtAcode.Enabled = False
             Me.Text = "Update Salesman"
         Else
             Dim obj As New Salesman_Class
@@ -27,11 +26,51 @@
 
         Dim obj As New Salesman_Class
 
-        If obj.addNewSalesman(txtAcode.Text, txtAsalesman.Text) Then
-            MessageBox.Show("Saved successfully.")
-            Me.Close()
+        If isNew Then
+
+            If obj.SalesmanExists(txtAcode.Text) Then
+                MessageBox.Show("Salesman code already exists.")
+                Exit Sub
+            End If
+
+            If obj.addNewSalesman(txtAcode.Text, txtAsalesman.Text) Then
+
+                MessageBox.Show("Salesman added successfully.")
+                Me.Close()
+
+            Else
+
+                MessageBox.Show("Failed to add salesman.")
+
+            End If
+
         Else
-            MessageBox.Show("Failed.")
+
+            If txtAcode.Text <> Acode Then
+
+                If obj.SalesmanExists(txtAcode.Text) Then
+
+                    MessageBox.Show("Salesman code already exists.")
+                    Exit Sub
+
+                End If
+
+            End If
+
+            If obj.UpdateSalesman(
+            Acode,                  ' original code
+            txtAcode.Text,          ' new code
+            txtAsalesman.Text) Then
+
+                MessageBox.Show("Salesman updated successfully.")
+                Me.Close()
+
+            Else
+
+                MessageBox.Show("Failed to update salesman.")
+
+            End If
+
         End If
     End Sub
 

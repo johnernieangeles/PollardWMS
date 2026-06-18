@@ -123,8 +123,9 @@ Partial Class CreateCustomerForm
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel1.ForeColor = System.Drawing.SystemColors.ControlLightLight
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
+        Me.Panel1.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(742, 652)
+        Me.Panel1.Size = New System.Drawing.Size(989, 802)
         Me.Panel1.TabIndex = 18
         '
         'cboSRname
@@ -133,9 +134,10 @@ Partial Class CreateCustomerForm
         Me.cboSRname.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboSRname.ForeColor = System.Drawing.SystemColors.ControlLightLight
         Me.cboSRname.FormattingEnabled = True
-        Me.cboSRname.Location = New System.Drawing.Point(182, 284)
+        Me.cboSRname.Location = New System.Drawing.Point(243, 350)
+        Me.cboSRname.Margin = New System.Windows.Forms.Padding(4)
         Me.cboSRname.Name = "cboSRname"
-        Me.cboSRname.Size = New System.Drawing.Size(307, 28)
+        Me.cboSRname.Size = New System.Drawing.Size(408, 33)
         Me.cboSRname.TabIndex = 38
         '
         'cboRouteName
@@ -144,9 +146,10 @@ Partial Class CreateCustomerForm
         Me.cboRouteName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboRouteName.ForeColor = System.Drawing.SystemColors.ControlLightLight
         Me.cboRouteName.FormattingEnabled = True
-        Me.cboRouteName.Location = New System.Drawing.Point(182, 226)
+        Me.cboRouteName.Location = New System.Drawing.Point(243, 278)
+        Me.cboRouteName.Margin = New System.Windows.Forms.Padding(4)
         Me.cboRouteName.Name = "cboRouteName"
-        Me.cboRouteName.Size = New System.Drawing.Size(307, 28)
+        Me.cboRouteName.Size = New System.Drawing.Size(408, 33)
         Me.cboRouteName.TabIndex = 37
         '
         'cboAreaName
@@ -155,9 +158,10 @@ Partial Class CreateCustomerForm
         Me.cboAreaName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAreaName.ForeColor = System.Drawing.SystemColors.ControlLightLight
         Me.cboAreaName.FormattingEnabled = True
-        Me.cboAreaName.Location = New System.Drawing.Point(182, 167)
+        Me.cboAreaName.Location = New System.Drawing.Point(243, 206)
+        Me.cboAreaName.Margin = New System.Windows.Forms.Padding(4)
         Me.cboAreaName.Name = "cboAreaName"
-        Me.cboAreaName.Size = New System.Drawing.Size(307, 28)
+        Me.cboAreaName.Size = New System.Drawing.Size(408, 33)
         Me.cboAreaName.TabIndex = 36
         '
         'GroupBox2
@@ -165,20 +169,21 @@ Partial Class CreateCustomerForm
         Me.GroupBox2.Controls.Add(Me.Label21)
         Me.GroupBox2.Controls.Add(Me.Label22)
         Me.GroupBox2.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.GroupBox2.Location = New System.Drawing.Point(0, 584)
-        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox2.Location = New System.Drawing.Point(0, 718)
+        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.GroupBox2.Size = New System.Drawing.Size(742, 68)
+        Me.GroupBox2.Padding = New System.Windows.Forms.Padding(4, 2, 4, 2)
+        Me.GroupBox2.Size = New System.Drawing.Size(989, 84)
         Me.GroupBox2.TabIndex = 35
         Me.GroupBox2.TabStop = False
         '
         'Label21
         '
         Me.Label21.ForeColor = System.Drawing.Color.White
-        Me.Label21.Location = New System.Drawing.Point(361, 15)
+        Me.Label21.Location = New System.Drawing.Point(481, 18)
+        Me.Label21.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label21.Name = "Label21"
-        Me.Label21.Size = New System.Drawing.Size(165, 39)
+        Me.Label21.Size = New System.Drawing.Size(220, 48)
         Me.Label21.TabIndex = 0
         Me.Label21.Text = "DELETE - Remove Data in a record" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "INQUIRE - Display Data Record" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Exit - Return Pr" &
     "evious Menu"
@@ -186,9 +191,10 @@ Partial Class CreateCustomerForm
         'Label22
         '
         Me.Label22.ForeColor = System.Drawing.Color.White
-        Me.Label22.Location = New System.Drawing.Point(13, 15)
+        Me.Label22.Location = New System.Drawing.Point(17, 18)
+        Me.Label22.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label22.Name = "Label22"
-        Me.Label22.Size = New System.Drawing.Size(176, 39)
+        Me.Label22.Size = New System.Drawing.Size(235, 48)
         Me.Label22.TabIndex = 0
         Me.Label22.Text = "ADD - Input Additional Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "CHANGE - Input Additional Data" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "Note : (Use Arrow Ke" &
     "y to Move Cursor)"
@@ -198,9 +204,10 @@ Partial Class CreateCustomerForm
         Me.txtCSTelNo.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSTelNo.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSTelNo.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSTelNo.Location = New System.Drawing.Point(182, 541)
+        Me.txtCSTelNo.Location = New System.Drawing.Point(243, 666)
+        Me.txtCSTelNo.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSTelNo.Name = "txtCSTelNo"
-        Me.txtCSTelNo.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSTelNo.Size = New System.Drawing.Size(408, 30)
         Me.txtCSTelNo.TabIndex = 34
         '
         'txtCustomerContact
@@ -208,9 +215,10 @@ Partial Class CreateCustomerForm
         Me.txtCustomerContact.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCustomerContact.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCustomerContact.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCustomerContact.Location = New System.Drawing.Point(182, 513)
+        Me.txtCustomerContact.Location = New System.Drawing.Point(243, 631)
+        Me.txtCustomerContact.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCustomerContact.Name = "txtCustomerContact"
-        Me.txtCustomerContact.Size = New System.Drawing.Size(307, 26)
+        Me.txtCustomerContact.Size = New System.Drawing.Size(408, 30)
         Me.txtCustomerContact.TabIndex = 33
         '
         'txtCSing
@@ -218,9 +226,10 @@ Partial Class CreateCustomerForm
         Me.txtCSing.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSing.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSing.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSing.Location = New System.Drawing.Point(182, 456)
+        Me.txtCSing.Location = New System.Drawing.Point(243, 561)
+        Me.txtCSing.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSing.Name = "txtCSing"
-        Me.txtCSing.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSing.Size = New System.Drawing.Size(408, 30)
         Me.txtCSing.TabIndex = 32
         '
         'txtCSCreditLimit
@@ -228,9 +237,10 @@ Partial Class CreateCustomerForm
         Me.txtCSCreditLimit.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSCreditLimit.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSCreditLimit.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSCreditLimit.Location = New System.Drawing.Point(182, 484)
+        Me.txtCSCreditLimit.Location = New System.Drawing.Point(243, 596)
+        Me.txtCSCreditLimit.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSCreditLimit.Name = "txtCSCreditLimit"
-        Me.txtCSCreditLimit.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSCreditLimit.Size = New System.Drawing.Size(408, 30)
         Me.txtCSCreditLimit.TabIndex = 32
         '
         'txtCSOil
@@ -238,9 +248,10 @@ Partial Class CreateCustomerForm
         Me.txtCSOil.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSOil.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSOil.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSOil.Location = New System.Drawing.Point(182, 427)
+        Me.txtCSOil.Location = New System.Drawing.Point(243, 526)
+        Me.txtCSOil.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSOil.Name = "txtCSOil"
-        Me.txtCSOil.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSOil.Size = New System.Drawing.Size(408, 30)
         Me.txtCSOil.TabIndex = 31
         '
         'txtCSSugar
@@ -248,9 +259,10 @@ Partial Class CreateCustomerForm
         Me.txtCSSugar.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSSugar.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSSugar.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSSugar.Location = New System.Drawing.Point(182, 399)
+        Me.txtCSSugar.Location = New System.Drawing.Point(243, 491)
+        Me.txtCSSugar.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSSugar.Name = "txtCSSugar"
-        Me.txtCSSugar.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSSugar.Size = New System.Drawing.Size(408, 30)
         Me.txtCSSugar.TabIndex = 30
         '
         'txtCSFlour
@@ -258,9 +270,10 @@ Partial Class CreateCustomerForm
         Me.txtCSFlour.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSFlour.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSFlour.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSFlour.Location = New System.Drawing.Point(182, 370)
+        Me.txtCSFlour.Location = New System.Drawing.Point(243, 455)
+        Me.txtCSFlour.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSFlour.Name = "txtCSFlour"
-        Me.txtCSFlour.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSFlour.Size = New System.Drawing.Size(408, 30)
         Me.txtCSFlour.TabIndex = 29
         '
         'txtCSTerms
@@ -268,9 +281,10 @@ Partial Class CreateCustomerForm
         Me.txtCSTerms.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSTerms.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSTerms.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSTerms.Location = New System.Drawing.Point(182, 342)
+        Me.txtCSTerms.Location = New System.Drawing.Point(243, 421)
+        Me.txtCSTerms.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSTerms.Name = "txtCSTerms"
-        Me.txtCSTerms.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSTerms.Size = New System.Drawing.Size(408, 30)
         Me.txtCSTerms.TabIndex = 28
         '
         'txtCSDiscount
@@ -278,9 +292,10 @@ Partial Class CreateCustomerForm
         Me.txtCSDiscount.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSDiscount.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSDiscount.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSDiscount.Location = New System.Drawing.Point(182, 314)
+        Me.txtCSDiscount.Location = New System.Drawing.Point(243, 386)
+        Me.txtCSDiscount.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSDiscount.Name = "txtCSDiscount"
-        Me.txtCSDiscount.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSDiscount.Size = New System.Drawing.Size(408, 30)
         Me.txtCSDiscount.TabIndex = 27
         '
         'txtCSSRCode
@@ -288,9 +303,10 @@ Partial Class CreateCustomerForm
         Me.txtCSSRCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSSRCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSSRCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSSRCode.Location = New System.Drawing.Point(182, 257)
+        Me.txtCSSRCode.Location = New System.Drawing.Point(243, 316)
+        Me.txtCSSRCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSSRCode.Name = "txtCSSRCode"
-        Me.txtCSSRCode.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSSRCode.Size = New System.Drawing.Size(408, 30)
         Me.txtCSSRCode.TabIndex = 25
         '
         'txtCSRouteCode
@@ -298,10 +314,11 @@ Partial Class CreateCustomerForm
         Me.txtCSRouteCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSRouteCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSRouteCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSRouteCode.Location = New System.Drawing.Point(182, 197)
+        Me.txtCSRouteCode.Location = New System.Drawing.Point(243, 242)
+        Me.txtCSRouteCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSRouteCode.Name = "txtCSRouteCode"
         Me.txtCSRouteCode.ReadOnly = True
-        Me.txtCSRouteCode.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSRouteCode.Size = New System.Drawing.Size(408, 30)
         Me.txtCSRouteCode.TabIndex = 23
         '
         'txtCSAreaCode
@@ -309,10 +326,11 @@ Partial Class CreateCustomerForm
         Me.txtCSAreaCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSAreaCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSAreaCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSAreaCode.Location = New System.Drawing.Point(182, 138)
+        Me.txtCSAreaCode.Location = New System.Drawing.Point(243, 170)
+        Me.txtCSAreaCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSAreaCode.Name = "txtCSAreaCode"
         Me.txtCSAreaCode.ReadOnly = True
-        Me.txtCSAreaCode.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSAreaCode.Size = New System.Drawing.Size(408, 30)
         Me.txtCSAreaCode.TabIndex = 21
         '
         'txtCSAddress
@@ -320,9 +338,10 @@ Partial Class CreateCustomerForm
         Me.txtCSAddress.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSAddress.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSAddress.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSAddress.Location = New System.Drawing.Point(182, 110)
+        Me.txtCSAddress.Location = New System.Drawing.Point(243, 135)
+        Me.txtCSAddress.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSAddress.Name = "txtCSAddress"
-        Me.txtCSAddress.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSAddress.Size = New System.Drawing.Size(408, 30)
         Me.txtCSAddress.TabIndex = 20
         '
         'GroupBox1
@@ -332,11 +351,11 @@ Partial Class CreateCustomerForm
         Me.GroupBox1.Controls.Add(Me.btnChange)
         Me.GroupBox1.Controls.Add(Me.btnAdd)
         Me.GroupBox1.Controls.Add(Me.GroupBox3)
-        Me.GroupBox1.Location = New System.Drawing.Point(515, 50)
-        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox1.Location = New System.Drawing.Point(687, 62)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.GroupBox1.Size = New System.Drawing.Size(217, 241)
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4, 2, 4, 2)
+        Me.GroupBox1.Size = New System.Drawing.Size(289, 297)
         Me.GroupBox1.TabIndex = 19
         Me.GroupBox1.TabStop = False
         '
@@ -344,10 +363,10 @@ Partial Class CreateCustomerForm
         '
         Me.btnExit.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnExit.ForeColor = System.Drawing.Color.White
-        Me.btnExit.Location = New System.Drawing.Point(8, 190)
-        Me.btnExit.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnExit.Location = New System.Drawing.Point(11, 234)
+        Me.btnExit.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnExit.Name = "btnExit"
-        Me.btnExit.Size = New System.Drawing.Size(195, 37)
+        Me.btnExit.Size = New System.Drawing.Size(260, 46)
         Me.btnExit.TabIndex = 5
         Me.btnExit.Text = "&EXIT"
         Me.btnExit.UseVisualStyleBackColor = False
@@ -357,10 +376,10 @@ Partial Class CreateCustomerForm
         Me.btnDelete.Enabled = False
         Me.btnDelete.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDelete.ForeColor = System.Drawing.Color.White
-        Me.btnDelete.Location = New System.Drawing.Point(8, 148)
-        Me.btnDelete.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnDelete.Location = New System.Drawing.Point(11, 182)
+        Me.btnDelete.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnDelete.Name = "btnDelete"
-        Me.btnDelete.Size = New System.Drawing.Size(195, 37)
+        Me.btnDelete.Size = New System.Drawing.Size(260, 46)
         Me.btnDelete.TabIndex = 3
         Me.btnDelete.Text = "&DELETE"
         Me.btnDelete.UseVisualStyleBackColor = False
@@ -370,10 +389,10 @@ Partial Class CreateCustomerForm
         Me.btnChange.Enabled = False
         Me.btnChange.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnChange.ForeColor = System.Drawing.Color.White
-        Me.btnChange.Location = New System.Drawing.Point(8, 107)
-        Me.btnChange.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnChange.Location = New System.Drawing.Point(11, 132)
+        Me.btnChange.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnChange.Name = "btnChange"
-        Me.btnChange.Size = New System.Drawing.Size(195, 37)
+        Me.btnChange.Size = New System.Drawing.Size(260, 46)
         Me.btnChange.TabIndex = 2
         Me.btnChange.Text = "&CHANGE"
         Me.btnChange.UseVisualStyleBackColor = False
@@ -383,10 +402,10 @@ Partial Class CreateCustomerForm
         Me.btnAdd.Enabled = False
         Me.btnAdd.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnAdd.ForeColor = System.Drawing.Color.White
-        Me.btnAdd.Location = New System.Drawing.Point(8, 66)
-        Me.btnAdd.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnAdd.Location = New System.Drawing.Point(11, 81)
+        Me.btnAdd.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnAdd.Name = "btnAdd"
-        Me.btnAdd.Size = New System.Drawing.Size(195, 37)
+        Me.btnAdd.Size = New System.Drawing.Size(260, 46)
         Me.btnAdd.TabIndex = 1
         Me.btnAdd.Text = "&ADD"
         Me.btnAdd.UseVisualStyleBackColor = False
@@ -394,20 +413,21 @@ Partial Class CreateCustomerForm
         'GroupBox3
         '
         Me.GroupBox3.Controls.Add(Me.Label20)
-        Me.GroupBox3.Location = New System.Drawing.Point(8, 9)
-        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox3.Location = New System.Drawing.Point(11, 11)
+        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.GroupBox3.Size = New System.Drawing.Size(195, 50)
+        Me.GroupBox3.Padding = New System.Windows.Forms.Padding(4, 2, 4, 2)
+        Me.GroupBox3.Size = New System.Drawing.Size(260, 62)
         Me.GroupBox3.TabIndex = 0
         Me.GroupBox3.TabStop = False
         '
         'Label20
         '
         Me.Label20.ForeColor = System.Drawing.Color.White
-        Me.Label20.Location = New System.Drawing.Point(4, 14)
+        Me.Label20.Location = New System.Drawing.Point(5, 17)
+        Me.Label20.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(59, 13)
+        Me.Label20.Size = New System.Drawing.Size(79, 16)
         Me.Label20.TabIndex = 0
         Me.Label20.Text = "Record No :"
         '
@@ -416,9 +436,10 @@ Partial Class CreateCustomerForm
         Me.txtCSName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSName.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSName.Location = New System.Drawing.Point(182, 81)
+        Me.txtCSName.Location = New System.Drawing.Point(243, 100)
+        Me.txtCSName.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSName.Name = "txtCSName"
-        Me.txtCSName.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSName.Size = New System.Drawing.Size(408, 30)
         Me.txtCSName.TabIndex = 18
         '
         'txtCSCode
@@ -426,10 +447,10 @@ Partial Class CreateCustomerForm
         Me.txtCSCode.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.txtCSCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtCSCode.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.txtCSCode.Location = New System.Drawing.Point(182, 53)
+        Me.txtCSCode.Location = New System.Drawing.Point(243, 65)
+        Me.txtCSCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSCode.Name = "txtCSCode"
-        Me.txtCSCode.ReadOnly = True
-        Me.txtCSCode.Size = New System.Drawing.Size(307, 26)
+        Me.txtCSCode.Size = New System.Drawing.Size(408, 30)
         Me.txtCSCode.TabIndex = 17
         '
         'GroupBox4
@@ -437,10 +458,10 @@ Partial Class CreateCustomerForm
         Me.GroupBox4.Controls.Add(Me.Label19)
         Me.GroupBox4.Dock = System.Windows.Forms.DockStyle.Top
         Me.GroupBox4.Location = New System.Drawing.Point(0, 0)
-        Me.GroupBox4.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.GroupBox4.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.GroupBox4.Name = "GroupBox4"
-        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
-        Me.GroupBox4.Size = New System.Drawing.Size(742, 43)
+        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(4, 2, 4, 2)
+        Me.GroupBox4.Size = New System.Drawing.Size(989, 53)
         Me.GroupBox4.TabIndex = 16
         Me.GroupBox4.TabStop = False
         '
@@ -448,9 +469,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label19.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label19.ForeColor = System.Drawing.Color.White
-        Me.Label19.Location = New System.Drawing.Point(232, 14)
+        Me.Label19.Location = New System.Drawing.Point(309, 17)
+        Me.Label19.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(293, 20)
+        Me.Label19.Size = New System.Drawing.Size(391, 25)
         Me.Label19.TabIndex = 0
         Me.Label19.Text = "◆◆◆◆◆◆◆◆Edit    Maintenance ◆◆◆◆◆◆◆◆"
         '
@@ -458,9 +480,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label18.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label18.Location = New System.Drawing.Point(0, 541)
+        Me.Label18.Location = New System.Drawing.Point(0, 666)
+        Me.Label18.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(136, 20)
+        Me.Label18.Size = New System.Drawing.Size(181, 25)
         Me.Label18.TabIndex = 15
         Me.Label18.Text = "Customer Tel.No. : "
         '
@@ -468,9 +491,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label17.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label17.Location = New System.Drawing.Point(0, 513)
+        Me.Label17.Location = New System.Drawing.Point(0, 631)
+        Me.Label17.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(140, 20)
+        Me.Label17.Size = New System.Drawing.Size(187, 25)
         Me.Label17.TabIndex = 14
         Me.Label17.Text = "Customer Contact : "
         '
@@ -478,9 +502,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label16.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label16.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label16.Location = New System.Drawing.Point(0, 484)
+        Me.Label16.Location = New System.Drawing.Point(0, 596)
+        Me.Label16.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(158, 20)
+        Me.Label16.Size = New System.Drawing.Size(211, 25)
         Me.Label16.TabIndex = 13
         Me.Label16.Text = "Customer Credit Limit : "
         '
@@ -488,9 +513,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label15.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label15.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label15.Location = New System.Drawing.Point(0, 427)
+        Me.Label15.Location = New System.Drawing.Point(0, 526)
+        Me.Label15.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(163, 20)
+        Me.Label15.Size = New System.Drawing.Size(217, 25)
         Me.Label15.TabIndex = 12
         Me.Label15.Text = "Fats and Oil Discount : "
         '
@@ -498,9 +524,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label14.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label14.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label14.Location = New System.Drawing.Point(0, 456)
+        Me.Label14.Location = New System.Drawing.Point(0, 561)
+        Me.Label14.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(160, 20)
+        Me.Label14.Size = New System.Drawing.Size(213, 25)
         Me.Label14.TabIndex = 12
         Me.Label14.Text = "Ingredients Discount : "
         '
@@ -508,9 +535,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label13.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label13.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label13.Location = New System.Drawing.Point(0, 370)
+        Me.Label13.Location = New System.Drawing.Point(0, 455)
+        Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(122, 20)
+        Me.Label13.Size = New System.Drawing.Size(163, 25)
         Me.Label13.TabIndex = 11
         Me.Label13.Text = "Flour Discount: "
         '
@@ -518,9 +546,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label12.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label12.Location = New System.Drawing.Point(0, 399)
+        Me.Label12.Location = New System.Drawing.Point(0, 491)
+        Me.Label12.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(128, 20)
+        Me.Label12.Size = New System.Drawing.Size(171, 25)
         Me.Label12.TabIndex = 11
         Me.Label12.Text = "Sugar Discount: "
         '
@@ -528,9 +557,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label11.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label11.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label11.Location = New System.Drawing.Point(0, 342)
+        Me.Label11.Location = New System.Drawing.Point(0, 421)
+        Me.Label11.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(130, 20)
+        Me.Label11.Size = New System.Drawing.Size(173, 25)
         Me.Label11.TabIndex = 10
         Me.Label11.Text = "Terms : "
         '
@@ -538,9 +568,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label10.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label10.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label10.Location = New System.Drawing.Point(0, 314)
+        Me.Label10.Location = New System.Drawing.Point(0, 386)
+        Me.Label10.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(146, 20)
+        Me.Label10.Size = New System.Drawing.Size(195, 25)
         Me.Label10.TabIndex = 9
         Me.Label10.Text = "Customer Discount : "
         '
@@ -548,9 +579,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label9.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label9.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label9.Location = New System.Drawing.Point(0, 285)
+        Me.Label9.Location = New System.Drawing.Point(0, 351)
+        Me.Label9.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(152, 20)
+        Me.Label9.Size = New System.Drawing.Size(203, 25)
         Me.Label9.TabIndex = 8
         Me.Label9.Text = "Customer SR Name : "
         '
@@ -558,9 +590,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label8.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label8.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label8.Location = New System.Drawing.Point(0, 257)
+        Me.Label8.Location = New System.Drawing.Point(0, 316)
+        Me.Label8.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(148, 20)
+        Me.Label8.Size = New System.Drawing.Size(197, 25)
         Me.Label8.TabIndex = 7
         Me.Label8.Text = "Customer SR Code : "
         '
@@ -568,9 +601,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label7.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label7.Location = New System.Drawing.Point(0, 226)
+        Me.Label7.Location = New System.Drawing.Point(0, 278)
+        Me.Label7.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(170, 20)
+        Me.Label7.Size = New System.Drawing.Size(227, 25)
         Me.Label7.TabIndex = 6
         Me.Label7.Text = "Customer Route Name : "
         '
@@ -578,9 +612,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label6.Location = New System.Drawing.Point(0, 197)
+        Me.Label6.Location = New System.Drawing.Point(0, 242)
+        Me.Label6.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(166, 20)
+        Me.Label6.Size = New System.Drawing.Size(221, 25)
         Me.Label6.TabIndex = 5
         Me.Label6.Text = "Customer Route Code : "
         '
@@ -588,9 +623,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label5.Location = New System.Drawing.Point(0, 167)
+        Me.Label5.Location = New System.Drawing.Point(0, 206)
+        Me.Label5.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(163, 20)
+        Me.Label5.Size = New System.Drawing.Size(217, 25)
         Me.Label5.TabIndex = 4
         Me.Label5.Text = "Customer Area Name : "
         '
@@ -598,9 +634,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label4.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label4.Location = New System.Drawing.Point(0, 138)
+        Me.Label4.Location = New System.Drawing.Point(0, 170)
+        Me.Label4.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(160, 20)
+        Me.Label4.Size = New System.Drawing.Size(213, 25)
         Me.Label4.TabIndex = 3
         Me.Label4.Text = "Customer Area Code : "
         '
@@ -608,9 +645,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label3.Location = New System.Drawing.Point(0, 110)
+        Me.Label3.Location = New System.Drawing.Point(0, 135)
+        Me.Label3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(143, 20)
+        Me.Label3.Size = New System.Drawing.Size(191, 25)
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "Customer Address : "
         '
@@ -618,9 +656,10 @@ Partial Class CreateCustomerForm
         '
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label2.Location = New System.Drawing.Point(0, 81)
+        Me.Label2.Location = New System.Drawing.Point(0, 100)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(128, 20)
+        Me.Label2.Size = New System.Drawing.Size(171, 25)
         Me.Label2.TabIndex = 1
         Me.Label2.Text = "Customer Name : "
         '
@@ -628,18 +667,20 @@ Partial Class CreateCustomerForm
         '
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Label1.Location = New System.Drawing.Point(0, 53)
+        Me.Label1.Location = New System.Drawing.Point(0, 65)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(124, 20)
+        Me.Label1.Size = New System.Drawing.Size(165, 25)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Customer Code : "
         '
         'CreateCustomerForm
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(742, 652)
+        Me.ClientSize = New System.Drawing.Size(989, 802)
         Me.Controls.Add(Me.Panel1)
+        Me.Margin = New System.Windows.Forms.Padding(4)
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "CreateCustomerForm"

@@ -84,4 +84,77 @@ Public Class ProductCategory_Class
             End Using
         End Using
     End Function
+
+    Public Function CheckIfExists(code As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String = "SELECT * FROM CATEGORY WHERE K_CODE = ?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", code)
+
+                Dim dt As New DataTable
+                Dim da As New OleDbDataAdapter(cmd)
+
+                da.Fill(dt)
+
+                Return dt.Rows.Count > 0
+
+            End Using
+
+        End Using
+
+    End Function
+    Public Function InsertCategory(catCode As String,
+                               catDes As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "INSERT INTO CATEGORY (K_CODE, K_DES) " &
+                "VALUES (?, ?)"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", catCode)
+                cmd.Parameters.AddWithValue("@p2", catDes)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+
+        End Using
+
+    End Function
+
+    Public Function UpdateCategory(oldCode As String,
+                               newCode As String,
+                               catDes As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "UPDATE CATEGORY " &
+                "SET K_CODE = ?, K_DES = ? " &
+                "WHERE K_CODE = ?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", newCode)
+                cmd.Parameters.AddWithValue("@p2", catDes)
+                cmd.Parameters.AddWithValue("@p3", oldCode)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+
+        End Using
+
+    End Function
 End Class

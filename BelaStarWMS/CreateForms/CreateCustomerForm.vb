@@ -46,6 +46,12 @@
 
                 btnChange.Enabled = True
                 btnDelete.Enabled = True
+
+                FormatCurrencyTextBox(txtCSFlour)
+                FormatCurrencyTextBox(txtCSOil)
+                FormatCurrencyTextBox(txtCSSugar)
+                FormatCurrencyTextBox(txtCSing)
+                FormatCurrencyTextBox(txtCSCreditLimit)
             End If
 
         End If
@@ -88,6 +94,16 @@
 
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim objCustomer As New CustomerClass
+
+        If objCustomer.CustomerExists(CInt(txtCSCode.Text)) Then
+            MessageBox.Show("Customer Code already exists. Please use a different code.",
+                        "Duplicate Customer",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning)
+            txtCSCode.Focus()
+            Exit Sub
+        End If
+
         Dim isAdded As Boolean = objCustomer.addNewCustomer(
     CInt(txtCSCode.Text),
     txtCSName.Text,
@@ -117,7 +133,19 @@
 
     Private Sub btnChange_Click(sender As Object, e As EventArgs) Handles btnChange.Click
         Dim objCustomer As New CustomerClass
-        Dim isAdded As Boolean = objCustomer.addNewCustomer(
+
+
+        If txtCSCode.Text <> CustomerCode Then
+
+            If objCustomer.CustomerExists(txtCSCode.Text) Then
+                MessageBox.Show("Product code already exists.")
+                Exit Sub
+            End If
+
+        End If
+
+        Dim isUpdated As Boolean = objCustomer.UpdateCustomer(
+    CInt(CustomerCode),
     CInt(txtCSCode.Text),
     txtCSName.Text,
     txtCSAddress.Text,
@@ -129,14 +157,14 @@
     cboSRname.Text,
     CDec(If(txtCSDiscount.Text = "", "0", txtCSDiscount.Text)),
     CDec(If(txtCSTerms.Text = "", "0", txtCSTerms.Text)),
-    CDec(If(txtCSFlour.Text = "", "0", txtCSFlour.Text)),
-    CDec(If(txtCSSugar.Text = "", "0", txtCSSugar.Text)),
-    CDec(If(txtCSOil.Text = "", "0", txtCSOil.Text)),
-    CDec(If(txtCSing.Text = "", "0", txtCSing.Text)),
-    CDec(If(txtCSCreditLimit.Text = "", "0", txtCSCreditLimit.Text)),
+    CDec(If(txtCSFlour.Text = "", "0", txtCSFlour.Text.Replace(",", ""))),
+    CDec(If(txtCSSugar.Text = "", "0", txtCSSugar.Text.Replace(",", ""))),
+    CDec(If(txtCSOil.Text = "", "0", txtCSOil.Text.Replace(",", ""))),
+    CDec(If(txtCSing.Text = "", "0", txtCSing.Text.Replace(",", ""))),
+    CDec(If(txtCSCreditLimit.Text = "", "0", txtCSCreditLimit.Text.Replace(",", ""))),
     txtCustomerContact.Text,
     txtCSTelNo.Text)
-        If True Then
+        If isUpdated Then
             MessageBox.Show("Customer Updated Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Me.Close()
         Else
@@ -242,4 +270,43 @@
         End If
         e.Handled = True
     End Sub
+
+    Private Sub btnExit_Click(sender As Object, e As EventArgs) Handles btnExit.Click
+        Me.Close()
+    End Sub
+
+    Private Sub txtCSDiscount_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtCSDiscount.Validating
+
+    End Sub
+
+    Private Sub txtCSFlour_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtCSFlour.Validating
+        FormatCurrencyTextBox(txtCSFlour)
+    End Sub
+
+    Private Sub txtCSSugar_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtCSSugar.Validating
+        FormatCurrencyTextBox(txtCSSugar)
+    End Sub
+
+    Private Sub txtCSOil_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtCSOil.Validating
+        FormatCurrencyTextBox(txtCSOil)
+    End Sub
+
+    Private Sub txtCSing_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtCSing.Validating
+        FormatCurrencyTextBox(txtCSing)
+    End Sub
+
+    Private Sub txtCSCreditLimit_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtCSCreditLimit.Validating
+        FormatCurrencyTextBox(txtCSCreditLimit)
+    End Sub
+
+    Private Sub FormatCurrencyTextBox(ByVal txt As System.Windows.Forms.TextBox)
+        If txt.Text.Trim <> "" Then
+            Dim value As Double
+            If Double.TryParse(txt.Text.Replace(",", ""), value) Then
+                txt.Text = value.ToString("N2")
+            End If
+        End If
+    End Sub
+
+
 End Class

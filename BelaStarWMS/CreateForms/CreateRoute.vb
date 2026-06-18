@@ -7,7 +7,6 @@
         If isNew = False Then
             LoadRoute()
             btnsave.Text = "Update"
-            txtRouteCode.Enabled = False
             Me.Text = "Update"
         Else
             btnsave.Text = "Add"
@@ -27,21 +26,49 @@
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
 
-        Dim obj As New Route_Class
 
-        If obj.CheckIfExists(txtRouteCode.Text) AndAlso isNew = True Then
-            MessageBox.Show("Route id already exists.")
-            Exit Sub
-        End If
+        If txtRouteCode.Text.Trim = "" OrElse
+       txtRoutename.Text.Trim = "" Then
 
-        If txtRouteCode.Text = "" Or txtRoutename.Text = "" Then
             MessageBox.Show("Please fill all fields.")
             Exit Sub
+
         End If
 
+        Dim obj As New Route_Class
+        Dim success As Boolean = False
 
+        If isNew Then
+            If obj.CheckIfExists(txtRouteCode.Text.Trim) Then
 
-        If obj.addUpdateRoute(txtRouteCode.Text, txtRoutename.Text) Then
+                MessageBox.Show("Route ID already exists.")
+                Exit Sub
+
+            End If
+
+            success = obj.InsertRoute(
+            txtRouteCode.Text.Trim,
+            txtRoutename.Text.Trim)
+
+        Else
+            If txtRouteCode.Text.Trim <> RouteCode Then
+
+                If obj.CheckIfExists(txtRouteCode.Text.Trim) Then
+
+                    MessageBox.Show("Route ID already exists.")
+                    Exit Sub
+
+                End If
+
+            End If
+
+            success = obj.UpdateRoute(
+            RouteCode,
+            txtRouteCode.Text.Trim,
+            txtRoutename.Text.Trim)
+
+        End If
+        If success Then
             MessageBox.Show("Saved successfully.")
             Me.Close()
         Else
