@@ -5,6 +5,7 @@ Imports System.IO
 Imports Microsoft.Reporting.WinForms
 Public Class BadDebts_Report_Form
     Private Sub BadDebts_Report_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         LoadSalemanCode()
     End Sub
 

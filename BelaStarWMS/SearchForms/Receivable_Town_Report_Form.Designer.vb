@@ -37,11 +37,13 @@ Partial Class Receivable_Town_Report_Form
         Me.Label1 = New System.Windows.Forms.Label()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
         Me.rvTown = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.Panel2)
         Me.Panel1.Controls.Add(Me.Label6)
         Me.Panel1.Controls.Add(Me.cbTown3)
         Me.Panel1.Controls.Add(Me.Label5)
@@ -58,14 +60,14 @@ Partial Class Receivable_Town_Report_Form
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(993, 73)
+        Me.Panel1.Size = New System.Drawing.Size(993, 93)
         Me.Panel1.TabIndex = 0
         '
         'Label6
         '
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(547, 43)
+        Me.Label6.Location = New System.Drawing.Point(547, 65)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(83, 15)
         Me.Label6.TabIndex = 22
@@ -75,7 +77,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cbTown3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbTown3.FormattingEnabled = True
-        Me.cbTown3.Location = New System.Drawing.Point(634, 41)
+        Me.cbTown3.Location = New System.Drawing.Point(634, 63)
         Me.cbTown3.Name = "cbTown3"
         Me.cbTown3.Size = New System.Drawing.Size(175, 21)
         Me.cbTown3.TabIndex = 21
@@ -84,7 +86,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(547, 14)
+        Me.Label5.Location = New System.Drawing.Point(547, 36)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(83, 15)
         Me.Label5.TabIndex = 20
@@ -94,7 +96,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cbTown2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbTown2.FormattingEnabled = True
-        Me.cbTown2.Location = New System.Drawing.Point(634, 12)
+        Me.cbTown2.Location = New System.Drawing.Point(634, 34)
         Me.cbTown2.Name = "cbTown2"
         Me.cbTown2.Size = New System.Drawing.Size(175, 21)
         Me.cbTown2.TabIndex = 19
@@ -103,7 +105,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(303, 42)
+        Me.Label4.Location = New System.Drawing.Point(303, 64)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(83, 15)
         Me.Label4.TabIndex = 18
@@ -113,14 +115,14 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cbTown1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbTown1.FormattingEnabled = True
-        Me.cbTown1.Location = New System.Drawing.Point(388, 41)
+        Me.cbTown1.Location = New System.Drawing.Point(388, 63)
         Me.cbTown1.Name = "cbTown1"
         Me.cbTown1.Size = New System.Drawing.Size(155, 21)
         Me.cbTown1.TabIndex = 17
         '
         'dtpDateTo
         '
-        Me.dtpDateTo.Location = New System.Drawing.Point(91, 34)
+        Me.dtpDateTo.Location = New System.Drawing.Point(91, 56)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(200, 20)
         Me.dtpDateTo.TabIndex = 16
@@ -129,7 +131,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(14, 37)
+        Me.Label3.Location = New System.Drawing.Point(14, 59)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(57, 13)
         Me.Label3.TabIndex = 15
@@ -139,7 +141,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(14, 17)
+        Me.Label2.Location = New System.Drawing.Point(14, 39)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(69, 13)
         Me.Label2.TabIndex = 14
@@ -147,14 +149,14 @@ Partial Class Receivable_Town_Report_Form
         '
         'dtpDateFrom
         '
-        Me.dtpDateFrom.Location = New System.Drawing.Point(91, 12)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(91, 34)
         Me.dtpDateFrom.Name = "dtpDateFrom"
         Me.dtpDateFrom.Size = New System.Drawing.Size(200, 20)
         Me.dtpDateFrom.TabIndex = 13
         '
         'Button1
         '
-        Me.Button1.Location = New System.Drawing.Point(815, 20)
+        Me.Button1.Location = New System.Drawing.Point(815, 42)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(75, 23)
         Me.Button1.TabIndex = 12
@@ -165,7 +167,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(303, 13)
+        Me.Label1.Location = New System.Drawing.Point(303, 35)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(71, 15)
         Me.Label1.TabIndex = 11
@@ -175,7 +177,7 @@ Partial Class Receivable_Town_Report_Form
         '
         Me.cboAgent.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAgent.FormattingEnabled = True
-        Me.cboAgent.Location = New System.Drawing.Point(388, 12)
+        Me.cboAgent.Location = New System.Drawing.Point(388, 34)
         Me.cboAgent.Name = "cboAgent"
         Me.cboAgent.Size = New System.Drawing.Size(155, 21)
         Me.cboAgent.TabIndex = 10
@@ -183,11 +185,19 @@ Partial Class Receivable_Town_Report_Form
         'rvTown
         '
         Me.rvTown.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.rvTown.Location = New System.Drawing.Point(0, 73)
+        Me.rvTown.Location = New System.Drawing.Point(0, 93)
         Me.rvTown.Name = "rvTown"
         Me.rvTown.ServerReport.BearerToken = Nothing
-        Me.rvTown.Size = New System.Drawing.Size(993, 466)
+        Me.rvTown.Size = New System.Drawing.Size(993, 446)
         Me.rvTown.TabIndex = 1
+        '
+        'Panel2
+        '
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(0, 0)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(993, 23)
+        Me.Panel2.TabIndex = 23
         '
         'Receivable_Town_Report_Form
         '
@@ -219,4 +229,5 @@ Partial Class Receivable_Town_Report_Form
     Friend WithEvents Label4 As Label
     Friend WithEvents cbTown1 As ComboBox
     Friend WithEvents rvTown As Microsoft.Reporting.WinForms.ReportViewer
+    Friend WithEvents Panel2 As Panel
 End Class

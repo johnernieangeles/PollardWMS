@@ -765,6 +765,10 @@
     <EmbeddedResource Include="ReportForms\TruckLoadingSummary.resx">
       <DependentUpon>TruckLoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
+    <Content Include="Reports\AgingSummary_PerSalesman.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Reports\Collection_Aging_Report.rdlc" />
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -785,6 +789,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\SearchLoadingSummary.resx">
       <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
+      </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Receivable_Aging_Report_Form.resx">
+      <DependentUpon>Receivable_Aging_Report_Form.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\Receivable_Town_Report_Form.resx">
+      <DependentUpon>Receivable_Town_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Search_User.resx">
       <DependentUpon>Search_User.vb</DependentUpon>

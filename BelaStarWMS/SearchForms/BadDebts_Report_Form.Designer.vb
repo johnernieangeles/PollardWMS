@@ -39,10 +39,10 @@ Partial Class BadDebts_Report_Form
         'rvBadDebts
         '
         Me.rvBadDebts.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.rvBadDebts.Location = New System.Drawing.Point(0, 61)
+        Me.rvBadDebts.Location = New System.Drawing.Point(0, 89)
         Me.rvBadDebts.Name = "rvBadDebts"
         Me.rvBadDebts.ServerReport.BearerToken = Nothing
-        Me.rvBadDebts.Size = New System.Drawing.Size(993, 478)
+        Me.rvBadDebts.Size = New System.Drawing.Size(993, 450)
         Me.rvBadDebts.TabIndex = 2
         '
         'Panel2
@@ -55,12 +55,12 @@ Partial Class BadDebts_Report_Form
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(993, 61)
+        Me.Panel2.Size = New System.Drawing.Size(993, 89)
         Me.Panel2.TabIndex = 3
         '
         'dtpDateTo
         '
-        Me.dtpDateTo.Location = New System.Drawing.Point(89, 32)
+        Me.dtpDateTo.Location = New System.Drawing.Point(89, 59)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(200, 20)
         Me.dtpDateTo.TabIndex = 5
@@ -69,7 +69,7 @@ Partial Class BadDebts_Report_Form
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(12, 36)
+        Me.Label3.Location = New System.Drawing.Point(12, 63)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(57, 13)
         Me.Label3.TabIndex = 4
@@ -79,7 +79,7 @@ Partial Class BadDebts_Report_Form
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(12, 10)
+        Me.Label2.Location = New System.Drawing.Point(12, 37)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(69, 13)
         Me.Label2.TabIndex = 3
@@ -87,7 +87,7 @@ Partial Class BadDebts_Report_Form
         '
         'dtpDateFrom
         '
-        Me.dtpDateFrom.Location = New System.Drawing.Point(89, 5)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(89, 32)
         Me.dtpDateFrom.Name = "dtpDateFrom"
         Me.dtpDateFrom.Size = New System.Drawing.Size(200, 20)
         Me.dtpDateFrom.TabIndex = 2
@@ -97,7 +97,7 @@ Partial Class BadDebts_Report_Form
         Me.Panel3.Controls.Add(Me.Button1)
         Me.Panel3.Controls.Add(Me.cboAgent)
         Me.Panel3.Controls.Add(Me.Label1)
-        Me.Panel3.Location = New System.Drawing.Point(295, 4)
+        Me.Panel3.Location = New System.Drawing.Point(295, 31)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(556, 34)
         Me.Panel3.TabIndex = 1

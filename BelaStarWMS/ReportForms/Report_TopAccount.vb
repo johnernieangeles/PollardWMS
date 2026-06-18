@@ -7,6 +7,7 @@ Public Class Report_TopAccount
     Dim SmanCode As String
     Dim SManName As String
     Private Sub Report_TopAccount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub

@@ -28,6 +28,10 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         Me.Button1 = New System.Windows.Forms.Button()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.dtpDateFrom = New System.Windows.Forms.DateTimePicker()
         Me.Panel2.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.SuspendLayout()
@@ -35,19 +39,23 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         'rvReceivable
         '
         Me.rvReceivable.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.rvReceivable.Location = New System.Drawing.Point(0, 47)
+        Me.rvReceivable.Location = New System.Drawing.Point(0, 83)
         Me.rvReceivable.Name = "rvReceivable"
         Me.rvReceivable.ServerReport.BearerToken = Nothing
-        Me.rvReceivable.Size = New System.Drawing.Size(993, 492)
+        Me.rvReceivable.Size = New System.Drawing.Size(993, 488)
         Me.rvReceivable.TabIndex = 2
         '
         'Panel2
         '
+        Me.Panel2.Controls.Add(Me.dtpDateTo)
+        Me.Panel2.Controls.Add(Me.Label3)
+        Me.Panel2.Controls.Add(Me.Label2)
+        Me.Panel2.Controls.Add(Me.dtpDateFrom)
         Me.Panel2.Controls.Add(Me.Panel3)
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(993, 47)
+        Me.Panel2.Size = New System.Drawing.Size(993, 83)
         Me.Panel2.TabIndex = 3
         '
         'Panel3
@@ -55,7 +63,7 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         Me.Panel3.Controls.Add(Me.Button1)
         Me.Panel3.Controls.Add(Me.cboAgent)
         Me.Panel3.Controls.Add(Me.Label1)
-        Me.Panel3.Location = New System.Drawing.Point(190, 8)
+        Me.Panel3.Location = New System.Drawing.Point(306, 36)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(517, 36)
         Me.Panel3.TabIndex = 1
@@ -89,16 +97,51 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Salesman:"
         '
+        'dtpDateTo
+        '
+        Me.dtpDateTo.Location = New System.Drawing.Point(87, 58)
+        Me.dtpDateTo.Name = "dtpDateTo"
+        Me.dtpDateTo.Size = New System.Drawing.Size(200, 20)
+        Me.dtpDateTo.TabIndex = 9
+        '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Location = New System.Drawing.Point(10, 62)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(61, 15)
+        Me.Label3.TabIndex = 8
+        Me.Label3.Text = "Date To:"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(10, 36)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(78, 15)
+        Me.Label2.TabIndex = 7
+        Me.Label2.Text = "Date From:"
+        '
+        'dtpDateFrom
+        '
+        Me.dtpDateFrom.Location = New System.Drawing.Point(87, 31)
+        Me.dtpDateFrom.Name = "dtpDateFrom"
+        Me.dtpDateFrom.Size = New System.Drawing.Size(200, 20)
+        Me.dtpDateFrom.TabIndex = 6
+        '
         'Receivable_PerAgent_PDC_Report_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(993, 539)
+        Me.ClientSize = New System.Drawing.Size(993, 571)
         Me.Controls.Add(Me.rvReceivable)
         Me.Controls.Add(Me.Panel2)
         Me.Name = "Receivable_PerAgent_PDC_Report_Form"
         Me.Text = "Receivable_PerAgent_PDC_Report_Form"
         Me.Panel2.ResumeLayout(False)
+        Me.Panel2.PerformLayout()
         Me.Panel3.ResumeLayout(False)
         Me.Panel3.PerformLayout()
         Me.ResumeLayout(False)
@@ -111,4 +154,8 @@ Partial Class Receivable_PerAgent_PDC_Report_Form
     Friend WithEvents Button1 As Button
     Friend WithEvents cboAgent As ComboBox
     Friend WithEvents Label1 As Label
+    Friend WithEvents dtpDateTo As DateTimePicker
+    Friend WithEvents Label3 As Label
+    Friend WithEvents Label2 As Label
+    Friend WithEvents dtpDateFrom As DateTimePicker
 End Class
