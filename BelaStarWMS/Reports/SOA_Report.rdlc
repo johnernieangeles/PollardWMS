@@ -449,7 +449,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!AR_DATE.Value</Value>
+                              <Value>=IIF(Fields!AR_DATE.Value = CDate("1900-01-01"), "", Fields!AR_DATE.Value)</Value>
                               <Style>
                                 <FontSize>9pt</FontSize>
                                 <Format>MMMM d, yyyy</Format>
@@ -483,7 +483,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!AR_INVNO.Value</Value>
+                              <Value>=IIF(Fields!AR_INVNO.Value=0, "",Fields!AR_INVNO.Value)</Value>
                               <Style>
                                 <FontSize>9pt</FontSize>
                               </Style>
@@ -516,7 +516,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Fields!AR_DUEDATE.Value</Value>
+                              <Value>=IIF(Fields!AR_DUEDATE.Value = CDate("1900-01-01"), "", Fields!AR_DUEDATE.Value)</Value>
                               <Style>
                                 <FontSize>9pt</FontSize>
                                 <Format>MMMM d, yyyy</Format>
