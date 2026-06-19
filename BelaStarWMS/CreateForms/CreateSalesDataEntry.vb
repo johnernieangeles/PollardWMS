@@ -1,5 +1,6 @@
 ﻿Imports Microsoft.Reporting.WinForms
 Public Class CreateSalesDataEntry
+    Dim itemcode As String = ""
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs)
 
     End Sub
@@ -16,14 +17,14 @@ Public Class CreateSalesDataEntry
                 txtAreaName.Text = row("C_AreaName").ToString()
                 txtRoute.Text = row("C_RouteNam").ToString()
                 txtSalesmanCode.Text = row("C_SRname").ToString()
-                txtCRLimit.Text = row("C_Crlimit").ToString()
-                txtAr.Text = load_Balance(txtCustomerCode.Text)
-                txtPdc.Text = load_PDC(txtCustomerCode.Text)
-                txtCRLbal.Text = CDec(txtCRLimit.Text) - CDec(txtAr.Text)
+                txtCRLimit.Text = CDbl(row("C_Crlimit").ToString()).ToString("N2")
+                txtAr.Text = CDbl(load_Balance(txtCustomerCode.Text)).ToString("N2")
+                txtPdc.Text = CDbl(load_PDC(txtCustomerCode.Text)).ToString("N2")
+                txtCRLbal.Text = CDbl(CDec(txtCRLimit.Text) - CDec(txtAr.Text)).ToString("N2")
                 txtSalesInvoice.Text = ""
-                txtDiscountRate.Text = row("s_Discount").ToString()
+                txtDiscountRate.Text = IIf(IsDBNull(row("s_Discount").ToString()), 0, row("s_Discount").ToString())
                 txtTerms.Text = row("C_Terms").ToString()
-                txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text) - 1)
+                txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text))
             Next
 
 
@@ -73,17 +74,30 @@ Public Class CreateSalesDataEntry
         Dim price_packs As Decimal
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value = row("PRO_DES").ToString()
-            If KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = 0 Then
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = row("PRICE_CASE").ToString()
+            If itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value Then
+
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value).ToString("N2")
+
+            Else
+
+                If KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = 0 Then
+
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(row("PRICE_CASE").ToString()).ToString("N2")
+                Else
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(row("PRICE_CASE").ToString()).ToString("N2")
+                End If
+
+
             End If
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = row("DISC").ToString()
+
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = CDbl(row("DISC").ToString()).ToString("N2")
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = 0.00
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(0.00).ToString("N2")
             lblQuantityCase.Text = CDbl(row("Stock_Case").ToString()).ToString("N2")
             lblQuantityPacks.Text = CDbl(row("Stock_Pack").ToString()).ToString("N2")
-
+            itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value
         Next
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value) = False Then
             Exit Sub
@@ -91,7 +105,7 @@ Public Class CreateSalesDataEntry
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value > CDbl(lblQuantityCase.Text) Then
 
                 MsgBox("Input Case is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = ""
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = "0.00"
                 Exit Sub
             Else
 
@@ -102,6 +116,7 @@ Public Class CreateSalesDataEntry
                     KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(grossTotalCase - (grossTotalCase * txtDiscountRate.Text)).ToString("N2") - (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") * KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)
                 End If
             End If
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value).ToString("N2")
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value) = False Then
@@ -110,7 +125,7 @@ Public Class CreateSalesDataEntry
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > CDbl(lblQuantityPacks.Text) Then
 
                 MsgBox("Input Packs is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = ""
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = "0.00"
                 Exit Sub
             Else
                 Dim grossTotalPacks As Decimal = KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value * price_packs
@@ -118,15 +133,17 @@ Public Class CreateSalesDataEntry
 
                 KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + (grossTotalPacks - (grossTotalPacks * txtDiscountRate.Text))).ToString("N2")
             End If
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value).ToString("N2")
         End If
+        KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2")
         lblGrossTotal.Text = 0.00
         lblDiscount.Text = 0.00
         lblNetTotal.Text = 0.00
         For Each row2 In KryptonDataGridView1.Rows
             If row2.Cells("code").Value = "" Then Continue For
-            lblGrossTotal.Text = CDbl(lblGrossTotal.Text) + (CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))
-            lblDiscount.Text = CDbl(lblDiscount.Text) + ((CDbl(txtDiscountRate.Text)) * CDbl((CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))) + (CDbl(row2.cells("discount").Value).ToString("N2") * CDbl(row2.cells("ProductCase").Value).ToString("N2")))
-            lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")
+            lblGrossTotal.Text = CDbl(CDbl(lblGrossTotal.Text) + (CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))).ToString("N2")
+            lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + ((CDbl(txtDiscountRate.Text)) * CDbl((CDbl((row2.cells("ProductCase").value * row2.cells("Price").value) + (price_packs * row2.cells("packs").value)).ToString("N2"))) + (CDbl(row2.cells("discount").Value).ToString("N2") * CDbl(row2.cells("ProductCase").Value).ToString("N2")))).ToString("N2")
+            lblNetTotal.Text = CDbl(CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")).ToString("N2")
 
         Next
         lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)).ToString("N2")
@@ -143,6 +160,7 @@ Public Class CreateSalesDataEntry
         csclass.load_Agent(txtSalesmanCode)
         csclass.loadCustomerCode(txtCustomerCode)
         csclass.loadCustomerName(txtCustomerName)
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 
     Private Sub CreateSalesDataEntry_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
@@ -164,11 +182,11 @@ Public Class CreateSalesDataEntry
                         Exit Sub
                     End If
                     If CheckSalesInvoice(txtSalesInvoice.Text) = True Then
-                     MessageBox.Show("Sales Invoice number Already Exists. Please Enter New Sales Invoice", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        MessageBox.Show("Sales Invoice number Already Exists. Please Enter New Sales Invoice", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                         Exit Sub
-                    End if
-                        
-                        For Each row In KryptonDataGridView1.Rows
+                    End If
+
+                    For Each row In KryptonDataGridView1.Rows
                         Dim getProduct As New Product_Class
                         If row.cells("code").Value = "" Then Continue For
                         Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
@@ -204,15 +222,15 @@ Public Class CreateSalesDataEntry
             End If
 
             Dim dt As New DataTable()
-                Dim con As New DB_Class
+            Dim con As New DB_Class
 
-                dt = con.ExecuteReader("EXEC sp_select_invoice " & txtSalesInvoice.Text, CommandType.Text)
+            dt = con.ExecuteReader("EXEC sp_select_invoice " & txtSalesInvoice.Text, CommandType.Text)
 
             Dim frm As New Form()
-                Dim rpt As New Microsoft.Reporting.WinForms.ReportViewer()
+            Dim rpt As New Microsoft.Reporting.WinForms.ReportViewer()
 
-                rpt.Dock = DockStyle.Fill
-                rpt.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local
+            rpt.Dock = DockStyle.Fill
+            rpt.ProcessingMode = Microsoft.Reporting.WinForms.ProcessingMode.Local
 
             Dim reportPath As String =
                     Application.StartupPath & "\Reports\Invoice.rdlc"
@@ -221,19 +239,19 @@ Public Class CreateSalesDataEntry
 
             rpt.LocalReport.DataSources.Clear()
 
-                Dim rds As New Microsoft.Reporting.WinForms.ReportDataSource("dsInvoice", dt)
-                rpt.LocalReport.DataSources.Add(rds)
+            Dim rds As New Microsoft.Reporting.WinForms.ReportDataSource("dsInvoice", dt)
+            rpt.LocalReport.DataSources.Add(rds)
 
             If rpt.LocalReport.GetParameters().Count > 0 Then
-                    Dim param As New Microsoft.Reporting.WinForms.ReportParameter("SALES_INV", txtSalesInvoice.Text)
-                    rpt.LocalReport.SetParameters(param)
-                End If
+                Dim param As New Microsoft.Reporting.WinForms.ReportParameter("SALES_INV", txtSalesInvoice.Text)
+                rpt.LocalReport.SetParameters(param)
+            End If
 
             rpt.RefreshReport()
 
             frm.Controls.Add(rpt)
-                frm.WindowState = FormWindowState.Maximized
-                frm.ShowDialog()
+            frm.WindowState = FormWindowState.Maximized
+            frm.ShowDialog()
 
         End If
     End Sub
@@ -244,12 +262,12 @@ Public Class CreateSalesDataEntry
         txtAreaName.Text = ""
         txtRoute.Text = ""
         txtSalesmanCode.Text = ""
-        txtCRLimit.Text = ""
-        txtAr.Text = ""
-        txtPdc.Text = ""
-        txtCRLbal.Text = ""
+        txtCRLimit.Text = "0.00"
+        txtAr.Text = "0.00"
+        txtPdc.Text = "0.00"
+        txtCRLbal.Text = "0.00"
         txtSalesInvoice.Text = ""
-        txtDiscountRate.Text = ""
+        txtDiscountRate.Text = "0.00"
         txtTerms.Text = ""
         txtDueDate.Text = DateTime.Now
         lblQuantityCase.Text = "0.00"
@@ -354,5 +372,18 @@ Public Class CreateSalesDataEntry
         Return isExist
     End Function
 
+    Private Sub KryptonDataGridView1_CurrentCellDirtyStateChanged(sender As Object, e As EventArgs) Handles KryptonDataGridView1.CurrentCellDirtyStateChanged
+        If KryptonDataGridView1.IsCurrentCellDirty Then
+            KryptonDataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
+            If KryptonDataGridView1.CurrentRow.Cells("code").Value = "" Then Exit Sub
+            Dim cellValue As String = KryptonDataGridView1.CurrentRow.Cells("code").Value
 
+            Dim getProduct As New Product_Class
+            Dim dt As DataTable = getProduct.loadBycode(cellValue)
+            For Each row In dt.Rows
+                KryptonDataGridView1.CurrentRow.Cells("ProductDescription").Value = row("PRO_DES").ToString()
+            Next
+        End If
+
+    End Sub
 End Class

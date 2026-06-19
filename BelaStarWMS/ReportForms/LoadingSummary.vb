@@ -56,7 +56,7 @@ Public Class LoadingSummary
         If e.KeyCode = Keys.Enter Then
             Dim dt As New DataTable()
 
-            dt = GetLoadingSummaryData(dtDateFrom.Value.Date, dtDateTo.Value.Date)
+            dt = GetLoadingSummaryData(dtDateFrom.Value.ToString("MM-dd-yyyy"), dtDateTo.Value.ToString("MM-dd-yyyy"))
 
             If dt.Rows.Count > 0 Then
                 With SearchLoadingSummary
@@ -71,11 +71,11 @@ Public Class LoadingSummary
                             )
 
                     Next
-                    ._dateFrom = dtDateFrom.Value
-                    ._dateTo = dtDateTo.Value
-                    .ShowDialog()
-                End With
+                    ._dateFrom = dtDateFrom.Value.ToString("MM-dd-yyyy")
+                    ._dateTo = dtDateTo.Value.ToString("MM-dd-yyyy")
 
+                End With
+                Menu_Form.Load_MDI(SearchLoadingSummary)
             Else
                 MsgBox("No data found for the selected date range.", MsgBoxStyle.Information)
             End If
@@ -85,6 +85,7 @@ Public Class LoadingSummary
             Me.Close()
             Me.Dispose()
         End If
+        Me.Close()
     End Sub
 
     Private Function GetLoadingSummaryData(dateFrom As Date, dateTo As Date) As DataTable

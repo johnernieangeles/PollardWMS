@@ -2,6 +2,7 @@
     Public _dateFrom As Date
     Public _dateTo As Date
     Private Sub SearchLoadingSummary_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         Label1.Text = "RECORD : " & DataGridView1.Rows.Count & " / " & DataGridView1.Rows.Count
     End Sub
 
