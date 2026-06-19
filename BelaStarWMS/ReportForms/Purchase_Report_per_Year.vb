@@ -4,6 +4,7 @@ Imports Microsoft.Reporting.WinForms
 Public Class Purchase_Report_per_Year
     Private Sub Purchase_Report_per_Year_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.ReportViewer1.RefreshReport()
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
@@ -16,7 +17,7 @@ Public Class Purchase_Report_per_Year
 
             Dim dt As DataTable = con.ExecuteReader("
                  SELECT DATENAME(MONTH,PURHIST.PO_DATE) as date,DATENAME(YEAR,PURHIST.PO_DATE) as _year,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
-            	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE DATENAME(YEAR,PURHIST.PO_DATE) = '" & year.Text & "'
+            	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE DATENAME(YEAR,PURHIST.PO_DATE) = '" & year.Text & "' 	ORDER BY DATEPART(MONTH,PURHIST.PO_DATE)
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Purchase_Report_per_Year.rdlc")

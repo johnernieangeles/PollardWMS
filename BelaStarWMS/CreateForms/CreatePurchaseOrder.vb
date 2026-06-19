@@ -61,7 +61,7 @@
             discount = (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) * CDbl(txtDiscount.Text)
 
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) - discount).ToString("N2")
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value).ToString("N2")
+            '     KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value).ToString("N2")
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) = False Then
@@ -70,7 +70,7 @@
             Dim discountpacks As Decimal = 0
             discountpacks = (CDbl(price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")) * CDbl(txtDiscount.Text)
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl((CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + ((price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value)) - discountpacks))).ToString("N2")
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")
+            '      KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")
         End If
         lblGrossTotal.Text = 0.00
         lblDiscount.Text = 0.00

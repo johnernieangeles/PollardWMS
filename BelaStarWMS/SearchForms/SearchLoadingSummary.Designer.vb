@@ -22,18 +22,21 @@ Partial Class SearchLoadingSummary
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.cs_Inv = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cs_date = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cs_code = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cs_name = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cs_remarks = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cs_srcode = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel2.SuspendLayout()
@@ -53,57 +56,32 @@ Partial Class SearchLoadingSummary
         '
         Me.DataGridView1.AllowUserToAddRows = False
         Me.DataGridView1.AllowUserToDeleteRows = False
-        Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer), CType(CType(224, Byte), Integer))
+        Me.DataGridView1.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
+        Me.DataGridView1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.DataGridView1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Control
+        DataGridViewCellStyle2.Font = New System.Drawing.Font("Arial Narrow", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.WindowText
+        DataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.DataGridView1.ColumnHeadersDefaultCellStyle = DataGridViewCellStyle2
+        Me.DataGridView1.ColumnHeadersHeight = 25
         Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.cs_Inv, Me.cs_date, Me.cs_code, Me.cs_name, Me.cs_remarks, Me.cs_srcode})
-        Me.DataGridView1.Dock = System.Windows.Forms.DockStyle.Fill
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft
+        DataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        DataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText
+        DataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight
+        DataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText
+        DataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.[False]
+        Me.DataGridView1.DefaultCellStyle = DataGridViewCellStyle3
         Me.DataGridView1.Location = New System.Drawing.Point(0, 33)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.Size = New System.Drawing.Size(1410, 609)
         Me.DataGridView1.TabIndex = 2
-        '
-        'cs_Inv
-        '
-        Me.cs_Inv.FillWeight = 2.601361!
-        Me.cs_Inv.HeaderText = "CS_INVNO"
-        Me.cs_Inv.Name = "cs_Inv"
-        Me.cs_Inv.ReadOnly = True
-        Me.cs_Inv.Width = 150
-        '
-        'cs_date
-        '
-        Me.cs_date.FillWeight = 5.215431!
-        Me.cs_date.HeaderText = "CS_DATE"
-        Me.cs_date.Name = "cs_date"
-        Me.cs_date.ReadOnly = True
-        Me.cs_date.Width = 125
-        '
-        'cs_code
-        '
-        Me.cs_code.FillWeight = 10.52442!
-        Me.cs_code.HeaderText = "CS_CODE"
-        Me.cs_code.Name = "cs_code"
-        Me.cs_code.ReadOnly = True
-        '
-        'cs_name
-        '
-        Me.cs_name.FillWeight = 127.0917!
-        Me.cs_name.HeaderText = "CS_NAME"
-        Me.cs_name.Name = "cs_name"
-        Me.cs_name.ReadOnly = True
-        Me.cs_name.Width = 300
-        '
-        'cs_remarks
-        '
-        Me.cs_remarks.FillWeight = 149.9986!
-        Me.cs_remarks.HeaderText = "CS_REMARKS"
-        Me.cs_remarks.Name = "cs_remarks"
-        '
-        'cs_srcode
-        '
-        Me.cs_srcode.FillWeight = 304.5686!
-        Me.cs_srcode.HeaderText = "CS_SRCODE"
-        Me.cs_srcode.Name = "cs_srcode"
-        Me.cs_srcode.ReadOnly = True
         '
         'Panel2
         '
@@ -123,7 +101,7 @@ Partial Class SearchLoadingSummary
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label3.Location = New System.Drawing.Point(191, 9)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(129, 16)
+        Me.Label3.Size = New System.Drawing.Size(130, 16)
         Me.Label3.TabIndex = 4
         Me.Label3.Text = "ESC : CLOSE FORM"
         '
@@ -133,7 +111,7 @@ Partial Class SearchLoadingSummary
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label2.Location = New System.Drawing.Point(12, 9)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(162, 16)
+        Me.Label2.Size = New System.Drawing.Size(163, 16)
         Me.Label2.TabIndex = 3
         Me.Label2.Text = "F1 : VIEW MARK INVOICE"
         '
@@ -143,9 +121,56 @@ Partial Class SearchLoadingSummary
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(698, 9)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(74, 16)
+        Me.Label1.Size = New System.Drawing.Size(75, 16)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "RECORD : "
+        '
+        'cs_Inv
+        '
+        Me.cs_Inv.FillWeight = 2.601361!
+        Me.cs_Inv.HeaderText = "CS_INVNO"
+        Me.cs_Inv.Name = "cs_Inv"
+        Me.cs_Inv.ReadOnly = True
+        Me.cs_Inv.Width = 150
+        '
+        'cs_date
+        '
+        Me.cs_date.FillWeight = 5.215431!
+        Me.cs_date.HeaderText = "CS_DATE"
+        Me.cs_date.Name = "cs_date"
+        Me.cs_date.ReadOnly = True
+        Me.cs_date.Width = 150
+        '
+        'cs_code
+        '
+        Me.cs_code.FillWeight = 10.52442!
+        Me.cs_code.HeaderText = "CS_CODE"
+        Me.cs_code.Name = "cs_code"
+        Me.cs_code.ReadOnly = True
+        Me.cs_code.Width = 150
+        '
+        'cs_name
+        '
+        Me.cs_name.FillWeight = 127.0917!
+        Me.cs_name.HeaderText = "CS_NAME"
+        Me.cs_name.Name = "cs_name"
+        Me.cs_name.ReadOnly = True
+        Me.cs_name.Width = 500
+        '
+        'cs_remarks
+        '
+        Me.cs_remarks.FillWeight = 149.9986!
+        Me.cs_remarks.HeaderText = "CS_REMARKS"
+        Me.cs_remarks.Name = "cs_remarks"
+        Me.cs_remarks.Width = 150
+        '
+        'cs_srcode
+        '
+        Me.cs_srcode.FillWeight = 304.5686!
+        Me.cs_srcode.HeaderText = "CS_SRCODE"
+        Me.cs_srcode.Name = "cs_srcode"
+        Me.cs_srcode.ReadOnly = True
+        Me.cs_srcode.Width = 150
         '
         'SearchLoadingSummary
         '
