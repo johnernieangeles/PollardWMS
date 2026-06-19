@@ -57,7 +57,7 @@ Public Class Collection_Class
 
         Dim params As New List(Of OleDbParameter) From {
             New OleDbParameter("@AR_INVNO", AR_INVNO),
-            New OleDbParameter("@AR_DATE", AR_DATE),
+            New OleDbParameter("@AR_DATE", AR_DATE.Date),
             New OleDbParameter("@AR_CODE", AR_CODE),
             New OleDbParameter("@AR_CNAME", AR_CNAME),
             New OleDbParameter("@AR_SRCODE", AR_SRCODE),
