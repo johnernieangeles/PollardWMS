@@ -105,7 +105,7 @@ Public Class CreateSalesDataEntry
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value > CDbl(lblQuantityCase.Text) Then
 
                 MsgBox("Input Case is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = "0.00"
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = "0"
                 Exit Sub
             Else
 
@@ -116,7 +116,7 @@ Public Class CreateSalesDataEntry
                     KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(grossTotalCase - (grossTotalCase * txtDiscountRate.Text)).ToString("N2") - (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") * KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)
                 End If
             End If
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value).ToString("N2")
+            '     KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value).ToString("N2")
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value) = False Then
@@ -125,7 +125,7 @@ Public Class CreateSalesDataEntry
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > CDbl(lblQuantityPacks.Text) Then
 
                 MsgBox("Input Packs is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = "0.00"
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = "0"
                 Exit Sub
             Else
                 Dim grossTotalPacks As Decimal = KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value * price_packs
@@ -133,7 +133,7 @@ Public Class CreateSalesDataEntry
 
                 KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value + (grossTotalPacks - (grossTotalPacks * txtDiscountRate.Text))).ToString("N2")
             End If
-            KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value).ToString("N2")
+            '     KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value).ToString("N2")
         End If
         KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2")
         lblGrossTotal.Text = 0.00

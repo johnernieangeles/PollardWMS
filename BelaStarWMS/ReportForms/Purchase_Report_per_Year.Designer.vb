@@ -25,11 +25,11 @@ Partial Class Purchase_Report_per_Year
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
+        Me.year = New Krypton.Toolkit.KryptonTextBox()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonContextMenu1 = New Krypton.Toolkit.KryptonContextMenu()
-        Me.year = New Krypton.Toolkit.KryptonTextBox()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
@@ -37,10 +37,10 @@ Partial Class Purchase_Report_per_Year
         'ReportViewer1
         '
         Me.ReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ReportViewer1.Location = New System.Drawing.Point(0, 69)
+        Me.ReportViewer1.Location = New System.Drawing.Point(0, 79)
         Me.ReportViewer1.Name = "ReportViewer1"
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
-        Me.ReportViewer1.Size = New System.Drawing.Size(953, 505)
+        Me.ReportViewer1.Size = New System.Drawing.Size(953, 495)
         Me.ReportViewer1.TabIndex = 1
         '
         'Panel1
@@ -62,12 +62,19 @@ Partial Class Purchase_Report_per_Year
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(953, 69)
+        Me.Panel2.Size = New System.Drawing.Size(953, 79)
         Me.Panel2.TabIndex = 0
+        '
+        'year
+        '
+        Me.year.Location = New System.Drawing.Point(77, 43)
+        Me.year.Name = "year"
+        Me.year.Size = New System.Drawing.Size(192, 23)
+        Me.year.TabIndex = 6
         '
         'KryptonButton1
         '
-        Me.KryptonButton1.Location = New System.Drawing.Point(392, 17)
+        Me.KryptonButton1.Location = New System.Drawing.Point(392, 42)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(88, 22)
@@ -89,7 +96,7 @@ Partial Class Purchase_Report_per_Year
         '
         'btnNew
         '
-        Me.btnNew.Location = New System.Drawing.Point(298, 17)
+        Me.btnNew.Location = New System.Drawing.Point(298, 42)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(88, 22)
@@ -113,23 +120,15 @@ Partial Class Purchase_Report_per_Year
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(10, 23)
+        Me.Label1.Location = New System.Drawing.Point(10, 48)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(61, 16)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "YEAR : "
         '
-        'year
-        '
-        Me.year.Location = New System.Drawing.Point(77, 18)
-        Me.year.Name = "year"
-        Me.year.Size = New System.Drawing.Size(192, 23)
-        Me.year.TabIndex = 6
-        '
         'Purchase_Report_per_Year
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(953, 574)
         Me.Controls.Add(Me.Panel1)
         Me.Name = "Purchase_Report_per_Year"
