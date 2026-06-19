@@ -79,4 +79,58 @@ Public Class Discount_Class
         Return isDeleted
 
     End Function
+
+    Public Function UpdateDiscount(oldClass As String,
+                               newClass As String,
+                               className As String,
+                               discount As Double) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "UPDATE DISCOUNT " &
+                "SET CLASS = ?, CLASSNAME = ?, DISCOUNT = ? " &
+                "WHERE CLASS = ?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", newClass)
+                cmd.Parameters.AddWithValue("@p2", className)
+                cmd.Parameters.AddWithValue("@p3", discount)
+                cmd.Parameters.AddWithValue("@p4", oldClass)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+
+        End Using
+
+    End Function
+
+    Public Function InsertDiscount(cls As String,
+                               className As String,
+                               discount As Double) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "INSERT INTO DISCOUNT (CLASS, CLASSNAME, DISCOUNT) " &
+                "VALUES (?, ?, ?)"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@CLASS", cls)
+                cmd.Parameters.AddWithValue("@CLASSNAME", className)
+                cmd.Parameters.AddWithValue("@DISCOUNT", discount)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+        End Using
+
+    End Function
 End Class

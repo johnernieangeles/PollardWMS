@@ -27,18 +27,78 @@
 
 
     Private Sub KryptonButton3_Click(sender As Object, e As EventArgs) Handles KryptonButton3.Click
-        If txtcatCode.Text = "" Or txtcatDes.Text = "" Then
-            MessageBox.Show("Please fill all fields.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        If txtcatCode.Text.Trim = "" OrElse
+       txtcatDes.Text.Trim = "" Then
+
+            MessageBox.Show("Please fill all fields.",
+                        "Warning",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning)
+
             Exit Sub
+
         End If
 
         Dim obj As New ProductCategory_Class
+        Dim success As Boolean = False
 
-        If obj.addNewCategory(txtcatCode.Text, txtcatDes.Text) Then
-            MessageBox.Show("Category saved successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            Me.Close()
+        If isNewCategory Then
+
+            If obj.CheckIfExists(txtcatCode.Text.Trim) Then
+
+                MessageBox.Show("Category Code already exists.",
+                            "Warning",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
+
+                Exit Sub
+
+            End If
+
+            success = obj.InsertCategory(
+            txtcatCode.Text.Trim,
+            txtcatDes.Text.Trim)
+
         Else
-            MessageBox.Show("Failed to save.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+
+            If txtcatCode.Text.Trim <> CategoryCode Then
+
+                If obj.CheckIfExists(txtcatCode.Text.Trim) Then
+
+                    MessageBox.Show("Category Code already exists.",
+                                "Warning",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Warning)
+
+                    Exit Sub
+
+                End If
+
+            End If
+
+            success = obj.UpdateCategory(
+            CategoryCode,
+            txtcatCode.Text.Trim,
+            txtcatDes.Text.Trim)
+
+        End If
+
+        If success Then
+
+            MessageBox.Show("Category saved successfully.",
+                        "Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information)
+
+            Me.Close()
+
+        Else
+
+            MessageBox.Show("Failed to save.",
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+
         End If
     End Sub
 

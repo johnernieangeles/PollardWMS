@@ -1,4 +1,6 @@
-﻿Public Class CreateDiscount
+﻿Imports System.Data.OleDb
+
+Public Class CreateDiscount
     Public isNew As Boolean
     Public ClassCode As String
 
@@ -7,7 +9,6 @@
             LoadDiscount()
 
             btnSave.Text = "Update"
-            txtClass.Enabled = False
             Me.Text = "Update Discount"
 
         Else
@@ -32,17 +33,15 @@
     End Sub
 
     Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+
         Dim obj As New Discount_Class
 
+        If txtClass.Text.Trim = "" OrElse
+           txtClassname.Text.Trim = "" Then
 
-        If obj.CheckIfExists(txtClass.Text) AndAlso isNew = True Then
-            MessageBox.Show("Class id already exists.")
-            Exit Sub
-        End If
-
-        If txtClass.Text = "" Or txtClassname.Text = "" Or txtDiscount.Text = "" Then
             MessageBox.Show("Please fill all fields.")
             Exit Sub
+
         End If
 
         Dim discountValue As Double
@@ -52,12 +51,51 @@
             Exit Sub
         End If
 
-        If obj.addUpdateDiscount(txtClass.Text, txtClassname.Text, discountValue) Then
+        Dim success As Boolean = False
+
+        If isNew Then
+
+            ' ADD
+
+            If obj.CheckIfExists(txtClass.Text.Trim) Then
+                MessageBox.Show("Class ID already exists.")
+                Exit Sub
+            End If
+
+            success = obj.InsertDiscount(
+                txtClass.Text.Trim,
+                txtClassname.Text.Trim,
+                discountValue)
+        Else
+
+            If txtClass.Text.Trim <> ClassCode Then
+
+                If obj.CheckIfExists(txtClass.Text.Trim) Then
+                    MessageBox.Show("Class ID already exists.")
+                    Exit Sub
+                End If
+
+            End If
+
+            success = obj.UpdateDiscount(
+                ClassCode,
+                txtClass.Text.Trim,
+                txtClassname.Text.Trim,
+                discountValue)
+
+        End If
+
+        If success Then
+
             MessageBox.Show("Saved successfully.")
             Me.Close()
+
         Else
+
             MessageBox.Show("Failed to save.")
+
         End If
+
     End Sub
 
     Private Sub txtDiscount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtDiscount.KeyPress
@@ -87,4 +125,55 @@
 
         End If
     End Sub
+
+    Public Function InsertDiscount(cls As String,
+                               className As String,
+                               discount As Double) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "INSERT INTO DISCOUNT (CLASS, CLASSNAME, DISCOUNT) " &
+                "VALUES (?, ?, ?)"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@CLASS", cls)
+                cmd.Parameters.AddWithValue("@CLASSNAME", className)
+                cmd.Parameters.AddWithValue("@DISCOUNT", discount)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+        End Using
+
+    End Function
+
+    Public Function UpdateDiscount(cls As String,
+                               className As String,
+                               discount As Double) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "UPDATE DISCOUNT " &
+                "SET CLASSNAME = ?, DISCOUNT = ? " &
+                "WHERE CLASS = ?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@CLASSNAME", className)
+                cmd.Parameters.AddWithValue("@DISCOUNT", discount)
+                cmd.Parameters.AddWithValue("@CLASS", cls)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+        End Using
+
+    End Function
 End Class

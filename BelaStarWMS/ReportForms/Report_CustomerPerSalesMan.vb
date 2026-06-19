@@ -3,6 +3,7 @@ Imports System.IO
 
 Public Class Report_CustomerPerSalesMan
     Private Sub Report_CustomerPerSalesMan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         'TODO: This line of code loads data into the 'BelastarDataSet.ROUTE' table. You can move, or remove it, as needed.
         Me.ROUTETableAdapter.Fill(Me.BelastarDataSet.ROUTE)
         'TODO: This line of code loads data into the 'RicDataSet.AREA' table. You can move, or remove it, as needed.
@@ -33,7 +34,7 @@ Public Class Report_CustomerPerSalesMan
             End If
 
             Dim sql As String = "
-            SELECT C_CODE, C_NAME, C_ADDRESS, C_SRCODE, C_ROUTECOD, S_DISCOUNT
+            SELECT C_CODE, C_NAME, C_ADDRESS, C_SRCODE, C_ROUTECOD, S_DISCOUNT, C_TERMS, C_CRLIMIT, C_TELNO
             FROM CUSTOMER
             WHERE 1=1
         "
@@ -45,7 +46,7 @@ Public Class Report_CustomerPerSalesMan
             If routeCode <> "" Then
                 sql &= " AND C_ROUTECOD = '" & routeCode.Replace("'", "''") & "'"
             End If
-
+            sql &= " ORDER BY C_CODE"
             Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
 
             If dt.Rows.Count = 0 Then

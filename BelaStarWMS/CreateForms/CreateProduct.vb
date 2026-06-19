@@ -22,7 +22,7 @@ Public Class CreateProduct
 
             btnChange.Enabled = True
             btnDelete.Enabled = True
-            txtProdCode.Enabled = False
+            'txtProdCode.Enabled = False
 
             txtProdCode.Text = dt.Rows(0)("PROD_CODE").ToString()
             txtProdDesc.Text = dt.Rows(0)("PRO_DES").ToString()
@@ -41,6 +41,10 @@ Public Class CreateProduct
             txtProdDTG.Text = dt.Rows(0)("DISC").ToString()
             txtProdMinStock.Text = dt.Rows(0)("MIN_STOCKS").ToString()
 
+            FormatCurrencyTextBox(txtProdPriceperCase)
+            FormatCurrencyTextBox(txtProdCostperCase)
+            FormatCurrencyTextBox(txtProdPriceperPack)
+            FormatCurrencyTextBox(txtProdDTG)
         End If
 
     End Sub
@@ -95,10 +99,10 @@ Public Class CreateProduct
                           cboProductCategory.SelectedValue,
                           txtProdClass.Text,
                           txtProdKoP.Text,
-                          Val(txtProdPriceperCase.Text),
+                          CDbl(txtProdPriceperCase.Text),
                           Val(txtProdQtyperCase.Text),
-                          Val(txtProdPriceperPack.Text),
-                          Val(txtProdCostperCase.Text),
+                          CDbl(txtProdPriceperPack.Text),
+                          CDbl(txtProdCostperCase.Text),
                           Val(txtProdSOHperCase.Text),
                           Val(txtProdSOHperPack.Text),
                           Val(txtProdDTG.Text),
@@ -118,20 +122,31 @@ Public Class CreateProduct
     Private Sub btnChange_Click(sender As Object, e As EventArgs) Handles btnChange.Click
         Dim obj As New Product_Class
 
+
+        If txtProdCode.Text <> ProductCode Then
+
+            If obj.CheckIfExists(txtProdCode.Text) Then
+                MessageBox.Show("Product code already exists.")
+                Exit Sub
+            End If
+
+        End If
+
         If obj.updateProduct(
             txtProdCode.Text,
             txtProdDesc.Text,
             cboProductCategory.Text,
             txtProdClass.Text,
-            CDec(txtProdQtyperCase.Text),
+            txtProdKoP.Text,
             CDec(txtProdPriceperCase.Text),
+            CDec(txtProdQtyperCase.Text),
             CDec(txtProdPriceperPack.Text),
             CDec(txtProdCostperCase.Text),
             CDec(txtProdSOHperCase.Text),
             CDec(txtProdSOHperPack.Text),
-            txtProdKoP.Text,
             txtProdDTG.Text,
-            CDec(txtProdMinStock.Text)
+            CDec(txtProdMinStock.Text),
+            ProductCode
         ) Then
 
             MessageBox.Show("Product Updated Successfully")
@@ -257,4 +272,34 @@ Public Class CreateProduct
 
 
     End Sub
+
+    Private Sub txtProdPriceperCase_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtProdPriceperCase.Validating
+        FormatCurrencyTextBox(txtProdPriceperCase)
+    End Sub
+
+    Private Sub txtProdCostperCase_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtProdCostperCase.Validating
+        FormatCurrencyTextBox(txtProdCostperCase)
+    End Sub
+
+    Private Sub txtProdPriceperPack_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtProdPriceperPack.Validating
+        FormatCurrencyTextBox(txtProdPriceperPack)
+    End Sub
+    Private Sub txtProdDTG_Validating(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles txtProdDTG.Validating
+        FormatCurrencyTextBox(txtProdDTG)
+    End Sub
+
+    Private Sub btnExit_Click(sender As Object, e As EventArgs) Handles btnExit.Click
+        Me.Close()
+    End Sub
+
+    Private Sub FormatCurrencyTextBox(ByVal txt As System.Windows.Forms.TextBox)
+        If txt.Text.Trim <> "" Then
+            Dim value As Double
+            If Double.TryParse(txt.Text.Replace(",", ""), value) Then
+                txt.Text = value.ToString("N2")
+            End If
+        End If
+    End Sub
+
+
 End Class

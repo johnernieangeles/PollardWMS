@@ -138,7 +138,6 @@ Public Class CustomerClass
         cmd.Parameters.AddWithValue("@custroutename", custroutename)
         cmd.Parameters.AddWithValue("@custSRcode", custSRcode)
         cmd.Parameters.AddWithValue("@cusrSRName", cusrSRName)
-
         cmd.Parameters.AddWithValue("@custdiscount", custdiscount)
         cmd.Parameters.AddWithValue("@custterms", custterms)
         cmd.Parameters.AddWithValue("@custFlour", custFlour)
@@ -163,6 +162,96 @@ Public Class CustomerClass
         Return isokay
     End Function
 
+    Public Function UpdateCustomer(
+    oldCode As Integer,
+    newCode As Integer,
+    custName As String,
+    custaddress As String,
+    custareacode As String,
+    custareaname As String,
+    custroutecode As String,
+    custroutename As String,
+    custSRcode As String,
+    cusrSRName As String,
+    custdiscount As Decimal,
+    custterms As Decimal,
+    custFlour As Decimal,
+    custsugar As Decimal,
+    custoil As Decimal,
+    custing As Decimal,
+    custcreditlimit As Decimal,
+    custcontact As String,
+    custTelNo As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+        "UPDATE CUSTOMER SET " &
+        "C_CODE=?, " &
+        "C_NAME=?, " &
+        "C_ADDRESS=?, " &
+        "C_AREACODE=?, " &
+        "C_AREANAME=?, " &
+        "C_ROUTECOD=?, " &
+        "C_ROUTENAM=?, " &
+        "C_SRCODE=?, " &
+        "C_SRNAME=?, " &
+        "S_DISCOUNT=?, " &
+        "C_TERMS=?, " &
+        "C_FLOUR=?, " &
+        "C_SUGAR=?, " &
+        "C_OIL=?, " &
+        "C_ING=?, " &
+        "C_CRLIMIT=?, " &
+        "C_CONTACT=?, " &
+        "C_TELNO=? " &
+        "WHERE C_CODE=?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@C_CODE", newCode)
+                cmd.Parameters.AddWithValue("@C_NAME", custName)
+                cmd.Parameters.AddWithValue("@C_ADDRESS", custaddress)
+                cmd.Parameters.AddWithValue("@C_AREACODE", custareacode)
+                cmd.Parameters.AddWithValue("@C_AREANAME", custareaname)
+                cmd.Parameters.AddWithValue("@C_ROUTECOD", custroutecode)
+                cmd.Parameters.AddWithValue("@C_ROUTENAM", custroutename)
+                cmd.Parameters.AddWithValue("@C_SRCODE", custSRcode)
+                cmd.Parameters.AddWithValue("@C_SRNAME", cusrSRName)
+                cmd.Parameters.AddWithValue("@S_DISCOUNT", custdiscount)
+                cmd.Parameters.AddWithValue("@C_TERMS", custterms)
+                cmd.Parameters.AddWithValue("@C_FLOUR", custFlour)
+                cmd.Parameters.AddWithValue("@C_SUGAR", custsugar)
+                cmd.Parameters.AddWithValue("@C_OIL", custoil)
+                cmd.Parameters.AddWithValue("@C_ING", custing)
+                cmd.Parameters.AddWithValue("@C_CRLIMIT", custcreditlimit)
+                cmd.Parameters.AddWithValue("@C_CONTACT", custcontact)
+                cmd.Parameters.AddWithValue("@C_TELNO", custTelNo)
+
+                cmd.Parameters.AddWithValue("@OLD_CODE", oldCode)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+        End Using
+
+    End Function
+
+    Public Function CustomerExists(cuscode As Integer) As Boolean
+        Using conn As New OleDb.OleDbConnection(My.Settings.ConnString)
+            conn.Open()
+
+            Dim sql As String = "SELECT COUNT(*) FROM Customer WHERE C_CODE = ?"
+
+            Using cmd As New OleDb.OleDbCommand(sql, conn)
+                cmd.Parameters.AddWithValue("@CusCode", cuscode)
+
+                Return CInt(cmd.ExecuteScalar()) > 0
+            End Using
+        End Using
+    End Function
 
     Public Function load_AR(customerCode As String) As DataTable
         Dim con As New DB_Class

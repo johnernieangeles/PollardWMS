@@ -3,6 +3,7 @@ Imports System.IO
 
 Public Class Report_salesmanList
     Private Sub Report_salesmanList_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.WindowState = FormWindowState.Maximized
         load()
         Center_Label()
         Me.ReportViewer1.RefreshReport()

@@ -16,27 +16,6 @@ Public Class Salesman_Class
         dgv.DataSource = dt
     End Sub
 
-    Public Function addNewSalesman(code As String, name As String) As Boolean
-        Dim isOkay As Boolean = False
-
-        Using conn As New OleDbConnection(My.Settings.ConnString)
-            Using cmd As New OleDbCommand("sp_insert_Update_Salesman", conn)
-
-                cmd.CommandType = CommandType.StoredProcedure
-
-                cmd.Parameters.Add("@ACODE", OleDbType.VarWChar, 8).Value = code
-                cmd.Parameters.Add("@ASALESMAN", OleDbType.VarWChar, 25).Value = name
-
-                conn.Open()
-                cmd.ExecuteNonQuery()
-
-                isOkay = True
-            End Using
-        End Using
-
-        Return isOkay
-    End Function
-
     Public Function getSalesmanByCode(code As String) As DataTable
         Using conn As New OleDbConnection(My.Settings.ConnString)
             Using cmd As New OleDbCommand("SELECT * FROM AGENT WHERE ACODE = ?", conn)
@@ -52,7 +31,54 @@ Public Class Salesman_Class
             End Using
         End Using
     End Function
+    Public Function addNewSalesman(code As String, name As String) As Boolean
 
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+            "INSERT INTO AGENT (ACODE, ASALESMAN) " &
+            "VALUES (?, ?)"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@ACODE", code)
+                cmd.Parameters.AddWithValue("@ASALESMAN", name)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+        End Using
+
+    End Function
+
+    Public Function UpdateSalesman(oldCode As String,
+                               newCode As String,
+                               salesmanName As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+            "UPDATE AGENT " &
+            "SET ACODE = ?, " &
+            "    ASALESMAN = ? " &
+            "WHERE ACODE = ?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@ACODE", newCode)
+                cmd.Parameters.AddWithValue("@ASALESMAN", salesmanName)
+                cmd.Parameters.AddWithValue("@OLDCODE", oldCode)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+        End Using
+
+    End Function
     Public Function GenerateSalesmanCode() As String
 
         Dim newCode As String = "SM1"
@@ -100,5 +126,18 @@ Public Class Salesman_Class
 
         Return isDeleted
 
+    End Function
+
+    Public Function SalesmanExists(code As String) As Boolean
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+            Using cmd As New OleDbCommand("SELECT COUNT(*) FROM AGENT WHERE ACODE = ?", conn)
+
+                cmd.Parameters.AddWithValue("@ACODE", code)
+
+                conn.Open()
+
+                Return CInt(cmd.ExecuteScalar()) > 0
+            End Using
+        End Using
     End Function
 End Class

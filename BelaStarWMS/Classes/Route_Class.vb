@@ -40,11 +40,24 @@ Public Class Route_Class
 
     Public Function CheckIfExists(code As String) As Boolean
 
-        Dim con As New DB_Class
+        Using conn As New OleDbConnection(My.Settings.ConnString)
 
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM ROUTE WHERE ROUTE_CODE = '" & code & "'", CommandType.Text)
+            Dim sql As String = "SELECT * FROM ROUTE WHERE ROUTE_CODE = ?"
 
-        Return dt.Rows.Count > 0
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", code)
+
+                Dim dt As New DataTable
+                Dim da As New OleDbDataAdapter(cmd)
+
+                da.Fill(dt)
+
+                Return dt.Rows.Count > 0
+
+            End Using
+
+        End Using
 
     End Function
 
@@ -77,5 +90,56 @@ Public Class Route_Class
 
             End Using
         End Using
+    End Function
+
+    Public Function InsertRoute(routeCode As String,
+                            routeName As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "INSERT INTO ROUTE (ROUTE_CODE, ROUTE_NAME) " &
+                "VALUES (?, ?)"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", routeCode)
+                cmd.Parameters.AddWithValue("@p2", routeName)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+
+        End Using
+
+    End Function
+
+    Public Function UpdateRoute(oldCode As String,
+                            newCode As String,
+                            routeName As String) As Boolean
+
+        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+            Dim sql As String =
+                "UPDATE ROUTE " &
+                "SET ROUTE_CODE = ?, ROUTE_NAME = ? " &
+                "WHERE ROUTE_CODE = ?"
+
+            Using cmd As New OleDbCommand(sql, conn)
+
+                cmd.Parameters.AddWithValue("@p1", newCode)
+                cmd.Parameters.AddWithValue("@p2", routeName)
+                cmd.Parameters.AddWithValue("@p3", oldCode)
+
+                conn.Open()
+
+                Return cmd.ExecuteNonQuery() > 0
+
+            End Using
+
+        End Using
+
     End Function
 End Class

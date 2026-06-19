@@ -1,8 +1,9 @@
-﻿Imports System.IO
+﻿Imports System.Data.SqlClient
+Imports System.IO
 Imports Microsoft.Reporting.WinForms
 Public Class Report_PriceList
     Private Sub Report_PriceList_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
+        Me.WindowState = FormWindowState.Maximized
         Me.CATEGORYTableAdapter.Fill(Me.BelastarDataSet.CATEGORY)
         Center_Label()
         Me.ReportViewer1.RefreshReport()
@@ -19,13 +20,21 @@ Public Class Report_PriceList
             Dim con As New DB_Class
 
             Dim sql As String = "
-                SELECT PROD_CODE, PRO_DES, QTY_CASE, PRICE_PACK, PRICE_CASE
-                FROM PRODUCT
-            "
+                    SELECT PROD_CAT,
+                            K_DES,
+                           PROD_CODE,
+                           PRO_DES,
+                           QTY_CASE,
+                           PRICE_PACK,
+                           PRICE_CASE
+                    FROM PRODUCT inner join CATEGORY on PRODUCT.PROD_CAT = CATEGORY.K_CODE
+                "
 
             If Not String.IsNullOrWhiteSpace(cboProductType.Text) Then
                 sql &= " WHERE PROD_CAT = '" & cboProductType.Text.Replace("'", "''") & "'"
             End If
+
+            sql &= " ORDER BY PROD_CAT, PRO_DES"
 
             Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
 
@@ -40,7 +49,9 @@ Public Class Report_PriceList
 
             Dim params As New List(Of ReportParameter)
 
-            Dim categoryText As String = If(String.IsNullOrWhiteSpace(cboProductType.Text), "ALL PRODUCTS", cboProductType.Text)
+            Dim categoryText As String
+
+            categoryText = GetCategoryDescription(cboProductType.Text)
             params.Add(New ReportParameter("ProductCategory", categoryText))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
@@ -89,4 +100,25 @@ Public Class Report_PriceList
     Private Sub KryptonPanel2_Paint(sender As Object, e As PaintEventArgs) Handles KryptonPanel2.Paint
 
     End Sub
+
+    Private Function GetCategoryDescription(kCode As String) As String
+        Try
+            Dim con As New DB_Class
+
+            Dim sql As String = "SELECT K_DES FROM CATEGORY WHERE K_CODE = '" &
+                            kCode.Replace("'", "''") & "'"
+
+            Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
+
+            If dt.Rows.Count > 0 AndAlso Not IsDBNull(dt.Rows(0)("K_DES")) Then
+                Return dt.Rows(0)("K_DES").ToString()
+            End If
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+        End Try
+
+        Return "ALL PRODUCTS"
+    End Function
+
 End Class
