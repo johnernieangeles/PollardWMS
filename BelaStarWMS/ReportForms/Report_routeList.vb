@@ -21,7 +21,7 @@ Public Class Report_routeList
 
             Dim sql As String = "
                 SELECT ROUTE_CODE, ROUTE_NAME
-                FROM ROUTE
+                FROM ROUTE order by ROUTE_NAME asc
             "
 
             Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
@@ -49,7 +49,8 @@ Public Class Report_routeList
             ReportViewer1.LocalReport.SetParameters(params)
 
             ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
-            ReportViewer1.ZoomMode = ZoomMode.PageWidth
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

@@ -259,4 +259,5 @@ Public Class CustomerClass
         Dim dt As DataTable = con.ExecuteReader("SELECT * from AR Where  ", CommandType.Text)
 
     End Function
+
 End Class

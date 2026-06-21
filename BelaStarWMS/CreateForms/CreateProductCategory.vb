@@ -6,6 +6,7 @@
         If isNewCategory = False Then
             LoadCategory()
             KryptonButton3.Text = "Update"
+            txtcatCode.Enabled = False
         Else
             Dim objCategoryClass As New ProductCategory_Class
             Dim lastCode As Integer = objCategoryClass.get_last_category_code + 1

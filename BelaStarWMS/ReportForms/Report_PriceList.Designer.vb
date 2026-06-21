@@ -64,14 +64,11 @@ Partial Class Report_PriceList
         '
         'cboProductType
         '
-        Me.cboProductType.DataSource = Me.CATEGORYBindingSource
-        Me.cboProductType.DisplayMember = "K_CODE"
         Me.cboProductType.FormattingEnabled = True
         Me.cboProductType.Location = New System.Drawing.Point(13, 6)
         Me.cboProductType.Name = "cboProductType"
         Me.cboProductType.Size = New System.Drawing.Size(464, 21)
         Me.cboProductType.TabIndex = 4
-        Me.cboProductType.ValueMember = "K_CODE"
         '
         'CATEGORYBindingSource
         '

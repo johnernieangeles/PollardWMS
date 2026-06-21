@@ -3,13 +3,18 @@ Imports System.IO
 
 Public Class Report_CustomerPerSalesMan
     Private Sub Report_CustomerPerSalesMan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+
+        cboRouteCode.DrawMode = DrawMode.OwnerDrawFixed
+        cboSalesMan.DrawMode = DrawMode.OwnerDrawFixed
+        cboRouteCode.DropDownStyle = ComboBoxStyle.DropDownList
+        cboSalesMan.DropDownStyle = ComboBoxStyle.DropDownList
+
         Me.WindowState = FormWindowState.Maximized
-        'TODO: This line of code loads data into the 'BelastarDataSet.ROUTE' table. You can move, or remove it, as needed.
-        Me.ROUTETableAdapter.Fill(Me.BelastarDataSet.ROUTE)
-        'TODO: This line of code loads data into the 'RicDataSet.AREA' table. You can move, or remove it, as needed.
-        Me.AREATableAdapter.Fill(Me.RicDataSet.AREA)
-        'TODO: This line of code loads data into the 'BelastarDataSet.AGENT' table. You can move, or remove it, as needed.
-        Me.AGENTTableAdapter.Fill(Me.BelastarDataSet.AGENT)
+
+        Dim obj As New CustomerClass
+        obj.load_Agent(cboSalesMan)
+        obj.load_route(cboRouteCode)
+
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub
@@ -46,7 +51,7 @@ Public Class Report_CustomerPerSalesMan
             If routeCode <> "" Then
                 sql &= " AND C_ROUTECOD = '" & routeCode.Replace("'", "''") & "'"
             End If
-            sql &= " ORDER BY C_CODE"
+            sql &= " ORDER BY C_NAME, C_CODE"
             Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
 
             If dt.Rows.Count = 0 Then
@@ -78,7 +83,8 @@ Public Class Report_CustomerPerSalesMan
             ReportViewer1.LocalReport.SetParameters(params)
 
             ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
-            ReportViewer1.ZoomMode = ZoomMode.PageWidth
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
@@ -86,5 +92,35 @@ Public Class Report_CustomerPerSalesMan
             MessageBox.Show("Error: " & ex.Message)
         End Try
 
+    End Sub
+
+    Private Sub DrawCodeNameCombo(sender As Object, e As DrawItemEventArgs, codeField As String, nameField As String)
+
+        If e.Index < 0 Then Exit Sub
+
+        Dim cbo As ComboBox = CType(sender, ComboBox)
+        Dim row As DataRowView = CType(cbo.Items(e.Index), DataRowView)
+
+        Dim code As String = row(codeField).ToString()
+        Dim name As String = row(nameField).ToString()
+
+        Dim textToShow As String
+
+        textToShow = code & " - " & name
+
+        e.DrawBackground()
+        Using b As New SolidBrush(e.ForeColor)
+            e.Graphics.DrawString(textToShow, e.Font, b, e.Bounds)
+        End Using
+        e.DrawFocusRectangle()
+
+    End Sub
+
+    Private Sub cboSalesMan_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboSalesMan.DrawItem
+        DrawCodeNameCombo(sender, e, "ACODE", "ASALESMAN")
+    End Sub
+
+    Private Sub cboRouteCode_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboRouteCode.DrawItem
+        DrawCodeNameCombo(sender, e, "Route_Code", "Route_Name")
     End Sub
 End Class

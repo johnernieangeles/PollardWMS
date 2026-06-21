@@ -7,6 +7,7 @@
 
             btnSave.Text = "Update"
             Me.Text = "Update Salesman"
+            txtAcode.Enabled = False
         Else
             Dim obj As New Salesman_Class
             Dim newCode As String = obj.GenerateSalesmanCode()

@@ -4,8 +4,13 @@ Imports Microsoft.Reporting.WinForms
 Public Class Report_PriceList
     Private Sub Report_PriceList_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
-        Me.CATEGORYTableAdapter.Fill(Me.BelastarDataSet.CATEGORY)
         Center_Label()
+
+        Dim obj As New Product_Class
+        obj.load_productcategory(cboProductType)
+
+        cboProductType.SelectedIndex = -1
+
         Me.ReportViewer1.RefreshReport()
     End Sub
 
@@ -25,13 +30,14 @@ Public Class Report_PriceList
                            PROD_CODE,
                            PRO_DES,
                            QTY_CASE,
+                           
                            PRICE_PACK,
-                           PRICE_CASE
+PRICE_CASE
                     FROM PRODUCT inner join CATEGORY on PRODUCT.PROD_CAT = CATEGORY.K_CODE
                 "
 
-            If Not String.IsNullOrWhiteSpace(cboProductType.Text) Then
-                sql &= " WHERE PROD_CAT = '" & cboProductType.Text.Replace("'", "''") & "'"
+            If Not String.IsNullOrWhiteSpace(cboProductType.SelectedValue) Then
+                sql &= " WHERE PROD_CAT = '" & cboProductType.SelectedValue.Replace("'", "''") & "'"
             End If
 
             sql &= " ORDER BY PROD_CAT, PRO_DES"
@@ -64,7 +70,8 @@ Public Class Report_PriceList
             ReportViewer1.LocalReport.SetParameters(params)
 
             ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
-            ReportViewer1.ZoomMode = ZoomMode.PageWidth
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
