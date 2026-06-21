@@ -8,6 +8,7 @@
             LoadRoute()
             btnsave.Text = "Update"
             Me.Text = "Update"
+            txtRouteCode.Enabled = False
         Else
             btnsave.Text = "Add"
             Me.Text = "Add Route"

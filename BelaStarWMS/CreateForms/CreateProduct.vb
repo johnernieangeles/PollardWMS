@@ -1,15 +1,14 @@
-﻿Imports System.Windows.Forms.VisualStyles.VisualStyleElement
-
-Public Class CreateProduct
+﻿Public Class CreateProduct
     Public Property isNewProduct As Boolean = False
     Public Property ProductCode As String
     Private Sub CreateProduct_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
+        cboProductCategory.DrawMode = DrawMode.OwnerDrawFixed
+        cboProductCategory.DropDownStyle = ComboBoxStyle.DropDownList
         loadCombo()
         Dim obj As New Product_Class
 
         If isNewProduct = True Then
-
+            txtProdCode.Enabled = True
             txtProdCode.Text = ""
             btnAdd.Enabled = True
             Exit Sub
@@ -26,7 +25,7 @@ Public Class CreateProduct
 
             txtProdCode.Text = dt.Rows(0)("PROD_CODE").ToString()
             txtProdDesc.Text = dt.Rows(0)("PRO_DES").ToString()
-            cboProductCategory.Text = dt.Rows(0)("PROD_CAT").ToString()
+            cboProductCategory.SelectedValue = dt.Rows(0)("PROD_CAT").ToString()
             txtProdClass.Text = dt.Rows(0)("PROD_CLAS").ToString()
 
             txtProdQtyperCase.Text = dt.Rows(0)("QTY_CASE").ToString()
@@ -96,7 +95,7 @@ Public Class CreateProduct
 
         If obj.addProduct(txtProdCode.Text,
                           txtProdDesc.Text,
-                          cboProductCategory.SelectedValue,
+                          cboProductCategory.SelectedValue.ToString(),
                           txtProdClass.Text,
                           txtProdKoP.Text,
                           CDbl(txtProdPriceperCase.Text),
@@ -135,7 +134,7 @@ Public Class CreateProduct
         If obj.updateProduct(
             txtProdCode.Text,
             txtProdDesc.Text,
-            cboProductCategory.Text,
+            cboProductCategory.SelectedValue.ToString(),
             txtProdClass.Text,
             txtProdKoP.Text,
             CDec(txtProdPriceperCase.Text),
@@ -257,15 +256,6 @@ Public Class CreateProduct
         e.Handled = True
     End Sub
 
-    Private Sub cboProductCategory_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboProductCategory.SelectedIndexChanged
-        If cboProductCategory.SelectedValue IsNot Nothing AndAlso
-       Not TypeOf cboProductCategory.SelectedValue Is DataRowView Then
-
-            txtProdKoP.Text = cboProductCategory.SelectedValue.ToString()
-
-        End If
-    End Sub
-
     Private Sub loadCombo()
         Dim objProduct As New Product_Class
         objProduct.load_productcategory(cboProductCategory)
@@ -300,6 +290,74 @@ Public Class CreateProduct
             End If
         End If
     End Sub
+    Private Sub DrawCodeName(sender As Object, e As DrawItemEventArgs, codeField As String, nameField As String)
+        If e.Index < 0 Then Exit Sub
 
+        Dim cbo As ComboBox = CType(sender, ComboBox)
+        Dim row As DataRowView = CType(cbo.Items(e.Index), DataRowView)
 
+        Dim code = row("K_CODE").ToString()
+        Dim desc = row("K_DES").ToString()
+
+        Dim textToShow = code & " - " & desc
+
+        e.DrawBackground()
+        Using b As New SolidBrush(e.ForeColor)
+            e.Graphics.DrawString(textToShow, e.Font, b, e.Bounds)
+        End Using
+
+    End Sub
+    Private Sub cboProductCategory_DropDownClosed(sender As Object, e As EventArgs) Handles cboProductCategory.DropDownClosed
+        cboProductCategory.Invalidate()
+    End Sub
+    Private Sub cboProductCategory_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboProductCategory.DrawItem
+
+        If e.Index < 0 Then Exit Sub
+
+        Dim row As DataRowView = CType(cboProductCategory.Items(e.Index), DataRowView)
+
+        Dim code As String = row("K_CODE").ToString()
+        Dim desc As String = row("K_DES").ToString()
+
+        Dim textToShow As String = code & " - " & desc
+
+        e.DrawBackground()
+
+        Using b As New SolidBrush(e.ForeColor)
+            e.Graphics.DrawString(textToShow, e.Font, b, e.Bounds)
+        End Using
+
+        e.DrawFocusRectangle()
+    End Sub
+
+    Private Sub cboProductCategory_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles cboProductCategory.SelectionChangeCommitted
+        If cboProductCategory.SelectedIndex > -1 Then
+            Dim row As DataRowView = CType(cboProductCategory.SelectedItem, DataRowView)
+
+            txtProdKoP.Text = row("K_CODE").ToString()
+        End If
+    End Sub
+
+    Private Sub txtProdQtyperCase_TextChanged(sender As Object, e As EventArgs) Handles txtProdQtyperCase.TextChanged
+        ComputePackPrice()
+    End Sub
+
+    Private Sub txtProdPriceperCase_TextChanged(sender As Object, e As EventArgs) Handles txtProdPriceperCase.TextChanged
+        ComputePackPrice()
+    End Sub
+
+    Private Sub ComputePackPrice()
+
+        Dim casePrice As Decimal
+        Dim qty As Decimal
+
+        If Decimal.TryParse(txtProdPriceperCase.Text, casePrice) AndAlso
+       Decimal.TryParse(txtProdQtyperCase.Text, qty) AndAlso
+       qty > 0 Then
+
+            txtProdPriceperPack.Text = (casePrice / qty).ToString("N2")
+
+        End If
+
+    End Sub
 End Class

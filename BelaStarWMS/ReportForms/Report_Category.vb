@@ -21,7 +21,7 @@ Public Class Report_Category
 
             Dim sql As String = "
                 SELECT K_CODE, K_DES
-                FROM CATEGORY
+                FROM CATEGORY order by K_DES asc
             "
 
             Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
@@ -49,7 +49,8 @@ Public Class Report_Category
             ReportViewer1.LocalReport.SetParameters(params)
 
             ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
-            ReportViewer1.ZoomMode = ZoomMode.PageWidth
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

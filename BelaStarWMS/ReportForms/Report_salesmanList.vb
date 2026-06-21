@@ -22,7 +22,7 @@ Public Class Report_salesmanList
 
             Dim sql As String = "
                 SELECT ACODE, ASALESMAN
-                FROM AGENT
+                FROM AGENT order by ASALESMAN asc
             "
 
             Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
@@ -50,7 +50,8 @@ Public Class Report_salesmanList
             ReportViewer1.LocalReport.SetParameters(params)
 
             ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
-            ReportViewer1.ZoomMode = ZoomMode.PageWidth
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

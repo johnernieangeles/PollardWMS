@@ -25,34 +25,34 @@ Partial Class Report_CustomerPerSalesMan
         Me.components = New System.ComponentModel.Container()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
-        Me.cboSalesMan = New System.Windows.Forms.ComboBox()
-        Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.cboRouteCode = New System.Windows.Forms.ComboBox()
+        Me.ROUTEBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.cboSalesMan = New System.Windows.Forms.ComboBox()
+        Me.AGENTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
         Me.CATEGORYTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.CATEGORYTableAdapter()
-        Me.cboRouteCode = New System.Windows.Forms.ComboBox()
-        Me.AGENTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.AGENTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.AGENTTableAdapter()
         Me.AGENTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
         Me.RicDataSet = New BelaStarWMS.RicDataSet()
         Me.AREABindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.AREATableAdapter = New BelaStarWMS.RicDataSetTableAdapters.AREATableAdapter()
-        Me.ROUTEBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.ROUTETableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.ROUTETableAdapter()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
-        CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.ROUTEBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.AGENTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel2.SuspendLayout()
-        CType(Me.AGENTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.AGENTBindingSource1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RicDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.AREABindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.ROUTEBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'ReportViewer1
@@ -77,26 +77,36 @@ Partial Class Report_CustomerPerSalesMan
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 12
         '
-        'cboSalesMan
+        'cboRouteCode
         '
-        Me.cboSalesMan.DataSource = Me.AGENTBindingSource
-        Me.cboSalesMan.DisplayMember = "ASALESMAN"
-        Me.cboSalesMan.FormattingEnabled = True
-        Me.cboSalesMan.Location = New System.Drawing.Point(13, 6)
-        Me.cboSalesMan.Name = "cboSalesMan"
-        Me.cboSalesMan.Size = New System.Drawing.Size(267, 21)
-        Me.cboSalesMan.TabIndex = 4
-        Me.cboSalesMan.ValueMember = "ACODE"
+        Me.cboRouteCode.FormattingEnabled = True
+        Me.cboRouteCode.Location = New System.Drawing.Point(286, 6)
+        Me.cboRouteCode.Name = "cboRouteCode"
+        Me.cboRouteCode.Size = New System.Drawing.Size(267, 21)
+        Me.cboRouteCode.TabIndex = 5
         '
-        'CATEGORYBindingSource
+        'ROUTEBindingSource
         '
-        Me.CATEGORYBindingSource.DataMember = "CATEGORY"
-        Me.CATEGORYBindingSource.DataSource = Me.BelastarDataSet
+        Me.ROUTEBindingSource.DataMember = "ROUTE"
+        Me.ROUTEBindingSource.DataSource = Me.BelastarDataSet
         '
         'BelastarDataSet
         '
         Me.BelastarDataSet.DataSetName = "BelastarDataSet"
         Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
+        'cboSalesMan
+        '
+        Me.cboSalesMan.FormattingEnabled = True
+        Me.cboSalesMan.Location = New System.Drawing.Point(13, 6)
+        Me.cboSalesMan.Name = "cboSalesMan"
+        Me.cboSalesMan.Size = New System.Drawing.Size(267, 21)
+        Me.cboSalesMan.TabIndex = 4
+        '
+        'AGENTBindingSource
+        '
+        Me.AGENTBindingSource.DataMember = "AGENT"
+        Me.AGENTBindingSource.DataSource = Me.BelastarDataSet
         '
         'btnNew
         '
@@ -145,6 +155,11 @@ Partial Class Report_CustomerPerSalesMan
         Me.KryptonButton1.Values.Text = "PRINT"
         Me.KryptonButton1.Visible = False
         '
+        'CATEGORYBindingSource
+        '
+        Me.CATEGORYBindingSource.DataMember = "CATEGORY"
+        Me.CATEGORYBindingSource.DataSource = Me.BelastarDataSet
+        '
         'Label1
         '
         Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -171,22 +186,6 @@ Partial Class Report_CustomerPerSalesMan
         '
         Me.CATEGORYTableAdapter.ClearBeforeFill = True
         '
-        'cboRouteCode
-        '
-        Me.cboRouteCode.DataSource = Me.ROUTEBindingSource
-        Me.cboRouteCode.DisplayMember = "ROUTE_NAME"
-        Me.cboRouteCode.FormattingEnabled = True
-        Me.cboRouteCode.Location = New System.Drawing.Point(286, 6)
-        Me.cboRouteCode.Name = "cboRouteCode"
-        Me.cboRouteCode.Size = New System.Drawing.Size(267, 21)
-        Me.cboRouteCode.TabIndex = 5
-        Me.cboRouteCode.ValueMember = "ROUTE_CODE"
-        '
-        'AGENTBindingSource
-        '
-        Me.AGENTBindingSource.DataMember = "AGENT"
-        Me.AGENTBindingSource.DataSource = Me.BelastarDataSet
-        '
         'AGENTTableAdapter
         '
         Me.AGENTTableAdapter.ClearBeforeFill = True
@@ -210,11 +209,6 @@ Partial Class Report_CustomerPerSalesMan
         '
         Me.AREATableAdapter.ClearBeforeFill = True
         '
-        'ROUTEBindingSource
-        '
-        Me.ROUTEBindingSource.DataMember = "ROUTE"
-        Me.ROUTEBindingSource.DataSource = Me.BelastarDataSet
-        '
         'ROUTETableAdapter
         '
         Me.ROUTETableAdapter.ClearBeforeFill = True
@@ -230,16 +224,16 @@ Partial Class Report_CustomerPerSalesMan
         Me.Text = "Report_CustomerPerSalesMan"
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.KryptonPanel1.ResumeLayout(False)
-        CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.ROUTEBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.AGENTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).EndInit()
         Me.KryptonPanel2.ResumeLayout(False)
         Me.KryptonPanel2.PerformLayout()
-        CType(Me.AGENTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.AGENTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RicDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.AREABindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.ROUTEBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub

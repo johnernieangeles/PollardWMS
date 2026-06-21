@@ -7,7 +7,7 @@ Public Class CreateDiscount
     Private Sub CreateDiscount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         If isNew = False Then
             LoadDiscount()
-
+            txtClass.Enabled = False
             btnSave.Text = "Update"
             Me.Text = "Update Discount"
 

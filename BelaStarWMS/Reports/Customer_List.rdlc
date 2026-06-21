@@ -117,19 +117,19 @@
                   <Width>1.97265in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.74132in</Width>
+                  <Width>0.60799in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.82389in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.66667in</Width>
+                  <Width>0.58334in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.775in</Width>
+                  <Width>0.78125in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.76667in</Width>
+                  <Width>0.80834in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -336,14 +336,14 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox4">
+                        <Textbox Name="Textbox2">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value> CRLIMIT</Value>
+                                  <Value>CLIMIT</Value>
                                   <Style>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
@@ -354,7 +354,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox4</rd:DefaultName>
+                          <rd:DefaultName>Textbox2</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -553,7 +553,7 @@
                                   <Value>=Fields!S_DISCOUNT.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
-                                    <Format>'₱'#,0.00;('₱'#,0.00)</Format>
+                                    <Format>#,0.00;(#,0.00)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -572,9 +572,9 @@
                             <PaddingRight>1pt</PaddingRight>
                             <PaddingTop>1pt</PaddingTop>
                             <PaddingBottom>1pt</PaddingBottom>
-                            <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -623,7 +623,7 @@
                                   <Value>=Fields!C_CRLIMIT.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
-                                    <Format>'₱'0,.00;('₱'0,.00)</Format>
+                                    <Format>'₱'#,0.00;('₱'#,0.00)</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -642,7 +642,7 @@
                             <PaddingRight>1pt</PaddingRight>
                             <PaddingTop>1pt</PaddingTop>
                             <PaddingBottom>1pt</PaddingBottom>
-                            <rd:FormatSymbolCulture>en-PH</rd:FormatSymbolCulture>
+                            <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -880,7 +880,7 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox6">
+                        <Textbox Name="Textbox5">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -896,7 +896,7 @@
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox6</rd:DefaultName>
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
                           <Style>
                             <Border>
                               <Color>LightGrey</Color>
@@ -979,7 +979,7 @@
             <Top>0.06944in</Top>
             <Left>0.17419in</Left>
             <Height>0.67708in</Height>
-            <Width>8.10297in</Width>
+            <Width>7.93423in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -990,7 +990,7 @@
         <Height>4.69518in</Height>
         <Style />
       </Body>
-      <Width>8.39005in</Width>
+      <Width>8.28341in</Width>
       <Page>
         <PageHeader>
           <Height>1.8425in</Height>

@@ -3,10 +3,18 @@
     Public Property CustomerCode As String
     Private Sub CreateCustomerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
+        cboAreaName.DrawMode = DrawMode.OwnerDrawFixed
+        cboRouteName.DrawMode = DrawMode.OwnerDrawFixed
+        cboSRname.DrawMode = DrawMode.OwnerDrawFixed
+
+        cboAreaName.DropDownStyle = ComboBoxStyle.DropDownList
+        cboRouteName.DropDownStyle = ComboBoxStyle.DropDownList
+        cboSRname.DropDownStyle = ComboBoxStyle.DropDownList
+
         loadCombo()
 
         If isNewCustomer = True Then
-
+            txtCSCode.Enabled = True
             Dim objCustomer As New CustomerClass
             Dim lastCode As Integer = objCustomer.get_last_customer_code() + 1
             txtCSCode.Text = lastCode
@@ -307,6 +315,45 @@
             End If
         End If
     End Sub
+    Private Sub cboAreaName_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboAreaName.DrawItem
+        DrawCodeNameCombo(sender, e, "Area_Code", "Area_Name")
+    End Sub
+    Private Sub cboRouteName_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboRouteName.DrawItem
+        DrawCodeNameCombo(sender, e, "Route_Code", "Route_Name")
+    End Sub
+    Private Sub cboSRname_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboSRname.DrawItem
+        DrawCodeNameCombo(sender, e, "ACODE", "ASALESMAN")
+    End Sub
 
+    Private Sub DrawCodeNameCombo(sender As Object, e As DrawItemEventArgs, codeField As String, nameField As String)
 
+        If e.Index < 0 Then Exit Sub
+
+        Dim cbo As ComboBox = CType(sender, ComboBox)
+        Dim row As DataRowView = CType(cbo.Items(e.Index), DataRowView)
+
+        Dim code As String = row(codeField).ToString()
+        Dim name As String = row(nameField).ToString()
+
+        Dim textToShow As String
+
+        If cbo.DroppedDown Then
+            textToShow = code & " - " & name
+        Else
+            textToShow = name
+        End If
+
+        e.DrawBackground()
+        Using b As New SolidBrush(e.ForeColor)
+            e.Graphics.DrawString(textToShow, e.Font, b, e.Bounds)
+        End Using
+        e.DrawFocusRectangle()
+
+    End Sub
+    Private Sub Combo_DropDownClosed(sender As Object, e As EventArgs) _
+    Handles cboAreaName.DropDownClosed, cboRouteName.DropDownClosed, cboSRname.DropDownClosed
+
+        CType(sender, ComboBox).Invalidate()
+
+    End Sub
 End Class
