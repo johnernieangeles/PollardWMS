@@ -244,7 +244,7 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-            Load_MDI(Adjustment_Receivable_Report_Form)
+            Load_MDI(Search_AR_Adjustment)
         End If
     End Sub
 
