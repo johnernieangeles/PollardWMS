@@ -301,7 +301,6 @@ Partial Class CreateCustomerForm
         'txtSalesmanName
         '
         Me.txtSalesmanName.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.txtSalesmanName.Enabled = False
         Me.txtSalesmanName.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSalesmanName.ForeColor = System.Drawing.SystemColors.ControlLightLight
         Me.txtSalesmanName.Location = New System.Drawing.Point(243, 351)

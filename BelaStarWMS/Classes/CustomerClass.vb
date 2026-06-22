@@ -116,10 +116,24 @@ Public Class CustomerClass
 
     End Function
 
-    Public Function addNewCustomer(cuscode As Integer, custName As String, custaddress As String, custareacode As String, custareaname As String,
-                                   custroutecode As String, custroutename As String, custSRcode As String, cusrSRName As String, custdiscount As Decimal,
-                                   custterms As Decimal, custFlour As Decimal, custsugar As Decimal, custoil As Decimal, custing As Decimal, custcreditlimit As Decimal,
-                                   custcontact As String, custTelNo As String) As Boolean
+    Public Function addNewCustomer(cuscode As Integer,
+                                   custName As String,
+                                   custaddress As String,
+                                   custareacode As String,
+                                   custareaname As String,
+                                   custroutecode As String,
+                                   custroutename As String,
+                                   custSRcode As String,
+                                   cusrSRName As String,
+                                   custdiscount As Decimal,
+                                   custterms As Decimal,
+                                   custFlour As Decimal,
+                                   custsugar As Decimal,
+                                   custoil As Decimal,
+                                   custing As Decimal,
+                                   custcreditlimit As Decimal,
+                                   custcontact As String,
+                                   custTelNo As String) As Boolean
         Dim isokay As Boolean = False
         Dim con As New DB_Class
 
