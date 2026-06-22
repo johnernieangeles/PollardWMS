@@ -3,13 +3,13 @@
     Public Property CustomerCode As String
     Private Sub CreateCustomerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
-        cboAreaName.DrawMode = DrawMode.OwnerDrawFixed
-        cboRouteName.DrawMode = DrawMode.OwnerDrawFixed
-        cboSRname.DrawMode = DrawMode.OwnerDrawFixed
+        cboAreaCode.DrawMode = DrawMode.OwnerDrawFixed
+        cboRouteCode.DrawMode = DrawMode.OwnerDrawFixed
+        cboSalemanCode.DrawMode = DrawMode.OwnerDrawFixed
 
-        cboAreaName.DropDownStyle = ComboBoxStyle.DropDownList
-        cboRouteName.DropDownStyle = ComboBoxStyle.DropDownList
-        cboSRname.DropDownStyle = ComboBoxStyle.DropDownList
+        cboAreaCode.DropDownStyle = ComboBoxStyle.DropDownList
+        cboRouteCode.DropDownStyle = ComboBoxStyle.DropDownList
+        cboSalemanCode.DropDownStyle = ComboBoxStyle.DropDownList
 
         loadCombo()
 
@@ -30,14 +30,14 @@
                 txtCSName.Text = dt.Rows(0)("C_Name").ToString()
                 txtCSAddress.Text = dt.Rows(0)("C_Address").ToString()
 
-                txtCSAreaCode.Text = dt.Rows(0)("C_AREACODE").ToString()
-                cboAreaName.Text = dt.Rows(0)("C_AREANAME").ToString()
+                txtAreaName.Text = dt.Rows(0)("C_AREACODE").ToString()
+                cboAreaCode.Text = dt.Rows(0)("C_AREANAME").ToString()
 
-                txtCSRouteCode.Text = dt.Rows(0)("C_ROUTECOD").ToString()
-                cboRouteName.Text = dt.Rows(0)("C_ROUTENAM").ToString()
+                txtRouteName.Text = dt.Rows(0)("C_ROUTECOD").ToString()
+                cboRouteCode.Text = dt.Rows(0)("C_ROUTENAM").ToString()
 
-                txtCSSRCode.Text = dt.Rows(0)("C_SRCODE").ToString()
-                cboSRname.Text = dt.Rows(0)("C_SRNAME").ToString()
+                txtSalesmanName.Text = dt.Rows(0)("C_SRCODE").ToString()
+                cboSalemanCode.Text = dt.Rows(0)("C_SRNAME").ToString()
 
                 txtCSDiscount.Text = dt.Rows(0)("S_DISCOUNT").ToString()
                 txtCSTerms.Text = dt.Rows(0)("C_TERMS").ToString()
@@ -69,34 +69,37 @@
 
     Private Sub loadCombo()
         Dim objCustomer As New CustomerClass
-        objCustomer.load_area(cboAreaName)
-        objCustomer.load_route(cboRouteName)
-        objCustomer.load_Agent(cboSRname)
+        objCustomer.load_area(cboAreaCode)
+        objCustomer.load_route(cboRouteCode)
+        objCustomer.load_Agent(cboSalemanCode)
 
 
     End Sub
 
-    Private Sub cboAreaName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboAreaName.SelectedIndexChanged
-        If cboAreaName.SelectedIndex = -1 Then
-            txtCSAreaCode.Text = ""
+    Private Sub cboAreaName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboAreaCode.SelectedIndexChanged
+        If cboAreaCode.SelectedIndex = -1 Then
+            txtAreaName.Text = ""
         Else
-            txtCSAreaCode.Text = cboAreaName.SelectedValue.ToString()
+            Dim drv As DataRowView = CType(cboAreaCode.SelectedItem, DataRowView)
+            txtAreaName.Text = drv("Area_Name").ToString()
         End If
     End Sub
 
-    Private Sub cboRouteName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboRouteName.SelectedIndexChanged
-        If cboRouteName.SelectedIndex = -1 Then
-            txtCSRouteCode.Text = ""
+    Private Sub cboRouteName_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboRouteCode.SelectedIndexChanged
+        If cboRouteCode.SelectedIndex = -1 Then
+            txtRouteName.Text = ""
         Else
-            txtCSRouteCode.Text = cboRouteName.SelectedValue.ToString()
+            Dim drv As DataRowView = CType(cboRouteCode.SelectedItem, DataRowView)
+            txtRouteName.Text = drv("Route_Name").ToString()
         End If
     End Sub
 
-    Private Sub cboSRname_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboSRname.SelectedIndexChanged
-        If cboSRname.SelectedIndex = -1 Then
-            txtCSSRCode.Text = ""
+    Private Sub cboSRname_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboSalemanCode.SelectedIndexChanged
+        If cboSalemanCode.SelectedIndex = -1 Then
+            txtSalesmanName.Text = ""
         Else
-            txtCSSRCode.Text = cboSRname.SelectedValue.ToString()
+            Dim drv As DataRowView = CType(cboSalemanCode.SelectedItem, DataRowView)
+            txtSalesmanName.Text = drv("ASALESMAN").ToString()
         End If
     End Sub
 
@@ -116,12 +119,12 @@
     CInt(txtCSCode.Text),
     txtCSName.Text,
     txtCSAddress.Text,
-    txtCSAreaCode.Text,
-    cboAreaName.Text,
-    txtCSRouteCode.Text,
-    cboRouteName.Text,
-    txtCSSRCode.Text,
-    cboSRname.Text,
+    cboAreaCode.Text,
+    txtAreaName.Text,
+    cboRouteCode.Text,
+    txtRouteName.Text,
+    cboSalemanCode.Text,
+    txtSalesmanName.Text,
     CDec(If(txtCSDiscount.Text = "", "0", txtCSDiscount.Text)),
     CDec(If(txtCSTerms.Text = "", "0", txtCSTerms.Text)),
     CDec(If(txtCSFlour.Text = "", "0", txtCSFlour.Text)),
@@ -157,12 +160,12 @@
     CInt(txtCSCode.Text),
     txtCSName.Text,
     txtCSAddress.Text,
-    txtCSAreaCode.Text,
-    cboAreaName.Text,
-    txtCSRouteCode.Text,
-    cboRouteName.Text,
-    txtCSSRCode.Text,
-    cboSRname.Text,
+    cboAreaCode.Text,
+    txtAreaName.Text,
+    cboRouteCode.Text,
+    txtRouteName.Text,
+    cboSalemanCode.Text,
+    txtSalesmanName.Text,
     CDec(If(txtCSDiscount.Text = "", "0", txtCSDiscount.Text)),
     CDec(If(txtCSTerms.Text = "", "0", txtCSTerms.Text)),
     CDec(If(txtCSFlour.Text = "", "0", txtCSFlour.Text.Replace(",", ""))),
@@ -315,13 +318,13 @@
             End If
         End If
     End Sub
-    Private Sub cboAreaName_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboAreaName.DrawItem
+    Private Sub cboAreaName_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboAreaCode.DrawItem
         DrawCodeNameCombo(sender, e, "Area_Code", "Area_Name")
     End Sub
-    Private Sub cboRouteName_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboRouteName.DrawItem
+    Private Sub cboRouteName_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboRouteCode.DrawItem
         DrawCodeNameCombo(sender, e, "Route_Code", "Route_Name")
     End Sub
-    Private Sub cboSRname_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboSRname.DrawItem
+    Private Sub cboSRname_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboSalemanCode.DrawItem
         DrawCodeNameCombo(sender, e, "ACODE", "ASALESMAN")
     End Sub
 
@@ -340,7 +343,7 @@
         If cbo.DroppedDown Then
             textToShow = code & " - " & name
         Else
-            textToShow = name
+            textToShow = code
         End If
 
         e.DrawBackground()
@@ -351,7 +354,7 @@
 
     End Sub
     Private Sub Combo_DropDownClosed(sender As Object, e As EventArgs) _
-    Handles cboAreaName.DropDownClosed, cboRouteName.DropDownClosed, cboSRname.DropDownClosed
+    Handles cboAreaCode.DropDownClosed, cboRouteCode.DropDownClosed, cboSalemanCode.DropDownClosed
 
         CType(sender, ComboBox).Invalidate()
 

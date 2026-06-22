@@ -6,8 +6,8 @@ Public Class Report_CustomerPerSalesMan
 
         cboRouteCode.DrawMode = DrawMode.OwnerDrawFixed
         cboSalesMan.DrawMode = DrawMode.OwnerDrawFixed
-        cboRouteCode.DropDownStyle = ComboBoxStyle.DropDownList
-        cboSalesMan.DropDownStyle = ComboBoxStyle.DropDownList
+        cboRouteCode.DropDownStyle = ComboBoxStyle.DropDown
+        cboSalesMan.DropDownStyle = ComboBoxStyle.DropDown
 
         Me.WindowState = FormWindowState.Maximized
 
@@ -39,7 +39,7 @@ Public Class Report_CustomerPerSalesMan
             End If
 
             Dim sql As String = "
-            SELECT C_CODE, C_NAME, C_ADDRESS, C_SRCODE, C_ROUTECOD, S_DISCOUNT, C_TERMS, C_CRLIMIT, C_TELNO
+            SELECT C_CODE, C_NAME, C_ADDRESS, C_SRCODE, C_ROUTECOD, S_DISCOUNT, C_TERMS, C_CRLIMIT, C_TELNO, C_SRNAME
             FROM CUSTOMER
             WHERE 1=1
         "
