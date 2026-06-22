@@ -49,9 +49,10 @@ Public Class Recivable_PerAgent_Report_Form
 
         Try
 
-            If cboAgent.SelectedIndex = -1 Then
-                MessageBox.Show("Please select an agent.")
-                Exit Sub
+            Dim agent As String = ""
+
+            If cboAgent.SelectedIndex <> -1 Then
+                agent = cboAgent.Text.Trim()
             End If
 
             Dim connString As String = My.Settings.ConnString
@@ -66,7 +67,7 @@ Public Class Recivable_PerAgent_Report_Form
 
                     cmd.CommandType = CommandType.StoredProcedure
 
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@Agent", agent)
                     cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
                     cmd.Parameters.AddWithValue("@ExcludeBadDebt", cbBadDebt.Checked)
@@ -94,7 +95,8 @@ Public Class Recivable_PerAgent_Report_Form
                 New ReportDataSource("DataSet1", dt)
             )
 
-            Dim rptParam As New ReportParameter("Agent", cboAgent.Text)
+            Dim rptParam As New ReportParameter("Agent",
+    If(String.IsNullOrEmpty(agent), "All Agents", agent))
             rvReceivable.LocalReport.SetParameters(rptParam)
 
             Dim pgSettings As New PageSettings()
