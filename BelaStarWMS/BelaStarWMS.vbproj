@@ -789,7 +789,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\SearchLoadingSummary.resx">
       <DependentUpon>SearchLoadingSummary.vb</DependentUpon>
-      </EmbeddedResource>
+    </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Receivable_Aging_Report_Form.resx">
       <DependentUpon>Receivable_Aging_Report_Form.vb</DependentUpon>
     </EmbeddedResource>
@@ -892,7 +892,9 @@
     <None Include="radieDataset.xss">
       <DependentUpon>radieDataset.xsd</DependentUpon>
     </None>
-    <None Include="Reports\Invoice.rdlc" />
+    <Content Include="Reports\Invoice.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="Reports\Warehouse_Inv.rdlc" />
     <None Include="RicDataSet.xsc">
       <DependentUpon>RicDataSet.xsd</DependentUpon>
