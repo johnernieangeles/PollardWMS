@@ -24,7 +24,7 @@ Public Class Total_Per_Invoice_Report
 
             Dim dt As DataTable = con.ExecuteReader("
                     SELECT PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,SUM(PURHIST.AMOUNT) as purchase,SUM(PURHIST.AMOUNT) - (SUM(PURHIST.AMOUNT) / 1.12) as VAT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
-	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (PURHIST.PO_DATE BETWEEN '" & datefrom.Value & "' and '" & dateto.Value & "')
+	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
 	                GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME
             ", CommandType.Text)
 
@@ -66,7 +66,7 @@ Public Class Total_Per_Invoice_Report
 
             Dim dt As DataTable = con.ExecuteReader("
                   SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
-	              INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE (PURHIST.PO_DATE BETWEEN '" & datefrom.Value & "' and '" & dateto.Value & "')
+	              INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_Purchase_per_Item_Report.rdlc")
