@@ -156,7 +156,7 @@ Public Class Product_Class
 
         Dim con As New DB_Class
         Dim dt As DataTable = con.ExecuteReader(
-        "SELECT K_CODE, K_DES, (K_CODE + ' - ' + K_DES) AS DISPLAY FROM CATEGORY",
+        "SELECT K_CODE, K_DES, (K_CODE + ' - ' + K_DES) AS DISPLAY FROM CATEGORY order by K_DES",
         CommandType.Text)
 
         With cbo

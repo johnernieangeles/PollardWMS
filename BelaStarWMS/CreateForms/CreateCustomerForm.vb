@@ -2,6 +2,7 @@
     Public Property isNewCustomer As Boolean = False
     Public Property CustomerCode As String
     Private Sub CreateCustomerForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.KeyPreview = True
 
         cboAreaCode.DrawMode = DrawMode.OwnerDrawFixed
         cboRouteCode.DrawMode = DrawMode.OwnerDrawFixed
@@ -36,8 +37,8 @@
                 txtRouteName.Text = dt.Rows(0)("C_ROUTECOD").ToString()
                 cboRouteCode.Text = dt.Rows(0)("C_ROUTENAM").ToString()
 
-                txtSalesmanName.Text = dt.Rows(0)("C_SRCODE").ToString()
-                cboSalemanCode.Text = dt.Rows(0)("C_SRNAME").ToString()
+                txtSalesmanName.Text = dt.Rows(0)("C_SRNAME").ToString()
+                cboSalemanCode.Text = dt.Rows(0)("C_SRCODE").ToString()
 
                 txtCSDiscount.Text = dt.Rows(0)("S_DISCOUNT").ToString()
                 txtCSTerms.Text = dt.Rows(0)("C_TERMS").ToString()
@@ -103,8 +104,11 @@
         End If
     End Sub
 
+
     Private Sub btnAdd_Click(sender As Object, e As EventArgs) Handles btnAdd.Click
         Dim objCustomer As New CustomerClass
+
+
 
         If objCustomer.CustomerExists(CInt(txtCSCode.Text)) Then
             MessageBox.Show("Customer Code already exists. Please use a different code.",
@@ -112,6 +116,12 @@
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning)
             txtCSCode.Focus()
+            Exit Sub
+        End If
+
+        If txtCSTerms.Text = "" OrElse CDec(txtCSTerms.Text) <= 0 Then
+            MessageBox.Show("Terms is required.")
+            txtCSTerms.Focus()
             Exit Sub
         End If
 
@@ -153,6 +163,12 @@
                 Exit Sub
             End If
 
+        End If
+
+        If txtCSTerms.Text = "" OrElse CDec(txtCSTerms.Text) <= 0 Then
+            MessageBox.Show("Terms is required.")
+            txtCSTerms.Focus()
+            Exit Sub
         End If
 
         Dim isUpdated As Boolean = objCustomer.UpdateCustomer(
@@ -358,5 +374,12 @@
 
         CType(sender, ComboBox).Invalidate()
 
+    End Sub
+
+    Private Sub CreateCustomerForm_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            Me.SelectNextControl(Me.ActiveControl, True, True, True, True)
+            e.SuppressKeyPress = True
+        End If
     End Sub
 End Class

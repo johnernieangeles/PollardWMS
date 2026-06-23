@@ -5,6 +5,7 @@ Public Class CreateDiscount
     Public ClassCode As String
 
     Private Sub CreateDiscount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.KeyPreview = True
         If isNew = False Then
             LoadDiscount()
             txtClass.Enabled = False
@@ -176,4 +177,10 @@ Public Class CreateDiscount
         End Using
 
     End Function
+    Private Sub CreateDiscount_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            Me.SelectNextControl(Me.ActiveControl, True, True, True, True)
+            e.SuppressKeyPress = True
+        End If
+    End Sub
 End Class

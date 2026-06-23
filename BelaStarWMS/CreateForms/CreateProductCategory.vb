@@ -3,6 +3,7 @@
     Public isNewCategory As Boolean
     Public CategoryCode As String
     Private Sub CreateProductCategory_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.KeyPreview = True
         If isNewCategory = False Then
             LoadCategory()
             KryptonButton3.Text = "Update"
@@ -122,6 +123,12 @@
                 MessageBox.Show("Failed to delete category.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             End If
 
+        End If
+    End Sub
+    Private Sub CreateProductCategory_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            Me.SelectNextControl(Me.ActiveControl, True, True, True, True)
+            e.SuppressKeyPress = True
         End If
     End Sub
 End Class
