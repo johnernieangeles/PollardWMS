@@ -45,4 +45,8 @@ Public Class Search_Customer
 
         End If
     End Sub
+
+    Private Sub btnExit_Click(sender As Object, e As EventArgs) Handles btnExit.Click
+        Menu_Form.Load_MDI(DashBoard)
+    End Sub
 End Class

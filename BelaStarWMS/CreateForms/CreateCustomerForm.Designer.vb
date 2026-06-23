@@ -138,7 +138,7 @@ Partial Class CreateCustomerForm
         Me.cboSalemanCode.Margin = New System.Windows.Forms.Padding(4)
         Me.cboSalemanCode.Name = "cboSalemanCode"
         Me.cboSalemanCode.Size = New System.Drawing.Size(408, 33)
-        Me.cboSalemanCode.TabIndex = 38
+        Me.cboSalemanCode.TabIndex = 8
         '
         'cboRouteCode
         '
@@ -150,7 +150,7 @@ Partial Class CreateCustomerForm
         Me.cboRouteCode.Margin = New System.Windows.Forms.Padding(4)
         Me.cboRouteCode.Name = "cboRouteCode"
         Me.cboRouteCode.Size = New System.Drawing.Size(408, 33)
-        Me.cboRouteCode.TabIndex = 37
+        Me.cboRouteCode.TabIndex = 6
         '
         'cboAreaCode
         '
@@ -162,7 +162,7 @@ Partial Class CreateCustomerForm
         Me.cboAreaCode.Margin = New System.Windows.Forms.Padding(4)
         Me.cboAreaCode.Name = "cboAreaCode"
         Me.cboAreaCode.Size = New System.Drawing.Size(408, 33)
-        Me.cboAreaCode.TabIndex = 36
+        Me.cboAreaCode.TabIndex = 4
         '
         'GroupBox2
         '
@@ -208,7 +208,7 @@ Partial Class CreateCustomerForm
         Me.txtCSTelNo.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSTelNo.Name = "txtCSTelNo"
         Me.txtCSTelNo.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSTelNo.TabIndex = 34
+        Me.txtCSTelNo.TabIndex = 18
         '
         'txtCustomerContact
         '
@@ -219,7 +219,7 @@ Partial Class CreateCustomerForm
         Me.txtCustomerContact.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCustomerContact.Name = "txtCustomerContact"
         Me.txtCustomerContact.Size = New System.Drawing.Size(408, 30)
-        Me.txtCustomerContact.TabIndex = 33
+        Me.txtCustomerContact.TabIndex = 17
         '
         'txtCSing
         '
@@ -230,7 +230,7 @@ Partial Class CreateCustomerForm
         Me.txtCSing.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSing.Name = "txtCSing"
         Me.txtCSing.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSing.TabIndex = 32
+        Me.txtCSing.TabIndex = 15
         '
         'txtCSCreditLimit
         '
@@ -241,7 +241,7 @@ Partial Class CreateCustomerForm
         Me.txtCSCreditLimit.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSCreditLimit.Name = "txtCSCreditLimit"
         Me.txtCSCreditLimit.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSCreditLimit.TabIndex = 32
+        Me.txtCSCreditLimit.TabIndex = 16
         '
         'txtCSOil
         '
@@ -252,7 +252,7 @@ Partial Class CreateCustomerForm
         Me.txtCSOil.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSOil.Name = "txtCSOil"
         Me.txtCSOil.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSOil.TabIndex = 31
+        Me.txtCSOil.TabIndex = 14
         '
         'txtCSSugar
         '
@@ -263,7 +263,7 @@ Partial Class CreateCustomerForm
         Me.txtCSSugar.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSSugar.Name = "txtCSSugar"
         Me.txtCSSugar.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSSugar.TabIndex = 30
+        Me.txtCSSugar.TabIndex = 13
         '
         'txtCSFlour
         '
@@ -274,7 +274,7 @@ Partial Class CreateCustomerForm
         Me.txtCSFlour.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSFlour.Name = "txtCSFlour"
         Me.txtCSFlour.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSFlour.TabIndex = 29
+        Me.txtCSFlour.TabIndex = 12
         '
         'txtCSTerms
         '
@@ -285,7 +285,7 @@ Partial Class CreateCustomerForm
         Me.txtCSTerms.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSTerms.Name = "txtCSTerms"
         Me.txtCSTerms.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSTerms.TabIndex = 28
+        Me.txtCSTerms.TabIndex = 11
         '
         'txtCSDiscount
         '
@@ -296,7 +296,7 @@ Partial Class CreateCustomerForm
         Me.txtCSDiscount.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSDiscount.Name = "txtCSDiscount"
         Me.txtCSDiscount.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSDiscount.TabIndex = 27
+        Me.txtCSDiscount.TabIndex = 10
         '
         'txtSalesmanName
         '
@@ -308,7 +308,7 @@ Partial Class CreateCustomerForm
         Me.txtSalesmanName.Name = "txtSalesmanName"
         Me.txtSalesmanName.ReadOnly = True
         Me.txtSalesmanName.Size = New System.Drawing.Size(408, 30)
-        Me.txtSalesmanName.TabIndex = 25
+        Me.txtSalesmanName.TabIndex = 9
         '
         'txtRouteName
         '
@@ -320,7 +320,7 @@ Partial Class CreateCustomerForm
         Me.txtRouteName.Name = "txtRouteName"
         Me.txtRouteName.ReadOnly = True
         Me.txtRouteName.Size = New System.Drawing.Size(408, 30)
-        Me.txtRouteName.TabIndex = 23
+        Me.txtRouteName.TabIndex = 7
         '
         'txtAreaName
         '
@@ -332,7 +332,7 @@ Partial Class CreateCustomerForm
         Me.txtAreaName.Name = "txtAreaName"
         Me.txtAreaName.ReadOnly = True
         Me.txtAreaName.Size = New System.Drawing.Size(408, 30)
-        Me.txtAreaName.TabIndex = 21
+        Me.txtAreaName.TabIndex = 5
         '
         'txtCSAddress
         '
@@ -343,7 +343,7 @@ Partial Class CreateCustomerForm
         Me.txtCSAddress.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSAddress.Name = "txtCSAddress"
         Me.txtCSAddress.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSAddress.TabIndex = 20
+        Me.txtCSAddress.TabIndex = 3
         '
         'GroupBox1
         '
@@ -368,7 +368,7 @@ Partial Class CreateCustomerForm
         Me.btnExit.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnExit.Name = "btnExit"
         Me.btnExit.Size = New System.Drawing.Size(260, 46)
-        Me.btnExit.TabIndex = 5
+        Me.btnExit.TabIndex = 22
         Me.btnExit.Text = "&EXIT"
         Me.btnExit.UseVisualStyleBackColor = False
         '
@@ -381,7 +381,7 @@ Partial Class CreateCustomerForm
         Me.btnDelete.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnDelete.Name = "btnDelete"
         Me.btnDelete.Size = New System.Drawing.Size(260, 46)
-        Me.btnDelete.TabIndex = 3
+        Me.btnDelete.TabIndex = 21
         Me.btnDelete.Text = "&DELETE"
         Me.btnDelete.UseVisualStyleBackColor = False
         '
@@ -394,7 +394,7 @@ Partial Class CreateCustomerForm
         Me.btnChange.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnChange.Name = "btnChange"
         Me.btnChange.Size = New System.Drawing.Size(260, 46)
-        Me.btnChange.TabIndex = 2
+        Me.btnChange.TabIndex = 20
         Me.btnChange.Text = "&CHANGE"
         Me.btnChange.UseVisualStyleBackColor = False
         '
@@ -407,7 +407,7 @@ Partial Class CreateCustomerForm
         Me.btnAdd.Margin = New System.Windows.Forms.Padding(4, 2, 4, 2)
         Me.btnAdd.Name = "btnAdd"
         Me.btnAdd.Size = New System.Drawing.Size(260, 46)
-        Me.btnAdd.TabIndex = 1
+        Me.btnAdd.TabIndex = 19
         Me.btnAdd.Text = "&ADD"
         Me.btnAdd.UseVisualStyleBackColor = False
         '
@@ -441,7 +441,7 @@ Partial Class CreateCustomerForm
         Me.txtCSName.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSName.Name = "txtCSName"
         Me.txtCSName.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSName.TabIndex = 18
+        Me.txtCSName.TabIndex = 2
         '
         'txtCSCode
         '
@@ -453,7 +453,7 @@ Partial Class CreateCustomerForm
         Me.txtCSCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCSCode.Name = "txtCSCode"
         Me.txtCSCode.Size = New System.Drawing.Size(408, 30)
-        Me.txtCSCode.TabIndex = 17
+        Me.txtCSCode.TabIndex = 1
         '
         'GroupBox4
         '

@@ -23,6 +23,7 @@ Partial Class CreateDiscount
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.btnDelete = New Krypton.Toolkit.KryptonButton()
         Me.txtDiscount = New System.Windows.Forms.TextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.btnCancel = New Krypton.Toolkit.KryptonButton()
@@ -31,7 +32,6 @@ Partial Class CreateDiscount
         Me.txtClass = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.btnDelete = New Krypton.Toolkit.KryptonButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -57,13 +57,41 @@ Partial Class CreateDiscount
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Discount"
         '
+        'btnDelete
+        '
+        Me.btnDelete.Location = New System.Drawing.Point(21, 161)
+        Me.btnDelete.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnDelete.Name = "btnDelete"
+        Me.btnDelete.Size = New System.Drawing.Size(105, 39)
+        Me.btnDelete.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnDelete.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnDelete.StateNormal.Border.Rounding = 20.0!
+        Me.btnDelete.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnDelete.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnDelete.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnDelete.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnDelete.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnDelete.StatePressed.Border.Rounding = 15.0!
+        Me.btnDelete.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnDelete.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnDelete.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnDelete.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnDelete.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnDelete.StateTracking.Border.Rounding = 15.0!
+        Me.btnDelete.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnDelete.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnDelete.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnDelete.TabIndex = 6
+        Me.btnDelete.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnDelete.Values.Text = "Delete"
+        '
         'txtDiscount
         '
         Me.txtDiscount.Location = New System.Drawing.Point(156, 126)
         Me.txtDiscount.Margin = New System.Windows.Forms.Padding(4)
         Me.txtDiscount.Name = "txtDiscount"
         Me.txtDiscount.Size = New System.Drawing.Size(321, 27)
-        Me.txtDiscount.TabIndex = 15
+        Me.txtDiscount.TabIndex = 3
         '
         'Label3
         '
@@ -100,7 +128,7 @@ Partial Class CreateDiscount
         Me.btnCancel.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.btnCancel.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.btnCancel.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnCancel.TabIndex = 13
+        Me.btnCancel.TabIndex = 5
         Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnCancel.Values.Text = "Cancel"
         '
@@ -128,7 +156,7 @@ Partial Class CreateDiscount
         Me.btnSave.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.btnSave.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.btnSave.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.TabIndex = 12
+        Me.btnSave.TabIndex = 4
         Me.btnSave.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnSave.Values.Text = "Add"
         '
@@ -138,7 +166,7 @@ Partial Class CreateDiscount
         Me.txtClassname.Margin = New System.Windows.Forms.Padding(4)
         Me.txtClassname.Name = "txtClassname"
         Me.txtClassname.Size = New System.Drawing.Size(321, 27)
-        Me.txtClassname.TabIndex = 5
+        Me.txtClassname.TabIndex = 2
         '
         'txtClass
         '
@@ -147,7 +175,7 @@ Partial Class CreateDiscount
         Me.txtClass.MaxLength = 3
         Me.txtClass.Name = "txtClass"
         Me.txtClass.Size = New System.Drawing.Size(320, 27)
-        Me.txtClass.TabIndex = 4
+        Me.txtClass.TabIndex = 1
         '
         'Label2
         '
@@ -170,34 +198,6 @@ Partial Class CreateDiscount
         Me.Label1.Size = New System.Drawing.Size(69, 25)
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "CLASS"
-        '
-        'btnDelete
-        '
-        Me.btnDelete.Location = New System.Drawing.Point(21, 161)
-        Me.btnDelete.Margin = New System.Windows.Forms.Padding(4)
-        Me.btnDelete.Name = "btnDelete"
-        Me.btnDelete.Size = New System.Drawing.Size(105, 39)
-        Me.btnDelete.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnDelete.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnDelete.StateNormal.Border.Rounding = 20.0!
-        Me.btnDelete.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnDelete.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnDelete.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDelete.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnDelete.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnDelete.StatePressed.Border.Rounding = 15.0!
-        Me.btnDelete.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnDelete.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnDelete.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.btnDelete.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnDelete.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnDelete.StateTracking.Border.Rounding = 15.0!
-        Me.btnDelete.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnDelete.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnDelete.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDelete.TabIndex = 15
-        Me.btnDelete.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.btnDelete.Values.Text = "Delete"
         '
         'CreateDiscount
         '

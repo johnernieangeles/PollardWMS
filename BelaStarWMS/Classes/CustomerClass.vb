@@ -60,7 +60,7 @@ Public Class CustomerClass
 
     Public Sub load_area(cboArea As ComboBox)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT Area_Code,Area_Name FROM AREA ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT Area_Code,Area_Name FROM AREA order by Area_Name", CommandType.Text)
 
         With cboArea
             .DataSource = dt
@@ -72,7 +72,7 @@ Public Class CustomerClass
     End Sub
     Public Sub load_route(cboRoute As ComboBox)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT Route_Code,Route_Name FROM ROUTE ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT Route_Code,Route_Name FROM ROUTE order by Route_Name", CommandType.Text)
         With cboRoute
             .DataSource = dt
             .DisplayMember = "Route_Name"
@@ -82,7 +82,7 @@ Public Class CustomerClass
     End Sub
     Public Sub load_Agent(cboAgent As ComboBox)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT ACODE,ASALESMAN  FROM AGENT ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT ACODE,ASALESMAN  FROM AGENT order by ASALESMAN", CommandType.Text)
         With cboAgent
             .DataSource = dt
             .DisplayMember = "ACODE"

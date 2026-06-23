@@ -2,6 +2,8 @@
     Public Property isNewProduct As Boolean = False
     Public Property ProductCode As String
     Private Sub CreateProduct_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.KeyPreview = True
+
         cboProductCategory.DrawMode = DrawMode.OwnerDrawFixed
         cboProductCategory.DropDownStyle = ComboBoxStyle.DropDownList
         loadCombo()
@@ -359,5 +361,11 @@
 
         End If
 
+    End Sub
+    Private Sub CreateProduct_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            Me.SelectNextControl(Me.ActiveControl, True, True, True, True)
+            e.SuppressKeyPress = True
+        End If
     End Sub
 End Class

@@ -2,6 +2,7 @@
     Public isNew As Boolean
     Public Acode As String
     Private Sub CreateSalesman_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.KeyPreview = True
         If isNew = False Then
             LoadSalesman()
 
@@ -104,6 +105,12 @@
                 MessageBox.Show("Failed to delete Salesman.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             End If
 
+        End If
+    End Sub
+    Private Sub CreateSalesman_KeyDown(sender As Object, e As KeyEventArgs) Handles Me.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            Me.SelectNextControl(Me.ActiveControl, True, True, True, True)
+            e.SuppressKeyPress = True
         End If
     End Sub
 End Class

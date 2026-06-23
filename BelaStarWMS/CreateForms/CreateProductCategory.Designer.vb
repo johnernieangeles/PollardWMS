@@ -77,7 +77,7 @@ Partial Class CreateProductCategory
         Me.btnDelete.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.btnDelete.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.btnDelete.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnDelete.TabIndex = 15
+        Me.btnDelete.TabIndex = 5
         Me.btnDelete.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnDelete.Values.Text = "Delete"
         '
@@ -105,7 +105,7 @@ Partial Class CreateProductCategory
         Me.KryptonButton1.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.KryptonButton1.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.KryptonButton1.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.KryptonButton1.TabIndex = 13
+        Me.KryptonButton1.TabIndex = 4
         Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.KryptonButton1.Values.Text = "Cancel"
         '
@@ -133,7 +133,7 @@ Partial Class CreateProductCategory
         Me.KryptonButton3.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
         Me.KryptonButton3.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
         Me.KryptonButton3.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.KryptonButton3.TabIndex = 12
+        Me.KryptonButton3.TabIndex = 3
         Me.KryptonButton3.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.KryptonButton3.Values.Text = "Add"
         '
@@ -143,7 +143,7 @@ Partial Class CreateProductCategory
         Me.txtcatDes.Margin = New System.Windows.Forms.Padding(4)
         Me.txtcatDes.Name = "txtcatDes"
         Me.txtcatDes.Size = New System.Drawing.Size(321, 27)
-        Me.txtcatDes.TabIndex = 5
+        Me.txtcatDes.TabIndex = 2
         '
         'txtcatCode
         '
@@ -151,7 +151,7 @@ Partial Class CreateProductCategory
         Me.txtcatCode.Margin = New System.Windows.Forms.Padding(4)
         Me.txtcatCode.Name = "txtcatCode"
         Me.txtcatCode.Size = New System.Drawing.Size(320, 27)
-        Me.txtcatCode.TabIndex = 4
+        Me.txtcatCode.TabIndex = 1
         '
         'Label2
         '

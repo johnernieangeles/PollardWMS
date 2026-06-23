@@ -61,4 +61,8 @@
             LoadData()
         End If
     End Sub
+
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        Menu_Form.Load_MDI(DashBoard)
+    End Sub
 End Class
