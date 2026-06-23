@@ -29,6 +29,8 @@ Partial Class CreateSalesDataEntry
         Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.txtSalesman = New System.Windows.Forms.TextBox()
+        Me.Label6 = New System.Windows.Forms.Label()
         Me.txtCustomerName = New System.Windows.Forms.ComboBox()
         Me.txtCustomerCode = New System.Windows.Forms.ComboBox()
         Me.InvoiceDate = New System.Windows.Forms.DateTimePicker()
@@ -47,7 +49,6 @@ Partial Class CreateSalesDataEntry
         Me.txtCRLbal = New System.Windows.Forms.TextBox()
         Me.txtPdc = New System.Windows.Forms.TextBox()
         Me.txtAr = New System.Windows.Forms.TextBox()
-        Me.Label6 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label9 = New System.Windows.Forms.Label()
@@ -59,9 +60,16 @@ Partial Class CreateSalesDataEntry
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
         Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Price = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Discount = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Label27 = New System.Windows.Forms.Label()
@@ -81,13 +89,6 @@ Partial Class CreateSalesDataEntry
         Me.lblQuantityCase = New System.Windows.Forms.Label()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
         Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
-        Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Price = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Discount = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -101,6 +102,8 @@ Partial Class CreateSalesDataEntry
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.txtSalesman)
+        Me.GroupBox1.Controls.Add(Me.Label6)
         Me.GroupBox1.Controls.Add(Me.txtCustomerName)
         Me.GroupBox1.Controls.Add(Me.txtCustomerCode)
         Me.GroupBox1.Controls.Add(Me.InvoiceDate)
@@ -119,7 +122,6 @@ Partial Class CreateSalesDataEntry
         Me.GroupBox1.Controls.Add(Me.txtCRLbal)
         Me.GroupBox1.Controls.Add(Me.txtPdc)
         Me.GroupBox1.Controls.Add(Me.txtAr)
-        Me.GroupBox1.Controls.Add(Me.Label6)
         Me.GroupBox1.Controls.Add(Me.Label7)
         Me.GroupBox1.Controls.Add(Me.Label8)
         Me.GroupBox1.Controls.Add(Me.Label9)
@@ -138,6 +140,25 @@ Partial Class CreateSalesDataEntry
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Sales Data Entry"
+        '
+        'txtSalesman
+        '
+        Me.txtSalesman.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.txtSalesman.Enabled = False
+        Me.txtSalesman.Location = New System.Drawing.Point(414, 157)
+        Me.txtSalesman.Name = "txtSalesman"
+        Me.txtSalesman.Size = New System.Drawing.Size(178, 27)
+        Me.txtSalesman.TabIndex = 34
+        '
+        'Label6
+        '
+        Me.Label6.AutoSize = True
+        Me.Label6.Font = New System.Drawing.Font("Segoe UI", 9.75!)
+        Me.Label6.Location = New System.Drawing.Point(327, 162)
+        Me.Label6.Name = "Label6"
+        Me.Label6.Size = New System.Drawing.Size(74, 17)
+        Me.Label6.TabIndex = 35
+        Me.Label6.Text = "Salesman : "
         '
         'txtCustomerName
         '
@@ -282,7 +303,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.txtCRLbal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCRLbal.Enabled = False
-        Me.txtCRLbal.Location = New System.Drawing.Point(414, 124)
+        Me.txtCRLbal.Location = New System.Drawing.Point(414, 127)
         Me.txtCRLbal.Name = "txtCRLbal"
         Me.txtCRLbal.Size = New System.Drawing.Size(178, 27)
         Me.txtCRLbal.TabIndex = 9
@@ -304,16 +325,6 @@ Partial Class CreateSalesDataEntry
         Me.txtAr.Name = "txtAr"
         Me.txtAr.Size = New System.Drawing.Size(178, 27)
         Me.txtAr.TabIndex = 7
-        '
-        'Label6
-        '
-        Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label6.Location = New System.Drawing.Point(341, 164)
-        Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(97, 17)
-        Me.Label6.TabIndex = 15
-        Me.Label6.Text = "MAI QUIRANTE"
         '
         'Label7
         '
@@ -434,6 +445,18 @@ Partial Class CreateSalesDataEntry
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
         '
+        'Code
+        '
+        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
+        Me.Code.DataSource = Me.PRODUCTBindingSource
+        Me.Code.DisplayMember = "PROD_CODE"
+        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
+        Me.Code.HeaderText = "Code"
+        Me.Code.Name = "Code"
+        Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Code.ValueMember = "PROD_CODE"
+        '
         'PRODUCTBindingSource
         '
         Me.PRODUCTBindingSource.DataMember = "PRODUCT"
@@ -448,6 +471,51 @@ Partial Class CreateSalesDataEntry
         '
         Me.BelastarDataSet.DataSetName = "BelastarDataSet"
         Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
+        'ProductDescription
+        '
+        Me.ProductDescription.HeaderText = "Product Description"
+        Me.ProductDescription.Name = "ProductDescription"
+        '
+        'ProductCase
+        '
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle1.Format = "N"
+        Me.ProductCase.DefaultCellStyle = DataGridViewCellStyle1
+        Me.ProductCase.HeaderText = "Case"
+        Me.ProductCase.Name = "ProductCase"
+        '
+        'Packs
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle2.Format = "N"
+        Me.Packs.DefaultCellStyle = DataGridViewCellStyle2
+        Me.Packs.HeaderText = "Packs"
+        Me.Packs.Name = "Packs"
+        '
+        'Price
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle3.Format = "N2"
+        Me.Price.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Price.HeaderText = "Price"
+        Me.Price.Name = "Price"
+        '
+        'Discount
+        '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle4.Format = "N2"
+        Me.Discount.DefaultCellStyle = DataGridViewCellStyle4
+        Me.Discount.HeaderText = "Discount"
+        Me.Discount.Name = "Discount"
+        '
+        'Amount
+        '
+        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle5.Format = "N2"
+        Me.Amount.DefaultCellStyle = DataGridViewCellStyle5
+        Me.Amount.HeaderText = "Amount"
+        Me.Amount.Name = "Amount"
         '
         'Panel1
         '
@@ -642,63 +710,6 @@ Partial Class CreateSalesDataEntry
         Me.Panel5.Size = New System.Drawing.Size(931, 29)
         Me.Panel5.TabIndex = 3
         '
-        'Code
-        '
-        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
-        Me.Code.DataSource = Me.PRODUCTBindingSource
-        Me.Code.DisplayMember = "PROD_CODE"
-        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
-        Me.Code.HeaderText = "Code"
-        Me.Code.Name = "Code"
-        Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Code.ValueMember = "PROD_CODE"
-        '
-        'ProductDescription
-        '
-        Me.ProductDescription.HeaderText = "Product Description"
-        Me.ProductDescription.Name = "ProductDescription"
-        '
-        'ProductCase
-        '
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle1.Format = "N"
-        Me.ProductCase.DefaultCellStyle = DataGridViewCellStyle1
-        Me.ProductCase.HeaderText = "Case"
-        Me.ProductCase.Name = "ProductCase"
-        '
-        'Packs
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N"
-        Me.Packs.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Packs.HeaderText = "Packs"
-        Me.Packs.Name = "Packs"
-        '
-        'Price
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
-        Me.Price.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Price.HeaderText = "Price"
-        Me.Price.Name = "Price"
-        '
-        'Discount
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
-        Me.Discount.DefaultCellStyle = DataGridViewCellStyle4
-        Me.Discount.HeaderText = "Discount"
-        Me.Discount.Name = "Discount"
-        '
-        'Amount
-        '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
-        Me.Amount.DefaultCellStyle = DataGridViewCellStyle5
-        Me.Amount.HeaderText = "Amount"
-        Me.Amount.Name = "Amount"
-        '
         'CreateSalesDataEntry
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
@@ -749,7 +760,6 @@ Partial Class CreateSalesDataEntry
     Friend WithEvents txtCRLbal As TextBox
     Friend WithEvents txtPdc As TextBox
     Friend WithEvents txtAr As TextBox
-    Friend WithEvents Label6 As Label
     Friend WithEvents Label7 As Label
     Friend WithEvents Label8 As Label
     Friend WithEvents Label9 As Label
@@ -792,4 +802,6 @@ Partial Class CreateSalesDataEntry
     Friend WithEvents Price As DataGridViewTextBoxColumn
     Friend WithEvents Discount As DataGridViewTextBoxColumn
     Friend WithEvents Amount As DataGridViewTextBoxColumn
+    Friend WithEvents txtSalesman As TextBox
+    Friend WithEvents Label6 As Label
 End Class

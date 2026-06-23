@@ -1,6 +1,8 @@
 ﻿Public Class CreatePurchaseOrder
     Public is_new As Boolean
     Public itemcode As String = ""
+    Private enterPressed As Boolean = False
+
     Private Sub CreatePurchaseOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         'TODO: This line of code loads data into the 'BelastarDataSet.PRODUCT' table. You can move, or remove it, as needed.
         Me.PRODUCTTableAdapter.Fill(Me.BelastarDataSet.PRODUCT)
@@ -13,6 +15,7 @@
             .SelectedIndex = -1
         End With
         Me.WindowState = FormWindowState.Maximized
+
     End Sub
 
     Private Function load_Supplier() As DataTable
@@ -26,7 +29,28 @@
         Return dt
     End Function
 
+
+    Private Sub KryptonDataGridView1_KeyDown(
+    sender As Object,
+    e As KeyEventArgs
+) Handles KryptonDataGridView1.KeyDown
+
+        If e.KeyCode = Keys.Enter Then
+            enterPressed = True
+
+            'Stop default Enter behavior: next row
+            e.SuppressKeyPress = True
+            e.Handled = True
+
+            KryptonDataGridView1.EndEdit()
+        End If
+
+    End Sub
+
+
     Private Sub KryptonDataGridView1_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles KryptonDataGridView1.CellEndEdit
+
+
         If KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value = "" Then Exit Sub
         Dim cellValue As String = KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value
 
@@ -119,16 +143,47 @@
 
 
                 Else
+                    Dim dtpurchase As New DataTable
                     If Check_PoNumber(txtReceiptNo.Text) = True Then
                         MessageBox.Show("PO Number Already Exist in Transaction.Please Enter New PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                         txtReceiptNo.Focus()
                         Exit Sub
                     End If
-                    If Check_PoNumber_From_Purchase(txtReceiptNo.Text) = True Then
-                        MessageBox.Show("PO Number Already Exist in Warehouse Receiving.Please Enter New PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    dtpurchase = Check_PoNumber_From_Purchase(txtReceiptNo.Text)
+                    Dim po_number As String = ""
+                    Dim po_date As Date = Date.Now
+                    Dim supplier As String = ""
+
+                    For Each Row In dtpurchase.Rows
+                        po_number = Row("PO_NO")
+                        po_date = Row("PO_DATE")
+                        supplier = Row("PROD_CLASS")
+
+                    Next
+
+                    If po_number = txtReceiptNo.Text And CDate(po_date).ToString("MM-dd-yyyy") = dtppodate.Value.ToString("MM-dd-yyyy") And supplier = cboSupplier.SelectedValue Then
+                        If MsgBox("PO Number Already Exist in Warehouse Receiving . Are you sure you want to add additional item in PO Number?", MsgBoxStyle.YesNo, "Confirm Add Item") = MsgBoxResult.No Then
+                            txtReceiptNo.Focus()
+                            Exit Sub
+                        End If
+                    End If
+                    If po_number = txtReceiptNo.Text And CDate(po_date).ToString("MM-dd-yyyy") = dtppodate.Value.ToString("MM-dd-yyyy") And supplier <> cboSupplier.SelectedValue Then
+                        MessageBox.Show("PO Number Already Exist in  Warehouse Receiving used by another Customer .Please Enter New PO Number or Delete the Existing PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
                         txtReceiptNo.Focus()
                         Exit Sub
                     End If
+
+                    If po_number = txtReceiptNo.Text And CDate(po_date).ToString("MM-dd-yyyy") <> dtppodate.Value.ToString("MM-dd-yyyy") Then
+                        MessageBox.Show("PO Number Already Exist in  Warehouse Receiving used in different Date .Please Enter New PO Number or Delete the Existing PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                        txtReceiptNo.Focus()
+                        Exit Sub
+                    End If
+
+                    'If Check_PoNumber_From_Purchase(txtReceiptNo.Text) = True Then
+                    '    MessageBox.Show("PO Number Already Exist in Warehouse Receiving.Please Enter New PO Number.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    '    txtReceiptNo.Focus()
+                    '    Exit Sub
+                    'End If
 
                     If KryptonDataGridView1.Rows.Count > 0 Then
                         Dim getProduct As New Product_Class
@@ -173,18 +228,14 @@
         End If
         Return isExist
     End Function
-    Private Function Check_PoNumber_From_Purchase(search As String) As Boolean
+    Private Function Check_PoNumber_From_Purchase(search As String) As DataTable
         Dim con As New DB_Class
         Dim isExist = False
 
         Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURCHASE WHERE PO_NO = '" & search & "'", CommandType.Text)
 
-        If dt.Rows.Count <> 0 Then
 
-            isExist = True
-
-        End If
-        Return isExist
+        Return dt
     End Function
 
     Public Sub Insert_update_purchase_order(receiptno As String, podate As Date, prodcode As String, supplier As String, qtycase As Decimal, qtypck As Decimal, freight As Decimal,
@@ -257,4 +308,7 @@
         End If
 
     End Sub
+
+
+
 End Class

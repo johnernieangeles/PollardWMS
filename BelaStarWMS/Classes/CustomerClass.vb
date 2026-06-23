@@ -85,7 +85,7 @@ Public Class CustomerClass
         Dim dt As DataTable = con.ExecuteReader("SELECT ACODE,ASALESMAN  FROM AGENT ", CommandType.Text)
         With cboAgent
             .DataSource = dt
-            .DisplayMember = "ASALESMAN"
+            .DisplayMember = "ACODE"
             .ValueMember = "ACODE"
             .SelectedIndex = -1
         End With
