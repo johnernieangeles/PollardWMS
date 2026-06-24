@@ -32,7 +32,7 @@ Namespace My
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
         Protected Overrides Sub OnCreateMainForm()
-            Me.MainForm = Global.BelaStarWMS.LogIn
+            Me.MainForm = Global.BelaStarWMS.SelectInvoice
         End Sub
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
