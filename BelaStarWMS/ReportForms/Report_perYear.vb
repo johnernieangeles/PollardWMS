@@ -66,10 +66,9 @@ ORDER BY
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
-            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
-
-            ' Centers the report within the viewer
-            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

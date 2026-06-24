@@ -1301,8 +1301,8 @@
             <DataSetName>DataSet1</DataSetName>
             <Top>0.20486in</Top>
             <Left>0.36828in</Left>
-            <Height>1.73959in</Height>
-            <Width>7.6301in</Width>
+            <Height>1.73958in</Height>
+            <Width>7.63009in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1310,7 +1310,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>11in</Height>
+        <Height>2.03125in</Height>
         <Style />
       </Body>
       <Width>8.5in</Width>
@@ -1427,7 +1427,7 @@
                 </Textbox>
                 <Line Name="Line1">
                   <Left>3.75637in</Left>
-                  <Height>1.05647in</Height>
+                  <Height>0.97916in</Height>
                   <Width>0in</Width>
                   <ZIndex>1</ZIndex>
                   <Style>
@@ -1450,7 +1450,7 @@
                 </Line>
                 <Line Name="Line3">
                   <Left>5.06377in</Left>
-                  <Height>1.05647in</Height>
+                  <Height>0.97916in</Height>
                   <Width>0in</Width>
                   <ZIndex>3</ZIndex>
                   <Style>
@@ -1599,9 +1599,9 @@
                 </Textbox>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0.48175in</Top>
+              <Top>0.54425in</Top>
               <Left>0.36828in</Left>
-              <Height>1.05647in</Height>
+              <Height>0.97916in</Height>
               <Width>7.6301in</Width>
               <ZIndex>1</ZIndex>
               <Style>
@@ -1682,7 +1682,6 @@
       </CellDefinitions>
     </GridLayoutDefinition>
   </ReportParametersLayout>
-  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Inch</rd:ReportUnitType>
   <rd:ReportID>16372642-b136-47aa-be6c-90d86718e9b0</rd:ReportID>
 </Report>

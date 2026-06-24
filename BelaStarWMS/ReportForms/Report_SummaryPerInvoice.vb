@@ -18,7 +18,7 @@ Public Class Report_SummaryPerInvoice
             Dim dt As DataTable = con.ExecuteReader("SELECT CAST(SALES_DATE AS DATE) AS 'SALESDATE', SALES_INV, CUSTCODE, S_ROUTCODE , CUSTOMER.C_NAME, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST 
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
-            WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
             GROUP BY SALES_DATE, SALES_INV, CUSTCODE, S_ROUTCODE, C_NAME
             ORDER BY SALES_DATE", CommandType.Text)
 
@@ -44,10 +44,9 @@ Public Class Report_SummaryPerInvoice
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
-            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
-
-            ' Centers the report within the viewer
-            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

@@ -25,10 +25,10 @@ Partial Class Report_TopAccount
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
+        Me.rbAmount = New System.Windows.Forms.CheckBox()
         Me.txtRows = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.Label5 = New System.Windows.Forms.Label()
-        Me.txtSmanCode = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -37,8 +37,8 @@ Partial Class Report_TopAccount
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.rbAmount = New System.Windows.Forms.CheckBox()
         Me.rbVolume = New System.Windows.Forms.CheckBox()
+        Me.cbSalesman = New System.Windows.Forms.ComboBox()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -69,12 +69,12 @@ Partial Class Report_TopAccount
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.cbSalesman)
         Me.KryptonPanel2.Controls.Add(Me.rbVolume)
         Me.KryptonPanel2.Controls.Add(Me.rbAmount)
         Me.KryptonPanel2.Controls.Add(Me.txtRows)
         Me.KryptonPanel2.Controls.Add(Me.Label6)
         Me.KryptonPanel2.Controls.Add(Me.Label5)
-        Me.KryptonPanel2.Controls.Add(Me.txtSmanCode)
         Me.KryptonPanel2.Controls.Add(Me.Label4)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateTo)
         Me.KryptonPanel2.Controls.Add(Me.Label3)
@@ -88,6 +88,20 @@ Partial Class Report_TopAccount
         Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 66)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 9
+        '
+        'rbAmount
+        '
+        Me.rbAmount.AutoSize = True
+        Me.rbAmount.BackColor = System.Drawing.Color.Transparent
+        Me.rbAmount.Checked = True
+        Me.rbAmount.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.rbAmount.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.rbAmount.Location = New System.Drawing.Point(542, 38)
+        Me.rbAmount.Name = "rbAmount"
+        Me.rbAmount.Size = New System.Drawing.Size(81, 21)
+        Me.rbAmount.TabIndex = 15
+        Me.rbAmount.Text = "Amount"
+        Me.rbAmount.UseVisualStyleBackColor = False
         '
         'txtRows
         '
@@ -103,7 +117,7 @@ Partial Class Report_TopAccount
         Me.Label6.AutoSize = True
         Me.Label6.BackColor = System.Drawing.Color.Transparent
         Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(396, 36)
+        Me.Label6.Location = New System.Drawing.Point(458, 36)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(78, 20)
         Me.Label6.TabIndex = 11
@@ -116,18 +130,9 @@ Partial Class Report_TopAccount
         Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label5.Location = New System.Drawing.Point(10, 36)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(145, 20)
+        Me.Label5.Size = New System.Drawing.Size(98, 20)
         Me.Label5.TabIndex = 10
-        Me.Label5.Text = "Salesman Code: "
-        '
-        'txtSmanCode
-        '
-        Me.txtSmanCode.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
-        Me.txtSmanCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtSmanCode.Location = New System.Drawing.Point(154, 34)
-        Me.txtSmanCode.Name = "txtSmanCode"
-        Me.txtSmanCode.Size = New System.Drawing.Size(236, 26)
-        Me.txtSmanCode.TabIndex = 9
+        Me.Label5.Text = "Salesman: "
         '
         'Label4
         '
@@ -237,31 +242,28 @@ Partial Class Report_TopAccount
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 470)
         Me.ReportViewer1.TabIndex = 10
         '
-        'rbAmount
-        '
-        Me.rbAmount.AutoSize = True
-        Me.rbAmount.BackColor = System.Drawing.Color.Transparent
-        Me.rbAmount.Checked = True
-        Me.rbAmount.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.rbAmount.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbAmount.Location = New System.Drawing.Point(480, 38)
-        Me.rbAmount.Name = "rbAmount"
-        Me.rbAmount.Size = New System.Drawing.Size(81, 21)
-        Me.rbAmount.TabIndex = 15
-        Me.rbAmount.Text = "Amount"
-        Me.rbAmount.UseVisualStyleBackColor = False
-        '
         'rbVolume
         '
         Me.rbVolume.AutoSize = True
         Me.rbVolume.BackColor = System.Drawing.Color.Transparent
         Me.rbVolume.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbVolume.Location = New System.Drawing.Point(578, 39)
+        Me.rbVolume.Location = New System.Drawing.Point(639, 38)
         Me.rbVolume.Name = "rbVolume"
         Me.rbVolume.Size = New System.Drawing.Size(80, 21)
         Me.rbVolume.TabIndex = 16
         Me.rbVolume.Text = "Volume"
         Me.rbVolume.UseVisualStyleBackColor = False
+        '
+        'cbSalesman
+        '
+        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbSalesman.FormattingEnabled = True
+        Me.cbSalesman.Location = New System.Drawing.Point(103, 34)
+        Me.cbSalesman.Name = "cbSalesman"
+        Me.cbSalesman.Size = New System.Drawing.Size(349, 24)
+        Me.cbSalesman.TabIndex = 17
         '
         'Report_TopAccount
         '
@@ -297,8 +299,8 @@ Partial Class Report_TopAccount
     Friend WithEvents Label4 As Label
     Friend WithEvents Label6 As Label
     Friend WithEvents Label5 As Label
-    Friend WithEvents txtSmanCode As TextBox
     Friend WithEvents txtRows As TextBox
     Friend WithEvents rbAmount As CheckBox
+    Friend WithEvents cbSalesman As ComboBox
     Friend WithEvents rbVolume As CheckBox
 End Class
