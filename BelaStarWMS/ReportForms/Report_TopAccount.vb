@@ -4,12 +4,13 @@ Imports System.IO
 Imports System.Runtime.Remoting.Metadata.W3cXsd2001
 
 Public Class Report_TopAccount
-    Dim SmanCode As String
     Dim SManName As String
     Private Sub Report_TopAccount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cbSalesman, "SELECT ACODE, LEFT(ACODE + SPACE(8), 8) + ASALESMAN AS SALESNAME FROM AGENT ORDER BY ASALESMAN")
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -19,14 +20,14 @@ Public Class Report_TopAccount
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
             Dim SmancodeQuery As String = ""
-            If txtSmanCode.Text <> "" Then
-                If Not Salesman_Exist(txtSmanCode.Text) Then
+            If cbSalesman.Text <> "" Then
+                If cbSalesman.SelectedIndex = -1 Then
+                    MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     Exit Sub
                 End If
-
-                SmancodeQuery = "AND SALEHIST.S_SRCODE = '" & txtSmanCode.Text & "' "
+                SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                SmancodeQuery = "AND SALEHIST.S_SRCODE = '" & cbSalesman.SelectedValue & "' "
             Else
-                SmanCode = " "
                 SManName = " "
             End If
 
@@ -34,7 +35,7 @@ Public Class Report_TopAccount
             Dim dt As DataTable = con.ExecuteReader("SELECT " & IIf(txtRows.Text = "", "", "TOP(" & txtRows.Text & ")") & " SALEHIST.CUSTCODE, CUSTOMER.C_NAME, CUSTOMER.C_ADDRESS , SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
-            WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
             GROUP BY CUSTCODE,C_NAME,C_ADDRESS
             ORDER BY " & IIf(rbAmount.Checked, "'AMOUNT' DESC, 'CASE' DESC, 'PACK'", "'CASE' DESC, 'PACK' DESC, 'AMOUNT'") & " DESC", CommandType.Text)
 
@@ -51,7 +52,6 @@ Public Class Report_TopAccount
             params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
             params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
             params.Add(New ReportParameter("Rows", numRow))
-            params.Add(New ReportParameter("Scode", SmanCode))
             params.Add(New ReportParameter("Sname", SManName))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
@@ -62,10 +62,9 @@ Public Class Report_TopAccount
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
-            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
-
-            ' Centers the report within the viewer
-            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
@@ -74,34 +73,34 @@ Public Class Report_TopAccount
         End Try
     End Sub
 
-    Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtSmanCode.KeyPress
+    Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs)
         If e.KeyChar = ChrW(Keys.Enter) Then
             btnNew.Focus()
         ElseIf e.KeyChar = ChrW(Keys.Space) Then
             e.Handled = True
         End If
     End Sub
-    Private Function Salesman_Exist(SalesmanCode As String) As Boolean
-        Dim isExist As Boolean = False
-        Dim DB As New DB_Class
-        Dim sql As String = "SELECT TOP 1 ACODE, ASALESMAN FROM AGENT WHERE ACODE = ?"
-        Dim params As New List(Of OleDbParameter) From {
-            New OleDbParameter("@SalesManCode", txtSmanCode.Text)
-        }
-        Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+    'Private Function Salesman_Exist(SalesmanCode As String) As Boolean
+    '    Dim isExist As Boolean = False
+    '    Dim DB As New DB_Class
+    '    Dim sql As String = "SELECT TOP 1 ACODE, ASALESMAN FROM AGENT WHERE ACODE = ?"
+    '    Dim params As New List(Of OleDbParameter) From {
+    '        New OleDbParameter("@SalesManCode", txtSmanCode.Text)
+    '    }
+    '    Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
 
-        If dt.Rows.Count > 0 Then
-            isExist = True
-            For Each row In dt.Rows
-                SmanCode = row("ACODE")
-                SManName = row("ASALESMAN")
-            Next
-        Else
-            MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtSmanCode.Focus()
-        End If
-        Return isExist
-    End Function
+    '    If dt.Rows.Count > 0 Then
+    '        isExist = True
+    '        For Each row In dt.Rows
+    '            SmanCode = row("ACODE")
+    '            SManName = row("ASALESMAN")
+    '        Next
+    '    Else
+    '        MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+    '        txtSmanCode.Focus()
+    '    End If
+    '    Return isExist
+    'End Function
 
 
 

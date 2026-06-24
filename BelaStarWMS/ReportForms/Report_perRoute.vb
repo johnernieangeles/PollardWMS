@@ -18,7 +18,7 @@ Public Class Report_perRoute
             Dim dt As DataTable = con.ExecuteReader("SELECT SALEHIST.S_ROUTCODE, ROUTE.ROUTE_NAME, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST
             INNER JOIN ROUTE ON SALEHIST.S_ROUTCODE = ROUTE.ROUTE_CODE
-            WHERE (SALES_DATE BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
             GROUP BY S_ROUTCODE, ROUTE_NAME
             ORDER BY S_ROUTCODE", CommandType.Text)
 
@@ -44,10 +44,9 @@ Public Class Report_perRoute
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
-            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
-
-            ' Centers the report within the viewer
-            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

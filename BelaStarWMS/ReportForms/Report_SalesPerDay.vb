@@ -23,7 +23,7 @@ Public Class Report_SalesPerDay
             SUM(SALES_AMT) AS 'AMOUNT',
             COUNT(DISTINCT CUSTCODE) AS 'CustomerCount'
             FROM SALEHIST
-            WHERE (SALES_DATE BETWEEN  '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN  '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
             GROUP BY SALES_DATE
             ORDER BY SALES_DATE ASC", CommandType.Text)
 
@@ -49,10 +49,9 @@ Public Class Report_SalesPerDay
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
-            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
-
-            ' Centers the report within the viewer
-            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
