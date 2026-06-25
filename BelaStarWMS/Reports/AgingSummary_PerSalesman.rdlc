@@ -88,7 +88,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.60599in</Width>
+                  <Width>0.58848in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.30759in</Width>
@@ -97,7 +97,7 @@
                   <Width>0.53643in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.74557in</Width>
+                  <Width>0.76308in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.53594in</Width>
@@ -687,7 +687,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>=Fields!AR_CODE.Value</Value>
-                                  <Style />
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
@@ -738,7 +740,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>=Fields!AR_CNAME.Value</Value>
-                                  <Style />
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style />
@@ -787,7 +791,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>=Fields!AR_INVNO.Value</Value>
-                                  <Style />
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
@@ -839,6 +845,7 @@
                                 <TextRun>
                                   <Value>=Fields!AR_DATE.Value</Value>
                                   <Style>
+                                    <FontSize>9pt</FontSize>
                                     <Format>MM/dd/yyyy</Format>
                                   </Style>
                                 </TextRun>
@@ -871,7 +878,9 @@
                               <TextRuns>
                                 <TextRun>
                                   <Value>=Fields!AR_TERMS.Value</Value>
-                                  <Style />
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
@@ -925,6 +934,7 @@
      Fields!AR_BALANCE.Value,
      Nothing)</Value>
                                   <Style>
+                                    <FontSize>9pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -980,6 +990,7 @@
      Fields!AR_BALANCE.Value,
      Nothing)</Value>
                                   <Style>
+                                    <FontSize>9pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1015,6 +1026,7 @@
      Fields!AR_BALANCE.Value,
      Nothing)</Value>
                                   <Style>
+                                    <FontSize>9pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1070,6 +1082,7 @@
      Fields!AR_BALANCE.Value,
      Nothing)</Value>
                                   <Style>
+                                    <FontSize>9pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1125,6 +1138,7 @@
      Fields!AR_BALANCE.Value,
      Nothing)</Value>
                                   <Style>
+                                    <FontSize>9pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1189,6 +1203,7 @@
               <TablixMembers>
                 <TablixMember>
                   <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                 </TablixMember>
                 <TablixMember>
                   <Group Name="Details" />

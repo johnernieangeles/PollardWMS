@@ -1538,6 +1538,7 @@ Check</Value>
               <TablixMembers>
                 <TablixMember>
                   <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                 </TablixMember>
                 <TablixMember>
                   <Group Name="Details" />
@@ -1548,7 +1549,7 @@ Check</Value>
             <DataSetName>DataSet1</DataSetName>
             <Top>0.10417in</Top>
             <Left>0.12375in</Left>
-            <Height>0.83333in</Height>
+            <Height>0.83334in</Height>
             <Width>11.33334in</Width>
             <Style>
               <Border>
@@ -1795,6 +1796,7 @@ Check</Value>
                     <TextRun>
                       <Value>=Sum(Fields!AR_AMOUNT.Value, "DataSet1")</Value>
                       <Style>
+                        <FontSize>9pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                       </Style>
                     </TextRun>
@@ -1828,6 +1830,7 @@ Check</Value>
                     <TextRun>
                       <Value>=Sum(Fields!MDSE.Value, "DataSet1")</Value>
                       <Style>
+                        <FontSize>9pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                       </Style>
                     </TextRun>
@@ -1862,6 +1865,7 @@ Check</Value>
                     <TextRun>
                       <Value>=Sum(Fields!AR_BALANCE.Value, "DataSet1")</Value>
                       <Style>
+                        <FontSize>9pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                       </Style>
                     </TextRun>

@@ -102,11 +102,11 @@ Partial Class Collection_Report_Form
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Location = New System.Drawing.Point(19, 184)
+        Me.Label6.Location = New System.Drawing.Point(22, 187)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(114, 16)
+        Me.Label6.Size = New System.Drawing.Size(80, 16)
         Me.Label6.TabIndex = 18
-        Me.Label6.Text = "Collection type:"
+        Me.Label6.Text = "Salesman:"
         '
         'btnCancel
         '

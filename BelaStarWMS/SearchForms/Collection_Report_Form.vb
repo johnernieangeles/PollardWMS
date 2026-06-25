@@ -16,7 +16,7 @@ Public Class Collection_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT DISTINCT COL_CODE FROM COLLECT"
+                Dim query As String = "SELECT DISTINCT " & "COL_CODE, " & "COL_NAME, " & "COL_CODE + ' - ' + COL_NAME AS DisplayText " & "FROM COLLECT order by COL_NAME asc"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -26,7 +26,7 @@ Public Class Collection_Report_Form
                     da.Fill(dt)
 
                     cbCustomeCode.DataSource = dt
-                    cbCustomeCode.DisplayMember = "COL_CODE"
+                    cbCustomeCode.DisplayMember = "DisplayText"
                     cbCustomeCode.ValueMember = "COL_CODE"
 
                     cbCustomeCode.SelectedIndex = -1
@@ -51,7 +51,7 @@ Public Class Collection_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT DISTINCT SMANCODE FROM COLLECT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -61,8 +61,8 @@ Public Class Collection_Report_Form
                     da.Fill(dt)
 
                     cbSalesmanCode.DataSource = dt
-                    cbSalesmanCode.DisplayMember = "SMANCODE"
-                    cbSalesmanCode.ValueMember = "SMANCODE"
+                    cbSalesmanCode.DisplayMember = "DisplayText"
+                    cbSalesmanCode.ValueMember = "ACODE"
 
                     cbSalesmanCode.SelectedIndex = -1
 
@@ -78,42 +78,15 @@ Public Class Collection_Report_Form
 
     Private Sub cbCustomeCode_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cbCustomeCode.SelectedIndexChanged
 
-        Try
+        If cbCustomeCode.SelectedIndex <> -1 Then
 
-            If cbCustomeCode.SelectedIndex <> -1 Then
+            Dim drv As DataRowView = CType(cbCustomeCode.SelectedItem, DataRowView)
 
-                Dim connString As String = My.Settings.ConnString
+            tbCustomerName.Text = drv("COL_NAME").ToString()
 
-                Using conn As New OleDbConnection(connString)
-
-                    conn.Open()
-
-                    Dim query As String = "SELECT COL_NAME FROM COLLECT WHERE COL_CODE = ?"
-
-                    Using cmd As New OleDbCommand(query, conn)
-
-                        cmd.Parameters.AddWithValue("@COL_CODE", cbCustomeCode.Text)
-
-                        Dim result = cmd.ExecuteScalar()
-
-                        If result IsNot Nothing Then
-                            tbCustomerName.Text = result.ToString()
-                        Else
-                            tbCustomerName.Clear()
-                        End If
-
-                    End Using
-
-                End Using
-
-            Else
-                tbCustomerName.Clear()
-            End If
-
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
-
-        End Try
+        Else
+            tbCustomerName.Clear()
+        End If
 
     End Sub
 
@@ -168,11 +141,11 @@ Public Class Collection_Report_Form
             Dim CollectType As String = "ALL"
 
             If cbCustomerAll.Checked = False Then
-                CustomerCode = cbCustomeCode.Text
+                CustomerCode = cbCustomeCode.SelectedValue
             End If
 
             If cbAllSalesCode.Checked = False Then
-                SalesCode = cbSalesmanCode.Text
+                SalesCode = cbSalesmanCode.SelectedValue
             End If
 
             If rbCheck.Checked Then
@@ -227,7 +200,7 @@ Public Class Collection_Report_Form
             If cbAllSalesCode.Checked Then
                 frm.SalesCode = "ALL"
             Else
-                frm.SalesCode = cbSalesmanCode.Text
+                frm.SalesCode = cbSalesmanCode.SelectedValue
             End If
 
             frm.CollectType = CollectType

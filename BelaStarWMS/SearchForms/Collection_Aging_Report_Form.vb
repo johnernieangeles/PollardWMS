@@ -19,7 +19,7 @@ Public Class Collection_Aging_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ACODE FROM AGENT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -29,7 +29,7 @@ Public Class Collection_Aging_Report_Form
                     da.Fill(dt)
 
                     cboAgent.DataSource = dt
-                    cboAgent.DisplayMember = "ACODE"
+                    cboAgent.DisplayMember = "DisplayText"
                     cboAgent.ValueMember = "ACODE"
 
                     cboAgent.SelectedIndex = -1
@@ -67,7 +67,7 @@ Public Class Collection_Aging_Report_Form
 
                     cmd.Parameters.AddWithValue("DateFrom", dtpDateFrom.Value)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value)
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@Agent", cboAgent.SelectedValue)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
@@ -93,7 +93,7 @@ Public Class Collection_Aging_Report_Form
             )
 
             Dim params As ReportParameter() = {
-    New ReportParameter("Agent", cboAgent.Text),
+    New ReportParameter("Agent", cboAgent.SelectedValue.ToString()),
     New ReportParameter("DateFrom", dtpDateFrom.Value.ToString("MM/dd/yyyy")),
     New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy"))
 }

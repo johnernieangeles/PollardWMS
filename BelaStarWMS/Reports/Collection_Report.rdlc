@@ -989,6 +989,7 @@
               <TablixMembers>
                 <TablixMember>
                   <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
                 </TablixMember>
                 <TablixMember>
                   <Group Name="Details" />
@@ -1349,7 +1350,7 @@ Tel:  (044) 676-16-10</Value>
               <Top>1.21875in</Top>
               <Left>0.10938in</Left>
               <Height>0.25in</Height>
-              <Width>1.6161in</Width>
+              <Width>2.91818in</Width>
               <ZIndex>6</ZIndex>
               <Style>
                 <Border>
@@ -1379,9 +1380,9 @@ Tel:  (044) 676-16-10</Value>
               </Paragraphs>
               <rd:DefaultName>Textbox20</rd:DefaultName>
               <Top>1.21875in</Top>
-              <Left>1.79492in</Left>
+              <Left>3.16992in</Left>
               <Height>0.25in</Height>
-              <Width>1.6161in</Width>
+              <Width>2.54318in</Width>
               <ZIndex>7</ZIndex>
               <Style>
                 <Border>

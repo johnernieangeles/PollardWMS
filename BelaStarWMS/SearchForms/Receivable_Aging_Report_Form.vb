@@ -19,7 +19,7 @@ Public Class Receivable_Aging_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ACODE FROM AGENT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -29,7 +29,7 @@ Public Class Receivable_Aging_Report_Form
                     da.Fill(dt)
 
                     cboAgent.DataSource = dt
-                    cboAgent.DisplayMember = "ACODE"
+                    cboAgent.DisplayMember = "DisplayText"
                     cboAgent.ValueMember = "ACODE"
 
                     cboAgent.SelectedIndex = -1
@@ -65,9 +65,10 @@ Public Class Receivable_Aging_Report_Form
 
                     cmd.CommandType = CommandType.StoredProcedure
 
-                    cmd.Parameters.AddWithValue("@Salesman", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@Salesman", cboAgent.SelectedValue)
                     cmd.Parameters.AddWithValue("DateFrom", dtpDateFrom.Value)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value)
+                    cmd.Parameters.AddWithValue("@ExcludeBadDebt", cbBadDebt.Checked)
 
 
                     Dim da As New OleDbDataAdapter(cmd)

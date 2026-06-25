@@ -20,7 +20,7 @@ Public Class Recivable_PerAgent_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ACODE FROM AGENT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -30,7 +30,7 @@ Public Class Recivable_PerAgent_Report_Form
                     da.Fill(dt)
 
                     cboAgent.DataSource = dt
-                    cboAgent.DisplayMember = "ACODE"
+                    cboAgent.DisplayMember = "DisplayText"
                     cboAgent.ValueMember = "ACODE"
 
                     cboAgent.SelectedIndex = -1
@@ -52,7 +52,7 @@ Public Class Recivable_PerAgent_Report_Form
             Dim agent As String = ""
 
             If cboAgent.SelectedIndex <> -1 Then
-                agent = cboAgent.Text.Trim()
+                agent = cboAgent.SelectedValue.Trim()
             End If
 
             Dim connString As String = My.Settings.ConnString
