@@ -86,7 +86,7 @@ Partial Class Report_CustomerPerSalesMan
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(489, 4)
+        Me.Label3.Location = New System.Drawing.Point(460, 4)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(167, 25)
         Me.Label3.TabIndex = 7
@@ -106,7 +106,7 @@ Partial Class Report_CustomerPerSalesMan
         'cboRouteCode
         '
         Me.cboRouteCode.FormattingEnabled = True
-        Me.cboRouteCode.Location = New System.Drawing.Point(650, 4)
+        Me.cboRouteCode.Location = New System.Drawing.Point(597, 4)
         Me.cboRouteCode.Name = "cboRouteCode"
         Me.cboRouteCode.Size = New System.Drawing.Size(267, 24)
         Me.cboRouteCode.TabIndex = 5
@@ -114,7 +114,7 @@ Partial Class Report_CustomerPerSalesMan
         'cboSalesMan
         '
         Me.cboSalesMan.FormattingEnabled = True
-        Me.cboSalesMan.Location = New System.Drawing.Point(216, 4)
+        Me.cboSalesMan.Location = New System.Drawing.Point(185, 4)
         Me.cboSalesMan.Name = "cboSalesMan"
         Me.cboSalesMan.Size = New System.Drawing.Size(267, 24)
         Me.cboSalesMan.TabIndex = 4
@@ -122,7 +122,7 @@ Partial Class Report_CustomerPerSalesMan
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(923, 6)
+        Me.btnNew.Location = New System.Drawing.Point(870, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -145,7 +145,7 @@ Partial Class Report_CustomerPerSalesMan
         'KryptonButton1
         '
         Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.KryptonButton1.Location = New System.Drawing.Point(1018, 6)
+        Me.KryptonButton1.Location = New System.Drawing.Point(965, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)

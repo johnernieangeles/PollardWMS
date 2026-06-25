@@ -25,6 +25,7 @@ Partial Class Report_PriceList
         Me.components = New System.ComponentModel.Container()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.cboProductType = New System.Windows.Forms.ComboBox()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
@@ -33,7 +34,6 @@ Partial Class Report_PriceList
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
         Me.CATEGORYTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.CATEGORYTableAdapter()
-        Me.Label2 = New System.Windows.Forms.Label()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -64,10 +64,21 @@ Partial Class Report_PriceList
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 9
         '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(12, 5)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(256, 25)
+        Me.Label2.TabIndex = 5
+        Me.Label2.Text = "PRODUCT CATEGORY: "
+        '
         'cboProductType
         '
         Me.cboProductType.FormattingEnabled = True
-        Me.cboProductType.Location = New System.Drawing.Point(275, 5)
+        Me.cboProductType.Location = New System.Drawing.Point(230, 5)
         Me.cboProductType.Name = "cboProductType"
         Me.cboProductType.Size = New System.Drawing.Size(323, 24)
         Me.cboProductType.TabIndex = 4
@@ -75,7 +86,7 @@ Partial Class Report_PriceList
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(603, 6)
+        Me.btnNew.Location = New System.Drawing.Point(558, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -98,7 +109,7 @@ Partial Class Report_PriceList
         'KryptonButton1
         '
         Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.KryptonButton1.Location = New System.Drawing.Point(698, 6)
+        Me.KryptonButton1.Location = New System.Drawing.Point(653, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -154,17 +165,6 @@ Partial Class Report_PriceList
         'CATEGORYTableAdapter
         '
         Me.CATEGORYTableAdapter.ClearBeforeFill = True
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.BackColor = System.Drawing.Color.Transparent
-        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(12, 5)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(256, 25)
-        Me.Label2.TabIndex = 5
-        Me.Label2.Text = "PRODUCT CATEGORY: "
         '
         'Report_PriceList
         '

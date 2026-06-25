@@ -7,20 +7,20 @@ Public Class Product_Class
 
         Dim con As New DB_Class
 
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT ORDER BY PRO_DES", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT  where MIN_STOCKS <> 0 AND MIN_STOCKS <> '' ORDER BY PRO_DES", CommandType.Text)
         dgv.DataSource = dt
 
     End Sub
 
     Public Sub loadBySearch(dgv As DataGridView, search As String)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE PROD_CODE LIKE '%" & search & "%' OR PRO_DES LIKE '%" & search & "%' ORDER BY PRO_DES", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE PROD_CODE LIKE '%" & search & "%' OR PRO_DES LIKE '%" & search & "%' and MIN_STOCKS <> 0 AND MIN_STOCKS <> '' ORDER BY PRO_DES", CommandType.Text)
         dgv.DataSource = dt
     End Sub
 
     Public Function loadBycode(search As String) As DataTable
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE PROD_CODE = '" & search & "' ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE PROD_CODE = '" & search & "' AND MIN_STOCKS <> 0 AND MIN_STOCKS <> '' ", CommandType.Text)
         Return dt
     End Function
 
