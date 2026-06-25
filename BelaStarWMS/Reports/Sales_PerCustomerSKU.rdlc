@@ -1298,7 +1298,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>4.69518in</Height>
+        <Height>1.85143in</Height>
         <Style />
       </Body>
       <Width>8.5in</Width>
@@ -1649,43 +1649,10 @@
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
               <Top>1.57934in</Top>
-              <Left>0.98848in</Left>
-              <Height>0.29167in</Height>
-              <Width>3.56518in</Width>
-              <ZIndex>3</ZIndex>
-              <Style>
-                <Border>
-                  <Style>None</Style>
-                </Border>
-                <PaddingLeft>4pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>4pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="Textbox17">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>=Parameters!Scode.Value</Value>
-                      <Style>
-                        <FontSize>12pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style />
-                </Paragraph>
-              </Paragraphs>
-              <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>1.57934in</Top>
               <Left>0.32245in</Left>
               <Height>0.29167in</Height>
-              <Width>0.63964in</Width>
-              <ZIndex>4</ZIndex>
+              <Width>4.23121in</Width>
+              <ZIndex>3</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1717,10 +1684,6 @@
       <DataType>DateTime</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Scode">
-      <DataType>String</DataType>
-      <Prompt>ReportParameter1</Prompt>
-    </ReportParameter>
     <ReportParameter Name="Sname">
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
@@ -1740,11 +1703,6 @@
           <ColumnIndex>1</ColumnIndex>
           <RowIndex>0</RowIndex>
           <ParameterName>DateFrom</ParameterName>
-        </CellDefinition>
-        <CellDefinition>
-          <ColumnIndex>2</ColumnIndex>
-          <RowIndex>0</RowIndex>
-          <ParameterName>Scode</ParameterName>
         </CellDefinition>
         <CellDefinition>
           <ColumnIndex>3</ColumnIndex>

@@ -4,19 +4,19 @@ Imports System.Runtime.Remoting.Metadata.W3cXsd2001
 Imports Microsoft.Reporting.WinForms
 
 Public Class Report_perSalesman
-    Dim SmanCode As String
-    Dim SManName As String
     Private Sub Report_perSalesman_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cbSalesman, "SELECT ACODE, LEFT(ACODE + SPACE(8), 8) + ASALESMAN AS SALESNAME FROM AGENT ORDER BY ASALESMAN")
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
         Label1.Top = (KryptonPanel1.Height - Label1.Height) \ 2
     End Sub
 
-    Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtSmanCode.KeyPress
+    Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs)
         If e.KeyChar = ChrW(Keys.Enter) Then
             dtpDateFrom.Focus()
         ElseIf e.KeyChar = ChrW(Keys.Space) Then
@@ -24,35 +24,33 @@ Public Class Report_perSalesman
         End If
     End Sub
 
-    Private Function Salesman_Exist(SalesmanCode As String) As Boolean
-        Dim isExist As Boolean = False
-        Dim DB As New DB_Class
-        Dim sql As String = "SELECT TOP 1 ACODE, ASALESMAN FROM AGENT WHERE ACODE = ?"
-        Dim params As New List(Of OleDbParameter) From {
-            New OleDbParameter("@SalesManCode", txtSmanCode.Text)
-        }
-        Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
+    'Private Function Salesman_Exist(SalesmanCode As String) As Boolean
+    '    Dim isExist As Boolean = False
+    '    Dim DB As New DB_Class
+    '    Dim sql As String = "SELECT TOP 1 ACODE, ASALESMAN FROM AGENT WHERE ACODE = ?"
+    '    Dim params As New List(Of OleDbParameter) From {
+    '        New OleDbParameter("@SalesManCode", txtSmanCode.Text)
+    '    }
+    '    Dim dt As DataTable = DB.ExecuteReader(sql, CommandType.Text, params)
 
-        If dt.Rows.Count > 0 Then
-            isExist = True
-            For Each row In dt.Rows
-                SmanCode = row("ACODE")
-                SManName = row("ASALESMAN")
-            Next
-        Else
-            MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            txtSmanCode.Focus()
-        End If
-        Return isExist
-    End Function
+    '    If dt.Rows.Count > 0 Then
+    '        isExist = True
+    '        For Each row In dt.Rows
+    '            SmanCode = row("ACODE")
+    '            SManName = row("ASALESMAN")
+    '        Next
+    '    Else
+    '        MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+    '        txtSmanCode.Focus()
+    '    End If
+    '    Return isExist
+    'End Function
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
-            If txtSmanCode.Text = "" Then
+            If cbSalesman.SelectedIndex = -1 Then
                 MessageBox.Show("Please enter a Salesman Code.", "Salesman Code Required", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                txtSmanCode.Focus()
-                Exit Sub
-            ElseIf Not Salesman_Exist(txtSmanCode.Text) Then
+                cbSalesman.Focus()
                 Exit Sub
             End If
             Dim con As New DB_Class
@@ -61,7 +59,7 @@ Public Class Report_perSalesman
             SUM(SALES_PACK)- (FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) * PRODUCT.QTY_CASE) AS 'PACK', 
             SUM(SALES_AMT) AS 'AMOUNT' FROM SALEHIST
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') AND S_SRCODE = '" & txtSmanCode.Text & "'
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') AND S_SRCODE = '" & cbSalesman.SelectedValue & "'
             GROUP BY SCODE_PROD, S_DESC, QTY_CASE
             ORDER BY SCODE_PROD", CommandType.Text)
 
@@ -78,8 +76,7 @@ Public Class Report_perSalesman
             Dim params As New List(Of ReportParameter)
             params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
             params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
-            params.Add(New ReportParameter("Scode", SmanCode))
-            params.Add(New ReportParameter("Sname", SManName))
+            params.Add(New ReportParameter("Sname", cbSalesman.GetItemText(cbSalesman.SelectedItem)))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
             ReportViewer1.LocalReport.DataSources.Clear()
