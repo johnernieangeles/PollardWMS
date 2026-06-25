@@ -30,10 +30,10 @@ Public Class Report_PriceList
                            PROD_CODE,
                            PRO_DES,
                            QTY_CASE,
-                           
                            PRICE_PACK,
-PRICE_CASE
-                    FROM PRODUCT inner join CATEGORY on PRODUCT.PROD_CAT = CATEGORY.K_CODE
+                           PRICE_CASE
+                    FROM PRODUCT inner join CATEGORY on PRODUCT.PROD_CAT = CATEGORY.K_CODE 
+                    where MIN_STOCKS <> 0 AND MIN_STOCKS <> ''
                 "
 
             If Not String.IsNullOrWhiteSpace(cboProductType.SelectedValue) Then
