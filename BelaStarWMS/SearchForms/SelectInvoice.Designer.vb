@@ -25,11 +25,15 @@ Partial Class SelectInvoice
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.txtReceiptNo = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.btnCancel = New Krypton.Toolkit.KryptonButton()
+        Me.btnsave = New Krypton.Toolkit.KryptonButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.btnCancel)
+        Me.GroupBox1.Controls.Add(Me.btnsave)
         Me.GroupBox1.Controls.Add(Me.txtReceiptNo)
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -38,7 +42,7 @@ Partial Class SelectInvoice
         Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4)
-        Me.GroupBox1.Size = New System.Drawing.Size(520, 112)
+        Me.GroupBox1.Size = New System.Drawing.Size(520, 137)
         Me.GroupBox1.TabIndex = 4
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Print Salesinvoice"
@@ -61,12 +65,68 @@ Partial Class SelectInvoice
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "Receipt No :"
         '
+        'btnCancel
+        '
+        Me.btnCancel.Location = New System.Drawing.Point(379, 90)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(133, 39)
+        Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.StateNormal.Border.Rounding = 20.0!
+        Me.btnCancel.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnCancel.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StatePressed.Border.Rounding = 15.0!
+        Me.btnCancel.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnCancel.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnCancel.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnCancel.StateTracking.Border.Rounding = 15.0!
+        Me.btnCancel.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnCancel.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnCancel.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.TabIndex = 15
+        Me.btnCancel.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnCancel.Values.Text = "CANCEL"
+        '
+        'btnsave
+        '
+        Me.btnsave.Location = New System.Drawing.Point(267, 90)
+        Me.btnsave.Margin = New System.Windows.Forms.Padding(4)
+        Me.btnsave.Name = "btnsave"
+        Me.btnsave.Size = New System.Drawing.Size(105, 39)
+        Me.btnsave.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnsave.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnsave.StateNormal.Border.Rounding = 20.0!
+        Me.btnsave.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnsave.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnsave.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnsave.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnsave.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnsave.StatePressed.Border.Rounding = 15.0!
+        Me.btnsave.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnsave.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnsave.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnsave.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnsave.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnsave.StateTracking.Border.Rounding = 15.0!
+        Me.btnsave.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnsave.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnsave.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnsave.TabIndex = 14
+        Me.btnsave.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnsave.Values.Text = "PRINT"
+        '
         'SelectInvoice
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(551, 144)
+        Me.ClientSize = New System.Drawing.Size(551, 163)
         Me.Controls.Add(Me.GroupBox1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.Name = "SelectInvoice"
@@ -80,4 +140,6 @@ Partial Class SelectInvoice
     Friend WithEvents GroupBox1 As GroupBox
     Friend WithEvents Label1 As Label
     Friend WithEvents txtReceiptNo As TextBox
+    Friend WithEvents btnCancel As Krypton.Toolkit.KryptonButton
+    Friend WithEvents btnsave As Krypton.Toolkit.KryptonButton
 End Class
