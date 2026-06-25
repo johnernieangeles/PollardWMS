@@ -26,13 +26,14 @@ Partial Class Report_PriceList
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.cboProductType = New System.Windows.Forms.ComboBox()
-        Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
         Me.CATEGORYTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.CATEGORYTableAdapter()
+        Me.Label2 = New System.Windows.Forms.Label()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -44,46 +45,37 @@ Partial Class Report_PriceList
         'ReportViewer1
         '
         Me.ReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ReportViewer1.Location = New System.Drawing.Point(0, 66)
+        Me.ReportViewer1.Location = New System.Drawing.Point(0, 68)
         Me.ReportViewer1.Name = "ReportViewer1"
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
-        Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
+        Me.ReportViewer1.Size = New System.Drawing.Size(1330, 501)
         Me.ReportViewer1.TabIndex = 11
         '
         'KryptonPanel1
         '
+        Me.KryptonPanel1.Controls.Add(Me.Label2)
         Me.KryptonPanel1.Controls.Add(Me.cboProductType)
         Me.KryptonPanel1.Controls.Add(Me.btnNew)
         Me.KryptonPanel1.Controls.Add(Me.KryptonButton1)
         Me.KryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.KryptonPanel1.Location = New System.Drawing.Point(0, 33)
         Me.KryptonPanel1.Name = "KryptonPanel1"
-        Me.KryptonPanel1.Size = New System.Drawing.Size(1330, 33)
+        Me.KryptonPanel1.Size = New System.Drawing.Size(1330, 35)
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 9
         '
         'cboProductType
         '
         Me.cboProductType.FormattingEnabled = True
-        Me.cboProductType.Location = New System.Drawing.Point(13, 6)
+        Me.cboProductType.Location = New System.Drawing.Point(275, 5)
         Me.cboProductType.Name = "cboProductType"
-        Me.cboProductType.Size = New System.Drawing.Size(464, 21)
+        Me.cboProductType.Size = New System.Drawing.Size(323, 24)
         Me.cboProductType.TabIndex = 4
-        '
-        'CATEGORYBindingSource
-        '
-        Me.CATEGORYBindingSource.DataMember = "CATEGORY"
-        Me.CATEGORYBindingSource.DataSource = Me.BelastarDataSet
-        '
-        'BelastarDataSet
-        '
-        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
-        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(517, 5)
+        Me.btnNew.Location = New System.Drawing.Point(603, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -106,7 +98,7 @@ Partial Class Report_PriceList
         'KryptonButton1
         '
         Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.KryptonButton1.Location = New System.Drawing.Point(612, 5)
+        Me.KryptonButton1.Location = New System.Drawing.Point(698, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -127,6 +119,16 @@ Partial Class Report_PriceList
         Me.KryptonButton1.Values.Text = "PRINT"
         Me.KryptonButton1.Visible = False
         '
+        'CATEGORYBindingSource
+        '
+        Me.CATEGORYBindingSource.DataMember = "CATEGORY"
+        Me.CATEGORYBindingSource.DataSource = Me.BelastarDataSet
+        '
+        'BelastarDataSet
+        '
+        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
+        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
         'Label1
         '
         Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.None
@@ -135,7 +137,7 @@ Partial Class Report_PriceList
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(560, 5)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(95, 24)
+        Me.Label1.Size = New System.Drawing.Size(122, 29)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Price List"
         '
@@ -153,6 +155,17 @@ Partial Class Report_PriceList
         '
         Me.CATEGORYTableAdapter.ClearBeforeFill = True
         '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(12, 5)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(256, 25)
+        Me.Label2.TabIndex = 5
+        Me.Label2.Text = "PRODUCT CATEGORY: "
+        '
         'Report_PriceList
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
@@ -166,6 +179,7 @@ Partial Class Report_PriceList
         Me.Text = "Report_PriceList"
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.KryptonPanel1.ResumeLayout(False)
+        Me.KryptonPanel1.PerformLayout()
         CType(Me.CATEGORYBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).EndInit()
@@ -185,4 +199,5 @@ Partial Class Report_PriceList
     Friend WithEvents BelastarDataSet As BelastarDataSet
     Friend WithEvents CATEGORYBindingSource As BindingSource
     Friend WithEvents CATEGORYTableAdapter As BelastarDataSetTableAdapters.CATEGORYTableAdapter
+    Friend WithEvents Label2 As Label
 End Class

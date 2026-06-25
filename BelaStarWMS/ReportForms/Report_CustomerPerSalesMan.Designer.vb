@@ -25,13 +25,15 @@ Partial Class Report_CustomerPerSalesMan
         Me.components = New System.ComponentModel.Container()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.cboRouteCode = New System.Windows.Forms.ComboBox()
-        Me.ROUTEBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.cboSalesMan = New System.Windows.Forms.ComboBox()
-        Me.AGENTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.ROUTEBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.AGENTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
@@ -66,6 +68,8 @@ Partial Class Report_CustomerPerSalesMan
         '
         'KryptonPanel1
         '
+        Me.KryptonPanel1.Controls.Add(Me.Label3)
+        Me.KryptonPanel1.Controls.Add(Me.Label2)
         Me.KryptonPanel1.Controls.Add(Me.cboRouteCode)
         Me.KryptonPanel1.Controls.Add(Me.cboSalesMan)
         Me.KryptonPanel1.Controls.Add(Me.btnNew)
@@ -77,41 +81,48 @@ Partial Class Report_CustomerPerSalesMan
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 12
         '
+        'Label3
+        '
+        Me.Label3.AutoSize = True
+        Me.Label3.BackColor = System.Drawing.Color.Transparent
+        Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.Location = New System.Drawing.Point(489, 4)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(167, 25)
+        Me.Label3.TabIndex = 7
+        Me.Label3.Text = "ROUTE CODE: "
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(3, 4)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(212, 25)
+        Me.Label2.TabIndex = 6
+        Me.Label2.Text = "SALESMAN CODE: "
+        '
         'cboRouteCode
         '
         Me.cboRouteCode.FormattingEnabled = True
-        Me.cboRouteCode.Location = New System.Drawing.Point(286, 6)
+        Me.cboRouteCode.Location = New System.Drawing.Point(650, 4)
         Me.cboRouteCode.Name = "cboRouteCode"
-        Me.cboRouteCode.Size = New System.Drawing.Size(267, 21)
+        Me.cboRouteCode.Size = New System.Drawing.Size(267, 24)
         Me.cboRouteCode.TabIndex = 5
-        '
-        'ROUTEBindingSource
-        '
-        Me.ROUTEBindingSource.DataMember = "ROUTE"
-        Me.ROUTEBindingSource.DataSource = Me.BelastarDataSet
-        '
-        'BelastarDataSet
-        '
-        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
-        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
         'cboSalesMan
         '
         Me.cboSalesMan.FormattingEnabled = True
-        Me.cboSalesMan.Location = New System.Drawing.Point(13, 6)
+        Me.cboSalesMan.Location = New System.Drawing.Point(216, 4)
         Me.cboSalesMan.Name = "cboSalesMan"
-        Me.cboSalesMan.Size = New System.Drawing.Size(267, 21)
+        Me.cboSalesMan.Size = New System.Drawing.Size(267, 24)
         Me.cboSalesMan.TabIndex = 4
-        '
-        'AGENTBindingSource
-        '
-        Me.AGENTBindingSource.DataMember = "AGENT"
-        Me.AGENTBindingSource.DataSource = Me.BelastarDataSet
         '
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(577, 5)
+        Me.btnNew.Location = New System.Drawing.Point(923, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -134,7 +145,7 @@ Partial Class Report_CustomerPerSalesMan
         'KryptonButton1
         '
         Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.KryptonButton1.Location = New System.Drawing.Point(672, 5)
+        Me.KryptonButton1.Location = New System.Drawing.Point(1018, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -155,6 +166,21 @@ Partial Class Report_CustomerPerSalesMan
         Me.KryptonButton1.Values.Text = "PRINT"
         Me.KryptonButton1.Visible = False
         '
+        'ROUTEBindingSource
+        '
+        Me.ROUTEBindingSource.DataMember = "ROUTE"
+        Me.ROUTEBindingSource.DataSource = Me.BelastarDataSet
+        '
+        'BelastarDataSet
+        '
+        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
+        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
+        'AGENTBindingSource
+        '
+        Me.AGENTBindingSource.DataMember = "AGENT"
+        Me.AGENTBindingSource.DataSource = Me.BelastarDataSet
+        '
         'CATEGORYBindingSource
         '
         Me.CATEGORYBindingSource.DataMember = "CATEGORY"
@@ -168,7 +194,7 @@ Partial Class Report_CustomerPerSalesMan
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(560, 5)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(136, 24)
+        Me.Label1.Size = New System.Drawing.Size(173, 29)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Customer List"
         '
@@ -224,6 +250,7 @@ Partial Class Report_CustomerPerSalesMan
         Me.Text = "Report_CustomerPerSalesMan"
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.KryptonPanel1.ResumeLayout(False)
+        Me.KryptonPanel1.PerformLayout()
         CType(Me.ROUTEBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.AGENTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
@@ -257,4 +284,6 @@ Partial Class Report_CustomerPerSalesMan
     Friend WithEvents AREATableAdapter As RicDataSetTableAdapters.AREATableAdapter
     Friend WithEvents ROUTEBindingSource As BindingSource
     Friend WithEvents ROUTETableAdapter As BelastarDataSetTableAdapters.ROUTETableAdapter
+    Friend WithEvents Label3 As Label
+    Friend WithEvents Label2 As Label
 End Class
