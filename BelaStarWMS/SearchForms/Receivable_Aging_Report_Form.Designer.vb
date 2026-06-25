@@ -31,6 +31,7 @@ Partial Class Receivable_Aging_Report_Form
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
+        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -45,6 +46,7 @@ Partial Class Receivable_Aging_Report_Form
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.cbBadDebt)
         Me.Panel1.Controls.Add(Me.dtpDateTo)
         Me.Panel1.Controls.Add(Me.Label3)
         Me.Panel1.Controls.Add(Me.Label2)
@@ -105,7 +107,7 @@ Partial Class Receivable_Aging_Report_Form
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(301, 46)
+        Me.Label1.Location = New System.Drawing.Point(301, 38)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(71, 15)
         Me.Label1.TabIndex = 1
@@ -115,10 +117,23 @@ Partial Class Receivable_Aging_Report_Form
         '
         Me.cboAgent.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboAgent.FormattingEnabled = True
-        Me.cboAgent.Location = New System.Drawing.Point(377, 44)
+        Me.cboAgent.Location = New System.Drawing.Point(377, 36)
         Me.cboAgent.Name = "cboAgent"
         Me.cboAgent.Size = New System.Drawing.Size(255, 23)
         Me.cboAgent.TabIndex = 0
+        '
+        'cbBadDebt
+        '
+        Me.cbBadDebt.AutoSize = True
+        Me.cbBadDebt.Checked = True
+        Me.cbBadDebt.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbBadDebt.Location = New System.Drawing.Point(304, 60)
+        Me.cbBadDebt.Name = "cbBadDebt"
+        Me.cbBadDebt.Size = New System.Drawing.Size(147, 19)
+        Me.cbBadDebt.TabIndex = 10
+        Me.cbBadDebt.Text = "Exclude Bad Debts"
+        Me.cbBadDebt.UseVisualStyleBackColor = True
         '
         'Receivable_Aging_Report_Form
         '
@@ -144,4 +159,5 @@ Partial Class Receivable_Aging_Report_Form
     Friend WithEvents Button1 As Button
     Friend WithEvents Label1 As Label
     Friend WithEvents cboAgent As ComboBox
+    Friend WithEvents cbBadDebt As CheckBox
 End Class

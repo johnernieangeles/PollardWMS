@@ -54,6 +54,8 @@ Partial Class Recivable_PerAgent_Report_Form
         'cbBadDebt
         '
         Me.cbBadDebt.AutoSize = True
+        Me.cbBadDebt.Checked = True
+        Me.cbBadDebt.CheckState = System.Windows.Forms.CheckState.Checked
         Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbBadDebt.Location = New System.Drawing.Point(334, 77)
         Me.cbBadDebt.Name = "cbBadDebt"

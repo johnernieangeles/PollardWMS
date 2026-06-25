@@ -19,7 +19,7 @@ Public Class BadDebts_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ACODE FROM AGENT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -29,7 +29,7 @@ Public Class BadDebts_Report_Form
                     da.Fill(dt)
 
                     cboAgent.DataSource = dt
-                    cboAgent.DisplayMember = "ACODE"
+                    cboAgent.DisplayMember = "DisplayText"
                     cboAgent.ValueMember = "ACODE"
 
                     cboAgent.SelectedIndex = -1
@@ -65,7 +65,7 @@ Public Class BadDebts_Report_Form
 
                     cmd.CommandType = CommandType.StoredProcedure
 
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@Agent", cboAgent.SelectedValue)
                     cmd.Parameters.AddWithValue("DateFrom", dtpDateFrom.Value)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value)
 
@@ -92,7 +92,7 @@ Public Class BadDebts_Report_Form
                 New ReportDataSource("dsBadDebts", dt)
             )
 
-            Dim rptParam As New ReportParameter("Agent", cboAgent.Text)
+            Dim rptParam As New ReportParameter("Agent", cboAgent.SelectedValue.ToString())
             rvBadDebts.LocalReport.SetParameters(rptParam)
 
             Dim pgSettings As New PageSettings()

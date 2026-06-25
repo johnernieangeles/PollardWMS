@@ -20,7 +20,7 @@ Public Class Receivable_Town_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ACODE FROM AGENT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -30,7 +30,7 @@ Public Class Receivable_Town_Report_Form
                     da.Fill(dt)
 
                     cboAgent.DataSource = dt
-                    cboAgent.DisplayMember = "ACODE"
+                    cboAgent.DisplayMember = "DisplayText"
                     cboAgent.ValueMember = "ACODE"
 
                     cboAgent.SelectedIndex = -1
@@ -117,7 +117,8 @@ Public Class Receivable_Town_Report_Form
 
                     cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.Text)
+                    cmd.Parameters.AddWithValue("@Agent", cboAgent.SelectedValue)
+
 
                     cmd.Parameters.AddWithValue("@Route1",
                     If(cbTown1.SelectedIndex = -1,
@@ -133,6 +134,8 @@ Public Class Receivable_Town_Report_Form
                     If(cbTown3.SelectedIndex = -1,
                        DBNull.Value,
                        cbTown3.SelectedValue.ToString()))
+
+                    cmd.Parameters.AddWithValue("@ExcludeBadDebt", cbBadDebt.Checked)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
