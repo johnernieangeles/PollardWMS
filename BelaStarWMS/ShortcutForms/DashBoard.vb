@@ -16,14 +16,14 @@
 
         Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
         Dim dt As DataTable = con.ExecuteReader("SET DATEFIRST 1
-                            SELECT SALES_DATE,SUM(SALES_AMT) as SALES_AMT FROM SALEHIST WHERE (SALES_DATE BETWEEN DATEADD(DAY,-7,'05/31/26') AND '05/31/26'  )
+                            SELECT SALES_DATE,SUM(SALES_AMT) as SALES_AMT FROM SALEHIST WHERE (CONVERT(DATE,SALES_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
 
                             GROUP BY SALES_DATE
                             ORDER BY SALES_DATE ASC
                             ", CommandType.Text)
 
         Dim dt2 As DataTable = con.ExecuteReader("
-                            SELECT PO_DATE,SUM(AMOUNT) as AMT FROM PURHIST WHERE (PO_DATE BETWEEN DATEADD(DAY,-7,'05/31/26') AND '05/31/26'  )
+                            SELECT PO_DATE,SUM(AMOUNT) as AMT FROM PURHIST WHERE (CONVERT(DATE,PO_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
 
                             GROUP BY PO_DATE
                             ORDER BY PO_DATE

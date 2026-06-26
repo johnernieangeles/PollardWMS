@@ -4,6 +4,7 @@ Public Class LoadingSummary
 
     Private Sub LoadingSummary_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.KeyPreview = True
+
     End Sub
 
     Private Sub LoadingSummary_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
@@ -66,6 +67,7 @@ Public Class LoadingSummary
                             CDate(row("CS_DATE")).ToString("MM - dd - yyyy"),
                             row("CS_CODE"),
                             row("CS_NAME"),
+                            row("CS_AMOUNT"),
                             row("CS_REMARKS"),
                             row("CS_SRCODE")
                             )
@@ -93,9 +95,12 @@ Public Class LoadingSummary
         Dim con As New DB_Class
         dt = con.ExecuteReader(
             "
-            SELECT DISTINCT SALES_INV as CS_INVNO,SALES_DATE as CS_DATE,CUSTCODE as CS_CODE,CUSTOMER.C_NAME as CS_NAME,'' as CS_REMARKS,CUSTOMER.C_SRCODE as CS_SRCODE 
+            SELECT DISTINCT SALES_INV as CS_INVNO,SALES_DATE as CS_DATE,CUSTCODE as CS_CODE,CUSTOMER.C_NAME as CS_NAME,SUM(SALEHIST.SALES_AMT) as CS_AMOUNT,'' as CS_REMARKS,CUSTOMER.C_SRCODE as CS_SRCODE 
                 FROM SALEHIST INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE =  CUSTOMER.C_CODE
-            WHERE (SALEHIST.SALES_DATE BETWEEN '" & dateFrom & "' and '" & dateTo & "')", CommandType.Text
+            WHERE (SALEHIST.SALES_DATE BETWEEN '" & dateFrom & "' and '" & dateTo & "')
+            GROUP BY SALES_INV,SALES_DATE,CUSTCODE,CUSTOMER.C_NAME,CUSTOMER.C_SRCODE
+			ORDER BY SALES_DATE,SALES_INV,CUSTOMER.C_NAME
+            ", CommandType.Text
         )
         Return dt
     End Function

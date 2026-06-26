@@ -50,6 +50,9 @@ Public Class TruckLoadingSummary
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

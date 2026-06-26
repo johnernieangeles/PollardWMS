@@ -3,8 +3,8 @@ Imports Microsoft.Reporting.WinForms
 
 Public Class Total_Per_Invoice_Report
 
-    Public _fromTotalPerInvoiceReport As Boolean = False
-    Public _fromTotalPerItemReport As Boolean = False
+    Public _fromTotalPerInvoiceReport As Boolean
+    Public _fromTotalPerItemReport As Boolean
 
     Private Sub Total_Per_Invoice_Report_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.ReportViewer1.RefreshReport()
@@ -13,7 +13,7 @@ Public Class Total_Per_Invoice_Report
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         If _fromTotalPerInvoiceReport = True Then
             loadreport_perInvoice()
-        ElseIf _fromTotalPerItemReport Then
+        ElseIf _fromTotalPerItemReport = True Then
             loadreport_per_Items()
         End If
 
@@ -23,9 +23,10 @@ Public Class Total_Per_Invoice_Report
         Try
 
             Dim dt As DataTable = con.ExecuteReader("
-                    SELECT PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,SUM(PURHIST.AMOUNT) as purchase,SUM(PURHIST.AMOUNT) - (SUM(PURHIST.AMOUNT) / 1.12) as VAT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+                    SELECT PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,(SUM(PURHIST.AMOUNT) - (PURHIST.FREIGHT))as purchase,(SUM(PURHIST.AMOUNT)- (PURHIST.FREIGHT)) - ((SUM(PURHIST.AMOUNT) - (PURHIST.FREIGHT)) / 1.12) as VAT 
+                    FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
 	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
-	                GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME
+	                GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,PURHIST.FREIGHT
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_per_Invoice_Report.rdlc")
@@ -50,6 +51,9 @@ Public Class Total_Per_Invoice_Report
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
@@ -65,7 +69,7 @@ Public Class Total_Per_Invoice_Report
         Try
 
             Dim dt As DataTable = con.ExecuteReader("
-                  SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+                  SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT,PURHIST.FREIGHT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
 	              INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
             ", CommandType.Text)
 
@@ -91,6 +95,9 @@ Public Class Total_Per_Invoice_Report
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

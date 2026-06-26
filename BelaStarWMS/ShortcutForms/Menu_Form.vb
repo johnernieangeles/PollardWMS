@@ -544,12 +544,14 @@ Public Class Menu_Form
     Private Sub TotalPerInvoiceToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles TotalPerInvoiceToolStripMenuItem1.Click
         Dim User As New User_Class
         ModuleName = "PURCHASE REPORTS"
+
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
             With Total_Per_Invoice_Report
-
+                .ReportViewer1.Clear()
+                ._fromTotalPerItemReport = False
                 ._fromTotalPerInvoiceReport = True
                 Load_MDI(Total_Per_Invoice_Report)
             End With
@@ -565,8 +567,9 @@ Public Class Menu_Form
             Exit Sub
         Else
             With Total_Per_Invoice_Report
-
+                .ReportViewer1.Clear()
                 ._fromTotalPerItemReport = True
+                ._fromTotalPerInvoiceReport = False
                 Load_MDI(Total_Per_Invoice_Report)
             End With
         End If
