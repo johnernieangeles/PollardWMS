@@ -406,7 +406,7 @@ Partial Class CreatePurchaseOrder
         Me.Label6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Label6.Location = New System.Drawing.Point(520, 83)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(71, 15)
+        Me.Label6.Size = New System.Drawing.Size(72, 15)
         Me.Label6.TabIndex = 0
         Me.Label6.Text = "Total Cases :"
         '
@@ -497,7 +497,6 @@ Partial Class CreatePurchaseOrder
         Me.pricecase.HeaderText = "Price / Case"
         Me.pricecase.MinimumWidth = 6
         Me.pricecase.Name = "pricecase"
-        Me.pricecase.ReadOnly = True
         '
         'cse
         '
