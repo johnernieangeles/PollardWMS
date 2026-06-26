@@ -30,6 +30,8 @@ Partial Class Report_perYear
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.cbSalesman = New System.Windows.Forms.ComboBox()
+        Me.Label4 = New System.Windows.Forms.Label()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -60,6 +62,8 @@ Partial Class Report_perYear
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.cbSalesman)
+        Me.KryptonPanel2.Controls.Add(Me.Label4)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateTo)
         Me.KryptonPanel2.Controls.Add(Me.Label3)
         Me.KryptonPanel2.Controls.Add(Me.KryptonButton1)
@@ -76,7 +80,7 @@ Partial Class Report_perYear
         Me.dtpDateTo.CustomFormat = "yyyy"
         Me.dtpDateTo.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateTo.Location = New System.Drawing.Point(74, 4)
+        Me.dtpDateTo.Location = New System.Drawing.Point(476, 4)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(213, 24)
         Me.dtpDateTo.TabIndex = 3
@@ -86,7 +90,7 @@ Partial Class Report_perYear
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(12, 7)
+        Me.Label3.Location = New System.Drawing.Point(414, 7)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(56, 18)
         Me.Label3.TabIndex = 5
@@ -95,7 +99,7 @@ Partial Class Report_perYear
         'KryptonButton1
         '
         Me.KryptonButton1.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.KryptonButton1.Location = New System.Drawing.Point(398, 6)
+        Me.KryptonButton1.Location = New System.Drawing.Point(800, 6)
         Me.KryptonButton1.Name = "KryptonButton1"
         Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
@@ -119,7 +123,7 @@ Partial Class Report_perYear
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(303, 6)
+        Me.btnNew.Location = New System.Drawing.Point(705, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -147,6 +151,28 @@ Partial Class Report_perYear
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
         Me.ReportViewer1.TabIndex = 12
+        '
+        'cbSalesman
+        '
+        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbSalesman.FormattingEnabled = True
+        Me.cbSalesman.Location = New System.Drawing.Point(107, 4)
+        Me.cbSalesman.Name = "cbSalesman"
+        Me.cbSalesman.Size = New System.Drawing.Size(297, 24)
+        Me.cbSalesman.TabIndex = 23
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.BackColor = System.Drawing.Color.Transparent
+        Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Location = New System.Drawing.Point(15, 6)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(98, 20)
+        Me.Label4.TabIndex = 22
+        Me.Label4.Text = "Salesman: "
         '
         'Report_perYear
         '
@@ -177,4 +203,6 @@ Partial Class Report_perYear
     Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
     Friend WithEvents ReportViewer1 As Microsoft.Reporting.WinForms.ReportViewer
+    Friend WithEvents cbSalesman As ComboBox
+    Friend WithEvents Label4 As Label
 End Class

@@ -1,11 +1,15 @@
-﻿Imports Microsoft.Reporting.WinForms
-Imports System.IO
+﻿Imports System.IO
+Imports System.Runtime.Remoting.Metadata.W3cXsd2001
+Imports Microsoft.Reporting.WinForms
 
 Public Class Report_perRoute
+    Dim SManName As String
     Private Sub Report_perRoute_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cbSalesman, "SELECT ACODE, LEFT(ACODE + SPACE(8), 8) + ASALESMAN AS SALESNAME FROM AGENT ORDER BY ASALESMAN")
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -14,11 +18,23 @@ Public Class Report_perRoute
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+            Dim SmancodeQuery As String = ""
+            If cbSalesman.Text <> "" Then
+                If cbSalesman.SelectedIndex = -1 Then
+                    MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                SmancodeQuery = "AND SALEHIST.S_SRCODE = '" & cbSalesman.SelectedValue & "' "
+            Else
+                SManName = " "
+            End If
+
             Dim con As New DB_Class
             Dim dt As DataTable = con.ExecuteReader("SELECT SALEHIST.S_ROUTCODE, ROUTE.ROUTE_NAME, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST
             INNER JOIN ROUTE ON SALEHIST.S_ROUTCODE = ROUTE.ROUTE_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
             GROUP BY S_ROUTCODE, ROUTE_NAME
             ORDER BY S_ROUTCODE", CommandType.Text)
 
@@ -35,6 +51,7 @@ Public Class Report_perRoute
             Dim params As New List(Of ReportParameter)
             params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
             params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
+            params.Add(New ReportParameter("Sname", SManName))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
             ReportViewer1.LocalReport.DataSources.Clear()

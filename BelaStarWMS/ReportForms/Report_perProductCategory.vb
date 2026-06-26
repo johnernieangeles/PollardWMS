@@ -1,11 +1,15 @@
-﻿Imports Microsoft.Reporting.WinForms
-Imports System.IO
+﻿Imports System.IO
+Imports System.Runtime.Remoting.Metadata.W3cXsd2001
+Imports Microsoft.Reporting.WinForms
 
 Public Class Report_perProductCategory
+    Dim SCategory As String
     Private Sub Report_perProductCategory_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cbCategory, "SELECT K_CODE, LEFT(K_CODE + SPACE(8), 8) + K_DES AS SALESNAME FROM CATEGORY ORDER BY K_DES")
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -14,6 +18,19 @@ Public Class Report_perProductCategory
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+
+            Dim CategoryQuery As String = ""
+            If cbCategory.Text <> "" Then
+                If cbCategory.SelectedIndex = -1 Then
+                    MessageBox.Show("Category does not exist.", "Category Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                SCategory = cbCategory.GetItemText(cbCategory.SelectedItem)
+                CategoryQuery = "AND CATEGORY.K_CODE = '" & cbCategory.SelectedValue & "' "
+            Else
+                SCategory = " "
+            End If
+
             Dim con As New DB_Class
             Dim dt As DataTable = con.ExecuteReader("SELECT CATEGORY.K_CODE, CATEGORY.K_DES, SALEHIST.SCODE_PROD, PRODUCT.PRO_DES,
             SUM(SALES_CASE) + FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) AS 'CASE', 
@@ -21,7 +38,7 @@ Public Class Report_perProductCategory
             SUM(SALES_AMT) AS 'AMOUNT' FROM SALEHIST
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
             INNER JOIN CATEGORY ON SALEHIST.SALE_CAT = CATEGORY.K_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & CategoryQuery & "
             GROUP BY K_CODE, K_DES, SCODE_PROD, PRO_DES, QTY_CASE
             ORDER BY K_CODE, SCODE_PROD", CommandType.Text)
 
@@ -38,6 +55,7 @@ Public Class Report_perProductCategory
             Dim params As New List(Of ReportParameter)
             params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
             params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
+            params.Add(New ReportParameter("SCategory", SCategory))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
             ReportViewer1.LocalReport.DataSources.Clear()

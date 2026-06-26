@@ -2,10 +2,13 @@
 Imports System.IO
 
 Public Class Report_SalesPerDay
+    Dim SManName As String
     Private Sub Report_SalesPerDay_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cbSalesman, "SELECT ACODE, LEFT(ACODE + SPACE(8), 8) + ASALESMAN AS SALESNAME FROM AGENT ORDER BY ASALESMAN")
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -14,6 +17,17 @@ Public Class Report_SalesPerDay
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+            Dim SmancodeQuery As String = ""
+            If cbSalesman.Text <> "" Then
+                If cbSalesman.SelectedIndex = -1 Then
+                    MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                SmancodeQuery = "AND SALEHIST.S_SRCODE = '" & cbSalesman.SelectedValue & "' "
+            Else
+                SManName = " "
+            End If
             Dim con As New DB_Class
             Dim dt As DataTable = con.ExecuteReader("SELECT
             CAST(SALES_DATE AS DATE) AS 'SALESDATE',
@@ -23,7 +37,7 @@ Public Class Report_SalesPerDay
             SUM(SALES_AMT) AS 'AMOUNT',
             COUNT(DISTINCT CUSTCODE) AS 'CustomerCount'
             FROM SALEHIST
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN  '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN  '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
             GROUP BY SALES_DATE
             ORDER BY SALES_DATE ASC", CommandType.Text)
 
@@ -40,6 +54,7 @@ Public Class Report_SalesPerDay
             Dim params As New List(Of ReportParameter)
             params.Add(New ReportParameter("DateTo", dtpDateTo.Value.Date))
             params.Add(New ReportParameter("DateFrom", dtpDateFrom.Value.Date))
+            params.Add(New ReportParameter("Sname", SManName))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
             ReportViewer1.LocalReport.DataSources.Clear()
