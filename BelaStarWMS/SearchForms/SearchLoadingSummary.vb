@@ -54,7 +54,7 @@
 
             For i As Integer = DataGridView1.Rows.Count - 1 To 0 Step -1
                 If Not DataGridView1.Rows(i).IsNewRow Then
-
+                    If DataGridView1.Rows(i).Cells("cs_remarks").Value Is Nothing Then Continue For
                     Dim val As String = DataGridView1.Rows(i).Cells("cs_remarks").Value.ToString()
 
                     If val.ToUpper() = "C" Or val.ToLower = "C" Then
@@ -94,5 +94,6 @@
         End If
         Return dt2
     End Function
+
 
 End Class

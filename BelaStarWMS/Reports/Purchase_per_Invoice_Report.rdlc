@@ -41,6 +41,10 @@
           <DataField>AMOUNT</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
         </Field>
+        <Field Name="FREIGHT">
+          <DataField>FREIGHT</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>radieDataset</rd:DataSetName>
@@ -491,7 +495,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value>=Sum(Fields!AMOUNT.Value)</Value>
+                                                        <Value>=Sum(Fields!AMOUNT.Value) - FIRST(Fields!FREIGHT.Value, "DataSet1")</Value>
                                                         <Style>
                                                           <FontWeight>Bold</FontWeight>
                                                           <Format>N2</Format>

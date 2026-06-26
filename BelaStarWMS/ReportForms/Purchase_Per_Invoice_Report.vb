@@ -14,7 +14,7 @@ Public Class Purchase_Per_Invoice_Report
         Try
 
             Dim dt As DataTable = con.ExecuteReader("
-                     SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+                     SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.QUANTITY,PURHIST.QTY_PC, PURHIST.AMOUNT ,PURHIST.FREIGHT  FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
 	                    INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE PURHIST.PO_NO = '" & txtSalesInv.Text & "'
             ", CommandType.Text)
 
@@ -41,6 +41,9 @@ Public Class Purchase_Per_Invoice_Report
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 

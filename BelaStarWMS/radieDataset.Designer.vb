@@ -797,6 +797,8 @@ Partial Public Class radieDataset
         
         Private columnAMOUNT As Global.System.Data.DataColumn
         
+        Private columnFREIGHT As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Sub New()
@@ -881,6 +883,14 @@ Partial Public Class radieDataset
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property FREIGHTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnFREIGHT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0"),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -917,9 +927,9 @@ Partial Public Class radieDataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
-        Public Overloads Function AddPurChase_per_InvoiceRow(ByVal CLASSNAME As String, ByVal PRODUCTCOD As String, ByVal PRO_DES As String, ByVal QUANTITY As Double, ByVal QTY_PC As Double, ByVal AMOUNT As Double) As PurChase_per_InvoiceRow
+        Public Overloads Function AddPurChase_per_InvoiceRow(ByVal CLASSNAME As String, ByVal PRODUCTCOD As String, ByVal PRO_DES As String, ByVal QUANTITY As Double, ByVal QTY_PC As Double, ByVal AMOUNT As Double, ByVal FREIGHT As Double) As PurChase_per_InvoiceRow
             Dim rowPurChase_per_InvoiceRow As PurChase_per_InvoiceRow = CType(Me.NewRow,PurChase_per_InvoiceRow)
-            Dim columnValuesArray() As Object = New Object() {CLASSNAME, PRODUCTCOD, PRO_DES, QUANTITY, QTY_PC, AMOUNT}
+            Dim columnValuesArray() As Object = New Object() {CLASSNAME, PRODUCTCOD, PRO_DES, QUANTITY, QTY_PC, AMOUNT, FREIGHT}
             rowPurChase_per_InvoiceRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowPurChase_per_InvoiceRow)
             Return rowPurChase_per_InvoiceRow
@@ -948,6 +958,7 @@ Partial Public Class radieDataset
             Me.columnQUANTITY = MyBase.Columns("QUANTITY")
             Me.columnQTY_PC = MyBase.Columns("QTY_PC")
             Me.columnAMOUNT = MyBase.Columns("AMOUNT")
+            Me.columnFREIGHT = MyBase.Columns("FREIGHT")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -965,6 +976,8 @@ Partial Public Class radieDataset
             MyBase.Columns.Add(Me.columnQTY_PC)
             Me.columnAMOUNT = New Global.System.Data.DataColumn("AMOUNT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnAMOUNT)
+            Me.columnFREIGHT = New Global.System.Data.DataColumn("FREIGHT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnFREIGHT)
             Me.columnCLASSNAME.MaxLength = 20
             Me.columnPRODUCTCOD.MaxLength = 6
             Me.columnPRO_DES.MaxLength = 40
@@ -1439,6 +1452,8 @@ Partial Public Class radieDataset
         
         Private columnAMOUNT As Global.System.Data.DataColumn
         
+        Private columnFREIGHT As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Sub New()
@@ -1531,6 +1546,14 @@ Partial Public Class radieDataset
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public ReadOnly Property FREIGHTColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnFREIGHT
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0"),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -1567,9 +1590,9 @@ Partial Public Class radieDataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
-        Public Overloads Function AddReport_per_ItemRow(ByVal CLASSNAME As String, ByVal PRODUCTCOD As String, ByVal PRO_DES As String, ByVal PER_CASE As Double, ByVal QUANTITY As Double, ByVal QTY_PC As Double, ByVal AMOUNT As Double) As Report_per_ItemRow
+        Public Overloads Function AddReport_per_ItemRow(ByVal CLASSNAME As String, ByVal PRODUCTCOD As String, ByVal PRO_DES As String, ByVal PER_CASE As Double, ByVal QUANTITY As Double, ByVal QTY_PC As Double, ByVal AMOUNT As Double, ByVal FREIGHT As Double) As Report_per_ItemRow
             Dim rowReport_per_ItemRow As Report_per_ItemRow = CType(Me.NewRow,Report_per_ItemRow)
-            Dim columnValuesArray() As Object = New Object() {CLASSNAME, PRODUCTCOD, PRO_DES, PER_CASE, QUANTITY, QTY_PC, AMOUNT}
+            Dim columnValuesArray() As Object = New Object() {CLASSNAME, PRODUCTCOD, PRO_DES, PER_CASE, QUANTITY, QTY_PC, AMOUNT, FREIGHT}
             rowReport_per_ItemRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowReport_per_ItemRow)
             Return rowReport_per_ItemRow
@@ -1599,6 +1622,7 @@ Partial Public Class radieDataset
             Me.columnQUANTITY = MyBase.Columns("QUANTITY")
             Me.columnQTY_PC = MyBase.Columns("QTY_PC")
             Me.columnAMOUNT = MyBase.Columns("AMOUNT")
+            Me.columnFREIGHT = MyBase.Columns("FREIGHT")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -1618,6 +1642,8 @@ Partial Public Class radieDataset
             MyBase.Columns.Add(Me.columnQTY_PC)
             Me.columnAMOUNT = New Global.System.Data.DataColumn("AMOUNT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnAMOUNT)
+            Me.columnFREIGHT = New Global.System.Data.DataColumn("FREIGHT", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnFREIGHT)
             Me.columnCLASSNAME.MaxLength = 20
             Me.columnPRODUCTCOD.MaxLength = 6
             Me.columnPRO_DES.MaxLength = 40
@@ -2441,6 +2467,21 @@ Partial Public Class radieDataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property FREIGHT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tablePurChase_per_Invoice.FREIGHTColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'FREIGHT' in table 'PurChase_per_Invoice' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablePurChase_per_Invoice.FREIGHTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Function IsCLASSNAMENull() As Boolean
             Return Me.IsNull(Me.tablePurChase_per_Invoice.CLASSNAMEColumn)
         End Function
@@ -2509,6 +2550,18 @@ Partial Public Class radieDataset
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Sub SetAMOUNTNull()
             Me(Me.tablePurChase_per_Invoice.AMOUNTColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsFREIGHTNull() As Boolean
+            Return Me.IsNull(Me.tablePurChase_per_Invoice.FREIGHTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetFREIGHTNull()
+            Me(Me.tablePurChase_per_Invoice.FREIGHTColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -2812,6 +2865,21 @@ Partial Public Class radieDataset
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Property FREIGHT() As Double
+            Get
+                Try 
+                    Return CType(Me(Me.tableReport_per_Item.FREIGHTColumn),Double)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'FREIGHT' in table 'Report_per_Item' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tableReport_per_Item.FREIGHTColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Function IsCLASSNAMENull() As Boolean
             Return Me.IsNull(Me.tableReport_per_Item.CLASSNAMEColumn)
         End Function
@@ -2892,6 +2960,18 @@ Partial Public Class radieDataset
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
         Public Sub SetAMOUNTNull()
             Me(Me.tableReport_per_Item.AMOUNTColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Function IsFREIGHTNull() As Boolean
+            Return Me.IsNull(Me.tableReport_per_Item.FREIGHTColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")>  _
+        Public Sub SetFREIGHTNull()
+            Me(Me.tableReport_per_Item.FREIGHTColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -3574,6 +3654,7 @@ Namespace radieDatasetTableAdapters
             tableMapping.ColumnMappings.Add("QUANTITY", "QUANTITY")
             tableMapping.ColumnMappings.Add("QTY_PC", "QTY_PC")
             tableMapping.ColumnMappings.Add("AMOUNT", "AMOUNT")
+            tableMapping.ColumnMappings.Add("FREIGHT", "FREIGHT")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -3590,9 +3671,10 @@ Namespace radieDatasetTableAdapters
             Me._commandCollection = New Global.System.Data.SqlClient.SqlCommand(0) {}
             Me._commandCollection(0) = New Global.System.Data.SqlClient.SqlCommand()
             Me._commandCollection(0).Connection = Me.Connection
-            Me._commandCollection(0).CommandText = "SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.QUANTITY,PURHIST.QTY"& _ 
-                "_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISC"& _ 
-                "OUNT.CLASS"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(9)&"INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE"
+            Me._commandCollection(0).CommandText = ""&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&"SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.QUANTITY,PURHIST.Q"& _ 
+                "TY_PC, PURHIST.AMOUNT ,PURHIST.FREIGHT FROM PURHIST INNER JOIN DISCOUNT ON PURHI"& _ 
+                "ST.PROD_CLASS = DISCOUNT.CLASS"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(9)&"                    INNER JOIN PRODUCT ON PURHI"& _ 
+                "ST.PRODUCTCOD = PRODUCT.PROD_CODE"
             Me._commandCollection(0).CommandType = Global.System.Data.CommandType.Text
         End Sub
         
@@ -3937,6 +4019,7 @@ Namespace radieDatasetTableAdapters
             tableMapping.ColumnMappings.Add("QUANTITY", "QUANTITY")
             tableMapping.ColumnMappings.Add("QTY_PC", "QTY_PC")
             tableMapping.ColumnMappings.Add("AMOUNT", "AMOUNT")
+            tableMapping.ColumnMappings.Add("FREIGHT", "FREIGHT")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -3954,9 +4037,9 @@ Namespace radieDatasetTableAdapters
             Me._commandCollection(0) = New Global.System.Data.SqlClient.SqlCommand()
             Me._commandCollection(0).Connection = Me.Connection
             Me._commandCollection(0).CommandText = "SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUA"& _ 
-                "NTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST."& _ 
-                "PROD_CLASS = DISCOUNT.CLASS"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(9)&"INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT"& _ 
-                ".PROD_CODE "
+                "NTITY,PURHIST.QTY_PC,PURHIST.AMOUNT,PURHIST.FREIGHT FROM PURHIST INNER JOIN DISC"& _ 
+                "OUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS"&Global.Microsoft.VisualBasic.ChrW(13)&Global.Microsoft.VisualBasic.ChrW(10)&Global.Microsoft.VisualBasic.ChrW(9)&"INNER JOIN PRODUCT ON PURHIST.PROD"& _ 
+                "UCTCOD = PRODUCT.PROD_CODE "
             Me._commandCollection(0).CommandType = Global.System.Data.CommandType.Text
         End Sub
         

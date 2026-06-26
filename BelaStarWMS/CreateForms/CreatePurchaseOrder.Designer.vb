@@ -497,6 +497,7 @@ Partial Class CreatePurchaseOrder
         Me.pricecase.HeaderText = "Price / Case"
         Me.pricecase.MinimumWidth = 6
         Me.pricecase.Name = "pricecase"
+        Me.pricecase.ReadOnly = True
         '
         'cse
         '

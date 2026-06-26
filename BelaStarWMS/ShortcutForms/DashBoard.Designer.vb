@@ -177,13 +177,25 @@ Partial Class DashBoard
         Me.Chart3.Legends.Add(Legend1)
         Me.Chart3.Location = New System.Drawing.Point(0, 36)
         Me.Chart3.Name = "Chart3"
-        Me.Chart3.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.EarthTones
+        Me.Chart3.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.Pastel
+        Series1.BackGradientStyle = System.Windows.Forms.DataVisualization.Charting.GradientStyle.DiagonalRight
+        Series1.BackSecondaryColor = System.Drawing.Color.DarkCyan
+        Series1.BorderColor = System.Drawing.Color.Black
         Series1.ChartArea = "ChartArea1"
-        Series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut
+        Series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StackedBar
+        Series1.CustomProperties = "BarLabelStyle=Right, DrawingStyle=Cylinder, PointWidth=0.9"
+        Series1.EmptyPointStyle.IsValueShownAsLabel = True
+        Series1.EmptyPointStyle.LabelFormat = "N2"
         Series1.IsValueShownAsLabel = True
+        Series1.IsXValueIndexed = True
         Series1.LabelFormat = "N2"
         Series1.Legend = "Legend1"
         Series1.Name = "SALES"
+        Series1.SmartLabelStyle.CalloutBackColor = System.Drawing.Color.DimGray
+        Series1.SmartLabelStyle.CalloutLineColor = System.Drawing.Color.DimGray
+        Series1.SmartLabelStyle.CalloutLineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Dash
+        Series1.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.[Double]
+        Series1.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.[Double]
         Me.Chart3.Series.Add(Series1)
         Me.Chart3.Size = New System.Drawing.Size(667, 274)
         Me.Chart3.TabIndex = 1
