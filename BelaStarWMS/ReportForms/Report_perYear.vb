@@ -2,10 +2,13 @@
 Imports Microsoft.Reporting.WinForms
 
 Public Class Report_perYear
+    Dim SManName As String
     Private Sub Report_perYear_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cbSalesman, "SELECT ACODE, LEFT(ACODE + SPACE(8), 8) + ASALESMAN AS SALESNAME FROM AGENT ORDER BY ASALESMAN")
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -14,6 +17,18 @@ Public Class Report_perYear
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+
+            Dim SmancodeQuery As String = ""
+            If cbSalesman.Text <> "" Then
+                If cbSalesman.SelectedIndex = -1 Then
+                    MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                SmancodeQuery = "WHERE S.S_SRCODE = '" & cbSalesman.SelectedValue & "' "
+            Else
+                SManName = " "
+            End If
             Dim con As New DB_Class
             Dim dt As DataTable = con.ExecuteReader("WITH Months AS
 (
@@ -38,7 +53,8 @@ SELECT
 FROM Months M
 LEFT JOIN SALEHIST S
     ON MONTH(S.SALES_DATE) = M.MonthNo
-    AND YEAR(S.SALES_DATE) = '" & dtpDateTo.Value.Year.ToString & "'
+    AND YEAR(S.SALES_DATE) = '" & dtpDateTo.Value.Year.ToString & "' 
+" & SmancodeQuery & "
 GROUP BY
     M.MonthNo,
     M.MonthName
@@ -57,6 +73,7 @@ ORDER BY
 
             Dim params As New List(Of ReportParameter)
             params.Add(New ReportParameter("Year", dtpDateTo.Value.Date.Year))
+            params.Add(New ReportParameter("Sname", SManName))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
             ReportViewer1.LocalReport.DataSources.Clear()

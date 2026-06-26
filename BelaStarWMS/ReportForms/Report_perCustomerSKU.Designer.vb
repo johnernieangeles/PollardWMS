@@ -25,6 +25,7 @@ Partial Class Report_perCustomerSKU
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
+        Me.cbSalesman = New System.Windows.Forms.ComboBox()
         Me.Label4 = New System.Windows.Forms.Label()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -33,7 +34,6 @@ Partial Class Report_perCustomerSKU
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.cbSalesman = New System.Windows.Forms.ComboBox()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -78,6 +78,17 @@ Partial Class Report_perCustomerSKU
         Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 33)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 9
+        '
+        'cbSalesman
+        '
+        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbSalesman.FormattingEnabled = True
+        Me.cbSalesman.Location = New System.Drawing.Point(98, 4)
+        Me.cbSalesman.Name = "cbSalesman"
+        Me.cbSalesman.Size = New System.Drawing.Size(297, 24)
+        Me.cbSalesman.TabIndex = 18
         '
         'Label4
         '
@@ -187,17 +198,6 @@ Partial Class Report_perCustomerSKU
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
         Me.ReportViewer1.TabIndex = 10
-        '
-        'cbSalesman
-        '
-        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cbSalesman.FormattingEnabled = True
-        Me.cbSalesman.Location = New System.Drawing.Point(98, 4)
-        Me.cbSalesman.Name = "cbSalesman"
-        Me.cbSalesman.Size = New System.Drawing.Size(297, 24)
-        Me.cbSalesman.TabIndex = 18
         '
         'Report_perCustomerSKU
         '

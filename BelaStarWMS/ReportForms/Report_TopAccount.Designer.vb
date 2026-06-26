@@ -25,6 +25,8 @@ Partial Class Report_TopAccount
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
+        Me.cbSalesman = New System.Windows.Forms.ComboBox()
+        Me.rbVolume = New System.Windows.Forms.CheckBox()
         Me.rbAmount = New System.Windows.Forms.CheckBox()
         Me.txtRows = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
@@ -37,8 +39,6 @@ Partial Class Report_TopAccount
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.rbVolume = New System.Windows.Forms.CheckBox()
-        Me.cbSalesman = New System.Windows.Forms.ComboBox()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -88,6 +88,29 @@ Partial Class Report_TopAccount
         Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 66)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 9
+        '
+        'cbSalesman
+        '
+        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbSalesman.FormattingEnabled = True
+        Me.cbSalesman.Location = New System.Drawing.Point(103, 34)
+        Me.cbSalesman.Name = "cbSalesman"
+        Me.cbSalesman.Size = New System.Drawing.Size(349, 24)
+        Me.cbSalesman.TabIndex = 17
+        '
+        'rbVolume
+        '
+        Me.rbVolume.AutoSize = True
+        Me.rbVolume.BackColor = System.Drawing.Color.Transparent
+        Me.rbVolume.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.rbVolume.Location = New System.Drawing.Point(639, 38)
+        Me.rbVolume.Name = "rbVolume"
+        Me.rbVolume.Size = New System.Drawing.Size(80, 21)
+        Me.rbVolume.TabIndex = 16
+        Me.rbVolume.Text = "Volume"
+        Me.rbVolume.UseVisualStyleBackColor = False
         '
         'rbAmount
         '
@@ -241,29 +264,6 @@ Partial Class Report_TopAccount
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 470)
         Me.ReportViewer1.TabIndex = 10
-        '
-        'rbVolume
-        '
-        Me.rbVolume.AutoSize = True
-        Me.rbVolume.BackColor = System.Drawing.Color.Transparent
-        Me.rbVolume.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.rbVolume.Location = New System.Drawing.Point(639, 38)
-        Me.rbVolume.Name = "rbVolume"
-        Me.rbVolume.Size = New System.Drawing.Size(80, 21)
-        Me.rbVolume.TabIndex = 16
-        Me.rbVolume.Text = "Volume"
-        Me.rbVolume.UseVisualStyleBackColor = False
-        '
-        'cbSalesman
-        '
-        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cbSalesman.FormattingEnabled = True
-        Me.cbSalesman.Location = New System.Drawing.Point(103, 34)
-        Me.cbSalesman.Name = "cbSalesman"
-        Me.cbSalesman.Size = New System.Drawing.Size(349, 24)
-        Me.cbSalesman.TabIndex = 17
         '
         'Report_TopAccount
         '
