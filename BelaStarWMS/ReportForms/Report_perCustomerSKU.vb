@@ -5,7 +5,6 @@ Imports System.IO
 
 Public Class Report_perCustomerSKU
     Private Sub Report_perCustomerSKU_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
         Dim DBClass As New DB_Class
@@ -75,6 +74,10 @@ Public Class Report_perCustomerSKU
         ElseIf e.KeyChar = ChrW(Keys.Space) Then
             e.Handled = True
         End If
+    End Sub
+
+    Private Sub Report_perCustomerSKU_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 
     'Private Function Salesman_Exist(SalesmanCode As String) As Boolean

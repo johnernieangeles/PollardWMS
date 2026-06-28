@@ -22,7 +22,7 @@ Partial Class SelectCollectionAdjustment
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.dgvColAdj = New Krypton.Toolkit.KryptonDataGridView()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
         Me.btnDELETE = New System.Windows.Forms.Button()
@@ -50,8 +50,8 @@ Partial Class SelectCollectionAdjustment
         Me.dgvColAdj.Name = "dgvColAdj"
         Me.dgvColAdj.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
         Me.dgvColAdj.ReadOnly = True
-        DataGridViewCellStyle2.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dgvColAdj.RowsDefaultCellStyle = DataGridViewCellStyle2
+        DataGridViewCellStyle1.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvColAdj.RowsDefaultCellStyle = DataGridViewCellStyle1
         Me.dgvColAdj.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
         Me.dgvColAdj.Size = New System.Drawing.Size(800, 361)
         Me.dgvColAdj.StateCommon.Background.Color1 = System.Drawing.Color.White
@@ -138,6 +138,7 @@ Partial Class SelectCollectionAdjustment
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.ControlBox = False
         Me.Controls.Add(Me.dgvColAdj)
         Me.Controls.Add(Me.KryptonPanel1)
         Me.Controls.Add(Me.KryptonPanel2)

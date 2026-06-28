@@ -105,6 +105,7 @@ Partial Class Search_User
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1341, 616)
+        Me.ControlBox = False
         Me.Controls.Add(Me.KryptonPanel1)
         Me.MaximizeBox = False
         Me.MinimizeBox = False

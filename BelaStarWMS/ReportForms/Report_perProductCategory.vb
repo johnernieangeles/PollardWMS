@@ -5,7 +5,6 @@ Imports Microsoft.Reporting.WinForms
 Public Class Report_perProductCategory
     Dim SCategory As String
     Private Sub Report_perProductCategory_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
         Dim DBClass As New DB_Class
@@ -74,5 +73,9 @@ Public Class Report_perProductCategory
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub Report_perProductCategory_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 End Class

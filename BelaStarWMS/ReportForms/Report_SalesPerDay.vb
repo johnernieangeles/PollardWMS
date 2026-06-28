@@ -4,7 +4,6 @@ Imports System.IO
 Public Class Report_SalesPerDay
     Dim SManName As String
     Private Sub Report_SalesPerDay_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
         Dim DBClass As New DB_Class
@@ -75,5 +74,7 @@ Public Class Report_SalesPerDay
         End Try
     End Sub
 
-
+    Private Sub Report_SalesPerDay_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
 End Class
