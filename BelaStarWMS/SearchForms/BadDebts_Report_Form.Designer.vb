@@ -32,6 +32,7 @@ Partial Class BadDebts_Report_Form
         Me.Button1 = New System.Windows.Forms.Button()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.Button2 = New System.Windows.Forms.Button()
         Me.Panel2.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.SuspendLayout()
@@ -94,12 +95,13 @@ Partial Class BadDebts_Report_Form
         '
         'Panel3
         '
+        Me.Panel3.Controls.Add(Me.Button2)
         Me.Panel3.Controls.Add(Me.Button1)
         Me.Panel3.Controls.Add(Me.cboAgent)
         Me.Panel3.Controls.Add(Me.Label1)
         Me.Panel3.Location = New System.Drawing.Point(295, 31)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(556, 34)
+        Me.Panel3.Size = New System.Drawing.Size(598, 34)
         Me.Panel3.TabIndex = 1
         '
         'Button1
@@ -131,11 +133,22 @@ Partial Class BadDebts_Report_Form
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Salesman:"
         '
+        'Button2
+        '
+        Me.Button2.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.Location = New System.Drawing.Point(485, 3)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(65, 24)
+        Me.Button2.TabIndex = 3
+        Me.Button2.Text = "Exit"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
         'BadDebts_Report_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(993, 539)
+        Me.ControlBox = False
         Me.Controls.Add(Me.rvBadDebts)
         Me.Controls.Add(Me.Panel2)
         Me.Name = "BadDebts_Report_Form"
@@ -158,4 +171,5 @@ Partial Class BadDebts_Report_Form
     Friend WithEvents Button1 As Button
     Friend WithEvents cboAgent As ComboBox
     Friend WithEvents Label1 As Label
+    Friend WithEvents Button2 As Button
 End Class

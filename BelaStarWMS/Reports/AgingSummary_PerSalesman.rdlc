@@ -61,13 +61,17 @@
           <DataField>AR_ROUTE</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="SumDay">
-          <DataField>SumDay</DataField>
-          <rd:TypeName>System.Double</rd:TypeName>
-        </Field>
         <Field Name="ASALESMAN">
           <DataField>ASALESMAN</DataField>
           <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DueSumDay">
+          <DataField>DueSumDay</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="SumDay">
+          <DataField>SumDay</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>
@@ -88,7 +92,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>0.58848in</Width>
+                  <Width>0.46348in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.30759in</Width>
@@ -97,22 +101,25 @@
                   <Width>0.53643in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.76308in</Width>
+                  <Width>0.65998in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.71059in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.53594in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.74013in</Width>
+                  <Width>0.63596in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.79791in</Width>
+                  <Width>0.72499in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.79792in</Width>
+                  <Width>0.71459in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.90208in</Width>
+                  <Width>0.68001in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.95416in</Width>
@@ -133,6 +140,7 @@
                                 <TextRun>
                                   <Value>CODE</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -188,6 +196,7 @@
                                 <TextRun>
                                   <Value>Customers Name</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -243,6 +252,7 @@
                                 <TextRun>
                                   <Value>Inv#</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -289,6 +299,62 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
+                        <Textbox Name="Textbox17">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Salesman</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox17</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>Solid</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <LeftBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </LeftBorder>
+                            <RightBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </RightBorder>
+                            <BackgroundColor>SeaGreen</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
                         <Textbox Name="Textbox18">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
@@ -296,8 +362,9 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Date</Value>
+                                  <Value>=iif(Parameters!DueDate.Value = True,"AR DATE", "Due Date")</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -353,6 +420,7 @@
                                 <TextRun>
                                   <Value>Terms</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -408,6 +476,7 @@
                                 <TextRun>
                                   <Value>Current</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -463,6 +532,7 @@
                                 <TextRun>
                                   <Value>7-14 Days</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -518,6 +588,7 @@
                                 <TextRun>
                                   <Value>15-29 Days</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -573,6 +644,7 @@
                                 <TextRun>
                                   <Value>30-59 Days</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -628,6 +700,7 @@
                                 <TextRun>
                                   <Value>60 Days/Over</Value>
                                   <Style>
+                                    <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -688,7 +761,7 @@
                                 <TextRun>
                                   <Value>=Fields!AR_CODE.Value</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -741,7 +814,7 @@
                                 <TextRun>
                                   <Value>=Fields!AR_CNAME.Value</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -792,7 +865,7 @@
                                 <TextRun>
                                   <Value>=Fields!AR_INVNO.Value</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -836,6 +909,59 @@
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
+                        <Textbox Name="AR_SRCODE">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!AR_SRCODE.Value</Value>
+                                  <Style>
+                                    <FontSize>8pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>AR_SRCODE</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Style>Solid</Style>
+                            </Border>
+                            <TopBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </TopBorder>
+                            <BottomBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </BottomBorder>
+                            <LeftBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </LeftBorder>
+                            <RightBorder>
+                              <Color>Black</Color>
+                              <Style>Solid</Style>
+                              <Width>1pt</Width>
+                            </RightBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
                         <Textbox Name="AR_DATE">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
@@ -843,9 +969,9 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!AR_DATE.Value</Value>
+                                  <Value>=iif(Parameters!DueDate.Value = True, Fields!AR_DATE.Value,Fields!AR_DUEDATE.Value)</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                     <Format>MM/dd/yyyy</Format>
                                   </Style>
                                 </TextRun>
@@ -879,7 +1005,7 @@
                                 <TextRun>
                                   <Value>=Fields!AR_TERMS.Value</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -930,11 +1056,14 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=IIF(Fields!SumDay.Value &gt;= 0 AND Fields!SumDay.Value &lt;= 6,
+                                  <Value>=IIF(Parameters!DueDate.Value = True, IIF(Fields!SumDay.Value &lt;= 6,
      Fields!AR_BALANCE.Value,
-     Nothing)</Value>
+     Nothing), 
+	 IIF(Fields!DueSumDay.Value &lt;= 6,
+     Fields!AR_BALANCE.Value,
+     Nothing))</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -986,11 +1115,14 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=IIF(Fields!SumDay.Value &gt;= 7 AND Fields!SumDay.Value &lt;= 14,
+                                  <Value>=IIF(Parameters!DueDate.Value = True,IIF(Fields!SumDay.Value &gt;= 7 AND Fields!SumDay.Value &lt;= 14,
      Fields!AR_BALANCE.Value,
-     Nothing)</Value>
+     Nothing),
+	 IIF(Fields!DueSumDay.Value &gt;= 7 AND Fields!DueSumDay.Value &lt;= 14,
+     Fields!AR_BALANCE.Value,
+     Nothing))</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1022,11 +1154,14 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=IIF(Fields!SumDay.Value &gt;= 15 AND Fields!SumDay.Value &lt;= 29,
+                                  <Value>=IIF(Parameters!DueDate.Value = True, IIF(Fields!SumDay.Value &gt;= 15 AND Fields!SumDay.Value &lt;= 29,
      Fields!AR_BALANCE.Value,
-     Nothing)</Value>
+     Nothing),
+	 IIF(Fields!DueSumDay.Value &gt;= 15 AND Fields!DueSumDay.Value &lt;= 29,
+     Fields!AR_BALANCE.Value,
+     Nothing))</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1078,11 +1213,14 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=IIF(Fields!SumDay.Value &gt;= 31 AND Fields!SumDay.Value &lt;= 59,
+                                  <Value>=IIF(Parameters!DueDate.Value = True, IIF(Fields!SumDay.Value &gt;= 31 AND Fields!SumDay.Value &lt;= 59,
      Fields!AR_BALANCE.Value,
-     Nothing)</Value>
+     Nothing),
+	 IIF(Fields!DueSumDay.Value &gt;= 31 AND Fields!DueSumDay.Value &lt;= 59,
+     Fields!AR_BALANCE.Value,
+     Nothing))</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1134,11 +1272,14 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=IIF(Fields!SumDay.Value &gt;= 60,
+                                  <Value>=IIF(Parameters!DueDate.Value = True, IIF(Fields!SumDay.Value &gt;= 60,
      Fields!AR_BALANCE.Value,
-     Nothing)</Value>
+     Nothing),
+	 IIF(Fields!DueSumDay.Value &gt;= 60,
+     Fields!AR_BALANCE.Value,
+     Nothing))</Value>
                                   <Style>
-                                    <FontSize>9pt</FontSize>
+                                    <FontSize>8pt</FontSize>
                                     <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
@@ -1197,6 +1338,7 @@
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
+                <TablixMember />
               </TablixMembers>
             </TablixColumnHierarchy>
             <TablixRowHierarchy>
@@ -1234,7 +1376,7 @@
         <Height>0.66666in</Height>
         <Style />
       </Body>
-      <Width>8.13416in</Width>
+      <Width>8.14249in</Width>
       <Page>
         <PageHeader>
           <Height>1.58681in</Height>
@@ -1586,7 +1728,7 @@ Page:</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>="Salesman Code: " &amp; First(Fields!AR_SRCODE.Value, "DataSet1")</Value>
+                      <Value>="Salesman Code: " &amp; Parameters!Salesman.Value</Value>
                       <Style>
                         <FontWeight>Bold</FontWeight>
                       </Style>
@@ -1599,7 +1741,7 @@ Page:</Value>
               <Top>1.28473in</Top>
               <Left>0.125in</Left>
               <Height>0.25in</Height>
-              <Width>1.6161in</Width>
+              <Width>2.30752in</Width>
               <ZIndex>6</ZIndex>
               <Style>
                 <Border>
@@ -1618,7 +1760,7 @@ Page:</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>="Salesman Name: " &amp; First(Fields!ASALESMAN.Value, "DataSet1")</Value>
+                      <Value>="Salesman Name: " &amp; iif(Parameters!Salesman.Value = "All Agents","ALL",First(Fields!ASALESMAN.Value, "DataSet1"))</Value>
                       <Style>
                         <FontWeight>Bold</FontWeight>
                       </Style>
@@ -1629,7 +1771,7 @@ Page:</Value>
               </Paragraphs>
               <rd:DefaultName>Textbox20</rd:DefaultName>
               <Top>1.28473in</Top>
-              <Left>1.8678in</Left>
+              <Left>2.4928in</Left>
               <Height>0.25in</Height>
               <Width>3.70985in</Width>
               <ZIndex>7</ZIndex>
@@ -1666,6 +1808,7 @@ Page:</Value>
                         <TextRun>
                           <Value>Current</Value>
                           <Style>
+                            <FontSize>8pt</FontSize>
                             <FontWeight>Bold</FontWeight>
                           </Style>
                         </TextRun>
@@ -1677,9 +1820,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox1</rd:DefaultName>
                   <Top>0.00001in</Top>
-                  <Left>3.71401in</Left>
+                  <Left>3.03692in</Left>
                   <Height>0.26042in</Height>
-                  <Width>0.74013in</Width>
+                  <Width>0.8686in</Width>
                   <Style>
                     <Border>
                       <Style>None</Style>
@@ -1699,6 +1842,7 @@ Page:</Value>
                         <TextRun>
                           <Value>7-14 Days</Value>
                           <Style>
+                            <FontSize>8pt</FontSize>
                             <FontWeight>Bold</FontWeight>
                           </Style>
                         </TextRun>
@@ -1710,9 +1854,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox1</rd:DefaultName>
                   <Top>0.00001in</Top>
-                  <Left>4.45414in</Left>
+                  <Left>3.97497in</Left>
                   <Height>0.26042in</Height>
-                  <Width>0.79791in</Width>
+                  <Width>0.91959in</Width>
                   <ZIndex>1</ZIndex>
                   <Style>
                     <Border>
@@ -1733,6 +1877,7 @@ Page:</Value>
                         <TextRun>
                           <Value>15-29 Days</Value>
                           <Style>
+                            <FontSize>8pt</FontSize>
                             <FontWeight>Bold</FontWeight>
                           </Style>
                         </TextRun>
@@ -1743,9 +1888,9 @@ Page:</Value>
                     </Paragraph>
                   </Paragraphs>
                   <rd:DefaultName>Textbox1</rd:DefaultName>
-                  <Left>5.25205in</Left>
+                  <Left>4.964in</Left>
                   <Height>0.26042in</Height>
-                  <Width>0.79792in</Width>
+                  <Width>0.90888in</Width>
                   <ZIndex>2</ZIndex>
                   <Style>
                     <Border>
@@ -1766,6 +1911,7 @@ Page:</Value>
                         <TextRun>
                           <Value>30-59 Days</Value>
                           <Style>
+                            <FontSize>8pt</FontSize>
                             <FontWeight>Bold</FontWeight>
                           </Style>
                         </TextRun>
@@ -1777,9 +1923,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox1</rd:DefaultName>
                   <Top>0.00001in</Top>
-                  <Left>6.04997in</Left>
+                  <Left>5.94233in</Left>
                   <Height>0.26042in</Height>
-                  <Width>0.90208in</Width>
+                  <Width>0.81527in</Width>
                   <ZIndex>3</ZIndex>
                   <Style>
                     <Border>
@@ -1800,6 +1946,7 @@ Page:</Value>
                         <TextRun>
                           <Value>60 Days/Over</Value>
                           <Style>
+                            <FontSize>8pt</FontSize>
                             <FontWeight>Bold</FontWeight>
                           </Style>
                         </TextRun>
@@ -1810,7 +1957,7 @@ Page:</Value>
                     </Paragraph>
                   </Paragraphs>
                   <rd:DefaultName>Textbox1</rd:DefaultName>
-                  <Left>6.95205in</Left>
+                  <Left>6.82705in</Left>
                   <Height>0.26042in</Height>
                   <Width>0.95416in</Width>
                   <ZIndex>4</ZIndex>
@@ -1831,16 +1978,25 @@ Page:</Value>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Sum(
+                          <Value>=IIF(Parameters!DueDate.Value = True, 
+Sum(
     IIF(
-        Fields!SumDay.Value &gt;= 0 AND Fields!SumDay.Value &lt;= 6,
+        Fields!SumDay.Value &lt;= 6,
         Fields!AR_BALANCE.Value,
         0
     ),
     "DataSet1"
-)</Value>
+),
+Sum(
+    IIF(
+        Fields!DueSumDay.Value &lt;= 6,
+        Fields!AR_BALANCE.Value,
+        0
+    ),
+    "DataSet1"
+))</Value>
                           <Style>
-                            <FontSize>9pt</FontSize>
+                            <FontSize>8pt</FontSize>
                             <Format>#,0.00</Format>
                           </Style>
                         </TextRun>
@@ -1852,9 +2008,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox7</rd:DefaultName>
                   <Top>0.29737in</Top>
-                  <Left>3.71401in</Left>
+                  <Left>3.03692in</Left>
                   <Height>0.25in</Height>
-                  <Width>0.74013in</Width>
+                  <Width>0.8686in</Width>
                   <ZIndex>5</ZIndex>
                   <Style>
                     <Border>
@@ -1873,16 +2029,25 @@ Page:</Value>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Sum(
+                          <Value>=IIF(Parameters!DueDate.Value = True,
+Sum(
     IIF(
         Fields!SumDay.Value &gt;= 7 AND Fields!SumDay.Value &lt;= 14,
         Fields!AR_BALANCE.Value,
         0
     ),
     "DataSet1"
-)</Value>
+),
+Sum(
+    IIF(
+        Fields!DueSumDay.Value &gt;= 7 AND Fields!DueSumDay.Value &lt;= 14,
+        Fields!AR_BALANCE.Value,
+        0
+    ),
+    "DataSet1"
+))</Value>
                           <Style>
-                            <FontSize>9pt</FontSize>
+                            <FontSize>8pt</FontSize>
                             <Format>#,0.00</Format>
                           </Style>
                         </TextRun>
@@ -1894,9 +2059,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox7</rd:DefaultName>
                   <Top>0.29737in</Top>
-                  <Left>4.45414in</Left>
+                  <Left>3.97497in</Left>
                   <Height>0.25in</Height>
-                  <Width>0.79791in</Width>
+                  <Width>0.91959in</Width>
                   <ZIndex>6</ZIndex>
                   <Style>
                     <Border>
@@ -1915,16 +2080,25 @@ Page:</Value>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Sum(
+                          <Value>=IIF(Parameters!DueDate.Value = True,
+Sum(
     IIF(
         Fields!SumDay.Value &gt;= 15 AND Fields!SumDay.Value &lt;= 29,
         Fields!AR_BALANCE.Value,
         0
     ),
     "DataSet1"
-)</Value>
+),
+Sum(
+    IIF(
+        Fields!DueSumDay.Value &gt;= 15 AND Fields!DueSumDay.Value &lt;= 29,
+        Fields!AR_BALANCE.Value,
+        0
+    ),
+    "DataSet1"
+))</Value>
                           <Style>
-                            <FontSize>9pt</FontSize>
+                            <FontSize>8pt</FontSize>
                             <Format>#,0.00</Format>
                           </Style>
                         </TextRun>
@@ -1936,9 +2110,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox7</rd:DefaultName>
                   <Top>0.29737in</Top>
-                  <Left>5.25205in</Left>
+                  <Left>4.964in</Left>
                   <Height>0.25in</Height>
-                  <Width>0.79792in</Width>
+                  <Width>0.90888in</Width>
                   <ZIndex>7</ZIndex>
                   <Style>
                     <Border>
@@ -1957,16 +2131,25 @@ Page:</Value>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Sum(
+                          <Value>=IIF(Parameters!DueDate.Value = True,
+Sum(
     IIF(
         Fields!SumDay.Value &gt;= 30 AND Fields!SumDay.Value &lt;= 59,
         Fields!AR_BALANCE.Value,
         0
     ),
     "DataSet1"
-)</Value>
+),
+Sum(
+    IIF(
+        Fields!DueSumDay.Value &gt;= 30 AND Fields!DueSumDay.Value &lt;= 59,
+        Fields!AR_BALANCE.Value,
+        0
+    ),
+    "DataSet1"
+))</Value>
                           <Style>
-                            <FontSize>9pt</FontSize>
+                            <FontSize>8pt</FontSize>
                             <Format>#,0.00</Format>
                           </Style>
                         </TextRun>
@@ -1978,9 +2161,9 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox7</rd:DefaultName>
                   <Top>0.29737in</Top>
-                  <Left>6.06386in</Left>
+                  <Left>5.94233in</Left>
                   <Height>0.25in</Height>
-                  <Width>0.90208in</Width>
+                  <Width>0.82916in</Width>
                   <ZIndex>8</ZIndex>
                   <Style>
                     <Border>
@@ -1999,16 +2182,25 @@ Page:</Value>
                     <Paragraph>
                       <TextRuns>
                         <TextRun>
-                          <Value>=Sum(
+                          <Value>=IIF(Parameters!DueDate.Value = True,
+Sum(
     IIF(
         Fields!SumDay.Value &gt;= 60,
         Fields!AR_BALANCE.Value,
         0
     ),
     "DataSet1"
-)</Value>
+),
+Sum(
+    IIF(
+        Fields!DueSumDay.Value &gt;= 60,
+        Fields!AR_BALANCE.Value,
+        0
+    ),
+    "DataSet1"
+))</Value>
                           <Style>
-                            <FontSize>9pt</FontSize>
+                            <FontSize>8pt</FontSize>
                             <Format>#,0.00</Format>
                           </Style>
                         </TextRun>
@@ -2020,7 +2212,7 @@ Page:</Value>
                   </Paragraphs>
                   <rd:DefaultName>Textbox7</rd:DefaultName>
                   <Top>0.29737in</Top>
-                  <Left>6.95205in</Left>
+                  <Left>6.82705in</Left>
                   <Height>0.25in</Height>
                   <Width>0.95416in</Width>
                   <ZIndex>9</ZIndex>
@@ -2144,6 +2336,14 @@ Page:</Value>
       <DataType>DateTime</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Salesman">
+      <DataType>String</DataType>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="DueDate">
+      <DataType>Boolean</DataType>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -2159,6 +2359,16 @@ Page:</Value>
           <ColumnIndex>1</ColumnIndex>
           <RowIndex>0</RowIndex>
           <ParameterName>DateTo</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>2</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>Salesman</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>3</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>DueDate</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>

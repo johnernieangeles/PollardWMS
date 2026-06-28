@@ -1,6 +1,7 @@
 ﻿Imports System.Data.OleDb
 Imports System.Drawing.Printing
 Imports System.IO
+Imports System.Windows.Forms.VisualStyles.VisualStyleElement.TextBox
 Imports Microsoft.Reporting.WinForms
 
 Public Class Receivable_Aging_Report_Form
@@ -48,9 +49,9 @@ Public Class Receivable_Aging_Report_Form
 
         Try
 
-            If cboAgent.SelectedIndex = -1 Then
-                MessageBox.Show("Please select an agent.")
-                Exit Sub
+            Dim agent As String = ""
+            If cboAgent.SelectedIndex <> -1 Then
+                agent = cboAgent.SelectedValue.Trim()
             End If
 
             Dim connString As String = My.Settings.ConnString
@@ -65,7 +66,7 @@ Public Class Receivable_Aging_Report_Form
 
                     cmd.CommandType = CommandType.StoredProcedure
 
-                    cmd.Parameters.AddWithValue("@Salesman", cboAgent.SelectedValue)
+                    cmd.Parameters.AddWithValue("@Salesman", agent)
                     cmd.Parameters.AddWithValue("DateFrom", dtpDateFrom.Value)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value)
                     cmd.Parameters.AddWithValue("@ExcludeBadDebt", cbBadDebt.Checked)
@@ -95,8 +96,11 @@ Public Class Receivable_Aging_Report_Form
             )
 
             Dim params As ReportParameter() = {
+                New ReportParameter("Salesman",
+    If(String.IsNullOrEmpty(agent), "All Agents", agent)),
     New ReportParameter("DateFrom", dtpDateFrom.Value.ToString("MM/dd/yyyy")),
-    New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy"))
+    New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy")),
+    New ReportParameter("DueDate", cbDueDate.Checked)
 }
 
             rvCollectionAging.LocalReport.SetParameters(params)
@@ -108,7 +112,8 @@ Public Class Receivable_Aging_Report_Form
 
             rvCollectionAging.RefreshReport()
             rvCollectionAging.SetDisplayMode(DisplayMode.PrintLayout)
-            rvCollectionAging.ZoomMode = ZoomMode.PageWidth
+            rvCollectionAging.ZoomMode = ZoomMode.Percent
+            rvCollectionAging.ZoomPercent = 100
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
@@ -119,5 +124,10 @@ Public Class Receivable_Aging_Report_Form
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         LoadInventoryReport()
         Me.rvCollectionAging.RefreshReport()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
     End Sub
 End Class

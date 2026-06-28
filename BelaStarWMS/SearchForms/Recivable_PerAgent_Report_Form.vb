@@ -106,7 +106,9 @@ Public Class Recivable_PerAgent_Report_Form
 
             rvReceivable.RefreshReport()
             rvReceivable.SetDisplayMode(DisplayMode.PrintLayout)
-            rvReceivable.ZoomMode = ZoomMode.PageWidth
+
+            rvReceivable.ZoomMode = ZoomMode.Percent
+            rvReceivable.ZoomPercent = 100
 
         Catch ex As Exception
 
@@ -122,4 +124,8 @@ Public Class Recivable_PerAgent_Report_Form
         Me.rvReceivable.RefreshReport()
     End Sub
 
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
+    End Sub
 End Class

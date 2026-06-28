@@ -23,6 +23,7 @@ Partial Class Search_AR_Adjustment
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
         Me.Label3 = New System.Windows.Forms.Label()
@@ -39,6 +40,7 @@ Partial Class Search_AR_Adjustment
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.Button1)
         Me.Panel1.Controls.Add(Me.cboAgent)
         Me.Panel1.Controls.Add(Me.Label3)
@@ -52,10 +54,20 @@ Partial Class Search_AR_Adjustment
         Me.Panel1.Size = New System.Drawing.Size(1421, 107)
         Me.Panel1.TabIndex = 0
         '
+        'Button2
+        '
+        Me.Button2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.Location = New System.Drawing.Point(1292, 48)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(117, 40)
+        Me.Button2.TabIndex = 7
+        Me.Button2.Text = "EXIT"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
         'Button1
         '
         Me.Button1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button1.Location = New System.Drawing.Point(1266, 48)
+        Me.Button1.Location = New System.Drawing.Point(1160, 48)
         Me.Button1.Name = "Button1"
         Me.Button1.Size = New System.Drawing.Size(117, 40)
         Me.Button1.TabIndex = 6
@@ -132,7 +144,6 @@ Partial Class Search_AR_Adjustment
         Me.DataGridView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.DataGridView1.Location = New System.Drawing.Point(0, 0)
         Me.DataGridView1.Name = "DataGridView1"
-        Me.DataGridView1.ReadOnly = True
         Me.DataGridView1.Size = New System.Drawing.Size(1421, 492)
         Me.DataGridView1.TabIndex = 0
         '
@@ -140,8 +151,11 @@ Partial Class Search_AR_Adjustment
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(1421, 599)
+        Me.ControlBox = False
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "Search_AR_Adjustment"
         Me.Text = "Search_AR_Adjustment"
         Me.Panel1.ResumeLayout(False)
@@ -162,4 +176,5 @@ Partial Class Search_AR_Adjustment
     Friend WithEvents Panel2 As Panel
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents Button1 As Button
+    Friend WithEvents Button2 As Button
 End Class

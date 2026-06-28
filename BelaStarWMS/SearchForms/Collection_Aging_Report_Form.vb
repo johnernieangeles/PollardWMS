@@ -48,9 +48,9 @@ Public Class Collection_Aging_Report_Form
 
         Try
 
-            If cboAgent.SelectedIndex = -1 Then
-                MessageBox.Show("Please select an agent.")
-                Exit Sub
+            Dim agent As String = ""
+            If cboAgent.SelectedIndex <> -1 Then
+                agent = cboAgent.SelectedValue.Trim()
             End If
 
             Dim connString As String = My.Settings.ConnString
@@ -67,7 +67,7 @@ Public Class Collection_Aging_Report_Form
 
                     cmd.Parameters.AddWithValue("DateFrom", dtpDateFrom.Value)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value)
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.SelectedValue)
+                    cmd.Parameters.AddWithValue("@Agent", agent)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
@@ -93,7 +93,8 @@ Public Class Collection_Aging_Report_Form
             )
 
             Dim params As ReportParameter() = {
-    New ReportParameter("Agent", cboAgent.SelectedValue.ToString()),
+    New ReportParameter("Agent",
+    If(String.IsNullOrEmpty(agent), "All Agents", agent)),
     New ReportParameter("DateFrom", dtpDateFrom.Value.ToString("MM/dd/yyyy")),
     New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy"))
 }
@@ -107,7 +108,9 @@ Public Class Collection_Aging_Report_Form
 
             rvCollectionAging.RefreshReport()
             rvCollectionAging.SetDisplayMode(DisplayMode.PrintLayout)
-            rvCollectionAging.ZoomMode = ZoomMode.PageWidth
+
+            rvCollectionAging.ZoomMode = ZoomMode.Percent
+            rvCollectionAging.ZoomPercent = 100
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
@@ -118,5 +121,10 @@ Public Class Collection_Aging_Report_Form
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         LoadInventoryReport()
         Me.rvCollectionAging.RefreshReport()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
     End Sub
 End Class
