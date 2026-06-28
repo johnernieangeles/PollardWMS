@@ -3,7 +3,7 @@ Imports Microsoft.Reporting.WinForms
 Public Class Report_Category
 
     Private Sub Report_Category_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
+
         load()
         Center_Label()
         Me.ReportViewer1.RefreshReport()
@@ -68,7 +68,8 @@ Public Class Report_Category
     End Sub
 
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
-
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
     End Sub
 
     Private Sub CATEGORYBindingSource_CurrentChanged(sender As Object, e As EventArgs) Handles CATEGORYBindingSource.CurrentChanged
@@ -81,5 +82,9 @@ Public Class Report_Category
 
     Private Sub KryptonPanel2_Paint(sender As Object, e As PaintEventArgs) Handles KryptonPanel2.Paint
 
+    End Sub
+
+    Private Sub Report_Category_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 End Class

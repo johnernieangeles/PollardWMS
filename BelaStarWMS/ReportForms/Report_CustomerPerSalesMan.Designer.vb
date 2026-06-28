@@ -163,8 +163,7 @@ Partial Class Report_CustomerPerSalesMan
         Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
         Me.KryptonButton1.TabIndex = 3
         Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.KryptonButton1.Values.Text = "PRINT"
-        Me.KryptonButton1.Visible = False
+        Me.KryptonButton1.Values.Text = "CLOSE"
         '
         'ROUTEBindingSource
         '
@@ -243,6 +242,7 @@ Partial Class Report_CustomerPerSalesMan
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ControlBox = False
         Me.Controls.Add(Me.ReportViewer1)
         Me.Controls.Add(Me.KryptonPanel1)
         Me.Controls.Add(Me.KryptonPanel2)

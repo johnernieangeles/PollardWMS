@@ -127,8 +127,7 @@ Partial Class Report_PriceList
         Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
         Me.KryptonButton1.TabIndex = 3
         Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.KryptonButton1.Values.Text = "PRINT"
-        Me.KryptonButton1.Visible = False
+        Me.KryptonButton1.Values.Text = "CLOSE"
         '
         'CATEGORYBindingSource
         '

@@ -29,28 +29,12 @@
           <DataField>C_ADDRESS</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="C_AREACODE">
-          <DataField>C_AREACODE</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="C_AREANAME">
-          <DataField>C_AREANAME</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="C_ROUTECOD">
-          <DataField>C_ROUTECOD</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="C_ROUTENAM">
-          <DataField>C_ROUTENAM</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
         <Field Name="C_SRCODE">
           <DataField>C_SRCODE</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="C_SRNAME">
-          <DataField>C_SRNAME</DataField>
+        <Field Name="C_ROUTECOD">
+          <DataField>C_ROUTECOD</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="S_DISCOUNT">
@@ -61,42 +45,26 @@
           <DataField>C_TERMS</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
         </Field>
-        <Field Name="C_FLOUR">
-          <DataField>C_FLOUR</DataField>
-          <rd:TypeName>System.Double</rd:TypeName>
-        </Field>
-        <Field Name="C_SUGAR">
-          <DataField>C_SUGAR</DataField>
-          <rd:TypeName>System.Double</rd:TypeName>
-        </Field>
-        <Field Name="C_OIL">
-          <DataField>C_OIL</DataField>
-          <rd:TypeName>System.Double</rd:TypeName>
-        </Field>
-        <Field Name="C_ING">
-          <DataField>C_ING</DataField>
-          <rd:TypeName>System.Double</rd:TypeName>
-        </Field>
         <Field Name="C_CRLIMIT">
           <DataField>C_CRLIMIT</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
-        </Field>
-        <Field Name="C_CONTACT">
-          <DataField>C_CONTACT</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="C_TELNO">
           <DataField>C_TELNO</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="ASALESMAN">
+          <DataField>ASALESMAN</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
-        <rd:DataSetName>BelastarDataSet</rd:DataSetName>
-        <rd:SchemaPath>C:\Users\My PC\Source\Repos\BelaStar2.0\BelaStarWMS\BelaStarDataSet.xsd</rd:SchemaPath>
-        <rd:TableName>CUSTOMER</rd:TableName>
+        <rd:DataSetName>RicDataSet</rd:DataSetName>
+        <rd:SchemaPath>C:\Users\ricgr\Source\Repos\BelaStar2.0\BelaStarWMS\RicDataSet.xsd</rd:SchemaPath>
+        <rd:TableName>sp_CustomerPerSalesMan</rd:TableName>
         <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
         <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
-        <rd:TableAdapterName>CUSTOMERTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterName>sp_CustomerPerSalesManTableAdapter</rd:TableAdapterName>
       </rd:DataSetInfo>
     </DataSet>
   </DataSets>
@@ -426,7 +394,7 @@
                                   </Style>
                                 </TextRun>
                                 <TextRun>
-                                  <Value>=Fields!C_SRNAME.Value</Value>
+                                  <Value>=Fields!ASALESMAN.Value</Value>
                                   <Style>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
@@ -1057,7 +1025,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>4.69518in</Height>
+        <Height>1.17018in</Height>
         <Style />
       </Body>
       <Width>8.20009in</Width>

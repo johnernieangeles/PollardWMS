@@ -1,5 +1,7 @@
-﻿Imports Microsoft.Reporting.WinForms
+﻿Imports System.Data.OleDb
+Imports System.Data.SqlClient
 Imports System.IO
+Imports Microsoft.Reporting.WinForms
 
 Public Class Report_CustomerPerSalesMan
     Private Sub Report_CustomerPerSalesMan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -8,9 +10,6 @@ Public Class Report_CustomerPerSalesMan
         cboSalesMan.DrawMode = DrawMode.OwnerDrawFixed
         cboRouteCode.DropDownStyle = ComboBoxStyle.DropDown
         cboSalesMan.DropDownStyle = ComboBoxStyle.DropDown
-
-        Me.WindowState = FormWindowState.Maximized
-
         Dim obj As New CustomerClass
         obj.load_Agent(cboSalesMan)
         obj.load_route(cboRouteCode)
@@ -38,21 +37,18 @@ Public Class Report_CustomerPerSalesMan
                 routeCode = cboRouteCode.SelectedValue.ToString().Trim()
             End If
 
-            Dim sql As String = "
-            SELECT C_CODE, C_NAME, C_ADDRESS, C_SRCODE, C_ROUTECOD, S_DISCOUNT, C_TERMS, C_CRLIMIT, C_TELNO, C_SRNAME
-            FROM CUSTOMER
-            WHERE 1=1
-        "
+            Dim params As New List(Of OleDbParameter)
 
-            If salesMan <> "" Then
-                sql &= " AND C_SRCODE = '" & salesMan.Replace("'", "''") & "'"
-            End If
+            params.Add(New OleDbParameter("@SalesMan",
+            If(String.IsNullOrWhiteSpace(salesMan), DBNull.Value, CType(salesMan, Object))))
 
-            If routeCode <> "" Then
-                sql &= " AND C_ROUTECOD = '" & routeCode.Replace("'", "''") & "'"
-            End If
-            sql &= " ORDER BY C_NAME, C_CODE"
-            Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
+            params.Add(New OleDbParameter("@RouteCode",
+            If(String.IsNullOrWhiteSpace(routeCode), DBNull.Value, CType(routeCode, Object))))
+
+            Dim dt As DataTable = con.ExecuteReader(
+            "sp_CustomerPerSalesMan",
+            CommandType.StoredProcedure,
+            params)
 
             If dt.Rows.Count = 0 Then
                 MessageBox.Show("No records found.")
@@ -68,9 +64,9 @@ Public Class Report_CustomerPerSalesMan
 
             ReportViewer1.Reset()
 
-            Dim params As New List(Of ReportParameter)
+            Dim paramss As New List(Of ReportParameter)
 
-            params.Add(New ReportParameter("salesRep",
+            paramss.Add(New ReportParameter("salesRep",
             If(String.IsNullOrEmpty(salesMan), "ALL SALESMEN", salesMan)))
 
             ReportViewer1.LocalReport.ReportPath = reportPath
@@ -80,7 +76,7 @@ Public Class Report_CustomerPerSalesMan
             New ReportDataSource("DataSet1", dt)
         )
 
-            ReportViewer1.LocalReport.SetParameters(params)
+            ReportViewer1.LocalReport.SetParameters(paramss)
 
             ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
             ReportViewer1.ZoomMode = ZoomMode.Percent
@@ -122,5 +118,14 @@ Public Class Report_CustomerPerSalesMan
 
     Private Sub cboRouteCode_DrawItem(sender As Object, e As DrawItemEventArgs) Handles cboRouteCode.DrawItem
         DrawCodeNameCombo(sender, e, "Route_Code", "Route_Name")
+    End Sub
+
+    Private Sub Report_CustomerPerSalesMan_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
     End Sub
 End Class

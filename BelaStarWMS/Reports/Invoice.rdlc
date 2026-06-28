@@ -559,7 +559,9 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>SALES_CASE</rd:DefaultName>
@@ -591,7 +593,9 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>SALES_PACK</rd:DefaultName>
@@ -651,7 +655,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!SALES_AMT.Value</Value>
+                                  <Value>=Fields!SALES_AMT.Value + Fields!DISCOUNT.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <Format>'₱'#,0.00;('₱'#,0.00)</Format>
@@ -674,6 +678,7 @@
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
+                            <rd:FormatSymbolCulture>en-PH</rd:FormatSymbolCulture>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -710,6 +715,7 @@
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
                             <PaddingBottom>2pt</PaddingBottom>
+                            <rd:FormatSymbolCulture>en-PH</rd:FormatSymbolCulture>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -743,7 +749,7 @@
             <Top>0.04167in</Top>
             <Left>0.13in</Left>
             <Height>0.5in</Height>
-            <Width>6.22244in</Width>
+            <Width>6.22245in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1311,7 +1317,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice") * 0.88</Value>
+                      <Value>=Round(Sum(Fields!SALES_AMT.Value, "dsInvoice") / 1.12, 2)</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <Format>'₱'#,0.00;('₱'#,0.00)</Format>
@@ -1345,7 +1351,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice") * 0.12</Value>
+                      <Value>=Round(Sum(Fields!SALES_AMT.Value, "dsInvoice") - (Sum(Fields!SALES_AMT.Value, "dsInvoice") / 1.12), 2)</Value>
                       <Style>
                         <FontSize>8pt</FontSize>
                         <Format>'₱'#,0.00;('₱'#,0.00)</Format>
