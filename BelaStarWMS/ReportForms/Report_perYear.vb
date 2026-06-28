@@ -96,4 +96,9 @@ ORDER BY
     Private Sub Report_perYear_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         Me.WindowState = FormWindowState.Maximized
     End Sub
+
+    Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
+    End Sub
 End Class

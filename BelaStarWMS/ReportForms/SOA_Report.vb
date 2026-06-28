@@ -4,7 +4,6 @@ Imports System.IO
 
 Public Class SOA_Report
     Private Sub SOA_Report_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub
@@ -90,10 +89,9 @@ Public Class SOA_Report
             ReportViewer1.LocalReport.DataSources.Add(
                 New ReportDataSource("DataSet2", dt2)
             )
-            ReportViewer1.SetDisplayMode(Microsoft.Reporting.WinForms.DisplayMode.PrintLayout)
-
-            ' Centers the report within the viewer
-            ReportViewer1.ZoomMode = Microsoft.Reporting.WinForms.ZoomMode.PageWidth
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
@@ -102,15 +100,21 @@ Public Class SOA_Report
         End Try
     End Sub
 
-    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
-        Try
-            ReportViewer1.PrintDialog()
-        Catch ex As Exception
-            MessageBox.Show("Unable to print report." & vbCrLf &
-                            ex.Message,
-                            "Print Error",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error)
-        End Try
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+        'Try
+        '    ReportViewer1.PrintDialog()
+        'Catch ex As Exception
+        '    MessageBox.Show("Unable to print report." & vbCrLf &
+        '                    ex.Message,
+        '                    "Print Error",
+        '                    MessageBoxButtons.OK,
+        '                    MessageBoxIcon.Error)
+        'End Try
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
+    End Sub
+
+    Private Sub SOA_Report_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 End Class
