@@ -99,9 +99,9 @@ Public Class Receivable_Town_Report_Form
 
         Try
 
-            If cboAgent.SelectedIndex = -1 Then
-                MessageBox.Show("Please select an agent.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
+            Dim agent As String = ""
+            If cboAgent.SelectedIndex <> -1 Then
+                agent = cboAgent.SelectedValue.Trim()
             End If
 
             Dim connString As String = My.Settings.ConnString
@@ -117,7 +117,7 @@ Public Class Receivable_Town_Report_Form
 
                     cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value.Date)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value.Date)
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.SelectedValue)
+                    cmd.Parameters.AddWithValue("@Agent", agent)
 
 
                     cmd.Parameters.AddWithValue("@Route1",
@@ -161,7 +161,7 @@ Public Class Receivable_Town_Report_Form
         )
 
             Dim params As ReportParameter() = {
-            New ReportParameter("Agent", cboAgent.Text),
+            New ReportParameter("Agent", If(String.IsNullOrEmpty(agent), "All Agents", agent)),
             New ReportParameter("DateFrom", dtpDateFrom.Value.ToString("MM/dd/yyyy")),
             New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy")),
             New ReportParameter("Route1", cbTown1.Text),
@@ -179,7 +179,7 @@ Public Class Receivable_Town_Report_Form
             pgSettings.Margins = New Printing.Margins(0, 0, 0, 0)
 
             For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
-                If ps.PaperName.ToUpper().Contains("A4") Then
+                If ps.PaperName.ToUpper().Contains("LETTER") Then
                     pgSettings.PaperSize = ps
                     Exit For
                 End If
@@ -190,11 +190,17 @@ Public Class Receivable_Town_Report_Form
             rvTown.RefreshReport()
 
             rvTown.SetDisplayMode(DisplayMode.PrintLayout)
-            rvTown.ZoomMode = ZoomMode.PageWidth
+            rvTown.ZoomMode = ZoomMode.Percent
+            rvTown.ZoomPercent = 100
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
     End Sub
 End Class

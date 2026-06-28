@@ -23,6 +23,7 @@ Partial Class Receivable_Town_Report_Form
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.Label6 = New System.Windows.Forms.Label()
         Me.cbTown3 = New System.Windows.Forms.ComboBox()
@@ -38,12 +39,13 @@ Partial Class Receivable_Town_Report_Form
         Me.Label1 = New System.Windows.Forms.Label()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
         Me.rvTown = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
+        Me.Button2 = New System.Windows.Forms.Button()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.cbBadDebt)
         Me.Panel1.Controls.Add(Me.Panel2)
         Me.Panel1.Controls.Add(Me.Label6)
@@ -64,6 +66,19 @@ Partial Class Receivable_Town_Report_Form
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(993, 93)
         Me.Panel1.TabIndex = 0
+        '
+        'cbBadDebt
+        '
+        Me.cbBadDebt.AutoSize = True
+        Me.cbBadDebt.Checked = True
+        Me.cbBadDebt.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbBadDebt.Location = New System.Drawing.Point(815, 71)
+        Me.cbBadDebt.Name = "cbBadDebt"
+        Me.cbBadDebt.Size = New System.Drawing.Size(147, 19)
+        Me.cbBadDebt.TabIndex = 24
+        Me.cbBadDebt.Text = "Exclude Bad Debts"
+        Me.cbBadDebt.UseVisualStyleBackColor = True
         '
         'Panel2
         '
@@ -201,24 +216,21 @@ Partial Class Receivable_Town_Report_Form
         Me.rvTown.Size = New System.Drawing.Size(993, 446)
         Me.rvTown.TabIndex = 1
         '
-        'cbBadDebt
+        'Button2
         '
-        Me.cbBadDebt.AutoSize = True
-        Me.cbBadDebt.Checked = True
-        Me.cbBadDebt.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cbBadDebt.Location = New System.Drawing.Point(815, 71)
-        Me.cbBadDebt.Name = "cbBadDebt"
-        Me.cbBadDebt.Size = New System.Drawing.Size(147, 19)
-        Me.cbBadDebt.TabIndex = 24
-        Me.cbBadDebt.Text = "Exclude Bad Debts"
-        Me.cbBadDebt.UseVisualStyleBackColor = True
+        Me.Button2.Location = New System.Drawing.Point(896, 42)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(75, 23)
+        Me.Button2.TabIndex = 25
+        Me.Button2.Text = "Exit"
+        Me.Button2.UseVisualStyleBackColor = True
         '
         'Receivable_Town_Report_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(993, 539)
+        Me.ControlBox = False
         Me.Controls.Add(Me.rvTown)
         Me.Controls.Add(Me.Panel1)
         Me.Name = "Receivable_Town_Report_Form"
@@ -246,4 +258,5 @@ Partial Class Receivable_Town_Report_Form
     Friend WithEvents rvTown As Microsoft.Reporting.WinForms.ReportViewer
     Friend WithEvents Panel2 As Panel
     Friend WithEvents cbBadDebt As CheckBox
+    Friend WithEvents Button2 As Button
 End Class

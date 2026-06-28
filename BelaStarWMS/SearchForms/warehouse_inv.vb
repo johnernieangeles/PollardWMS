@@ -57,7 +57,8 @@ Public Class warehouse_inv
 
             rvInventory.RefreshReport()
             rvInventory.SetDisplayMode(DisplayMode.PrintLayout)
-            rvInventory.ZoomMode = ZoomMode.PageWidth
+            rvInventory.ZoomMode = ZoomMode.Percent
+            rvInventory.ZoomPercent = 100
 
         Catch ex As Exception
 

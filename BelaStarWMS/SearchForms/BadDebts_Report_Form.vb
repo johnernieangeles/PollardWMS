@@ -47,10 +47,9 @@ Public Class BadDebts_Report_Form
     Private Sub LoadInventoryReport()
 
         Try
-
-            If cboAgent.SelectedIndex = -1 Then
-                MessageBox.Show("Please select an agent.")
-                Exit Sub
+            Dim agent As String = ""
+            If cboAgent.SelectedIndex <> -1 Then
+                agent = cboAgent.SelectedValue.Trim()
             End If
 
             Dim connString As String = My.Settings.ConnString
@@ -65,8 +64,8 @@ Public Class BadDebts_Report_Form
 
                     cmd.CommandType = CommandType.StoredProcedure
 
-                    cmd.Parameters.AddWithValue("@Agent", cboAgent.SelectedValue)
-                    cmd.Parameters.AddWithValue("DateFrom", dtpDateFrom.Value)
+                    cmd.Parameters.AddWithValue("@Agent", agent)
+                    cmd.Parameters.AddWithValue("@DateFrom", dtpDateFrom.Value)
                     cmd.Parameters.AddWithValue("@DateTo", dtpDateTo.Value)
 
                     Dim da As New OleDbDataAdapter(cmd)
@@ -92,7 +91,8 @@ Public Class BadDebts_Report_Form
                 New ReportDataSource("dsBadDebts", dt)
             )
 
-            Dim rptParam As New ReportParameter("Agent", cboAgent.SelectedValue.ToString())
+            Dim rptParam As New ReportParameter("Agent",
+    If(String.IsNullOrEmpty(agent), "All Agents", agent))
             rvBadDebts.LocalReport.SetParameters(rptParam)
 
             Dim pgSettings As New PageSettings()
@@ -102,7 +102,9 @@ Public Class BadDebts_Report_Form
 
             rvBadDebts.RefreshReport()
             rvBadDebts.SetDisplayMode(DisplayMode.PrintLayout)
-            rvBadDebts.ZoomMode = ZoomMode.PageWidth
+
+            rvBadDebts.ZoomMode = ZoomMode.Percent
+            rvBadDebts.ZoomPercent = 100
 
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
@@ -113,5 +115,10 @@ Public Class BadDebts_Report_Form
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         LoadInventoryReport()
         Me.rvBadDebts.RefreshReport()
+    End Sub
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
     End Sub
 End Class

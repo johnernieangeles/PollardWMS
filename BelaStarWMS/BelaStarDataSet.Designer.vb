@@ -7332,6 +7332,10 @@ Partial Public Class BelastarDataSet
         
         Private columnRC_REMARK As Global.System.Data.DataColumn
         
+        Private columnACODE As Global.System.Data.DataColumn
+        
+        Private columnASALESMAN As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub New()
@@ -7448,6 +7452,22 @@ Partial Public Class BelastarDataSet
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property ACODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnACODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property ASALESMANColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnASALESMAN
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -7484,9 +7504,9 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Overloads Function Addsp_Select_AR_PDCRow(ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal COL_AMT As Double, ByVal C_SRCODE As String, ByVal C_SRNAME As String, ByVal RC_REMARK As String) As sp_Select_AR_PDCRow
+        Public Overloads Function Addsp_Select_AR_PDCRow(ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal COL_AMT As Double, ByVal C_SRCODE As String, ByVal C_SRNAME As String, ByVal RC_REMARK As String, ByVal ACODE As String, ByVal ASALESMAN As String) As sp_Select_AR_PDCRow
             Dim rowsp_Select_AR_PDCRow As sp_Select_AR_PDCRow = CType(Me.NewRow,sp_Select_AR_PDCRow)
-            Dim columnValuesArray() As Object = New Object() {AR_CODE, AR_CNAME, AR_INVNO, AR_DATE, AR_AMOUNT, AR_BALANCE, COL_AMT, C_SRCODE, C_SRNAME, RC_REMARK}
+            Dim columnValuesArray() As Object = New Object() {AR_CODE, AR_CNAME, AR_INVNO, AR_DATE, AR_AMOUNT, AR_BALANCE, COL_AMT, C_SRCODE, C_SRNAME, RC_REMARK, ACODE, ASALESMAN}
             rowsp_Select_AR_PDCRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowsp_Select_AR_PDCRow)
             Return rowsp_Select_AR_PDCRow
@@ -7519,6 +7539,8 @@ Partial Public Class BelastarDataSet
             Me.columnC_SRCODE = MyBase.Columns("C_SRCODE")
             Me.columnC_SRNAME = MyBase.Columns("C_SRNAME")
             Me.columnRC_REMARK = MyBase.Columns("RC_REMARK")
+            Me.columnACODE = MyBase.Columns("ACODE")
+            Me.columnASALESMAN = MyBase.Columns("ASALESMAN")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -7544,11 +7566,17 @@ Partial Public Class BelastarDataSet
             MyBase.Columns.Add(Me.columnC_SRNAME)
             Me.columnRC_REMARK = New Global.System.Data.DataColumn("RC_REMARK", GetType(String), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnRC_REMARK)
+            Me.columnACODE = New Global.System.Data.DataColumn("ACODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnACODE)
+            Me.columnASALESMAN = New Global.System.Data.DataColumn("ASALESMAN", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnASALESMAN)
             Me.columnAR_CODE.MaxLength = 8
             Me.columnAR_CNAME.MaxLength = 25
             Me.columnC_SRCODE.MaxLength = 8
             Me.columnC_SRNAME.MaxLength = 25
             Me.columnRC_REMARK.MaxLength = 10
+            Me.columnACODE.MaxLength = 8
+            Me.columnASALESMAN.MaxLength = 25
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -7704,6 +7732,10 @@ Partial Public Class BelastarDataSet
         
         Private columnRC_REMARK As Global.System.Data.DataColumn
         
+        Private columnACODE As Global.System.Data.DataColumn
+        
+        Private columnASALESMAN As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub New()
@@ -7812,6 +7844,22 @@ Partial Public Class BelastarDataSet
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property ACODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnACODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property ASALESMANColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnASALESMAN
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -7848,9 +7896,9 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Overloads Function Addsp_Select_AR_PerAgentRow(ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal C_SRCODE As String, ByVal C_SRNAME As String, ByVal RC_REMARK As String) As sp_Select_AR_PerAgentRow
+        Public Overloads Function Addsp_Select_AR_PerAgentRow(ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal C_SRCODE As String, ByVal C_SRNAME As String, ByVal RC_REMARK As String, ByVal ACODE As String, ByVal ASALESMAN As String) As sp_Select_AR_PerAgentRow
             Dim rowsp_Select_AR_PerAgentRow As sp_Select_AR_PerAgentRow = CType(Me.NewRow,sp_Select_AR_PerAgentRow)
-            Dim columnValuesArray() As Object = New Object() {AR_CODE, AR_CNAME, AR_INVNO, AR_DATE, AR_AMOUNT, AR_BALANCE, C_SRCODE, C_SRNAME, RC_REMARK}
+            Dim columnValuesArray() As Object = New Object() {AR_CODE, AR_CNAME, AR_INVNO, AR_DATE, AR_AMOUNT, AR_BALANCE, C_SRCODE, C_SRNAME, RC_REMARK, ACODE, ASALESMAN}
             rowsp_Select_AR_PerAgentRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowsp_Select_AR_PerAgentRow)
             Return rowsp_Select_AR_PerAgentRow
@@ -7882,6 +7930,8 @@ Partial Public Class BelastarDataSet
             Me.columnC_SRCODE = MyBase.Columns("C_SRCODE")
             Me.columnC_SRNAME = MyBase.Columns("C_SRNAME")
             Me.columnRC_REMARK = MyBase.Columns("RC_REMARK")
+            Me.columnACODE = MyBase.Columns("ACODE")
+            Me.columnASALESMAN = MyBase.Columns("ASALESMAN")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -7905,11 +7955,17 @@ Partial Public Class BelastarDataSet
             MyBase.Columns.Add(Me.columnC_SRNAME)
             Me.columnRC_REMARK = New Global.System.Data.DataColumn("RC_REMARK", GetType(String), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnRC_REMARK)
+            Me.columnACODE = New Global.System.Data.DataColumn("ACODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnACODE)
+            Me.columnASALESMAN = New Global.System.Data.DataColumn("ASALESMAN", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnASALESMAN)
             Me.columnAR_CODE.MaxLength = 8
             Me.columnAR_CNAME.MaxLength = 25
             Me.columnC_SRCODE.MaxLength = 8
             Me.columnC_SRNAME.MaxLength = 25
             Me.columnRC_REMARK.MaxLength = 10
+            Me.columnACODE.MaxLength = 8
+            Me.columnASALESMAN.MaxLength = 25
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -10210,6 +10266,10 @@ Partial Public Class BelastarDataSet
         
         Private columnRC_REMARK As Global.System.Data.DataColumn
         
+        Private columnACODE As Global.System.Data.DataColumn
+        
+        Private columnASALESMAN As Global.System.Data.DataColumn
+        
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub New()
@@ -10318,6 +10378,22 @@ Partial Public Class BelastarDataSet
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property ACODEColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnACODE
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property ASALESMANColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnASALESMAN
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
          Global.System.ComponentModel.Browsable(false)>  _
         Public ReadOnly Property Count() As Integer
@@ -10354,9 +10430,9 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Overloads Function Addsp_Select_AR_PerAgent_BadDebtsRow(ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal C_SRCODE As String, ByVal C_SRNAME As String, ByVal RC_REMARK As String) As sp_Select_AR_PerAgent_BadDebtsRow
+        Public Overloads Function Addsp_Select_AR_PerAgent_BadDebtsRow(ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal C_SRCODE As String, ByVal C_SRNAME As String, ByVal RC_REMARK As String, ByVal ACODE As String, ByVal ASALESMAN As String) As sp_Select_AR_PerAgent_BadDebtsRow
             Dim rowsp_Select_AR_PerAgent_BadDebtsRow As sp_Select_AR_PerAgent_BadDebtsRow = CType(Me.NewRow,sp_Select_AR_PerAgent_BadDebtsRow)
-            Dim columnValuesArray() As Object = New Object() {AR_CODE, AR_CNAME, AR_INVNO, AR_DATE, AR_AMOUNT, AR_BALANCE, C_SRCODE, C_SRNAME, RC_REMARK}
+            Dim columnValuesArray() As Object = New Object() {AR_CODE, AR_CNAME, AR_INVNO, AR_DATE, AR_AMOUNT, AR_BALANCE, C_SRCODE, C_SRNAME, RC_REMARK, ACODE, ASALESMAN}
             rowsp_Select_AR_PerAgent_BadDebtsRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowsp_Select_AR_PerAgent_BadDebtsRow)
             Return rowsp_Select_AR_PerAgent_BadDebtsRow
@@ -10388,6 +10464,8 @@ Partial Public Class BelastarDataSet
             Me.columnC_SRCODE = MyBase.Columns("C_SRCODE")
             Me.columnC_SRNAME = MyBase.Columns("C_SRNAME")
             Me.columnRC_REMARK = MyBase.Columns("RC_REMARK")
+            Me.columnACODE = MyBase.Columns("ACODE")
+            Me.columnASALESMAN = MyBase.Columns("ASALESMAN")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -10411,11 +10489,17 @@ Partial Public Class BelastarDataSet
             MyBase.Columns.Add(Me.columnC_SRNAME)
             Me.columnRC_REMARK = New Global.System.Data.DataColumn("RC_REMARK", GetType(String), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnRC_REMARK)
+            Me.columnACODE = New Global.System.Data.DataColumn("ACODE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnACODE)
+            Me.columnASALESMAN = New Global.System.Data.DataColumn("ASALESMAN", GetType(String), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnASALESMAN)
             Me.columnAR_CODE.MaxLength = 8
             Me.columnAR_CNAME.MaxLength = 25
             Me.columnC_SRCODE.MaxLength = 8
             Me.columnC_SRNAME.MaxLength = 25
             Me.columnRC_REMARK.MaxLength = 10
+            Me.columnACODE.MaxLength = 8
+            Me.columnASALESMAN.MaxLength = 25
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -11446,9 +11530,11 @@ Partial Public Class BelastarDataSet
         
         Private columnAR_ROUTE As Global.System.Data.DataColumn
         
-        Private columnSumDay As Global.System.Data.DataColumn
-        
         Private columnASALESMAN As Global.System.Data.DataColumn
+        
+        Private columnDueSumDay As Global.System.Data.DataColumn
+        
+        Private columnSumDay As Global.System.Data.DataColumn
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
@@ -11575,17 +11661,25 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public ReadOnly Property SumDayColumn() As Global.System.Data.DataColumn
+        Public ReadOnly Property ASALESMANColumn() As Global.System.Data.DataColumn
             Get
-                Return Me.columnSumDay
+                Return Me.columnASALESMAN
             End Get
         End Property
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public ReadOnly Property ASALESMANColumn() As Global.System.Data.DataColumn
+        Public ReadOnly Property DueSumDayColumn() As Global.System.Data.DataColumn
             Get
-                Return Me.columnASALESMAN
+                Return Me.columnDueSumDay
+            End Get
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public ReadOnly Property SumDayColumn() As Global.System.Data.DataColumn
+            Get
+                Return Me.columnSumDay
             End Get
         End Property
         
@@ -11626,9 +11720,9 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Overloads Function Addsp_Select_AgingSummary_PerSalesmanRow(ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_SRCODE As String, ByVal AR_TERMS As Double, ByVal AR_DUEDATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal RC_REMARK As String, ByVal AR_ROUTE As String, ByVal SumDay As Double, ByVal ASALESMAN As String) As sp_Select_AgingSummary_PerSalesmanRow
+        Public Overloads Function Addsp_Select_AgingSummary_PerSalesmanRow(ByVal AR_INVNO As Double, ByVal AR_DATE As Date, ByVal AR_CODE As String, ByVal AR_CNAME As String, ByVal AR_SRCODE As String, ByVal AR_TERMS As Double, ByVal AR_DUEDATE As Date, ByVal AR_AMOUNT As Double, ByVal AR_BALANCE As Double, ByVal RC_REMARK As String, ByVal AR_ROUTE As String, ByVal ASALESMAN As String, ByVal DueSumDay As Integer, ByVal SumDay As Integer) As sp_Select_AgingSummary_PerSalesmanRow
             Dim rowsp_Select_AgingSummary_PerSalesmanRow As sp_Select_AgingSummary_PerSalesmanRow = CType(Me.NewRow,sp_Select_AgingSummary_PerSalesmanRow)
-            Dim columnValuesArray() As Object = New Object() {AR_INVNO, AR_DATE, AR_CODE, AR_CNAME, AR_SRCODE, AR_TERMS, AR_DUEDATE, AR_AMOUNT, AR_BALANCE, RC_REMARK, AR_ROUTE, SumDay, ASALESMAN}
+            Dim columnValuesArray() As Object = New Object() {AR_INVNO, AR_DATE, AR_CODE, AR_CNAME, AR_SRCODE, AR_TERMS, AR_DUEDATE, AR_AMOUNT, AR_BALANCE, RC_REMARK, AR_ROUTE, ASALESMAN, DueSumDay, SumDay}
             rowsp_Select_AgingSummary_PerSalesmanRow.ItemArray = columnValuesArray
             Me.Rows.Add(rowsp_Select_AgingSummary_PerSalesmanRow)
             Return rowsp_Select_AgingSummary_PerSalesmanRow
@@ -11662,8 +11756,9 @@ Partial Public Class BelastarDataSet
             Me.columnAR_BALANCE = MyBase.Columns("AR_BALANCE")
             Me.columnRC_REMARK = MyBase.Columns("RC_REMARK")
             Me.columnAR_ROUTE = MyBase.Columns("AR_ROUTE")
-            Me.columnSumDay = MyBase.Columns("SumDay")
             Me.columnASALESMAN = MyBase.Columns("ASALESMAN")
+            Me.columnDueSumDay = MyBase.Columns("DueSumDay")
+            Me.columnSumDay = MyBase.Columns("SumDay")
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -11691,17 +11786,20 @@ Partial Public Class BelastarDataSet
             MyBase.Columns.Add(Me.columnRC_REMARK)
             Me.columnAR_ROUTE = New Global.System.Data.DataColumn("AR_ROUTE", GetType(String), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnAR_ROUTE)
-            Me.columnSumDay = New Global.System.Data.DataColumn("SumDay", GetType(Double), Nothing, Global.System.Data.MappingType.Element)
-            MyBase.Columns.Add(Me.columnSumDay)
             Me.columnASALESMAN = New Global.System.Data.DataColumn("ASALESMAN", GetType(String), Nothing, Global.System.Data.MappingType.Element)
             MyBase.Columns.Add(Me.columnASALESMAN)
+            Me.columnDueSumDay = New Global.System.Data.DataColumn("DueSumDay", GetType(Integer), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnDueSumDay)
+            Me.columnSumDay = New Global.System.Data.DataColumn("SumDay", GetType(Integer), Nothing, Global.System.Data.MappingType.Element)
+            MyBase.Columns.Add(Me.columnSumDay)
             Me.columnAR_CODE.MaxLength = 8
             Me.columnAR_CNAME.MaxLength = 25
             Me.columnAR_SRCODE.MaxLength = 8
             Me.columnRC_REMARK.MaxLength = 10
             Me.columnAR_ROUTE.MaxLength = 3
-            Me.columnSumDay.ReadOnly = true
             Me.columnASALESMAN.MaxLength = 25
+            Me.columnDueSumDay.ReadOnly = true
+            Me.columnSumDay.ReadOnly = true
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
@@ -16767,6 +16865,36 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ACODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AR_PDC.ACODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'ACODE' in table 'sp_Select_AR_PDC' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AR_PDC.ACODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ASALESMAN() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AR_PDC.ASALESMANColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'ASALESMAN' in table 'sp_Select_AR_PDC' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AR_PDC.ASALESMANColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Function IsAR_CODENull() As Boolean
             Return Me.IsNull(Me.tablesp_Select_AR_PDC.AR_CODEColumn)
         End Function
@@ -16883,6 +17011,30 @@ Partial Public Class BelastarDataSet
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub SetRC_REMARKNull()
             Me(Me.tablesp_Select_AR_PDC.RC_REMARKColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsACODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AR_PDC.ACODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetACODENull()
+            Me(Me.tablesp_Select_AR_PDC.ACODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsASALESMANNull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AR_PDC.ASALESMANColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetASALESMANNull()
+            Me(Me.tablesp_Select_AR_PDC.ASALESMANColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -17038,6 +17190,36 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ACODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AR_PerAgent.ACODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'ACODE' in table 'sp_Select_AR_PerAgent' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AR_PerAgent.ACODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ASALESMAN() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AR_PerAgent.ASALESMANColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'ASALESMAN' in table 'sp_Select_AR_PerAgent' is DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AR_PerAgent.ASALESMANColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Function IsAR_CODENull() As Boolean
             Return Me.IsNull(Me.tablesp_Select_AR_PerAgent.AR_CODEColumn)
         End Function
@@ -17142,6 +17324,30 @@ Partial Public Class BelastarDataSet
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub SetRC_REMARKNull()
             Me(Me.tablesp_Select_AR_PerAgent.RC_REMARKColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsACODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AR_PerAgent.ACODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetACODENull()
+            Me(Me.tablesp_Select_AR_PerAgent.ACODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsASALESMANNull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AR_PerAgent.ASALESMANColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetASALESMANNull()
+            Me(Me.tablesp_Select_AR_PerAgent.ASALESMANColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -19201,6 +19407,38 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ACODE() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AR_PerAgent_BadDebts.ACODEColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'ACODE' in table 'sp_Select_AR_PerAgent_BadDebts' is DBNull."& _ 
+                            "", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AR_PerAgent_BadDebts.ACODEColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property ASALESMAN() As String
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AR_PerAgent_BadDebts.ASALESMANColumn),String)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'ASALESMAN' in table 'sp_Select_AR_PerAgent_BadDebts' is DBN"& _ 
+                            "ull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AR_PerAgent_BadDebts.ASALESMANColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Function IsAR_CODENull() As Boolean
             Return Me.IsNull(Me.tablesp_Select_AR_PerAgent_BadDebts.AR_CODEColumn)
         End Function
@@ -19305,6 +19543,30 @@ Partial Public Class BelastarDataSet
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub SetRC_REMARKNull()
             Me(Me.tablesp_Select_AR_PerAgent_BadDebts.RC_REMARKColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsACODENull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AR_PerAgent_BadDebts.ACODEColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetACODENull()
+            Me(Me.tablesp_Select_AR_PerAgent_BadDebts.ACODEColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsASALESMANNull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AR_PerAgent_BadDebts.ASALESMANColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetASALESMANNull()
+            Me(Me.tablesp_Select_AR_PerAgent_BadDebts.ASALESMANColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -20319,22 +20581,6 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Property SumDay() As Double
-            Get
-                Try 
-                    Return CType(Me(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn),Double)
-                Catch e As Global.System.InvalidCastException
-                    Throw New Global.System.Data.StrongTypingException("The value for column 'SumDay' in table 'sp_Select_AgingSummary_PerSalesman' is DB"& _ 
-                            "Null.", e)
-                End Try
-            End Get
-            Set
-                Me(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn) = value
-            End Set
-        End Property
-        
-        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Property ASALESMAN() As String
             Get
                 Try 
@@ -20346,6 +20592,38 @@ Partial Public Class BelastarDataSet
             End Get
             Set
                 Me(Me.tablesp_Select_AgingSummary_PerSalesman.ASALESMANColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property DueSumDay() As Integer
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AgingSummary_PerSalesman.DueSumDayColumn),Integer)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'DueSumDay' in table 'sp_Select_AgingSummary_PerSalesman' is"& _ 
+                            " DBNull.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AgingSummary_PerSalesman.DueSumDayColumn) = value
+            End Set
+        End Property
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Property SumDay() As Integer
+            Get
+                Try 
+                    Return CType(Me(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn),Integer)
+                Catch e As Global.System.InvalidCastException
+                    Throw New Global.System.Data.StrongTypingException("The value for column 'SumDay' in table 'sp_Select_AgingSummary_PerSalesman' is DB"& _ 
+                            "Null.", e)
+                End Try
+            End Get
+            Set
+                Me(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn) = value
             End Set
         End Property
         
@@ -20483,18 +20761,6 @@ Partial Public Class BelastarDataSet
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Function IsSumDayNull() As Boolean
-            Return Me.IsNull(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn)
-        End Function
-        
-        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
-        Public Sub SetSumDayNull()
-            Me(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn) = Global.System.Convert.DBNull
-        End Sub
-        
-        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Function IsASALESMANNull() As Boolean
             Return Me.IsNull(Me.tablesp_Select_AgingSummary_PerSalesman.ASALESMANColumn)
         End Function
@@ -20503,6 +20769,30 @@ Partial Public Class BelastarDataSet
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
         Public Sub SetASALESMANNull()
             Me(Me.tablesp_Select_AgingSummary_PerSalesman.ASALESMANColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsDueSumDayNull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AgingSummary_PerSalesman.DueSumDayColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetDueSumDayNull()
+            Me(Me.tablesp_Select_AgingSummary_PerSalesman.DueSumDayColumn) = Global.System.Convert.DBNull
+        End Sub
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Function IsSumDayNull() As Boolean
+            Return Me.IsNull(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn)
+        End Function
+        
+        <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0")>  _
+        Public Sub SetSumDayNull()
+            Me(Me.tablesp_Select_AgingSummary_PerSalesman.SumDayColumn) = Global.System.Convert.DBNull
         End Sub
     End Class
     
@@ -26994,6 +27284,8 @@ Namespace BelastarDataSetTableAdapters
             tableMapping.ColumnMappings.Add("C_SRCODE", "C_SRCODE")
             tableMapping.ColumnMappings.Add("C_SRNAME", "C_SRNAME")
             tableMapping.ColumnMappings.Add("RC_REMARK", "RC_REMARK")
+            tableMapping.ColumnMappings.Add("ACODE", "ACODE")
+            tableMapping.ColumnMappings.Add("ASALESMAN", "ASALESMAN")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -27220,6 +27512,8 @@ Namespace BelastarDataSetTableAdapters
             tableMapping.ColumnMappings.Add("C_SRCODE", "C_SRCODE")
             tableMapping.ColumnMappings.Add("C_SRNAME", "C_SRNAME")
             tableMapping.ColumnMappings.Add("RC_REMARK", "RC_REMARK")
+            tableMapping.ColumnMappings.Add("ACODE", "ACODE")
+            tableMapping.ColumnMappings.Add("ASALESMAN", "ASALESMAN")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -28477,6 +28771,8 @@ Namespace BelastarDataSetTableAdapters
             tableMapping.ColumnMappings.Add("C_SRCODE", "C_SRCODE")
             tableMapping.ColumnMappings.Add("C_SRNAME", "C_SRNAME")
             tableMapping.ColumnMappings.Add("RC_REMARK", "RC_REMARK")
+            tableMapping.ColumnMappings.Add("ACODE", "ACODE")
+            tableMapping.ColumnMappings.Add("ASALESMAN", "ASALESMAN")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -29168,8 +29464,9 @@ Namespace BelastarDataSetTableAdapters
             tableMapping.ColumnMappings.Add("AR_BALANCE", "AR_BALANCE")
             tableMapping.ColumnMappings.Add("RC_REMARK", "RC_REMARK")
             tableMapping.ColumnMappings.Add("AR_ROUTE", "AR_ROUTE")
-            tableMapping.ColumnMappings.Add("SumDay", "SumDay")
             tableMapping.ColumnMappings.Add("ASALESMAN", "ASALESMAN")
+            tableMapping.ColumnMappings.Add("DueSumDay", "DueSumDay")
+            tableMapping.ColumnMappings.Add("SumDay", "SumDay")
             Me._adapter.TableMappings.Add(tableMapping)
         End Sub
         
@@ -29192,13 +29489,14 @@ Namespace BelastarDataSetTableAdapters
             Me._commandCollection(0).Parameters.Add(New Global.System.Data.SqlClient.SqlParameter("@Salesman", Global.System.Data.SqlDbType.VarChar, 50, Global.System.Data.ParameterDirection.Input, 0, 0, Nothing, Global.System.Data.DataRowVersion.Current, false, Nothing, "", "", ""))
             Me._commandCollection(0).Parameters.Add(New Global.System.Data.SqlClient.SqlParameter("@DateFrom", Global.System.Data.SqlDbType.[Date], 3, Global.System.Data.ParameterDirection.Input, 10, 0, Nothing, Global.System.Data.DataRowVersion.Current, false, Nothing, "", "", ""))
             Me._commandCollection(0).Parameters.Add(New Global.System.Data.SqlClient.SqlParameter("@DateTo", Global.System.Data.SqlDbType.[Date], 3, Global.System.Data.ParameterDirection.Input, 10, 0, Nothing, Global.System.Data.DataRowVersion.Current, false, Nothing, "", "", ""))
+            Me._commandCollection(0).Parameters.Add(New Global.System.Data.SqlClient.SqlParameter("@ExcludeBadDebt", Global.System.Data.SqlDbType.Bit, 1, Global.System.Data.ParameterDirection.Input, 1, 0, Nothing, Global.System.Data.DataRowVersion.Current, false, Nothing, "", "", ""))
         End Sub
         
         <Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
          Global.System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter"),  _
          Global.System.ComponentModel.DataObjectMethodAttribute(Global.System.ComponentModel.DataObjectMethodType.Fill, true)>  _
-        Public Overloads Overridable Function Fill(ByVal dataTable As BelastarDataSet.sp_Select_AgingSummary_PerSalesmanDataTable, ByVal Salesman As String, ByVal DateFrom As Global.System.Nullable(Of Date), ByVal DateTo As Global.System.Nullable(Of Date)) As Integer
+        Public Overloads Overridable Function Fill(ByVal dataTable As BelastarDataSet.sp_Select_AgingSummary_PerSalesmanDataTable, ByVal Salesman As String, ByVal DateFrom As Global.System.Nullable(Of Date), ByVal DateTo As Global.System.Nullable(Of Date), ByVal ExcludeBadDebt As Global.System.Nullable(Of Boolean)) As Integer
             Me.Adapter.SelectCommand = Me.CommandCollection(0)
             If (Salesman Is Nothing) Then
                 Me.Adapter.SelectCommand.Parameters(1).Value = Global.System.DBNull.Value
@@ -29214,6 +29512,11 @@ Namespace BelastarDataSetTableAdapters
                 Me.Adapter.SelectCommand.Parameters(3).Value = CType(DateTo.Value,Date)
             Else
                 Me.Adapter.SelectCommand.Parameters(3).Value = Global.System.DBNull.Value
+            End If
+            If (ExcludeBadDebt.HasValue = true) Then
+                Me.Adapter.SelectCommand.Parameters(4).Value = CType(ExcludeBadDebt.Value,Boolean)
+            Else
+                Me.Adapter.SelectCommand.Parameters(4).Value = Global.System.DBNull.Value
             End If
             If (Me.ClearBeforeFill = true) Then
                 dataTable.Clear
@@ -29226,7 +29529,7 @@ Namespace BelastarDataSetTableAdapters
          Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "17.0.0.0"),  _
          Global.System.ComponentModel.Design.HelpKeywordAttribute("vs.data.TableAdapter"),  _
          Global.System.ComponentModel.DataObjectMethodAttribute(Global.System.ComponentModel.DataObjectMethodType.[Select], true)>  _
-        Public Overloads Overridable Function GetData(ByVal Salesman As String, ByVal DateFrom As Global.System.Nullable(Of Date), ByVal DateTo As Global.System.Nullable(Of Date)) As BelastarDataSet.sp_Select_AgingSummary_PerSalesmanDataTable
+        Public Overloads Overridable Function GetData(ByVal Salesman As String, ByVal DateFrom As Global.System.Nullable(Of Date), ByVal DateTo As Global.System.Nullable(Of Date), ByVal ExcludeBadDebt As Global.System.Nullable(Of Boolean)) As BelastarDataSet.sp_Select_AgingSummary_PerSalesmanDataTable
             Me.Adapter.SelectCommand = Me.CommandCollection(0)
             If (Salesman Is Nothing) Then
                 Me.Adapter.SelectCommand.Parameters(1).Value = Global.System.DBNull.Value
@@ -29242,6 +29545,11 @@ Namespace BelastarDataSetTableAdapters
                 Me.Adapter.SelectCommand.Parameters(3).Value = CType(DateTo.Value,Date)
             Else
                 Me.Adapter.SelectCommand.Parameters(3).Value = Global.System.DBNull.Value
+            End If
+            If (ExcludeBadDebt.HasValue = true) Then
+                Me.Adapter.SelectCommand.Parameters(4).Value = CType(ExcludeBadDebt.Value,Boolean)
+            Else
+                Me.Adapter.SelectCommand.Parameters(4).Value = Global.System.DBNull.Value
             End If
             Dim dataTable As BelastarDataSet.sp_Select_AgingSummary_PerSalesmanDataTable = New BelastarDataSet.sp_Select_AgingSummary_PerSalesmanDataTable()
             Me.Adapter.Fill(dataTable)

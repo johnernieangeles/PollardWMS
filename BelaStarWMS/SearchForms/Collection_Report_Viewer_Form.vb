@@ -20,8 +20,12 @@ Public Class Collection_Report_Viewer_Form
         pgSettings.Margins = New Margins(0, 0, 0, 0)
 
         rvCollection.SetPageSettings(pgSettings)
+
         rvCollection.RefreshReport()
         rvCollection.SetDisplayMode(DisplayMode.PrintLayout)
-        rvCollection.ZoomMode = ZoomMode.PageWidth
+
+        rvCollection.ZoomMode = ZoomMode.Percent
+        rvCollection.ZoomPercent = 100
+
     End Sub
 End Class

@@ -29,6 +29,7 @@ Partial Class Recivable_PerAgent_Report_Form
         Me.Label2 = New System.Windows.Forms.Label()
         Me.dtpDateFrom = New System.Windows.Forms.DateTimePicker()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.Button2 = New System.Windows.Forms.Button()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -100,6 +101,7 @@ Partial Class Recivable_PerAgent_Report_Form
         '
         'Panel3
         '
+        Me.Panel3.Controls.Add(Me.Button2)
         Me.Panel3.Controls.Add(Me.Button1)
         Me.Panel3.Controls.Add(Me.cboAgent)
         Me.Panel3.Controls.Add(Me.Label1)
@@ -107,6 +109,16 @@ Partial Class Recivable_PerAgent_Report_Form
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(556, 34)
         Me.Panel3.TabIndex = 1
+        '
+        'Button2
+        '
+        Me.Button2.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button2.Location = New System.Drawing.Point(485, 3)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(65, 24)
+        Me.Button2.TabIndex = 3
+        Me.Button2.Text = "Exit"
+        Me.Button2.UseVisualStyleBackColor = True
         '
         'Button1
         '
@@ -151,6 +163,7 @@ Partial Class Recivable_PerAgent_Report_Form
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(993, 539)
+        Me.ControlBox = False
         Me.Controls.Add(Me.rvReceivable)
         Me.Controls.Add(Me.Panel2)
         Me.Name = "Recivable_PerAgent_Report_Form"
@@ -173,4 +186,5 @@ Partial Class Recivable_PerAgent_Report_Form
     Friend WithEvents Label2 As Label
     Friend WithEvents dtpDateFrom As DateTimePicker
     Friend WithEvents cbBadDebt As CheckBox
+    Friend WithEvents Button2 As Button
 End Class

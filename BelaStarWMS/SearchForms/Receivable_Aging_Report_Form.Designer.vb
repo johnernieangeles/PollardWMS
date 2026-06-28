@@ -24,6 +24,7 @@ Partial Class Receivable_Aging_Report_Form
     Private Sub InitializeComponent()
         Me.rvCollectionAging = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
@@ -31,7 +32,8 @@ Partial Class Receivable_Aging_Report_Form
         Me.Button1 = New System.Windows.Forms.Button()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.cboAgent = New System.Windows.Forms.ComboBox()
-        Me.cbBadDebt = New System.Windows.Forms.CheckBox()
+        Me.Button2 = New System.Windows.Forms.Button()
+        Me.cbDueDate = New System.Windows.Forms.CheckBox()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -46,6 +48,8 @@ Partial Class Receivable_Aging_Report_Form
         '
         'Panel1
         '
+        Me.Panel1.Controls.Add(Me.cbDueDate)
+        Me.Panel1.Controls.Add(Me.Button2)
         Me.Panel1.Controls.Add(Me.cbBadDebt)
         Me.Panel1.Controls.Add(Me.dtpDateTo)
         Me.Panel1.Controls.Add(Me.Label3)
@@ -59,6 +63,19 @@ Partial Class Receivable_Aging_Report_Form
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(993, 82)
         Me.Panel1.TabIndex = 2
+        '
+        'cbBadDebt
+        '
+        Me.cbBadDebt.AutoSize = True
+        Me.cbBadDebt.Checked = True
+        Me.cbBadDebt.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbBadDebt.Location = New System.Drawing.Point(304, 60)
+        Me.cbBadDebt.Name = "cbBadDebt"
+        Me.cbBadDebt.Size = New System.Drawing.Size(147, 19)
+        Me.cbBadDebt.TabIndex = 10
+        Me.cbBadDebt.Text = "Exclude Bad Debts"
+        Me.cbBadDebt.UseVisualStyleBackColor = True
         '
         'dtpDateTo
         '
@@ -122,24 +139,34 @@ Partial Class Receivable_Aging_Report_Form
         Me.cboAgent.Size = New System.Drawing.Size(255, 23)
         Me.cboAgent.TabIndex = 0
         '
-        'cbBadDebt
+        'Button2
         '
-        Me.cbBadDebt.AutoSize = True
-        Me.cbBadDebt.Checked = True
-        Me.cbBadDebt.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.cbBadDebt.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cbBadDebt.Location = New System.Drawing.Point(304, 60)
-        Me.cbBadDebt.Name = "cbBadDebt"
-        Me.cbBadDebt.Size = New System.Drawing.Size(147, 19)
-        Me.cbBadDebt.TabIndex = 10
-        Me.cbBadDebt.Text = "Exclude Bad Debts"
-        Me.cbBadDebt.UseVisualStyleBackColor = True
+        Me.Button2.Location = New System.Drawing.Point(727, 38)
+        Me.Button2.Name = "Button2"
+        Me.Button2.Size = New System.Drawing.Size(75, 23)
+        Me.Button2.TabIndex = 11
+        Me.Button2.Text = "Exit"
+        Me.Button2.UseVisualStyleBackColor = True
+        '
+        'cbDueDate
+        '
+        Me.cbDueDate.AutoSize = True
+        Me.cbDueDate.Checked = True
+        Me.cbDueDate.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.cbDueDate.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbDueDate.Location = New System.Drawing.Point(457, 60)
+        Me.cbDueDate.Name = "cbDueDate"
+        Me.cbDueDate.Size = New System.Drawing.Size(83, 19)
+        Me.cbDueDate.TabIndex = 12
+        Me.cbDueDate.Text = "AR DATE"
+        Me.cbDueDate.UseVisualStyleBackColor = True
         '
         'Receivable_Aging_Report_Form
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(993, 539)
+        Me.ControlBox = False
         Me.Controls.Add(Me.rvCollectionAging)
         Me.Controls.Add(Me.Panel1)
         Me.Name = "Receivable_Aging_Report_Form"
@@ -160,4 +187,6 @@ Partial Class Receivable_Aging_Report_Form
     Friend WithEvents Label1 As Label
     Friend WithEvents cboAgent As ComboBox
     Friend WithEvents cbBadDebt As CheckBox
+    Friend WithEvents Button2 As Button
+    Friend WithEvents cbDueDate As CheckBox
 End Class

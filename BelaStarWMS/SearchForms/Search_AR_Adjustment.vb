@@ -16,7 +16,7 @@ Public Class Search_AR_Adjustment
 
                 conn.Open()
 
-                Dim query As String = "SELECT ACODE FROM AGENT"
+                Dim query As String = "SELECT " & "ACODE, " & "ASALESMAN, " & "ACODE + ' - ' + ASALESMAN AS DisplayText " & "FROM AGENT"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -26,7 +26,7 @@ Public Class Search_AR_Adjustment
                     da.Fill(dt)
 
                     cboAgent.DataSource = dt
-                    cboAgent.DisplayMember = "ACODE"
+                    cboAgent.DisplayMember = "DisplayText"
                     cboAgent.ValueMember = "ACODE"
 
                     cboAgent.SelectedIndex = -1
@@ -49,7 +49,7 @@ Public Class Search_AR_Adjustment
             Dim agent As String = ""
 
             If cboAgent.SelectedIndex <> -1 Then
-                agent = cboAgent.Text.Trim()
+                agent = cboAgent.SelectedValue.Trim()
             End If
 
             Using conn As New OleDbConnection(My.Settings.ConnString)
@@ -72,18 +72,34 @@ Public Class Search_AR_Adjustment
             DataGridView1.AutoGenerateColumns = True
             DataGridView1.DataSource = dt
 
-            DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Format = "N2"
-            DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Format = "N2"
+            For Each col As DataGridViewColumn In DataGridView1.Columns
+                col.ReadOnly = True
+            Next
 
-            DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
-            DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            If DataGridView1.Columns.Contains("RC_REMARK") Then
+                DataGridView1.Columns("RC_REMARK").ReadOnly = False
+                DataGridView1.Columns("RC_REMARK").DefaultCellStyle.BackColor = Color.LightYellow
+                DataGridView1.Columns("RC_REMARK").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft
+            End If
 
-            DataGridView1.Columns("AR_CNAME").Width = 400
+            If DataGridView1.Columns.Contains("AR_AMOUNT") Then
+                DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Format = "N2"
+                DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            End If
 
+            If DataGridView1.Columns.Contains("AR_BALANCE") Then
+                DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Format = "N2"
+                DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            End If
+
+            If DataGridView1.Columns.Contains("AR_CNAME") Then
+                DataGridView1.Columns("AR_CNAME").Width = 400
+            End If
 
             DataGridView1.EnableHeadersVisualStyles = False
 
             With DataGridView1
+
                 .ColumnHeadersHeight = 35
                 .ColumnHeadersDefaultCellStyle.Font = New Font(.Font, FontStyle.Bold)
                 .ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
@@ -91,7 +107,11 @@ Public Class Search_AR_Adjustment
                 .ColumnHeadersDefaultCellStyle.ForeColor = Color.White
 
                 For Each col As DataGridViewColumn In .Columns
-                    col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+
+                    If col.Name <> "RC_REMARK" Then
+                        col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                    End If
+
                 Next
 
                 .SelectionMode = DataGridViewSelectionMode.FullRowSelect
@@ -100,21 +120,24 @@ Public Class Search_AR_Adjustment
                 .DefaultCellStyle.SelectionForeColor = Color.Black
 
                 .AllowUserToAddRows = False
+
             End With
 
             If DataGridView1.Rows.Count > 0 Then
+
                 DataGridView1.ClearSelection()
                 DataGridView1.CurrentCell = DataGridView1.Rows(0).Cells(0)
                 DataGridView1.Rows(0).Selected = True
                 DataGridView1.Focus()
+
             End If
 
         Catch ex As Exception
 
             MessageBox.Show("Error loading AR: " & ex.Message,
-                            "Error",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error)
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
 
         End Try
 
@@ -173,21 +196,24 @@ Public Class Search_AR_Adjustment
 
     End Sub
 
-    Private Sub DataGridView1_CellDoubleClick(
-    sender As Object,
-    e As DataGridViewCellEventArgs) _
-    Handles DataGridView1.CellDoubleClick
+    'Private Sub DataGridView1_CellDoubleClick(
+    'sender As Object,
+    'e As DataGridViewCellEventArgs) _
+    'Handles DataGridView1.CellDoubleClick
 
-        If e.RowIndex >= 0 Then
-            DeleteSelectedAR()
-        End If
+    '    If e.RowIndex >= 0 Then
+    '        DeleteSelectedAR()
+    '    End If
 
+    'End Sub
+
+
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
     End Sub
 
-    Private Sub DataGridView1_KeyDown(
-    sender As Object,
-    e As KeyEventArgs) _
-    Handles DataGridView1.KeyDown
+    Private Sub DataGridView1_KeyDown(sender As Object, e As KeyEventArgs) Handles DataGridView1.KeyDown
 
         If e.KeyCode = Keys.Enter Then
 
@@ -196,5 +222,78 @@ Public Class Search_AR_Adjustment
 
         End If
 
+        If e.KeyCode = Keys.F1 Then
+
+            Try
+
+                If DataGridView1.CurrentRow Is Nothing Then Exit Sub
+
+
+                If DataGridView1.CurrentCell.OwningColumn.Name <> "RC_REMARK" Then Exit Sub
+
+                DataGridView1.EndEdit()
+
+                Dim arInv As String = DataGridView1.CurrentRow.Cells("AR_INVNO").Value.ToString()
+
+                Dim remark As String = ""
+
+                If DataGridView1.CurrentRow.Cells("RC_REMARK").Value IsNot Nothing AndAlso
+                   Not IsDBNull(DataGridView1.CurrentRow.Cells("RC_REMARK").Value) Then
+
+                    remark = DataGridView1.CurrentRow.Cells("RC_REMARK").Value.ToString()
+
+                End If
+
+                Using conn As New OleDbConnection(My.Settings.ConnString)
+
+                    Dim sql As String = "
+                    UPDATE AR
+                    SET RC_REMARK = ?
+                    WHERE AR_INVNO = ?"
+
+                    Using cmd As New OleDbCommand(sql, conn)
+
+                        cmd.Parameters.AddWithValue("@RC_REMARK", remark)
+                        cmd.Parameters.AddWithValue("@AR_INVNO", arInv)
+
+                        conn.Open()
+                        cmd.ExecuteNonQuery()
+
+                    End Using
+
+                End Using
+
+                MessageBox.Show("Remark saved successfully.",
+                                "Success",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information)
+
+                e.SuppressKeyPress = True
+                e.Handled = True
+
+            Catch ex As Exception
+
+                MessageBox.Show(ex.Message,
+                                "Error",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error)
+
+            End Try
+
+        End If
+
     End Sub
+
+    Private Sub DataGridView1_CellDoubleClick(sender As Object,
+                                          e As DataGridViewCellEventArgs) Handles DataGridView1.CellDoubleClick
+
+        If e.RowIndex >= 0 AndAlso
+           DataGridView1.Columns(e.ColumnIndex).Name = "RC_REMARK" Then
+
+            DataGridView1.BeginEdit(True)
+
+        End If
+
+    End Sub
+
 End Class
