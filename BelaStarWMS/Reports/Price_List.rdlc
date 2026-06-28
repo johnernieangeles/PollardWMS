@@ -479,7 +479,6 @@
                             <rd:FormatSymbolCulture>fil-PH</rd:FormatSymbolCulture>
                           </Style>
                         </Textbox>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -701,7 +700,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>4.69518in</Height>
+        <Height>1.26185in</Height>
         <Style />
       </Body>
       <Width>8.10255in</Width>

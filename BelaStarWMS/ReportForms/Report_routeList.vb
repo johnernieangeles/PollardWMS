@@ -3,7 +3,7 @@ Imports System.IO
 
 Public Class Report_routeList
     Private Sub Report_routeList_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
+
         load()
         Center_Label()
         Me.ReportViewer1.RefreshReport()
@@ -59,5 +59,12 @@ Public Class Report_routeList
         End Try
     End Sub
 
+    Private Sub Report_routeList_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
 
+    Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
+    End Sub
 End Class

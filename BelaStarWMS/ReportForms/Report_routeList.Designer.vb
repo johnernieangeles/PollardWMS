@@ -104,8 +104,7 @@ Partial Class Report_routeList
         Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
         Me.KryptonButton1.TabIndex = 3
         Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.KryptonButton1.Values.Text = "PRINT"
-        Me.KryptonButton1.Visible = False
+        Me.KryptonButton1.Values.Text = "CLOSE"
         '
         'CATEGORYBindingSource
         '
@@ -125,7 +124,7 @@ Partial Class Report_routeList
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(560, 5)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(102, 24)
+        Me.Label1.Size = New System.Drawing.Size(130, 29)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Route List"
         '
@@ -147,6 +146,7 @@ Partial Class Report_routeList
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ControlBox = False
         Me.Controls.Add(Me.ReportViewer1)
         Me.Controls.Add(Me.KryptonPanel1)
         Me.Controls.Add(Me.KryptonPanel2)

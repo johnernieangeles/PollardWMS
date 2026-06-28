@@ -37,7 +37,7 @@ Public Class Report_PriceList
                 "
 
             If Not String.IsNullOrWhiteSpace(cboProductType.SelectedValue) Then
-                sql &= " WHERE PROD_CAT = '" & cboProductType.SelectedValue.Replace("'", "''") & "'"
+                sql &= " AND PROD_CAT = '" & cboProductType.SelectedValue.Replace("'", "''") & "'"
             End If
 
             sql &= " ORDER BY PROD_CAT, PRO_DES"
@@ -97,7 +97,8 @@ Public Class Report_PriceList
     End Sub
 
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
-
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
     End Sub
 
     Private Sub Label1_Click(sender As Object, e As EventArgs) Handles Label1.Click

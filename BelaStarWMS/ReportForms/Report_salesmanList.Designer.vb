@@ -25,10 +25,10 @@ Partial Class Report_salesmanList
         Me.components = New System.ComponentModel.Container()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
-        Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.CATEGORYBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
         Me.CATEGORYTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.CATEGORYTableAdapter()
@@ -59,16 +59,6 @@ Partial Class Report_salesmanList
         Me.KryptonPanel1.Size = New System.Drawing.Size(1330, 33)
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 12
-        '
-        'CATEGORYBindingSource
-        '
-        Me.CATEGORYBindingSource.DataMember = "CATEGORY"
-        Me.CATEGORYBindingSource.DataSource = Me.BelastarDataSet
-        '
-        'BelastarDataSet
-        '
-        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
-        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
         'btnNew
         '
@@ -114,8 +104,17 @@ Partial Class Report_salesmanList
         Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
         Me.KryptonButton1.TabIndex = 3
         Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.KryptonButton1.Values.Text = "PRINT"
-        Me.KryptonButton1.Visible = False
+        Me.KryptonButton1.Values.Text = "CLOSE"
+        '
+        'CATEGORYBindingSource
+        '
+        Me.CATEGORYBindingSource.DataMember = "CATEGORY"
+        Me.CATEGORYBindingSource.DataSource = Me.BelastarDataSet
+        '
+        'BelastarDataSet
+        '
+        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
+        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
         'Label1
         '
@@ -125,7 +124,7 @@ Partial Class Report_salesmanList
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.Location = New System.Drawing.Point(560, 5)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(138, 24)
+        Me.Label1.Size = New System.Drawing.Size(176, 29)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Salesman List"
         '
@@ -147,6 +146,7 @@ Partial Class Report_salesmanList
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ControlBox = False
         Me.Controls.Add(Me.ReportViewer1)
         Me.Controls.Add(Me.KryptonPanel1)
         Me.Controls.Add(Me.KryptonPanel2)
