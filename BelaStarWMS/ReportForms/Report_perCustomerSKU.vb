@@ -80,6 +80,12 @@ Public Class Report_perCustomerSKU
         Me.WindowState = FormWindowState.Maximized
     End Sub
 
+    Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
+    End Sub
+
+
     'Private Function Salesman_Exist(SalesmanCode As String) As Boolean
     '    Dim isExist As Boolean = False
     '    Dim DB As New DB_Class

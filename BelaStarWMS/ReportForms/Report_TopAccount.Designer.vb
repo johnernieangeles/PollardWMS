@@ -35,7 +35,7 @@ Partial Class Report_TopAccount
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.dtpDateFrom = New System.Windows.Forms.DateTimePicker()
-        Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.btnClose = New Krypton.Toolkit.KryptonButton()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
@@ -79,7 +79,7 @@ Partial Class Report_TopAccount
         Me.KryptonPanel2.Controls.Add(Me.dtpDateTo)
         Me.KryptonPanel2.Controls.Add(Me.Label3)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateFrom)
-        Me.KryptonPanel2.Controls.Add(Me.KryptonButton1)
+        Me.KryptonPanel2.Controls.Add(Me.btnClose)
         Me.KryptonPanel2.Controls.Add(Me.btnNew)
         Me.KryptonPanel2.Controls.Add(Me.Label2)
         Me.KryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top
@@ -199,28 +199,27 @@ Partial Class Report_TopAccount
         Me.dtpDateFrom.Size = New System.Drawing.Size(155, 21)
         Me.dtpDateFrom.TabIndex = 4
         '
-        'KryptonButton1
+        'btnClose
         '
-        Me.KryptonButton1.Location = New System.Drawing.Point(850, 7)
-        Me.KryptonButton1.Name = "KryptonButton1"
-        Me.KryptonButton1.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
-        Me.KryptonButton1.Size = New System.Drawing.Size(77, 22)
-        Me.KryptonButton1.StateCommon.Back.Color1 = System.Drawing.Color.White
-        Me.KryptonButton1.StateCommon.Back.Color2 = System.Drawing.Color.White
-        Me.KryptonButton1.StateCommon.Border.Color1 = System.Drawing.Color.Black
-        Me.KryptonButton1.StateCommon.Border.Color2 = System.Drawing.Color.Black
-        Me.KryptonButton1.StateCommon.Border.Rounding = 8.0!
-        Me.KryptonButton1.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
-        Me.KryptonButton1.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
-        Me.KryptonButton1.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.KryptonButton1.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.KryptonButton1.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.KryptonButton1.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
-        Me.KryptonButton1.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
-        Me.KryptonButton1.TabIndex = 3
-        Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.KryptonButton1.Values.Text = "PRINT"
-        Me.KryptonButton1.Visible = False
+        Me.btnClose.Location = New System.Drawing.Point(856, 5)
+        Me.btnClose.Name = "btnClose"
+        Me.btnClose.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.btnClose.Size = New System.Drawing.Size(77, 22)
+        Me.btnClose.StateCommon.Back.Color1 = System.Drawing.Color.White
+        Me.btnClose.StateCommon.Back.Color2 = System.Drawing.Color.White
+        Me.btnClose.StateCommon.Border.Color1 = System.Drawing.Color.Black
+        Me.btnClose.StateCommon.Border.Color2 = System.Drawing.Color.Black
+        Me.btnClose.StateCommon.Border.Rounding = 8.0!
+        Me.btnClose.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnClose.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnClose.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnClose.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnClose.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnClose.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnClose.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnClose.TabIndex = 3
+        Me.btnClose.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnClose.Values.Text = "CLOSE"
         '
         'btnNew
         '
@@ -293,7 +292,7 @@ Partial Class Report_TopAccount
     Friend WithEvents dtpDateTo As DateTimePicker
     Friend WithEvents Label3 As Label
     Friend WithEvents dtpDateFrom As DateTimePicker
-    Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
+    Friend WithEvents btnClose As Krypton.Toolkit.KryptonButton
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
     Friend WithEvents Label2 As Label
     Friend WithEvents ReportViewer1 As Microsoft.Reporting.WinForms.ReportViewer
