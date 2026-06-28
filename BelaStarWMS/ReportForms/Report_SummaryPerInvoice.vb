@@ -3,7 +3,7 @@ Imports System.IO
 
 Public Class Report_SummaryPerInvoice
     Private Sub Report_SummaryPerInvoice_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
+
         Center_Label()
         Me.ReportViewer1.RefreshReport()
     End Sub
@@ -53,5 +53,9 @@ Public Class Report_SummaryPerInvoice
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub Report_SummaryPerInvoice_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 End Class

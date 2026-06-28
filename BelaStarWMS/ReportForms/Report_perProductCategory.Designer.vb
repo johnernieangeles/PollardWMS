@@ -25,6 +25,8 @@ Partial Class Report_perProductCategory
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
+        Me.cbCategory = New System.Windows.Forms.ComboBox()
+        Me.Label4 = New System.Windows.Forms.Label()
         Me.dtpDateTo = New System.Windows.Forms.DateTimePicker()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.dtpDateFrom = New System.Windows.Forms.DateTimePicker()
@@ -32,8 +34,6 @@ Partial Class Report_perProductCategory
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.cbCategory = New System.Windows.Forms.ComboBox()
-        Me.Label4 = New System.Windows.Forms.Label()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -78,6 +78,28 @@ Partial Class Report_perProductCategory
         Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 33)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 8
+        '
+        'cbCategory
+        '
+        Me.cbCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cbCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cbCategory.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbCategory.FormattingEnabled = True
+        Me.cbCategory.Location = New System.Drawing.Point(99, 4)
+        Me.cbCategory.Name = "cbCategory"
+        Me.cbCategory.Size = New System.Drawing.Size(297, 24)
+        Me.cbCategory.TabIndex = 21
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.BackColor = System.Drawing.Color.Transparent
+        Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Location = New System.Drawing.Point(10, 6)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(91, 20)
+        Me.Label4.TabIndex = 20
+        Me.Label4.Text = "Category: "
         '
         'dtpDateTo
         '
@@ -177,32 +199,11 @@ Partial Class Report_perProductCategory
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
         Me.ReportViewer1.TabIndex = 9
         '
-        'cbCategory
-        '
-        Me.cbCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
-        Me.cbCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
-        Me.cbCategory.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.cbCategory.FormattingEnabled = True
-        Me.cbCategory.Location = New System.Drawing.Point(99, 4)
-        Me.cbCategory.Name = "cbCategory"
-        Me.cbCategory.Size = New System.Drawing.Size(297, 24)
-        Me.cbCategory.TabIndex = 21
-        '
-        'Label4
-        '
-        Me.Label4.AutoSize = True
-        Me.Label4.BackColor = System.Drawing.Color.Transparent
-        Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(10, 6)
-        Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(91, 20)
-        Me.Label4.TabIndex = 20
-        Me.Label4.Text = "Category: "
-        '
         'Report_perProductCategory
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ControlBox = False
         Me.Controls.Add(Me.ReportViewer1)
         Me.Controls.Add(Me.KryptonPanel2)
         Me.Controls.Add(Me.KryptonPanel1)

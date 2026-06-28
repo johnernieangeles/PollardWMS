@@ -269,6 +269,7 @@ Partial Class Report_TopAccount
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ControlBox = False
         Me.Controls.Add(Me.ReportViewer1)
         Me.Controls.Add(Me.KryptonPanel2)
         Me.Controls.Add(Me.KryptonPanel1)

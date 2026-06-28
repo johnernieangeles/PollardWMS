@@ -5,7 +5,6 @@ Imports Microsoft.Reporting.WinForms
 Public Class Report_perRoute
     Dim SManName As String
     Private Sub Report_perRoute_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
         Dim DBClass As New DB_Class
@@ -70,5 +69,9 @@ Public Class Report_perRoute
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub Report_perRoute_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 End Class

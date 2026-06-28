@@ -6,7 +6,6 @@ Imports System.Runtime.Remoting.Metadata.W3cXsd2001
 Public Class Report_TopAccount
     Dim SManName As String
     Private Sub Report_TopAccount_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Me.WindowState = FormWindowState.Maximized
         Center_Label()
         Me.ReportViewer1.RefreshReport()
         Dim DBClass As New DB_Class
@@ -120,5 +119,9 @@ Public Class Report_TopAccount
         If rbAmount.Checked Then
             rbVolume.Checked = False
         End If
+    End Sub
+
+    Private Sub Report_TopAccount_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
     End Sub
 End Class
