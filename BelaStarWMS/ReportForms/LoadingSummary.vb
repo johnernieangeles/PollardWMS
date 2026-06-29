@@ -78,6 +78,7 @@ Public Class LoadingSummary
 
                 End With
                 Menu_Form.Load_MDI(SearchLoadingSummary)
+                Me.Close()
             Else
                 MsgBox("No data found for the selected date range.", MsgBoxStyle.Information)
             End If
@@ -87,7 +88,7 @@ Public Class LoadingSummary
             Me.Close()
             Me.Dispose()
         End If
-        Me.Close()
+
     End Sub
 
     Private Function GetLoadingSummaryData(dateFrom As Date, dateTo As Date) As DataTable

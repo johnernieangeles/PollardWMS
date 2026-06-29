@@ -1010,7 +1010,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>   DRIVER :       ______________________________</Value>
+                    <Value>     DRIVER :       ______________________________</Value>
                     <Style>
                       <FontWeight>Bold</FontWeight>
                     </Style>
@@ -1032,7 +1032,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>HELPERS :    1. ______________________________</Value>
+                    <Value>  HELPERS :    1. ______________________________</Value>
                     <Style>
                       <FontWeight>Bold</FontWeight>
                     </Style>
@@ -1054,7 +1054,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>                     2. ______________________________</Value>
+                    <Value>                       2. ______________________________</Value>
                     <Style>
                       <FontWeight>Bold</FontWeight>
                     </Style>
@@ -1076,7 +1076,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>                     3. ______________________________</Value>
+                    <Value>                       3. ______________________________</Value>
                     <Style>
                       <FontWeight>Bold</FontWeight>
                     </Style>
@@ -1100,7 +1100,7 @@
             <Top>2.49528in</Top>
             <Left>0.14459in</Left>
             <Height>1.30208in</Height>
-            <Width>5.13541in</Width>
+            <Width>7.53099in</Width>
             <ZIndex>3</ZIndex>
             <Style>
               <Border>
