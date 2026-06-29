@@ -54,30 +54,30 @@
         Dim obj As New Product_Class
 
         If obj.CheckIfExists(txtProdCode.Text) Then
-            MessageBox.Show("Product already exists.")
+            MessageBox.Show("Product already exists.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
 
         If txtProdCode.Text = "" Then
-            MessageBox.Show("Product Code is required.")
+            MessageBox.Show("Product Code is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdCode.Focus()
             Exit Sub
         End If
 
         If txtProdQtyperCase.Text = "" OrElse CDec(txtProdQtyperCase.Text) <= 0 Then
-            MessageBox.Show("Quantity per Case is required.")
+            MessageBox.Show("Quantity per Case is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdQtyperCase.Focus()
             Exit Sub
         End If
 
         If txtProdPriceperCase.Text = "" OrElse CDec(txtProdPriceperCase.Text) <= 0 Then
-            MessageBox.Show("Price per Case is required.")
+            MessageBox.Show("Price per Case is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdPriceperCase.Focus()
             Exit Sub
         End If
 
         If txtProdPriceperPack.Text = "" OrElse CDec(txtProdPriceperPack.Text) <= 0 Then
-            MessageBox.Show("Price per Pack is required.")
+            MessageBox.Show("Price per Pack is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdPriceperPack.Focus()
             Exit Sub
         End If
@@ -88,11 +88,11 @@
             Exit Sub
         End If
 
-        If txtProdMinStock.Text = "" OrElse CDec(txtProdMinStock.Text) <= 0 Then
-            MessageBox.Show("Minimum Stocks is required.")
-            txtProdMinStock.Focus()
-            Exit Sub
-        End If
+        'If txtProdMinStock.Text = "" OrElse CDec(txtProdMinStock.Text) <= 0 Then
+        '    MessageBox.Show("Minimum Stocks is required.")
+        '    txtProdMinStock.Focus()
+        '    Exit Sub
+        'End If
 
 
         If obj.addProduct(txtProdCode.Text,
@@ -127,47 +127,47 @@
         If txtProdCode.Text <> ProductCode Then
 
             If obj.CheckIfExists(txtProdCode.Text) Then
-                MessageBox.Show("Product code already exists.")
+                MessageBox.Show("Product code already exists.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Exit Sub
             End If
 
         End If
 
         If txtProdCode.Text = "" Then
-            MessageBox.Show("Product Code is required.")
+            MessageBox.Show("Product Code is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdCode.Focus()
             Exit Sub
         End If
 
         If txtProdQtyperCase.Text = "" OrElse CDec(txtProdQtyperCase.Text) <= 0 Then
-            MessageBox.Show("Quantity per Case is required.")
+            MessageBox.Show("Quantity per Case is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdQtyperCase.Focus()
             Exit Sub
         End If
 
         If txtProdPriceperCase.Text = "" OrElse CDec(txtProdPriceperCase.Text) <= 0 Then
-            MessageBox.Show("Price per Case is required.")
+            MessageBox.Show("Price per Case is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdPriceperCase.Focus()
             Exit Sub
         End If
 
         If txtProdPriceperPack.Text = "" OrElse CDec(txtProdPriceperPack.Text) <= 0 Then
-            MessageBox.Show("Price per Pack is required.")
+            MessageBox.Show("Price per Pack is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdPriceperPack.Focus()
             Exit Sub
         End If
 
         If txtProdCostperCase.Text = "" OrElse CDec(txtProdCostperCase.Text) <= 0 Then
-            MessageBox.Show("Cost per Case is required.")
+            MessageBox.Show("Cost per Case is required.", "Missing", MessageBoxButtons.OK, MessageBoxIcon.Information)
             txtProdCostperCase.Focus()
             Exit Sub
         End If
 
-        If txtProdMinStock.Text = "" OrElse CDec(txtProdMinStock.Text) <= 0 Then
-            MessageBox.Show("Minimum Stocks is required.")
-            txtProdMinStock.Focus()
-            Exit Sub
-        End If
+        'If txtProdMinStock.Text = "" OrElse CDec(txtProdMinStock.Text) <= 0 Then
+        '    MessageBox.Show("Minimum Stocks is required.")
+        '    txtProdMinStock.Focus()
+        '    Exit Sub
+        'End If
 
         If obj.updateProduct(
             txtProdCode.Text,
