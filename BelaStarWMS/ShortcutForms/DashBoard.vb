@@ -2,9 +2,12 @@
     Private Sub DashBoard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         loadSalesHist()
         LoadMonthlySales()
+        ComboBox3.Text = Date.Now.ToString("MMMM")
+        ComboBox2.Text = 10
         load_Critical_Product()
         ComboBox1.Text = Date.Now.ToString("MMMM")
         load_top_Agent()
+
     End Sub
 
 
@@ -83,14 +86,18 @@
 
     Private Sub load_Critical_Product()
         Dim con As New DB_Class
-
+        DataGridView1.Rows.Clear()
         Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
-        Dim dt As DataTable = con.ExecuteReader("SELECT PROD_CODE,PRO_DES,MIN_STOCKS,STOCK_CASE FROM PRODUCT WHERE MIN_STOCKS > STOCK_CASE 
-                                                    order by PROD_CODE
+        Dim dt As DataTable = con.ExecuteReader("SELECT TOP " & ComboBox2.Text & " DENSE_RANK() OVER (ORDER BY SUM(SALES_AMT) DESC) AS RankNo, SALEHIST.CUSTCODE, CUSTOMER.C_NAME, CUSTOMER.C_ADDRESS , SUM(SALES_AMT) AS 'AMOUNT'
+                                                    FROM SALEHIST
+                                                    INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
+                                                    WHERE (DATENAME(MONTH, SALES_DATE) = '" & ComboBox3.Text & "' AND DATEPART(YEAR,SALES_DATE) =  '" & Date.Now.ToString("yyyy") & "')
+                                                    GROUP BY CUSTCODE,C_NAME,C_ADDRESS
+                                                    ORDER BY SUM(SALES_AMT)  DESC
                                                   ", CommandType.Text)
 
         For Each row In dt.Rows
-            DataGridView1.Rows.Add(row("PROD_CODE"), row("PRO_DES"), CDec(row("MIN_STOCKS")).ToString("n2"), CDec(row("STOCK_CASE")).ToString("n2"))
+            DataGridView1.Rows.Add(row("RankNo"), row("CUSTCODE"), row("C_NAME"), row("C_ADDRESS"), CDec(row("AMOUNT")).ToString("n2"))
         Next
 
     End Sub
@@ -131,5 +138,15 @@
 
     Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedValueChanged
         load_top_Agent()
+    End Sub
+
+    Private Sub ComboBox2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox2.SelectedIndexChanged
+        If ComboBox2.Text = "" Or ComboBox3.Text = "" Then Exit Sub
+        load_Critical_Product()
+    End Sub
+
+    Private Sub ComboBox3_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox3.SelectedIndexChanged
+        If ComboBox3.Text = "" Or ComboBox2.Text = "" Then Exit Sub
+        load_Critical_Product()
     End Sub
 End Class

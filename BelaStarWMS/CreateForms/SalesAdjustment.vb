@@ -117,7 +117,7 @@
         Dim arAmount As Decimal = 0
 
         For Each row In dt.Rows
-            arAmount = (arAmount) + (row("SALES_AMT") - row("DISCOUNT"))
+            arAmount = (arAmount) + row("SALES_AMT")
         Next
 
         con.ExecuteNonQuery("UPDATE AR SET AR_AMOUNT = '" & arAmount & "' ,AR_BALANCE =  '" & arAmount & "' WHERE AR_INVNO = '" & salesInv & "'", CommandType.Text)

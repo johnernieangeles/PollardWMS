@@ -54,7 +54,7 @@ Partial Class WareHouseReceiving
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
         Me.KryptonDataGridView1.ReadOnly = True
         Me.KryptonDataGridView1.RowHeadersWidth = 51
-        Me.KryptonDataGridView1.Size = New System.Drawing.Size(894, 313)
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(1178, 443)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -96,12 +96,14 @@ Partial Class WareHouseReceiving
         Me.quantity.HeaderText = "Quantity"
         Me.quantity.MinimumWidth = 6
         Me.quantity.Name = "quantity"
+        Me.quantity.ReadOnly = True
         '
         'qtyPc
         '
         Me.qtyPc.HeaderText = "QTY_PC"
         Me.qtyPc.MinimumWidth = 6
         Me.qtyPc.Name = "qtyPc"
+        Me.qtyPc.ReadOnly = True
         '
         'Panel1
         '
@@ -111,14 +113,14 @@ Partial Class WareHouseReceiving
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(903, 41)
+        Me.Panel1.Size = New System.Drawing.Size(1187, 41)
         Me.Panel1.TabIndex = 0
         '
         'Label1
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(339, 6)
+        Me.Label1.Location = New System.Drawing.Point(435, 0)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(295, 32)
         Me.Label1.TabIndex = 0
@@ -129,7 +131,7 @@ Partial Class WareHouseReceiving
         Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.Panel2.Controls.Add(Me.txtPoNumber)
         Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Location = New System.Drawing.Point(285, 44)
+        Me.Panel2.Location = New System.Drawing.Point(394, 45)
         Me.Panel2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(357, 31)
@@ -137,7 +139,7 @@ Partial Class WareHouseReceiving
         '
         'txtPoNumber
         '
-        Me.txtPoNumber.Location = New System.Drawing.Point(126, 7)
+        Me.txtPoNumber.Location = New System.Drawing.Point(126, 4)
         Me.txtPoNumber.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtPoNumber.Name = "txtPoNumber"
         Me.txtPoNumber.Size = New System.Drawing.Size(210, 20)
@@ -159,9 +161,9 @@ Partial Class WareHouseReceiving
         Me.Panel3.Controls.Add(Me.KryptonLabel3)
         Me.Panel3.Controls.Add(Me.KryptonLabel1)
         Me.Panel3.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.Panel3.Location = New System.Drawing.Point(0, 397)
+        Me.Panel3.Location = New System.Drawing.Point(0, 528)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(903, 40)
+        Me.Panel3.Size = New System.Drawing.Size(1187, 40)
         Me.Panel3.TabIndex = 1
         '
         'KryptonLabel3
@@ -186,13 +188,15 @@ Partial Class WareHouseReceiving
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(903, 437)
+        Me.ClientSize = New System.Drawing.Size(1187, 568)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.KryptonDataGridView1)
         Me.KeyPreview = True
         Me.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "WareHouseReceiving"
         Me.Text = "Warehouse Receiving"
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()

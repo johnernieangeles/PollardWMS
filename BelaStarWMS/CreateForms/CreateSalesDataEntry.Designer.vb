@@ -23,11 +23,11 @@ Partial Class CreateSalesDataEntry
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle4 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
-        Dim DataGridViewCellStyle5 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle16 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle17 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle18 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle19 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle20 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.txtSalesman = New System.Windows.Forms.TextBox()
         Me.Label6 = New System.Windows.Forms.Label()
@@ -60,9 +60,16 @@ Partial Class CreateSalesDataEntry
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
         Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Price = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Discount = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Label27 = New System.Windows.Forms.Label()
@@ -81,14 +88,6 @@ Partial Class CreateSalesDataEntry
         Me.Label16 = New System.Windows.Forms.Label()
         Me.lblQuantityCase = New System.Windows.Forms.Label()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
-        Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Price = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Discount = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -134,9 +133,9 @@ Partial Class CreateSalesDataEntry
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Dock = System.Windows.Forms.DockStyle.Top
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox1.Location = New System.Drawing.Point(0, 29)
+        Me.GroupBox1.Location = New System.Drawing.Point(0, 0)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(931, 195)
+        Me.GroupBox1.Size = New System.Drawing.Size(1325, 195)
         Me.GroupBox1.TabIndex = 0
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Sales Data Entry"
@@ -145,16 +144,16 @@ Partial Class CreateSalesDataEntry
         '
         Me.txtSalesman.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtSalesman.Enabled = False
-        Me.txtSalesman.Location = New System.Drawing.Point(414, 157)
+        Me.txtSalesman.Location = New System.Drawing.Point(519, 158)
         Me.txtSalesman.Name = "txtSalesman"
-        Me.txtSalesman.Size = New System.Drawing.Size(178, 27)
+        Me.txtSalesman.Size = New System.Drawing.Size(273, 27)
         Me.txtSalesman.TabIndex = 34
         '
         'Label6
         '
         Me.Label6.AutoSize = True
         Me.Label6.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label6.Location = New System.Drawing.Point(327, 162)
+        Me.Label6.Location = New System.Drawing.Point(432, 163)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(74, 17)
         Me.Label6.TabIndex = 35
@@ -167,7 +166,7 @@ Partial Class CreateSalesDataEntry
         Me.txtCustomerName.FormattingEnabled = True
         Me.txtCustomerName.Location = New System.Drawing.Point(116, 55)
         Me.txtCustomerName.Name = "txtCustomerName"
-        Me.txtCustomerName.Size = New System.Drawing.Size(177, 28)
+        Me.txtCustomerName.Size = New System.Drawing.Size(286, 28)
         Me.txtCustomerName.TabIndex = 2
         '
         'txtCustomerCode
@@ -177,15 +176,15 @@ Partial Class CreateSalesDataEntry
         Me.txtCustomerCode.FormattingEnabled = True
         Me.txtCustomerCode.Location = New System.Drawing.Point(116, 22)
         Me.txtCustomerCode.Name = "txtCustomerCode"
-        Me.txtCustomerCode.Size = New System.Drawing.Size(177, 28)
+        Me.txtCustomerCode.Size = New System.Drawing.Size(286, 28)
         Me.txtCustomerCode.TabIndex = 1
         '
         'InvoiceDate
         '
         Me.InvoiceDate.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.InvoiceDate.Location = New System.Drawing.Point(719, 60)
+        Me.InvoiceDate.Location = New System.Drawing.Point(939, 60)
         Me.InvoiceDate.Name = "InvoiceDate"
-        Me.InvoiceDate.Size = New System.Drawing.Size(178, 25)
+        Me.InvoiceDate.Size = New System.Drawing.Size(266, 25)
         Me.InvoiceDate.TabIndex = 33
         '
         'txtSalesmanCode
@@ -193,7 +192,7 @@ Partial Class CreateSalesDataEntry
         Me.txtSalesmanCode.FormattingEnabled = True
         Me.txtSalesmanCode.Location = New System.Drawing.Point(115, 157)
         Me.txtSalesmanCode.Name = "txtSalesmanCode"
-        Me.txtSalesmanCode.Size = New System.Drawing.Size(177, 28)
+        Me.txtSalesmanCode.Size = New System.Drawing.Size(286, 28)
         Me.txtSalesmanCode.TabIndex = 5
         '
         'txtRoute
@@ -202,7 +201,7 @@ Partial Class CreateSalesDataEntry
         Me.txtRoute.FormattingEnabled = True
         Me.txtRoute.Location = New System.Drawing.Point(115, 123)
         Me.txtRoute.Name = "txtRoute"
-        Me.txtRoute.Size = New System.Drawing.Size(177, 28)
+        Me.txtRoute.Size = New System.Drawing.Size(286, 28)
         Me.txtRoute.TabIndex = 4
         '
         'txtAreaName
@@ -211,41 +210,41 @@ Partial Class CreateSalesDataEntry
         Me.txtAreaName.FormattingEnabled = True
         Me.txtAreaName.Location = New System.Drawing.Point(115, 89)
         Me.txtAreaName.Name = "txtAreaName"
-        Me.txtAreaName.Size = New System.Drawing.Size(177, 28)
+        Me.txtAreaName.Size = New System.Drawing.Size(286, 28)
         Me.txtAreaName.TabIndex = 3
         '
         'txtDueDate
         '
         Me.txtDueDate.Enabled = False
         Me.txtDueDate.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtDueDate.Location = New System.Drawing.Point(719, 162)
+        Me.txtDueDate.Location = New System.Drawing.Point(939, 162)
         Me.txtDueDate.Name = "txtDueDate"
-        Me.txtDueDate.Size = New System.Drawing.Size(178, 25)
+        Me.txtDueDate.Size = New System.Drawing.Size(266, 25)
         Me.txtDueDate.TabIndex = 29
         '
         'txtTerms
         '
         Me.txtTerms.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtTerms.Enabled = False
-        Me.txtTerms.Location = New System.Drawing.Point(719, 125)
+        Me.txtTerms.Location = New System.Drawing.Point(939, 125)
         Me.txtTerms.Name = "txtTerms"
-        Me.txtTerms.Size = New System.Drawing.Size(178, 27)
+        Me.txtTerms.Size = New System.Drawing.Size(266, 27)
         Me.txtTerms.TabIndex = 28
         '
         'txtDiscountRate
         '
         Me.txtDiscountRate.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtDiscountRate.Enabled = False
-        Me.txtDiscountRate.Location = New System.Drawing.Point(719, 92)
+        Me.txtDiscountRate.Location = New System.Drawing.Point(939, 92)
         Me.txtDiscountRate.Name = "txtDiscountRate"
-        Me.txtDiscountRate.Size = New System.Drawing.Size(178, 27)
+        Me.txtDiscountRate.Size = New System.Drawing.Size(266, 27)
         Me.txtDiscountRate.TabIndex = 27
         '
         'Label11
         '
         Me.Label11.AutoSize = True
         Me.Label11.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label11.Location = New System.Drawing.Point(619, 164)
+        Me.Label11.Location = New System.Drawing.Point(839, 164)
         Me.Label11.Name = "Label11"
         Me.Label11.Size = New System.Drawing.Size(65, 17)
         Me.Label11.TabIndex = 14
@@ -255,7 +254,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label12.AutoSize = True
         Me.Label12.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label12.Location = New System.Drawing.Point(619, 130)
+        Me.Label12.Location = New System.Drawing.Point(839, 130)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(46, 17)
         Me.Label12.TabIndex = 13
@@ -265,7 +264,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label13.AutoSize = True
         Me.Label13.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label13.Location = New System.Drawing.Point(619, 97)
+        Me.Label13.Location = New System.Drawing.Point(839, 97)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(91, 17)
         Me.Label13.TabIndex = 12
@@ -275,7 +274,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label14.AutoSize = True
         Me.Label14.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label14.Location = New System.Drawing.Point(618, 63)
+        Me.Label14.Location = New System.Drawing.Point(838, 63)
         Me.Label14.Name = "Label14"
         Me.Label14.Size = New System.Drawing.Size(82, 17)
         Me.Label14.TabIndex = 11
@@ -284,16 +283,16 @@ Partial Class CreateSalesDataEntry
         'txtSalesInvoice
         '
         Me.txtSalesInvoice.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
-        Me.txtSalesInvoice.Location = New System.Drawing.Point(719, 24)
+        Me.txtSalesInvoice.Location = New System.Drawing.Point(939, 24)
         Me.txtSalesInvoice.Name = "txtSalesInvoice"
-        Me.txtSalesInvoice.Size = New System.Drawing.Size(178, 27)
+        Me.txtSalesInvoice.Size = New System.Drawing.Size(266, 27)
         Me.txtSalesInvoice.TabIndex = 21
         '
         'Label15
         '
         Me.Label15.AutoSize = True
         Me.Label15.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label15.Location = New System.Drawing.Point(618, 29)
+        Me.Label15.Location = New System.Drawing.Point(838, 29)
         Me.Label15.Name = "Label15"
         Me.Label15.Size = New System.Drawing.Size(85, 17)
         Me.Label15.TabIndex = 10
@@ -303,34 +302,34 @@ Partial Class CreateSalesDataEntry
         '
         Me.txtCRLbal.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCRLbal.Enabled = False
-        Me.txtCRLbal.Location = New System.Drawing.Point(414, 127)
+        Me.txtCRLbal.Location = New System.Drawing.Point(519, 128)
         Me.txtCRLbal.Name = "txtCRLbal"
-        Me.txtCRLbal.Size = New System.Drawing.Size(178, 27)
+        Me.txtCRLbal.Size = New System.Drawing.Size(273, 27)
         Me.txtCRLbal.TabIndex = 9
         '
         'txtPdc
         '
         Me.txtPdc.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtPdc.Enabled = False
-        Me.txtPdc.Location = New System.Drawing.Point(414, 90)
+        Me.txtPdc.Location = New System.Drawing.Point(519, 91)
         Me.txtPdc.Name = "txtPdc"
-        Me.txtPdc.Size = New System.Drawing.Size(178, 27)
+        Me.txtPdc.Size = New System.Drawing.Size(273, 27)
         Me.txtPdc.TabIndex = 8
         '
         'txtAr
         '
         Me.txtAr.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtAr.Enabled = False
-        Me.txtAr.Location = New System.Drawing.Point(414, 56)
+        Me.txtAr.Location = New System.Drawing.Point(519, 57)
         Me.txtAr.Name = "txtAr"
-        Me.txtAr.Size = New System.Drawing.Size(178, 27)
+        Me.txtAr.Size = New System.Drawing.Size(273, 27)
         Me.txtAr.TabIndex = 7
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label7.Location = New System.Drawing.Point(342, 131)
+        Me.Label7.Location = New System.Drawing.Point(447, 132)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(59, 17)
         Me.Label7.TabIndex = 14
@@ -340,7 +339,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label8.AutoSize = True
         Me.Label8.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label8.Location = New System.Drawing.Point(345, 96)
+        Me.Label8.Location = New System.Drawing.Point(450, 97)
         Me.Label8.Name = "Label8"
         Me.Label8.Size = New System.Drawing.Size(35, 17)
         Me.Label8.TabIndex = 13
@@ -350,7 +349,7 @@ Partial Class CreateSalesDataEntry
         '
         Me.Label9.AutoSize = True
         Me.Label9.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label9.Location = New System.Drawing.Point(345, 63)
+        Me.Label9.Location = New System.Drawing.Point(450, 64)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(32, 17)
         Me.Label9.TabIndex = 12
@@ -360,16 +359,16 @@ Partial Class CreateSalesDataEntry
         '
         Me.txtCRLimit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.txtCRLimit.Enabled = False
-        Me.txtCRLimit.Location = New System.Drawing.Point(414, 22)
+        Me.txtCRLimit.Location = New System.Drawing.Point(519, 23)
         Me.txtCRLimit.Name = "txtCRLimit"
-        Me.txtCRLimit.Size = New System.Drawing.Size(178, 27)
+        Me.txtCRLimit.Size = New System.Drawing.Size(273, 27)
         Me.txtCRLimit.TabIndex = 6
         '
         'Label10
         '
         Me.Label10.AutoSize = True
         Me.Label10.Font = New System.Drawing.Font("Segoe UI", 9.75!)
-        Me.Label10.Location = New System.Drawing.Point(341, 29)
+        Me.Label10.Location = New System.Drawing.Point(446, 30)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(58, 17)
         Me.Label10.TabIndex = 10
@@ -433,9 +432,10 @@ Partial Class CreateSalesDataEntry
         Me.KryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Code, Me.ProductDescription, Me.ProductCase, Me.Packs, Me.Price, Me.Discount, Me.Amount})
         Me.KryptonDataGridView1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.KryptonDataGridView1.Location = New System.Drawing.Point(0, 224)
+        Me.KryptonDataGridView1.Location = New System.Drawing.Point(0, 195)
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
-        Me.KryptonDataGridView1.Size = New System.Drawing.Size(931, 365)
+        Me.KryptonDataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(1325, 394)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.DataCell.Content.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -444,6 +444,18 @@ Partial Class CreateSalesDataEntry
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
+        '
+        'Code
+        '
+        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
+        Me.Code.DataSource = Me.PRODUCTBindingSource
+        Me.Code.DisplayMember = "PROD_CODE"
+        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
+        Me.Code.HeaderText = "Code"
+        Me.Code.Name = "Code"
+        Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
+        Me.Code.ValueMember = "PROD_CODE"
         '
         'PRODUCTBindingSource
         '
@@ -460,6 +472,52 @@ Partial Class CreateSalesDataEntry
         Me.BelastarDataSet.DataSetName = "BelastarDataSet"
         Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
+        'ProductDescription
+        '
+        Me.ProductDescription.HeaderText = "Product Description"
+        Me.ProductDescription.Name = "ProductDescription"
+        '
+        'ProductCase
+        '
+        DataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle16.Format = "N"
+        Me.ProductCase.DefaultCellStyle = DataGridViewCellStyle16
+        Me.ProductCase.HeaderText = "Case"
+        Me.ProductCase.Name = "ProductCase"
+        '
+        'Packs
+        '
+        DataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle17.Format = "N"
+        Me.Packs.DefaultCellStyle = DataGridViewCellStyle17
+        Me.Packs.HeaderText = "Packs"
+        Me.Packs.Name = "Packs"
+        '
+        'Price
+        '
+        DataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle18.Format = "N2"
+        Me.Price.DefaultCellStyle = DataGridViewCellStyle18
+        Me.Price.HeaderText = "Price"
+        Me.Price.Name = "Price"
+        Me.Price.ReadOnly = True
+        '
+        'Discount
+        '
+        DataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle19.Format = "N2"
+        Me.Discount.DefaultCellStyle = DataGridViewCellStyle19
+        Me.Discount.HeaderText = "Discount"
+        Me.Discount.Name = "Discount"
+        '
+        'Amount
+        '
+        DataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle20.Format = "N2"
+        Me.Amount.DefaultCellStyle = DataGridViewCellStyle20
+        Me.Amount.HeaderText = "Amount"
+        Me.Amount.Name = "Amount"
+        '
         'Panel1
         '
         Me.Panel1.Controls.Add(Me.Panel3)
@@ -468,7 +526,7 @@ Partial Class CreateSalesDataEntry
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.Panel1.Location = New System.Drawing.Point(0, 508)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(931, 81)
+        Me.Panel1.Size = New System.Drawing.Size(1325, 81)
         Me.Panel1.TabIndex = 2
         '
         'Panel3
@@ -483,7 +541,7 @@ Partial Class CreateSalesDataEntry
         Me.Panel3.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel3.Location = New System.Drawing.Point(609, 0)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(322, 81)
+        Me.Panel3.Size = New System.Drawing.Size(716, 81)
         Me.Panel3.TabIndex = 1
         '
         'Label27
@@ -563,7 +621,7 @@ Partial Class CreateSalesDataEntry
         Me.Label18.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.Location = New System.Drawing.Point(6, 49)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(241, 16)
+        Me.Label18.Size = New System.Drawing.Size(242, 16)
         Me.Label18.TabIndex = 6
         Me.Label18.Text = "ESC : CLOSE PURCHASE ENTRY"
         '
@@ -573,7 +631,7 @@ Partial Class CreateSalesDataEntry
         Me.Label17.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.Location = New System.Drawing.Point(6, 17)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(219, 16)
+        Me.Label17.Size = New System.Drawing.Size(220, 16)
         Me.Label17.TabIndex = 5
         Me.Label17.Text = "F1 : SAVE PURCHASE ENTRY"
         '
@@ -645,80 +703,13 @@ Partial Class CreateSalesDataEntry
         '
         Me.PRODUCTTableAdapter.ClearBeforeFill = True
         '
-        'Panel5
-        '
-        Me.Panel5.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Panel5.Location = New System.Drawing.Point(0, 0)
-        Me.Panel5.Name = "Panel5"
-        Me.Panel5.Size = New System.Drawing.Size(931, 29)
-        Me.Panel5.TabIndex = 3
-        '
-        'Code
-        '
-        Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
-        Me.Code.DataSource = Me.PRODUCTBindingSource
-        Me.Code.DisplayMember = "PROD_CODE"
-        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
-        Me.Code.HeaderText = "Code"
-        Me.Code.Name = "Code"
-        Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Code.ValueMember = "PROD_CODE"
-        '
-        'ProductDescription
-        '
-        Me.ProductDescription.HeaderText = "Product Description"
-        Me.ProductDescription.Name = "ProductDescription"
-        '
-        'ProductCase
-        '
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle1.Format = "N"
-        Me.ProductCase.DefaultCellStyle = DataGridViewCellStyle1
-        Me.ProductCase.HeaderText = "Case"
-        Me.ProductCase.Name = "ProductCase"
-        '
-        'Packs
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N"
-        Me.Packs.DefaultCellStyle = DataGridViewCellStyle2
-        Me.Packs.HeaderText = "Packs"
-        Me.Packs.Name = "Packs"
-        '
-        'Price
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N2"
-        Me.Price.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Price.HeaderText = "Price"
-        Me.Price.Name = "Price"
-        Me.Price.ReadOnly = True
-        '
-        'Discount
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "N2"
-        Me.Discount.DefaultCellStyle = DataGridViewCellStyle4
-        Me.Discount.HeaderText = "Discount"
-        Me.Discount.Name = "Discount"
-        '
-        'Amount
-        '
-        DataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle5.Format = "N2"
-        Me.Amount.DefaultCellStyle = DataGridViewCellStyle5
-        Me.Amount.HeaderText = "Amount"
-        Me.Amount.Name = "Amount"
-        '
         'CreateSalesDataEntry
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
-        Me.ClientSize = New System.Drawing.Size(931, 589)
+        Me.ClientSize = New System.Drawing.Size(1325, 589)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.KryptonDataGridView1)
         Me.Controls.Add(Me.GroupBox1)
-        Me.Controls.Add(Me.Panel5)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
         Me.KeyPreview = True
         Me.MaximizeBox = False
@@ -793,7 +784,6 @@ Partial Class CreateSalesDataEntry
     Friend WithEvents BelastarDataSetBindingSource As BindingSource
     Friend WithEvents PRODUCTBindingSource As BindingSource
     Friend WithEvents PRODUCTTableAdapter As BelastarDataSetTableAdapters.PRODUCTTableAdapter
-    Friend WithEvents Panel5 As Panel
     Friend WithEvents Label18 As Label
     Friend WithEvents Label17 As Label
     Friend WithEvents txtSalesman As TextBox

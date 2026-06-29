@@ -14,7 +14,6 @@
             .DataSource = dt
             .SelectedIndex = -1
         End With
-        Me.WindowState = FormWindowState.Maximized
 
     End Sub
 
@@ -75,11 +74,14 @@
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = 0.00
 
             itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value
+            'KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value = "0.00"
+            'KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value = "0.00"
         Next
 
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value) = False Then
-            Exit Sub
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value = "0.00"
+            ' Exit Sub
         Else
             Dim discount As Decimal = 0
             discount = (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("cse").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value).ToString("N2")) * CDbl(txtDiscount.Text)
@@ -89,7 +91,8 @@
         End If
 
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value) = False Then
-            Exit Sub
+            KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value = "0.00"
+            '  Exit Sub
         Else
             Dim discountpacks As Decimal = 0
             discountpacks = (CDbl(price_packs * KryptonDataGridView1.Rows(e.RowIndex).Cells("pack").Value).ToString("N2")) * CDbl(txtDiscount.Text)
@@ -212,6 +215,7 @@
         lblDiscount.Text = 0.00
         lblNetTotal.Text = 0.00
         txtTotalCase.Text = 0.00
+        lblFreight.Text = 0.00
         KryptonDataGridView1.Rows.Clear()
     End Sub
 
@@ -309,6 +313,8 @@
 
     End Sub
 
+    Private Sub CreatePurchaseOrder_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
 
-
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
 End Class

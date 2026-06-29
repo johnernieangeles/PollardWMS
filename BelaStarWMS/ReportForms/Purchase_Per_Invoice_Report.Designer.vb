@@ -23,13 +23,14 @@ Partial Class Purchase_Per_Invoice_Report
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.KryptonContextMenu1 = New Krypton.Toolkit.KryptonContextMenu()
-        Me.txtSalesInv = New Krypton.Toolkit.KryptonTextBox()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
-        Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.txtSalesInv = New Krypton.Toolkit.KryptonTextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.KryptonContextMenu1 = New Krypton.Toolkit.KryptonContextMenu()
+        Me.KryptonButton2 = New Krypton.Toolkit.KryptonButton()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
@@ -44,8 +45,18 @@ Partial Class Purchase_Per_Invoice_Report
         Me.Panel1.Size = New System.Drawing.Size(876, 637)
         Me.Panel1.TabIndex = 0
         '
+        'ReportViewer1
+        '
+        Me.ReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ReportViewer1.Location = New System.Drawing.Point(0, 57)
+        Me.ReportViewer1.Name = "ReportViewer1"
+        Me.ReportViewer1.ServerReport.BearerToken = Nothing
+        Me.ReportViewer1.Size = New System.Drawing.Size(876, 580)
+        Me.ReportViewer1.TabIndex = 1
+        '
         'Panel2
         '
+        Me.Panel2.Controls.Add(Me.KryptonButton2)
         Me.Panel2.Controls.Add(Me.KryptonButton1)
         Me.Panel2.Controls.Add(Me.btnNew)
         Me.Panel2.Controls.Add(Me.txtSalesInv)
@@ -53,25 +64,8 @@ Partial Class Purchase_Per_Invoice_Report
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(876, 69)
+        Me.Panel2.Size = New System.Drawing.Size(876, 57)
         Me.Panel2.TabIndex = 0
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(10, 23)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(193, 16)
-        Me.Label1.TabIndex = 0
-        Me.Label1.Text = "PURCHASE INVOICE NO : "
-        '
-        'txtSalesInv
-        '
-        Me.txtSalesInv.Location = New System.Drawing.Point(202, 20)
-        Me.txtSalesInv.Name = "txtSalesInv"
-        Me.txtSalesInv.Size = New System.Drawing.Size(228, 23)
-        Me.txtSalesInv.TabIndex = 1
         '
         'KryptonButton1
         '
@@ -117,21 +111,53 @@ Partial Class Purchase_Per_Invoice_Report
         Me.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnNew.Values.Text = "LOAD"
         '
-        'ReportViewer1
+        'txtSalesInv
         '
-        Me.ReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ReportViewer1.Location = New System.Drawing.Point(0, 69)
-        Me.ReportViewer1.Name = "ReportViewer1"
-        Me.ReportViewer1.ServerReport.BearerToken = Nothing
-        Me.ReportViewer1.Size = New System.Drawing.Size(876, 568)
-        Me.ReportViewer1.TabIndex = 1
+        Me.txtSalesInv.Location = New System.Drawing.Point(202, 20)
+        Me.txtSalesInv.Name = "txtSalesInv"
+        Me.txtSalesInv.Size = New System.Drawing.Size(228, 23)
+        Me.txtSalesInv.TabIndex = 1
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(10, 23)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(193, 16)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "PURCHASE INVOICE NO : "
+        '
+        'KryptonButton2
+        '
+        Me.KryptonButton2.Location = New System.Drawing.Point(636, 21)
+        Me.KryptonButton2.Name = "KryptonButton2"
+        Me.KryptonButton2.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.KryptonButton2.Size = New System.Drawing.Size(88, 22)
+        Me.KryptonButton2.StateCommon.Back.Color1 = System.Drawing.Color.White
+        Me.KryptonButton2.StateCommon.Back.Color2 = System.Drawing.Color.White
+        Me.KryptonButton2.StateCommon.Border.Color1 = System.Drawing.Color.Black
+        Me.KryptonButton2.StateCommon.Border.Color2 = System.Drawing.Color.Black
+        Me.KryptonButton2.StateCommon.Border.Rounding = 8.0!
+        Me.KryptonButton2.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.KryptonButton2.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.KryptonButton2.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton2.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.KryptonButton2.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.KryptonButton2.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.KryptonButton2.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.KryptonButton2.TabIndex = 6
+        Me.KryptonButton2.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.KryptonButton2.Values.Text = "EXIT"
         '
         'Purchase_Per_Invoice_Report
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.ClientSize = New System.Drawing.Size(876, 637)
         Me.Controls.Add(Me.Panel1)
+        Me.KeyPreview = True
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "Purchase_Per_Invoice_Report"
         Me.Text = "Purchase_Per_Invoice_Report"
         Me.Panel1.ResumeLayout(False)
@@ -149,4 +175,5 @@ Partial Class Purchase_Per_Invoice_Report
     Friend WithEvents ReportViewer1 As Microsoft.Reporting.WinForms.ReportViewer
     Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
+    Friend WithEvents KryptonButton2 As Krypton.Toolkit.KryptonButton
 End Class
