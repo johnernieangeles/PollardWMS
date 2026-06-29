@@ -18,7 +18,7 @@ Public Class Report_SummaryPerInvoice
             Dim dt As DataTable = con.ExecuteReader("SELECT CAST(SALES_DATE AS DATE) AS 'SALESDATE', SALES_INV, CUSTCODE, S_ROUTCODE , CUSTOMER.C_NAME, SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST 
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "')
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN CAST('" & dtpDateFrom.Value.Date & "' AS DATE) AND CAST('" & dtpDateTo.Value.Date & "' AS DATE))
             GROUP BY SALES_DATE, SALES_INV, CUSTCODE, S_ROUTCODE, C_NAME
             ORDER BY SALES_DATE", CommandType.Text)
 

@@ -34,7 +34,7 @@ Public Class Report_TopAccount
             Dim dt As DataTable = con.ExecuteReader("SELECT " & IIf(txtRows.Text = "", "", "TOP(" & txtRows.Text & ")") & " SALEHIST.CUSTCODE, CUSTOMER.C_NAME, CUSTOMER.C_ADDRESS , SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN CAST('" & dtpDateFrom.Value.Date & "' AS DATE) AND CAST('" & dtpDateTo.Value.Date & "' AS DATE)) " & SmancodeQuery & "
             GROUP BY CUSTCODE,C_NAME,C_ADDRESS
             ORDER BY " & IIf(rbAmount.Checked, "'AMOUNT' DESC, 'CASE' DESC, 'PACK'", "'CASE' DESC, 'PACK' DESC, 'AMOUNT'") & " DESC", CommandType.Text)
 
