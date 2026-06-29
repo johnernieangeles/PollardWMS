@@ -452,7 +452,7 @@
                               <Value>=IIF(
     IsNothing(Fields!AR_DATE.Value) OR Fields!AR_DATE.Value = CDate("1900-01-01"),
     "",
-    CDate(Fields!AR_DATE.Value).ToString("MM-dd-yyyy")
+    CDate(Fields!AR_DATE.Value).ToString("MMMM dd, yyyy")
 )</Value>
                               <Style>
                                 <FontSize>9pt</FontSize>
@@ -520,7 +520,7 @@
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=IIF(Fields!AR_DUEDATE.Value = CDate("1900-01-01"), "", CDate(Fields!AR_DUEDATE.Value).ToString("MM-dd-yyyy"))</Value>
+                              <Value>=IIF(Fields!AR_DUEDATE.Value = CDate("1900-01-01"), "", CDate(Fields!AR_DUEDATE.Value).ToString("MMMM dd, yyyy"))</Value>
                               <Style>
                                 <FontSize>9pt</FontSize>
                                 <Format>MM/dd/yyyy</Format>
