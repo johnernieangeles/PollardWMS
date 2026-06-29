@@ -114,7 +114,7 @@
             MessageBox.Show("Customer Code already exists. Please use a different code.",
                         "Duplicate Customer",
                         MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning)
+                        MessageBoxIcon.Information)
             txtCSCode.Focus()
             Exit Sub
         End If

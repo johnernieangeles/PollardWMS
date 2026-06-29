@@ -18,7 +18,7 @@ Public Class SelectInvoice
 
     Private Sub btnsave_Click(sender As Object, e As EventArgs) Handles btnsave.Click
         If txtReceiptNo.Text = "" Then
-            MessageBox.Show("No invoice number found!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            MessageBox.Show("No invoice number found!", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
 
@@ -26,6 +26,12 @@ Public Class SelectInvoice
         Dim con As New DB_Class
 
         dt = con.ExecuteReader("EXEC sp_select_invoice " & txtReceiptNo.Text, CommandType.Text)
+
+        If dt Is Nothing OrElse dt.Rows.Count = 0 Then
+            MessageBox.Show("Receipt number does not exist!", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            txtReceiptNo.Focus()
+            Exit Sub
+        End If
 
         Dim frm As New Form()
         Dim rpt As New Microsoft.Reporting.WinForms.ReportViewer()
@@ -63,6 +69,8 @@ Public Class SelectInvoice
         frm.Controls.Add(rpt)
         frm.WindowState = FormWindowState.Maximized
         frm.ShowDialog()
+
+        txtReceiptNo.Text = (Val(txtReceiptNo.Text) + 1).ToString()
     End Sub
 
     Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
