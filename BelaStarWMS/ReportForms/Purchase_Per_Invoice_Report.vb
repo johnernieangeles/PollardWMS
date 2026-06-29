@@ -69,4 +69,24 @@ Public Class Purchase_Per_Invoice_Report
     Private Sub Purchase_Per_Invoice_Report_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Me.Dispose()
     End Sub
+
+    Private Sub KryptonButton2_Click(sender As Object, e As EventArgs) Handles KryptonButton2.Click
+        Me.Close()
+        Me.Dispose()
+
+    End Sub
+
+    Private Sub Purchase_Per_Invoice_Report_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub Purchase_Per_Invoice_Report_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            loadreport()
+        End If
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+            Me.Dispose()
+        End If
+    End Sub
 End Class

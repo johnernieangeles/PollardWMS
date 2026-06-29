@@ -4,7 +4,7 @@ Imports Microsoft.Reporting.WinForms
 Public Class Purchase_Report_per_Year
     Private Sub Purchase_Report_per_Year_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.ReportViewer1.RefreshReport()
-        Me.WindowState = FormWindowState.Maximized
+
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
@@ -42,6 +42,9 @@ Public Class Purchase_Report_per_Year
             )
             ReportViewer1.LocalReport.SetParameters(params)
 
+            ReportViewer1.SetDisplayMode(DisplayMode.PrintLayout)
+            ReportViewer1.ZoomMode = ZoomMode.Percent
+            ReportViewer1.ZoomPercent = 100
 
             ReportViewer1.RefreshReport()
 
@@ -50,5 +53,24 @@ Public Class Purchase_Report_per_Year
         Catch ex As Exception
             MessageBox.Show("Error: " & ex.Message)
         End Try
+    End Sub
+
+    Private Sub KryptonButton2_Click(sender As Object, e As EventArgs) Handles KryptonButton2.Click
+        Me.Close()
+        Me.Dispose()
+    End Sub
+
+    Private Sub Purchase_Report_per_Year_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub Purchase_Report_per_Year_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            loadreport()
+        End If
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+            Me.Dispose()
+        End If
     End Sub
 End Class

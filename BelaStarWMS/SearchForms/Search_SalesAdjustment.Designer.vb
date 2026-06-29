@@ -44,10 +44,10 @@ Partial Class Search_SalesAdjustment
         Me.txtPoNumber = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.KryptonLabel4 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel3 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
-        Me.KryptonLabel4 = New Krypton.Toolkit.KryptonLabel()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -66,7 +66,7 @@ Partial Class Search_SalesAdjustment
         Me.KryptonDataGridView1.ReadOnly = True
         Me.KryptonDataGridView1.RowHeadersWidth = 51
         Me.KryptonDataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.KryptonDataGridView1.Size = New System.Drawing.Size(894, 302)
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(1178, 427)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -170,16 +170,16 @@ Partial Class Search_SalesAdjustment
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(898, 41)
+        Me.Panel1.Size = New System.Drawing.Size(1181, 41)
         Me.Panel1.TabIndex = 7
         '
         'Label1
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 18.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(365, 6)
+        Me.Label1.Location = New System.Drawing.Point(485, 6)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(211, 32)
+        Me.Label1.Size = New System.Drawing.Size(212, 32)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Sales Adjustment"
         '
@@ -195,12 +195,12 @@ Partial Class Search_SalesAdjustment
         Me.Panel2.Location = New System.Drawing.Point(3, 45)
         Me.Panel2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(894, 32)
+        Me.Panel2.Size = New System.Drawing.Size(1178, 32)
         Me.Panel2.TabIndex = 8
         '
         'CsCode
         '
-        Me.CsCode.Location = New System.Drawing.Point(675, 5)
+        Me.CsCode.Location = New System.Drawing.Point(820, 5)
         Me.CsCode.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.CsCode.Name = "CsCode"
         Me.CsCode.Size = New System.Drawing.Size(210, 20)
@@ -210,7 +210,7 @@ Partial Class Search_SalesAdjustment
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(579, 10)
+        Me.Label4.Location = New System.Drawing.Point(724, 10)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(94, 15)
         Me.Label4.TabIndex = 4
@@ -218,7 +218,7 @@ Partial Class Search_SalesAdjustment
         '
         'dtpInvDate
         '
-        Me.dtpInvDate.Location = New System.Drawing.Point(347, 6)
+        Me.dtpInvDate.Location = New System.Drawing.Point(401, 5)
         Me.dtpInvDate.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.dtpInvDate.Name = "dtpInvDate"
         Me.dtpInvDate.Size = New System.Drawing.Size(203, 20)
@@ -228,7 +228,7 @@ Partial Class Search_SalesAdjustment
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(247, 10)
+        Me.Label3.Location = New System.Drawing.Point(301, 9)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(102, 15)
         Me.Label3.TabIndex = 2
@@ -259,10 +259,19 @@ Partial Class Search_SalesAdjustment
         Me.Panel3.Controls.Add(Me.KryptonLabel2)
         Me.Panel3.Controls.Add(Me.KryptonLabel1)
         Me.Panel3.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.Panel3.Location = New System.Drawing.Point(0, 387)
+        Me.Panel3.Location = New System.Drawing.Point(0, 512)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(898, 55)
+        Me.Panel3.Size = New System.Drawing.Size(1181, 55)
         Me.Panel3.TabIndex = 9
+        '
+        'KryptonLabel4
+        '
+        Me.KryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
+        Me.KryptonLabel4.Location = New System.Drawing.Point(150, 18)
+        Me.KryptonLabel4.Name = "KryptonLabel4"
+        Me.KryptonLabel4.Size = New System.Drawing.Size(127, 25)
+        Me.KryptonLabel4.TabIndex = 5
+        Me.KryptonLabel4.Values.Text = "F2 : CANCEL ORDER"
         '
         'KryptonLabel3
         '
@@ -291,26 +300,19 @@ Partial Class Search_SalesAdjustment
         Me.KryptonLabel1.TabIndex = 2
         Me.KryptonLabel1.Values.Text = "F1 : UPDATE ORDER"
         '
-        'KryptonLabel4
-        '
-        Me.KryptonLabel4.LabelStyle = Krypton.Toolkit.LabelStyle.BoldControl
-        Me.KryptonLabel4.Location = New System.Drawing.Point(150, 18)
-        Me.KryptonLabel4.Name = "KryptonLabel4"
-        Me.KryptonLabel4.Size = New System.Drawing.Size(127, 25)
-        Me.KryptonLabel4.TabIndex = 5
-        Me.KryptonLabel4.Values.Text = "F2 : CANCEL ORDER"
-        '
         'Search_SalesAdjustment
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(898, 442)
+        Me.ClientSize = New System.Drawing.Size(1181, 567)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.KryptonDataGridView1)
         Me.Controls.Add(Me.Panel1)
         Me.Controls.Add(Me.Panel2)
         Me.KeyPreview = True
         Me.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "Search_SalesAdjustment"
         Me.Text = "Search_SalesAdjustment"
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()

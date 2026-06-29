@@ -24,14 +24,15 @@ Partial Class Total_Per_Invoice_Report
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
-        Me.KryptonContextMenu1 = New Krypton.Toolkit.KryptonContextMenu()
-        Me.btnNew = New Krypton.Toolkit.KryptonButton()
-        Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.datefrom = New System.Windows.Forms.DateTimePicker()
         Me.dateto = New System.Windows.Forms.DateTimePicker()
         Me.Label2 = New System.Windows.Forms.Label()
+        Me.datefrom = New System.Windows.Forms.DateTimePicker()
+        Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
+        Me.btnNew = New Krypton.Toolkit.KryptonButton()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.KryptonContextMenu1 = New Krypton.Toolkit.KryptonContextMenu()
+        Me.KryptonButton2 = New Krypton.Toolkit.KryptonButton()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
@@ -43,39 +44,56 @@ Partial Class Total_Per_Invoice_Report
         Me.Panel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel1.Location = New System.Drawing.Point(0, 0)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1057, 639)
+        Me.Panel1.Size = New System.Drawing.Size(1175, 639)
         Me.Panel1.TabIndex = 1
         '
         'ReportViewer1
         '
         Me.ReportViewer1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ReportViewer1.Location = New System.Drawing.Point(0, 69)
+        Me.ReportViewer1.Location = New System.Drawing.Point(0, 57)
         Me.ReportViewer1.Name = "ReportViewer1"
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
-        Me.ReportViewer1.Size = New System.Drawing.Size(1057, 570)
+        Me.ReportViewer1.Size = New System.Drawing.Size(1175, 582)
         Me.ReportViewer1.TabIndex = 1
         '
-        'btnNew
+        'Panel2
         '
-        Me.btnNew.Location = New System.Drawing.Point(776, 21)
-        Me.btnNew.Name = "btnNew"
-        Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
-        Me.btnNew.Size = New System.Drawing.Size(88, 22)
-        Me.btnNew.StateCommon.Back.Color1 = System.Drawing.Color.White
-        Me.btnNew.StateCommon.Back.Color2 = System.Drawing.Color.White
-        Me.btnNew.StateCommon.Border.Color1 = System.Drawing.Color.Black
-        Me.btnNew.StateCommon.Border.Color2 = System.Drawing.Color.Black
-        Me.btnNew.StateCommon.Border.Rounding = 8.0!
-        Me.btnNew.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
-        Me.btnNew.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
-        Me.btnNew.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnNew.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.btnNew.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
-        Me.btnNew.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
-        Me.btnNew.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
-        Me.btnNew.TabIndex = 4
-        Me.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.btnNew.Values.Text = "LOAD"
+        Me.Panel2.Controls.Add(Me.KryptonButton2)
+        Me.Panel2.Controls.Add(Me.dateto)
+        Me.Panel2.Controls.Add(Me.Label2)
+        Me.Panel2.Controls.Add(Me.datefrom)
+        Me.Panel2.Controls.Add(Me.KryptonButton1)
+        Me.Panel2.Controls.Add(Me.btnNew)
+        Me.Panel2.Controls.Add(Me.Label1)
+        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Panel2.Location = New System.Drawing.Point(0, 0)
+        Me.Panel2.Name = "Panel2"
+        Me.Panel2.Size = New System.Drawing.Size(1175, 57)
+        Me.Panel2.TabIndex = 0
+        '
+        'dateto
+        '
+        Me.dateto.Location = New System.Drawing.Point(505, 21)
+        Me.dateto.Name = "dateto"
+        Me.dateto.Size = New System.Drawing.Size(231, 20)
+        Me.dateto.TabIndex = 8
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(405, 23)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(94, 16)
+        Me.Label2.TabIndex = 7
+        Me.Label2.Text = "DATE TO   : "
+        '
+        'datefrom
+        '
+        Me.datefrom.Location = New System.Drawing.Point(129, 21)
+        Me.datefrom.Name = "datefrom"
+        Me.datefrom.Size = New System.Drawing.Size(231, 20)
+        Me.datefrom.TabIndex = 6
         '
         'KryptonButton1
         '
@@ -99,19 +117,27 @@ Partial Class Total_Per_Invoice_Report
         Me.KryptonButton1.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.KryptonButton1.Values.Text = "PRINT"
         '
-        'Panel2
+        'btnNew
         '
-        Me.Panel2.Controls.Add(Me.dateto)
-        Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Controls.Add(Me.datefrom)
-        Me.Panel2.Controls.Add(Me.KryptonButton1)
-        Me.Panel2.Controls.Add(Me.btnNew)
-        Me.Panel2.Controls.Add(Me.Label1)
-        Me.Panel2.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Panel2.Location = New System.Drawing.Point(0, 0)
-        Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(1057, 69)
-        Me.Panel2.TabIndex = 0
+        Me.btnNew.Location = New System.Drawing.Point(776, 21)
+        Me.btnNew.Name = "btnNew"
+        Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.btnNew.Size = New System.Drawing.Size(88, 22)
+        Me.btnNew.StateCommon.Back.Color1 = System.Drawing.Color.White
+        Me.btnNew.StateCommon.Back.Color2 = System.Drawing.Color.White
+        Me.btnNew.StateCommon.Border.Color1 = System.Drawing.Color.Black
+        Me.btnNew.StateCommon.Border.Color2 = System.Drawing.Color.Black
+        Me.btnNew.StateCommon.Border.Rounding = 8.0!
+        Me.btnNew.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnNew.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.btnNew.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnNew.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnNew.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.btnNew.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnNew.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.btnNew.TabIndex = 4
+        Me.btnNew.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnNew.Values.Text = "LOAD"
         '
         'Label1
         '
@@ -123,36 +149,36 @@ Partial Class Total_Per_Invoice_Report
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "DATE FROM  : "
         '
-        'datefrom
+        'KryptonButton2
         '
-        Me.datefrom.Location = New System.Drawing.Point(129, 21)
-        Me.datefrom.Name = "datefrom"
-        Me.datefrom.Size = New System.Drawing.Size(231, 20)
-        Me.datefrom.TabIndex = 6
-        '
-        'dateto
-        '
-        Me.dateto.Location = New System.Drawing.Point(505, 21)
-        Me.dateto.Name = "dateto"
-        Me.dateto.Size = New System.Drawing.Size(231, 20)
-        Me.dateto.TabIndex = 8
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(405, 23)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(94, 16)
-        Me.Label2.TabIndex = 7
-        Me.Label2.Text = "DATE TO   : "
+        Me.KryptonButton2.Location = New System.Drawing.Point(965, 21)
+        Me.KryptonButton2.Name = "KryptonButton2"
+        Me.KryptonButton2.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.KryptonButton2.Size = New System.Drawing.Size(88, 22)
+        Me.KryptonButton2.StateCommon.Back.Color1 = System.Drawing.Color.White
+        Me.KryptonButton2.StateCommon.Back.Color2 = System.Drawing.Color.White
+        Me.KryptonButton2.StateCommon.Border.Color1 = System.Drawing.Color.Black
+        Me.KryptonButton2.StateCommon.Border.Color2 = System.Drawing.Color.Black
+        Me.KryptonButton2.StateCommon.Border.Rounding = 8.0!
+        Me.KryptonButton2.StateCommon.Content.ShortText.Color1 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.KryptonButton2.StateCommon.Content.ShortText.Color2 = System.Drawing.Color.FromArgb(CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer), CType(CType(60, Byte), Integer))
+        Me.KryptonButton2.StateCommon.Content.ShortText.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KryptonButton2.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.KryptonButton2.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(220, Byte), Integer), CType(CType(240, Byte), Integer), CType(CType(230, Byte), Integer))
+        Me.KryptonButton2.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.KryptonButton2.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(245, Byte), Integer), CType(CType(252, Byte), Integer), CType(CType(248, Byte), Integer))
+        Me.KryptonButton2.TabIndex = 9
+        Me.KryptonButton2.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.KryptonButton2.Values.Text = "EXIT"
         '
         'Total_Per_Invoice_Report
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1057, 639)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
+        Me.ClientSize = New System.Drawing.Size(1175, 639)
         Me.Controls.Add(Me.Panel1)
+        Me.KeyPreview = True
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "Total_Per_Invoice_Report"
         Me.Text = "Total_Per_Invoice_Report"
         Me.Panel1.ResumeLayout(False)
@@ -172,4 +198,5 @@ Partial Class Total_Per_Invoice_Report
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
     Friend WithEvents Label1 As Label
     Friend WithEvents KryptonContextMenu1 As Krypton.Toolkit.KryptonContextMenu
+    Friend WithEvents KryptonButton2 As Krypton.Toolkit.KryptonButton
 End Class

@@ -122,4 +122,27 @@ Public Class Total_Per_Invoice_Report
     Private Sub Total_per_Invoice_Report(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Me.Dispose()
     End Sub
+
+    Private Sub KryptonButton2_Click(sender As Object, e As EventArgs) Handles KryptonButton2.Click
+        Me.Close()
+        Me.Dispose()
+    End Sub
+
+    Private Sub Total_Per_Invoice_Report_Shown(sender As Object, e As EventArgs) Handles MyBase.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub Total_Per_Invoice_Report_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            If _fromTotalPerInvoiceReport = True Then
+                loadreport_perInvoice()
+            ElseIf _fromTotalPerItemReport = True Then
+                loadreport_per_Items()
+            End If
+        End If
+        If e.KeyCode = Keys.Escape Then
+            Me.Close()
+            Me.Dispose()
+        End If
+    End Sub
 End Class

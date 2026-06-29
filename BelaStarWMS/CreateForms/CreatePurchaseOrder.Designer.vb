@@ -30,8 +30,14 @@ Partial Class CreatePurchaseOrder
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.code = New System.Windows.Forms.DataGridViewComboBoxColumn()
         Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.productdesc = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.pricecase = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.cse = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.pack = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
@@ -58,14 +64,7 @@ Partial Class CreatePurchaseOrder
         Me.txtFreight = New System.Windows.Forms.TextBox()
         Me.txtRrno = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.Panel5 = New System.Windows.Forms.Panel()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
-        Me.code = New System.Windows.Forms.DataGridViewComboBoxColumn()
-        Me.productdesc = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.pricecase = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.cse = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.pack = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -91,7 +90,6 @@ Partial Class CreatePurchaseOrder
         Me.Panel2.Controls.Add(Me.KryptonDataGridView1)
         Me.Panel2.Controls.Add(Me.GroupBox1)
         Me.Panel2.Controls.Add(Me.GroupBox2)
-        Me.Panel2.Controls.Add(Me.Panel5)
         Me.Panel2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.Panel2.Location = New System.Drawing.Point(0, 0)
         Me.Panel2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
@@ -106,11 +104,11 @@ Partial Class CreatePurchaseOrder
         Me.KryptonDataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.KryptonDataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.code, Me.productdesc, Me.pricecase, Me.cse, Me.pack, Me.amount})
         Me.KryptonDataGridView1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.KryptonDataGridView1.Location = New System.Drawing.Point(0, 157)
+        Me.KryptonDataGridView1.Location = New System.Drawing.Point(0, 128)
         Me.KryptonDataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
         Me.KryptonDataGridView1.RowHeadersWidth = 51
-        Me.KryptonDataGridView1.Size = New System.Drawing.Size(908, 272)
+        Me.KryptonDataGridView1.Size = New System.Drawing.Size(908, 301)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.DataCell.Content.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(17, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
@@ -119,6 +117,18 @@ Partial Class CreatePurchaseOrder
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color2 = System.Drawing.Color.White
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
+        '
+        'code
+        '
+        Me.code.DataSource = Me.PRODUCTBindingSource
+        Me.code.DisplayMember = "PROD_CODE"
+        Me.code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
+        Me.code.HeaderText = "Code"
+        Me.code.MinimumWidth = 6
+        Me.code.Name = "code"
+        Me.code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
+        Me.code.ValueMember = "PROD_CODE"
         '
         'PRODUCTBindingSource
         '
@@ -129,6 +139,50 @@ Partial Class CreatePurchaseOrder
         '
         Me.BelastarDataSet.DataSetName = "BelastarDataSet"
         Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
+        'productdesc
+        '
+        Me.productdesc.HeaderText = "Product Description"
+        Me.productdesc.MinimumWidth = 6
+        Me.productdesc.Name = "productdesc"
+        Me.productdesc.ReadOnly = True
+        '
+        'pricecase
+        '
+        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle1.Format = "n2"
+        Me.pricecase.DefaultCellStyle = DataGridViewCellStyle1
+        Me.pricecase.HeaderText = "Price / Case"
+        Me.pricecase.MinimumWidth = 6
+        Me.pricecase.Name = "pricecase"
+        '
+        'cse
+        '
+        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle2.Format = "N"
+        Me.cse.DefaultCellStyle = DataGridViewCellStyle2
+        Me.cse.HeaderText = "Case"
+        Me.cse.MinimumWidth = 6
+        Me.cse.Name = "cse"
+        '
+        'pack
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle3.Format = "N"
+        Me.pack.DefaultCellStyle = DataGridViewCellStyle3
+        Me.pack.HeaderText = "Pack"
+        Me.pack.MinimumWidth = 6
+        Me.pack.Name = "pack"
+        '
+        'amount
+        '
+        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        DataGridViewCellStyle4.Format = "n2"
+        Me.amount.DefaultCellStyle = DataGridViewCellStyle4
+        Me.amount.HeaderText = "Amount"
+        Me.amount.MinimumWidth = 6
+        Me.amount.Name = "amount"
+        Me.amount.ReadOnly = True
         '
         'GroupBox1
         '
@@ -281,7 +335,7 @@ Partial Class CreatePurchaseOrder
         Me.GroupBox2.Controls.Add(Me.Label4)
         Me.GroupBox2.Dock = System.Windows.Forms.DockStyle.Top
         Me.GroupBox2.Font = New System.Drawing.Font("Segoe UI", 10.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox2.Location = New System.Drawing.Point(0, 29)
+        Me.GroupBox2.Location = New System.Drawing.Point(0, 0)
         Me.GroupBox2.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.GroupBox2.Name = "GroupBox2"
         Me.GroupBox2.Padding = New System.Windows.Forms.Padding(3, 2, 3, 2)
@@ -406,7 +460,7 @@ Partial Class CreatePurchaseOrder
         Me.Label6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Label6.Location = New System.Drawing.Point(520, 83)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(72, 15)
+        Me.Label6.Size = New System.Drawing.Size(71, 15)
         Me.Label6.TabIndex = 0
         Me.Label6.Text = "Total Cases :"
         '
@@ -458,73 +512,9 @@ Partial Class CreatePurchaseOrder
         Me.Label4.TabIndex = 0
         Me.Label4.Text = "RR No :"
         '
-        'Panel5
-        '
-        Me.Panel5.Dock = System.Windows.Forms.DockStyle.Top
-        Me.Panel5.Location = New System.Drawing.Point(0, 0)
-        Me.Panel5.Name = "Panel5"
-        Me.Panel5.Size = New System.Drawing.Size(908, 29)
-        Me.Panel5.TabIndex = 4
-        '
         'PRODUCTTableAdapter
         '
         Me.PRODUCTTableAdapter.ClearBeforeFill = True
-        '
-        'code
-        '
-        Me.code.DataSource = Me.PRODUCTBindingSource
-        Me.code.DisplayMember = "PROD_CODE"
-        Me.code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
-        Me.code.HeaderText = "Code"
-        Me.code.MinimumWidth = 6
-        Me.code.Name = "code"
-        Me.code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.code.ValueMember = "PROD_CODE"
-        '
-        'productdesc
-        '
-        Me.productdesc.HeaderText = "Product Description"
-        Me.productdesc.MinimumWidth = 6
-        Me.productdesc.Name = "productdesc"
-        Me.productdesc.ReadOnly = True
-        '
-        'pricecase
-        '
-        DataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle1.Format = "n2"
-        Me.pricecase.DefaultCellStyle = DataGridViewCellStyle1
-        Me.pricecase.HeaderText = "Price / Case"
-        Me.pricecase.MinimumWidth = 6
-        Me.pricecase.Name = "pricecase"
-        '
-        'cse
-        '
-        DataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle2.Format = "N"
-        Me.cse.DefaultCellStyle = DataGridViewCellStyle2
-        Me.cse.HeaderText = "Case"
-        Me.cse.MinimumWidth = 6
-        Me.cse.Name = "cse"
-        '
-        'pack
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle3.Format = "N"
-        Me.pack.DefaultCellStyle = DataGridViewCellStyle3
-        Me.pack.HeaderText = "Pack"
-        Me.pack.MinimumWidth = 6
-        Me.pack.Name = "pack"
-        '
-        'amount
-        '
-        DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        DataGridViewCellStyle4.Format = "n2"
-        Me.amount.DefaultCellStyle = DataGridViewCellStyle4
-        Me.amount.HeaderText = "Amount"
-        Me.amount.MinimumWidth = 6
-        Me.amount.Name = "amount"
-        Me.amount.ReadOnly = True
         '
         'CreatePurchaseOrder
         '
@@ -593,7 +583,6 @@ Partial Class CreatePurchaseOrder
     Friend WithEvents PRODUCTTableAdapter As BelastarDataSetTableAdapters.PRODUCTTableAdapter
     Friend WithEvents KryptonLabel2 As Krypton.Toolkit.KryptonLabel
     Friend WithEvents KryptonLabel1 As Krypton.Toolkit.KryptonLabel
-    Friend WithEvents Panel5 As Panel
     Friend WithEvents code As DataGridViewComboBoxColumn
     Friend WithEvents productdesc As DataGridViewTextBoxColumn
     Friend WithEvents pricecase As DataGridViewTextBoxColumn

@@ -22,6 +22,7 @@ Partial Class DashBoard
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim ChartArea1 As System.Windows.Forms.DataVisualization.Charting.ChartArea = New System.Windows.Forms.DataVisualization.Charting.ChartArea()
         Dim Legend1 As System.Windows.Forms.DataVisualization.Charting.Legend = New System.Windows.Forms.DataVisualization.Charting.Legend()
         Dim Series1 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
@@ -35,10 +36,6 @@ Partial Class DashBoard
         Dim Series5 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
-        Me.ProductId = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.productName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.criticalLevel = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Quantity = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
@@ -55,6 +52,13 @@ Partial Class DashBoard
         Me.Chart2 = New System.Windows.Forms.DataVisualization.Charting.Chart()
         Me.Panel8 = New System.Windows.Forms.Panel()
         Me.Label4 = New System.Windows.Forms.Label()
+        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
+        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
+        Me.no = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ProductId = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.productName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.criticalLevel = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Quantity = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
@@ -83,42 +87,27 @@ Partial Class DashBoard
         '
         'DataGridView1
         '
-        Me.DataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.DataGridView1.AllowUserToAddRows = False
+        Me.DataGridView1.AllowUserToDeleteRows = False
+        Me.DataGridView1.AllowUserToResizeColumns = False
+        Me.DataGridView1.AllowUserToResizeRows = False
+        DataGridViewCellStyle1.BackColor = System.Drawing.Color.Wheat
+        DataGridViewCellStyle1.ForeColor = System.Drawing.Color.Black
+        DataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Silver
+        Me.DataGridView1.AlternatingRowsDefaultCellStyle = DataGridViewCellStyle1
         Me.DataGridView1.BackgroundColor = System.Drawing.Color.LightGray
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.ProductId, Me.productName, Me.criticalLevel, Me.Quantity})
+        Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.no, Me.ProductId, Me.productName, Me.criticalLevel, Me.Quantity})
         Me.DataGridView1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.DataGridView1.Location = New System.Drawing.Point(0, 36)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.Size = New System.Drawing.Size(663, 270)
         Me.DataGridView1.TabIndex = 0
         '
-        'ProductId
-        '
-        Me.ProductId.HeaderText = "PRODUCT CODE"
-        Me.ProductId.Name = "ProductId"
-        Me.ProductId.ReadOnly = True
-        '
-        'productName
-        '
-        Me.productName.HeaderText = "PRODUCT NAME"
-        Me.productName.Name = "productName"
-        Me.productName.ReadOnly = True
-        '
-        'criticalLevel
-        '
-        Me.criticalLevel.HeaderText = "CRITICAL LEVEL"
-        Me.criticalLevel.Name = "criticalLevel"
-        Me.criticalLevel.ReadOnly = True
-        '
-        'Quantity
-        '
-        Me.Quantity.HeaderText = "QUANTITY"
-        Me.Quantity.Name = "Quantity"
-        Me.Quantity.ReadOnly = True
-        '
         'Panel3
         '
+        Me.Panel3.Controls.Add(Me.ComboBox3)
+        Me.Panel3.Controls.Add(Me.ComboBox2)
         Me.Panel3.Controls.Add(Me.Label1)
         Me.Panel3.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel3.Location = New System.Drawing.Point(0, 0)
@@ -130,11 +119,11 @@ Partial Class DashBoard
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(167, 6)
+        Me.Label1.Location = New System.Drawing.Point(258, 6)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(332, 24)
+        Me.Label1.Size = New System.Drawing.Size(171, 24)
         Me.Label1.TabIndex = 0
-        Me.Label1.Text = "PRODUCT WITH CRITICAL LEVEL"
+        Me.Label1.Text = "TOP ACCOUNTS"
         '
         'TableLayoutPanel1
         '
@@ -374,6 +363,64 @@ Partial Class DashBoard
         Me.Label4.TabIndex = 0
         Me.Label4.Text = "MONTHLY PURCHASED AND SALES"
         '
+        'ComboBox2
+        '
+        Me.ComboBox2.FormattingEnabled = True
+        Me.ComboBox2.Items.AddRange(New Object() {"10", "20", "30", "40", "50"})
+        Me.ComboBox2.Location = New System.Drawing.Point(7, 6)
+        Me.ComboBox2.Name = "ComboBox2"
+        Me.ComboBox2.Size = New System.Drawing.Size(72, 21)
+        Me.ComboBox2.TabIndex = 2
+        '
+        'ComboBox3
+        '
+        Me.ComboBox3.FormattingEnabled = True
+        Me.ComboBox3.Items.AddRange(New Object() {"JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"})
+        Me.ComboBox3.Location = New System.Drawing.Point(97, 6)
+        Me.ComboBox3.Name = "ComboBox3"
+        Me.ComboBox3.Size = New System.Drawing.Size(141, 21)
+        Me.ComboBox3.TabIndex = 3
+        '
+        'no
+        '
+        Me.no.FillWeight = 40.32258!
+        Me.no.HeaderText = "RANK"
+        Me.no.Name = "no"
+        Me.no.ReadOnly = True
+        Me.no.Width = 50
+        '
+        'ProductId
+        '
+        Me.ProductId.FillWeight = 113.0994!
+        Me.ProductId.HeaderText = "CUSTOMER CODE"
+        Me.ProductId.Name = "ProductId"
+        Me.ProductId.ReadOnly = True
+        Me.ProductId.Width = 150
+        '
+        'productName
+        '
+        Me.productName.FillWeight = 147.0191!
+        Me.productName.HeaderText = "CUSTOMER NAME"
+        Me.productName.Name = "productName"
+        Me.productName.ReadOnly = True
+        Me.productName.Width = 250
+        '
+        'criticalLevel
+        '
+        Me.criticalLevel.FillWeight = 126.0559!
+        Me.criticalLevel.HeaderText = "ADDRESS"
+        Me.criticalLevel.Name = "criticalLevel"
+        Me.criticalLevel.ReadOnly = True
+        Me.criticalLevel.Width = 250
+        '
+        'Quantity
+        '
+        Me.Quantity.FillWeight = 73.50298!
+        Me.Quantity.HeaderText = "TOTAL AMOUNT"
+        Me.Quantity.Name = "Quantity"
+        Me.Quantity.ReadOnly = True
+        Me.Quantity.Width = 150
+        '
         'DashBoard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -405,10 +452,6 @@ Partial Class DashBoard
 
     Friend WithEvents Panel1 As Panel
     Friend WithEvents DataGridView1 As DataGridView
-    Friend WithEvents ProductId As DataGridViewTextBoxColumn
-    Friend WithEvents productName As DataGridViewTextBoxColumn
-    Friend WithEvents criticalLevel As DataGridViewTextBoxColumn
-    Friend WithEvents Quantity As DataGridViewTextBoxColumn
     Friend WithEvents TableLayoutPanel1 As TableLayoutPanel
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Chart3 As DataVisualization.Charting.Chart
@@ -425,4 +468,11 @@ Partial Class DashBoard
     Friend WithEvents Chart2 As DataVisualization.Charting.Chart
     Friend WithEvents Panel8 As Panel
     Friend WithEvents Label4 As Label
+    Friend WithEvents ComboBox3 As ComboBox
+    Friend WithEvents ComboBox2 As ComboBox
+    Friend WithEvents no As DataGridViewTextBoxColumn
+    Friend WithEvents ProductId As DataGridViewTextBoxColumn
+    Friend WithEvents productName As DataGridViewTextBoxColumn
+    Friend WithEvents criticalLevel As DataGridViewTextBoxColumn
+    Friend WithEvents Quantity As DataGridViewTextBoxColumn
 End Class
