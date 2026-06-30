@@ -955,7 +955,7 @@
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Center</TextAlign>
+                                <TextAlign>Right</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
@@ -1082,7 +1082,7 @@
                   </Group>
                   <SortExpressions>
                     <SortExpression>
-                      <Value>=Fields!AR_CODE.Value</Value>
+                      <Value>=Fields!AR_CNAME.Value</Value>
                     </SortExpression>
                   </SortExpressions>
                   <TablixMembers>
