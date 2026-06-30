@@ -215,72 +215,71 @@ Public Class Search_AR_Adjustment
 
     Private Sub DataGridView1_KeyDown(sender As Object, e As KeyEventArgs) Handles DataGridView1.KeyDown
 
-        If e.KeyCode = Keys.Enter Then
+        If e.KeyCode = Keys.Delete Then
 
             e.SuppressKeyPress = True
             DeleteSelectedAR()
 
         End If
 
-        If e.KeyCode = Keys.F1 Then
+        'If e.KeyCode = Keys.F1 Then
 
-            Try
+        '    Try
 
-                If DataGridView1.CurrentRow Is Nothing Then Exit Sub
+        '        If DataGridView1.CurrentRow Is Nothing Then Exit Sub
 
+        '        If DataGridView1.CurrentCell.OwningColumn.Name <> "RC_REMARK" Then Exit Sub
 
-                If DataGridView1.CurrentCell.OwningColumn.Name <> "RC_REMARK" Then Exit Sub
+        '        DataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
+        '        Me.Validate()
+        '        DataGridView1.EndEdit()
 
-                DataGridView1.EndEdit()
+        '        If TypeOf DataGridView1.EditingControl Is TextBox Then
+        '            DataGridView1.CurrentCell.Value =
+        '        DirectCast(DataGridView1.EditingControl, TextBox).Text
+        '        End If
 
-                Dim arInv As String = DataGridView1.CurrentRow.Cells("AR_INVNO").Value.ToString()
+        '        Dim arInv As String =
+        '    DataGridView1.CurrentRow.Cells("AR_INVNO").Value.ToString().Trim()
 
-                Dim remark As String = ""
+        '        Dim remark As String = ""
 
-                If DataGridView1.CurrentRow.Cells("RC_REMARK").Value IsNot Nothing AndAlso
-                   Not IsDBNull(DataGridView1.CurrentRow.Cells("RC_REMARK").Value) Then
+        '        If DataGridView1.CurrentRow.Cells("RC_REMARK").Value IsNot Nothing Then
+        '            remark = DataGridView1.CurrentRow.Cells("RC_REMARK").Value.ToString()
+        '        End If
 
-                    remark = DataGridView1.CurrentRow.Cells("RC_REMARK").Value.ToString()
+        '        Using conn As New OleDbConnection(My.Settings.ConnString)
 
-                End If
+        '            Dim sql As String = "
+        '        UPDATE AR
+        '        SET RC_REMARK = ?
+        '        WHERE AR_INVNO = ?"
 
-                Using conn As New OleDbConnection(My.Settings.ConnString)
+        '            Using cmd As New OleDbCommand(sql, conn)
 
-                    Dim sql As String = "
-                    UPDATE AR
-                    SET RC_REMARK = ?
-                    WHERE AR_INVNO = ?"
+        '                cmd.Parameters.AddWithValue("@p1", remark)
+        '                cmd.Parameters.AddWithValue("@p2", arInv)
 
-                    Using cmd As New OleDbCommand(sql, conn)
+        '                conn.Open()
 
-                        cmd.Parameters.AddWithValue("@RC_REMARK", remark)
-                        cmd.Parameters.AddWithValue("@AR_INVNO", arInv)
+        '                Dim rowsAffected As Integer = cmd.ExecuteNonQuery()
 
-                        conn.Open()
-                        cmd.ExecuteNonQuery()
+        '                MessageBox.Show("Rows Updated: " & rowsAffected)
 
-                    End Using
+        '            End Using
 
-                End Using
+        '        End Using
 
-                MessageBox.Show("Remark saved successfully.",
-                                "Success",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Information)
+        '    Catch ex As Exception
 
-                e.SuppressKeyPress = True
-                e.Handled = True
+        '        MessageBox.Show(ex.Message)
 
-            Catch ex As Exception
+        '    End Try
 
-                MessageBox.Show(ex.Message,
-                                "Error",
-                                MessageBoxButtons.OK,
-                                MessageBoxIcon.Error)
+        '    e.SuppressKeyPress = True
+        '    e.Handled = True
 
-            End Try
-
-        End If
+        'End If
 
     End Sub
 
@@ -293,6 +292,130 @@ Public Class Search_AR_Adjustment
             DataGridView1.BeginEdit(True)
 
         End If
+
+    End Sub
+
+    Private Sub DataGridView1_EditingControlShowing(sender As Object,
+                                                e As DataGridViewEditingControlShowingEventArgs) _
+                                                Handles DataGridView1.EditingControlShowing
+
+        If DataGridView1.CurrentCell Is Nothing Then Exit Sub
+
+        If DataGridView1.CurrentCell.OwningColumn.Name = "RC_REMARK" Then
+
+            Dim tb As TextBox = TryCast(e.Control, TextBox)
+
+            If tb IsNot Nothing Then
+                RemoveHandler tb.KeyDown, AddressOf Remark_KeyDown
+                AddHandler tb.KeyDown, AddressOf Remark_KeyDown
+            End If
+
+        End If
+
+    End Sub
+
+    Private Sub Remark_KeyDown(sender As Object, e As KeyEventArgs)
+
+        If e.KeyCode = Keys.F1 Then
+
+            Try
+
+                If DataGridView1.CurrentRow Is Nothing Then Exit Sub
+
+                Dim tb As TextBox = DirectCast(sender, TextBox)
+
+                Dim remark As String = tb.Text.Trim()
+
+                DataGridView1.CurrentCell.Value = remark
+
+                DataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
+                DataGridView1.EndEdit()
+
+                SaveRemark()
+
+                e.SuppressKeyPress = True
+                e.Handled = True
+
+            Catch ex As Exception
+
+                MessageBox.Show(ex.Message,
+                            "Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
+
+            End Try
+
+        End If
+
+    End Sub
+
+    Private Sub SaveRemark()
+
+        Try
+
+            Dim arInv As String =
+            DataGridView1.CurrentRow.Cells("AR_INVNO").Value.ToString().Trim()
+
+            Dim remark As String = ""
+
+            If DataGridView1.CurrentRow.Cells("RC_REMARK").Value IsNot Nothing Then
+                remark = DataGridView1.CurrentRow.Cells("RC_REMARK").Value.ToString().Trim()
+            End If
+
+            Dim result As DialogResult = MessageBox.Show(
+            "Do you want to save this remark?",
+            "Confirm Save",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question)
+
+            If result = DialogResult.No Then
+                Exit Sub
+            End If
+
+            Using conn As New OleDbConnection(My.Settings.ConnString)
+
+                Dim sql As String =
+                "UPDATE AR SET RC_REMARK = ? WHERE AR_INVNO = ?"
+
+                Using cmd As New OleDbCommand(sql, conn)
+
+                    cmd.Parameters.AddWithValue("@p1", remark)
+                    cmd.Parameters.AddWithValue("@p2", arInv)
+
+                    conn.Open()
+
+                    Dim rowsAffected As Integer = cmd.ExecuteNonQuery()
+
+                    If rowsAffected > 0 Then
+
+                        MessageBox.Show("Remark saved successfully.",
+                                    "Success",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information)
+
+                    Else
+
+                        MessageBox.Show("No record was updated." &
+                                    vbCrLf &
+                                    "AR_INVNO = " & arInv,
+                                    "Warning",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning)
+
+                    End If
+
+                End Using
+
+            End Using
+
+        Catch ex As Exception
+
+            MessageBox.Show(ex.Message,
+                        "Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+
+        End Try
 
     End Sub
 
