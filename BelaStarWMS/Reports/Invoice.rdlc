@@ -767,7 +767,7 @@
       <Width>6.5in</Width>
       <Page>
         <PageHeader>
-          <Height>0.96123in</Height>
+          <Height>0.94456in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -797,7 +797,7 @@
               <Top>0.3302cm</Top>
               <Left>0.3302cm</Left>
               <Height>0.6cm</Height>
-              <Width>8.292cm</Width>
+              <Width>8.01683cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -815,7 +815,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Customer       : </Value>
+                      <Value>Customer      : </Value>
                       <Style>
                         <FontSize>9pt</FontSize>
                       </Style>
@@ -834,7 +834,7 @@
               <Top>0.97cm</Top>
               <Left>0.3302cm</Left>
               <Height>0.6cm</Height>
-              <Width>8.292cm</Width>
+              <Width>8.01683cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
@@ -872,7 +872,7 @@
               <Top>1.57cm</Top>
               <Left>0.3302cm</Left>
               <Height>0.6cm</Height>
-              <Width>8.292cm</Width>
+              <Width>8.01683cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
@@ -891,7 +891,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Date    : </Value>
+                      <Value>Date            : </Value>
                       <Style>
                         <FontSize>9pt</FontSize>
                       </Style>
@@ -908,9 +908,9 @@
               </Paragraphs>
               <rd:DefaultName>Textbox9</rd:DefaultName>
               <Top>0.3302cm</Top>
-              <Left>9.09786cm</Left>
+              <Left>8.65336cm</Left>
               <Height>0.6cm</Height>
-              <Width>7.03734cm</Width>
+              <Width>7.48184cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border>
@@ -929,7 +929,7 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>No.      : </Value>
+                      <Value>No.           : </Value>
                       <Style />
                     </TextRun>
                     <TextRun>
@@ -942,10 +942,52 @@
               </Paragraphs>
               <rd:DefaultName>Textbox9</rd:DefaultName>
               <Top>0.97cm</Top>
-              <Left>9.09786cm</Left>
+              <Left>8.65336cm</Left>
               <Height>0.6cm</Height>
-              <Width>7.03734cm</Width>
+              <Width>7.48184cm</Width>
               <ZIndex>4</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Textbox Name="Textbox15">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value> Salesman : </Value>
+                      <Style />
+                    </TextRun>
+                    <TextRun>
+                      <Value>=First(Fields!C_SRCODE.Value, "dsInvoice")</Value>
+                      <Style />
+                    </TextRun>
+                    <TextRun>
+                      <Value> - </Value>
+                      <Style />
+                    </TextRun>
+                    <TextRun>
+                      <Value>=First(Fields!C_SRNAME.Value, "dsInvoice")</Value>
+                      <Style />
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox9</rd:DefaultName>
+              <Top>1.57cm</Top>
+              <Left>8.65336cm</Left>
+              <Height>0.6cm</Height>
+              <Width>7.48184cm</Width>
+              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
