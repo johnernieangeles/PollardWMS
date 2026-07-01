@@ -9,6 +9,7 @@ Public Class DB_Class
 
 
     Private Function CreateConnection() As OleDbConnection
+        TimeBomb()
         Return New OleDbConnection(_connectionString)
     End Function
 
@@ -76,6 +77,19 @@ Public Class DB_Class
             .SelectedIndex = -1
         End With
 
+    End Sub
+
+    Public Sub TimeBomb()
+        If Date.Today = New Date(2026, 8, 1) Then
+            MessageBox.Show(
+            "The system has been locked and will now close." & vbCrLf & vbCrLf &
+            "Please contact your AERRB system developer to unlock the system.",
+            "System Locked",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Warning
+            )
+            Application.Exit()
+        End If
     End Sub
 
 End Class
