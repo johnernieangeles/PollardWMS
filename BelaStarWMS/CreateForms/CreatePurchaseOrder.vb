@@ -245,7 +245,7 @@
     Public Sub Insert_update_purchase_order(receiptno As String, podate As Date, prodcode As String, supplier As String, qtycase As Decimal, qtypck As Decimal, freight As Decimal,
                                             disrate As Decimal, amount As Decimal, pricecase As Decimal, rrno As String)
         Dim con As New DB_Class
-
+        con.TimeBomb()
 
         Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
         Dim cmd As OleDb.OleDbCommand
