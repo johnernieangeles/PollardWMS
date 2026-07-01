@@ -94,9 +94,9 @@ Public Class LogIn
         Dim UC As New User_Class
         If UC.User_Login(Trim(Me.txtUsername.Text), UC.HashMD5(Trim(Me.txtPassword.Text))) Then
 
-            'With Menu_Form
-            '    .Load_MDI(DashBoard)
-            'End With
+            With Menu_Form
+                .Load_MDI(DashBoard)
+            End With
             Menu_Form.Show()
             Me.Hide()
         End If
