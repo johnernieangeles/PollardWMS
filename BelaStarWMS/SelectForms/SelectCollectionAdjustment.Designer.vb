@@ -22,13 +22,14 @@ Partial Class SelectCollectionAdjustment
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.dgvColAdj = New Krypton.Toolkit.KryptonDataGridView()
         Me.KryptonPanel2 = New Krypton.Toolkit.KryptonPanel()
         Me.btnDELETE = New System.Windows.Forms.Button()
         Me.btnFIND = New System.Windows.Forms.Button()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.btnCancel = New System.Windows.Forms.Button()
         CType(Me.dgvColAdj, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel2.SuspendLayout()
@@ -50,10 +51,10 @@ Partial Class SelectCollectionAdjustment
         Me.dgvColAdj.Name = "dgvColAdj"
         Me.dgvColAdj.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007Blue
         Me.dgvColAdj.ReadOnly = True
-        DataGridViewCellStyle1.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dgvColAdj.RowsDefaultCellStyle = DataGridViewCellStyle1
+        DataGridViewCellStyle3.Font = New System.Drawing.Font("Times New Roman", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dgvColAdj.RowsDefaultCellStyle = DataGridViewCellStyle3
         Me.dgvColAdj.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgvColAdj.Size = New System.Drawing.Size(800, 361)
+        Me.dgvColAdj.Size = New System.Drawing.Size(994, 361)
         Me.dgvColAdj.StateCommon.Background.Color1 = System.Drawing.Color.White
         Me.dgvColAdj.StateCommon.Background.Color2 = System.Drawing.Color.White
         Me.dgvColAdj.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
@@ -68,12 +69,13 @@ Partial Class SelectCollectionAdjustment
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.btnCancel)
         Me.KryptonPanel2.Controls.Add(Me.btnDELETE)
         Me.KryptonPanel2.Controls.Add(Me.btnFIND)
         Me.KryptonPanel2.Dock = System.Windows.Forms.DockStyle.Bottom
         Me.KryptonPanel2.Location = New System.Drawing.Point(0, 394)
         Me.KryptonPanel2.Name = "KryptonPanel2"
-        Me.KryptonPanel2.Size = New System.Drawing.Size(800, 56)
+        Me.KryptonPanel2.Size = New System.Drawing.Size(994, 56)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 3
         '
@@ -87,7 +89,7 @@ Partial Class SelectCollectionAdjustment
         Me.btnDELETE.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnDELETE.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnDELETE.ForeColor = System.Drawing.Color.White
-        Me.btnDELETE.Location = New System.Drawing.Point(200, 8)
+        Me.btnDELETE.Location = New System.Drawing.Point(187, 10)
         Me.btnDELETE.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnDELETE.Name = "btnDELETE"
         Me.btnDELETE.Size = New System.Drawing.Size(195, 37)
@@ -104,7 +106,7 @@ Partial Class SelectCollectionAdjustment
         Me.btnFIND.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnFIND.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnFIND.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnFIND.Location = New System.Drawing.Point(411, 10)
+        Me.btnFIND.Location = New System.Drawing.Point(404, 10)
         Me.btnFIND.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnFIND.Name = "btnFIND"
         Me.btnFIND.Size = New System.Drawing.Size(195, 37)
@@ -118,7 +120,7 @@ Partial Class SelectCollectionAdjustment
         Me.KryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.KryptonPanel1.Location = New System.Drawing.Point(0, 0)
         Me.KryptonPanel1.Name = "KryptonPanel1"
-        Me.KryptonPanel1.Size = New System.Drawing.Size(800, 33)
+        Me.KryptonPanel1.Size = New System.Drawing.Size(994, 33)
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 4
         '
@@ -128,16 +130,33 @@ Partial Class SelectCollectionAdjustment
         Me.Label1.AutoSize = True
         Me.Label1.BackColor = System.Drawing.Color.Transparent
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(289, 6)
+        Me.Label1.Location = New System.Drawing.Point(386, 6)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(213, 24)
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Collection Adjustment"
         '
+        'btnCancel
+        '
+        Me.btnCancel.Anchor = System.Windows.Forms.AnchorStyles.None
+        Me.btnCancel.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.ForeColor = System.Drawing.Color.White
+        Me.btnCancel.Location = New System.Drawing.Point(620, 10)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(195, 37)
+        Me.btnCancel.TabIndex = 14
+        Me.btnCancel.Text = "CANCEL"
+        Me.btnCancel.UseVisualStyleBackColor = False
+        '
         'SelectCollectionAdjustment
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
-        Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.ClientSize = New System.Drawing.Size(994, 450)
         Me.ControlBox = False
         Me.Controls.Add(Me.dgvColAdj)
         Me.Controls.Add(Me.KryptonPanel1)
@@ -160,4 +179,5 @@ Partial Class SelectCollectionAdjustment
     Friend WithEvents Label1 As Label
     Friend WithEvents btnDELETE As Button
     Friend WithEvents btnFIND As Button
+    Friend WithEvents btnCancel As Button
 End Class
