@@ -31,18 +31,20 @@ Public Class SelectCollectionAdjustment
 
         Dim spacing As Integer = 10
 
-        Dim totalWidth As Integer =
-            btnDELETE.Width + btnFIND.Width + spacing
+        Dim buttons() As Button = {btnDELETE, btnFIND, btnCancel}
 
-        Dim startX As Integer =
-            (KryptonPanel2.ClientSize.Width - totalWidth) \ 2
+        Dim totalWidth As Integer = buttons.Sum(Function(b) b.Width) + (spacing * (buttons.Length - 1))
 
-        btnDELETE.Left = startX
-        btnFIND.Left = btnDELETE.Right + spacing
+        Dim startX As Integer = (KryptonPanel2.ClientSize.Width - totalWidth) \ 2
+        Dim x As Integer = startX
 
-        btnDELETE.Top = (KryptonPanel2.ClientSize.Height - btnDELETE.Height) \ 2
-        btnFIND.Top = btnDELETE.Top
+        Dim topPos As Integer = (KryptonPanel2.ClientSize.Height - buttons(0).Height) \ 2
 
+        For Each btn As Button In buttons
+            btn.Left = x
+            btn.Top = topPos
+            x += btn.Width + spacing
+        Next
     End Sub
 
     Private Sub btnFIND_Click(sender As Object, e As EventArgs) Handles btnFIND.Click
@@ -110,5 +112,18 @@ Public Class SelectCollectionAdjustment
             End If
         End With
 
+    End Sub
+
+    Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
+    End Sub
+
+    Private Sub SelectCollectionAdjustment_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub SelectCollectionAdjustment_Resize(sender As Object, e As EventArgs) Handles Me.Resize
+        CenterLabel()
     End Sub
 End Class

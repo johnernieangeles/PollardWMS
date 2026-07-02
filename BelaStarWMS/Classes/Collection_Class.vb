@@ -89,7 +89,7 @@ Public Class Collection_Class
         ISNULL(AGENT.ASALESMAN,'') AS 'Salesman Name'
         FROM COLLECT
         LEFT JOIN AGENT ON COLLECT.SMANCODE = AGENT.ACODE
-        WHERE CAST(INV_DATE AS DATE) = '" & invdate.ToString("MM/dd/yyyy") & "' AND COL_INVNO = " & invNo & " AND COL_CODE = '" & custcode & "'", CommandType.Text)
+        WHERE CAST(INV_DATE AS DATE) = CAST('" & invdate.ToString("MM/dd/yyyy") & "' AS DATE) AND COL_INVNO = " & invNo & " AND COL_CODE = '" & custcode & "'", CommandType.Text)
         dgv.DataSource = dt
     End Sub
 

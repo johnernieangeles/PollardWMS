@@ -8,15 +8,16 @@ Public Class CreateReturnedChecks
     Private Sub CreateReturnedChecks_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         txtMemoNum.Focus()
         txtMemoNum.Text = Select_NewAR()
+        CenterContent()
     End Sub
 
-    Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtMemoNum.KeyPress
+    Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs)
         If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
     End Sub
 
-    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
+    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs)
         If e.KeyChar = ChrW(Keys.Enter) Then
             txtScode.Focus()
         ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
@@ -57,7 +58,7 @@ Public Class CreateReturnedChecks
         End Try
     End Sub
 
-    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
+    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs)
         If txtCustCode.Text <> "" Then
             Select_Customer()
         Else
@@ -70,7 +71,7 @@ Public Class CreateReturnedChecks
         End If
     End Sub
 
-    Private Sub txtAmount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtAmount.KeyPress
+    Private Sub txtAmount_KeyPress(sender As Object, e As KeyPressEventArgs)
         If Char.IsDigit(e.KeyChar) OrElse
        e.KeyChar = ChrW(Keys.Back) Then
             e.Handled = False
@@ -111,7 +112,7 @@ Public Class CreateReturnedChecks
         End Try
     End Sub
 
-    Private Sub txtScode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtScode.KeyPress
+    Private Sub txtScode_KeyPress(sender As Object, e As KeyPressEventArgs)
         If e.KeyChar = ChrW(Keys.Enter) Then
             txtScode.Focus()
         ElseIf Not Char.IsLetterOrDigit(e.KeyChar) AndAlso Not Char.IsControl(e.KeyChar) Then
@@ -119,7 +120,7 @@ Public Class CreateReturnedChecks
         End If
     End Sub
 
-    Private Sub txtScode_Validating(sender As Object, e As CancelEventArgs) Handles txtScode.Validating
+    Private Sub txtScode_Validating(sender As Object, e As CancelEventArgs)
         If txtScode.Text <> "" Then
             Select_Salesman()
         Else
@@ -145,13 +146,13 @@ Public Class CreateReturnedChecks
         Return LastInvno
     End Function
 
-    Private Sub txtAmount_Validating(sender As Object, e As CancelEventArgs) Handles txtAmount.Validating
+    Private Sub txtAmount_Validating(sender As Object, e As CancelEventArgs)
         If txtAmount.Text <> "" Then
             txtAmount.Text = CDbl(txtAmount.Text.Replace(",", "")).ToString("N2")
         End If
     End Sub
 
-    Private Sub btnReset_Click(sender As Object, e As EventArgs) Handles btnReset.Click
+    Private Sub btnReset_Click(sender As Object, e As EventArgs)
         Reset_RC()
     End Sub
 
@@ -169,13 +170,13 @@ Public Class CreateReturnedChecks
         txtMemoNum.Focus()
     End Sub
 
-    Private Sub dtpTransDate_ValueChanged(sender As Object, e As EventArgs) Handles dtpTransDate.ValueChanged
+    Private Sub dtpTransDate_ValueChanged(sender As Object, e As EventArgs)
         If txtTerm.Text <> "" Then
             dtpDue.Value = dtpTransDate.Value.AddDays(CInt(txtTerm.Text))
         End If
     End Sub
 
-    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+    Private Sub btnSave_Click(sender As Object, e As EventArgs)
 
         If txtMemoNum.Text = "" Then
             MessageBox.Show("Please enter a Memo Number.", "Memo Number", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -232,5 +233,25 @@ Public Class CreateReturnedChecks
         Catch ex As Exception
             MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
         End Try
+    End Sub
+
+    Private Sub CreateReturnedChecks_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub CenterContent()
+
+        Panel1.Left = (Me.ClientSize.Width - Panel1.Width) \ 2
+        Panel1.Top = (Me.ClientSize.Height - Panel1.Height) \ 2
+
+    End Sub
+
+    Private Sub CreateReturnedChecks_Resize(sender As Object, e As EventArgs) Handles Me.Resize
+        CenterContent()
+    End Sub
+
+    Private Sub btnCancel_Click_1(sender As Object, e As EventArgs) Handles btnCancel.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
     End Sub
 End Class
