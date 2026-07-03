@@ -3,30 +3,7 @@
 Public Class SelectCollectionAdjustment
     Private Sub SelectCollectionAdjustmen_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         CenterLabel()
-        Dim frm As New CreateCollectionAdjustment()
 
-        If frm.ShowDialog() = DialogResult.OK Then
-
-            Dim invDate As Date = frm.InvoiceDate
-            Dim invNo As String = frm.InvoiceNumber
-            Dim custCode As String = frm.CustomerCode
-
-            Try
-                Dim objCollection As New Collection_Class
-                objCollection.Load_Collection_Adjustment(dgvColAdj, invDate, invNo, custCode)
-                If dgvColAdj.Rows.Count > 0 Then
-                    btnDELETE.Enabled = True
-                Else
-                    btnDELETE.Enabled = False
-                End If
-            Catch ex As Exception
-                MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
-            End Try
-
-        Else
-            Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
-            parent.Load_MDI(New DashBoard())
-        End If
     End Sub
     Private Sub CenterLabel()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -124,6 +101,31 @@ Public Class SelectCollectionAdjustment
 
     Private Sub SelectCollectionAdjustment_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         Me.WindowState = FormWindowState.Maximized
+        Dim frm As New CreateCollectionAdjustment()
+
+        If frm.ShowDialog() = DialogResult.OK Then
+
+            Dim invDate As Date = frm.InvoiceDate
+            Dim invNo As String = frm.InvoiceNumber
+            Dim custCode As String = frm.CustomerCode
+
+            Try
+                Dim objCollection As New Collection_Class
+                objCollection.Load_Collection_Adjustment(dgvColAdj, invDate, invNo, custCode)
+                If dgvColAdj.Rows.Count > 0 Then
+                    btnDELETE.Enabled = True
+                Else
+                    btnDELETE.Enabled = False
+                End If
+            Catch ex As Exception
+                MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
+            End Try
+
+        Else
+            Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+            Me.Close()
+            parent.Load_MDI(New DashBoard())
+        End If
     End Sub
 
     Private Sub SelectCollectionAdjustment_Resize(sender As Object, e As EventArgs) Handles Me.Resize
