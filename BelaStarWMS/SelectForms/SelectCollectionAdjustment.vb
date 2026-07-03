@@ -23,6 +23,9 @@ Public Class SelectCollectionAdjustment
                 MsgBox(ex.Message, MsgBoxStyle.Critical, "ERROR")
             End Try
 
+        Else
+            Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+            parent.Load_MDI(New DashBoard())
         End If
     End Sub
     Private Sub CenterLabel()
