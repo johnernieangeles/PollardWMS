@@ -32,6 +32,8 @@ Partial Class Report_SummaryPerInvoice
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.cbSalesman = New System.Windows.Forms.ComboBox()
+        Me.Label4 = New System.Windows.Forms.Label()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -62,6 +64,8 @@ Partial Class Report_SummaryPerInvoice
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.cbSalesman)
+        Me.KryptonPanel2.Controls.Add(Me.Label4)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateTo)
         Me.KryptonPanel2.Controls.Add(Me.Label3)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateFrom)
@@ -80,7 +84,7 @@ Partial Class Report_SummaryPerInvoice
         Me.dtpDateTo.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateTo.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateTo.Location = New System.Drawing.Point(354, 6)
+        Me.dtpDateTo.Location = New System.Drawing.Point(758, 6)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(151, 21)
         Me.dtpDateTo.TabIndex = 6
@@ -90,7 +94,7 @@ Partial Class Report_SummaryPerInvoice
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(273, 7)
+        Me.Label3.Location = New System.Drawing.Point(677, 7)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(78, 20)
         Me.Label3.TabIndex = 5
@@ -101,7 +105,7 @@ Partial Class Report_SummaryPerInvoice
         Me.dtpDateFrom.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateFrom.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateFrom.Location = New System.Drawing.Point(114, 5)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(518, 5)
         Me.dtpDateFrom.Name = "dtpDateFrom"
         Me.dtpDateFrom.Size = New System.Drawing.Size(153, 21)
         Me.dtpDateFrom.TabIndex = 4
@@ -109,7 +113,7 @@ Partial Class Report_SummaryPerInvoice
         'btnClose
         '
         Me.btnClose.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnClose.Location = New System.Drawing.Point(612, 5)
+        Me.btnClose.Location = New System.Drawing.Point(1016, 5)
         Me.btnClose.Name = "btnClose"
         Me.btnClose.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnClose.Size = New System.Drawing.Size(77, 22)
@@ -132,7 +136,7 @@ Partial Class Report_SummaryPerInvoice
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(517, 5)
+        Me.btnNew.Location = New System.Drawing.Point(921, 5)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -157,7 +161,7 @@ Partial Class Report_SummaryPerInvoice
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.Transparent
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(3, 6)
+        Me.Label2.Location = New System.Drawing.Point(407, 6)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(104, 20)
         Me.Label2.TabIndex = 1
@@ -171,6 +175,28 @@ Partial Class Report_SummaryPerInvoice
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
         Me.ReportViewer1.TabIndex = 8
+        '
+        'cbSalesman
+        '
+        Me.cbSalesman.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend
+        Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
+        Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbSalesman.FormattingEnabled = True
+        Me.cbSalesman.Location = New System.Drawing.Point(100, 4)
+        Me.cbSalesman.Name = "cbSalesman"
+        Me.cbSalesman.Size = New System.Drawing.Size(297, 24)
+        Me.cbSalesman.TabIndex = 25
+        '
+        'Label4
+        '
+        Me.Label4.AutoSize = True
+        Me.Label4.BackColor = System.Drawing.Color.Transparent
+        Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.Location = New System.Drawing.Point(8, 5)
+        Me.Label4.Name = "Label4"
+        Me.Label4.Size = New System.Drawing.Size(98, 20)
+        Me.Label4.TabIndex = 24
+        Me.Label4.Text = "Salesman: "
         '
         'Report_SummaryPerInvoice
         '
@@ -204,4 +230,6 @@ Partial Class Report_SummaryPerInvoice
     Friend WithEvents dtpDateTo As DateTimePicker
     Friend WithEvents Label3 As Label
     Friend WithEvents dtpDateFrom As DateTimePicker
+    Friend WithEvents cbSalesman As ComboBox
+    Friend WithEvents Label4 As Label
 End Class
