@@ -74,6 +74,10 @@ Partial Class Menu_Form
         Me.CategoryToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.RouteToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.UsersToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.UserToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BackUpDatabaseToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.RestoreDatabaseToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.LogOutToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.UserLabel = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -182,43 +186,43 @@ Partial Class Menu_Form
         'PurchaseOrderToolStripMenuItem
         '
         Me.PurchaseOrderToolStripMenuItem.Name = "PurchaseOrderToolStripMenuItem"
-        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.PurchaseOrderToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.PurchaseOrderToolStripMenuItem.Text = "Purchase Order"
         '
         'WarehouseReceivingToolStripMenuItem
         '
         Me.WarehouseReceivingToolStripMenuItem.Name = "WarehouseReceivingToolStripMenuItem"
-        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.WarehouseReceivingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.WarehouseReceivingToolStripMenuItem.Text = "Warehouse Receiving"
         '
         'PurchaseAdjustmentToolStripMenuItem
         '
         Me.PurchaseAdjustmentToolStripMenuItem.Name = "PurchaseAdjustmentToolStripMenuItem"
-        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.PurchaseAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.PurchaseAdjustmentToolStripMenuItem.Text = "Purchase Adjustment"
         '
         'SalesDataEntryToolStripMenuItem
         '
         Me.SalesDataEntryToolStripMenuItem.Name = "SalesDataEntryToolStripMenuItem"
-        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.SalesDataEntryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.SalesDataEntryToolStripMenuItem.Text = "Sales Data Entry"
         '
         'InvoicingPrintingToolStripMenuItem
         '
         Me.InvoicingPrintingToolStripMenuItem.Name = "InvoicingPrintingToolStripMenuItem"
-        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.InvoicingPrintingToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.InvoicingPrintingToolStripMenuItem.Text = "Invoicing/Printing"
         '
         'SalesAdjustmentToolStripMenuItem
         '
         Me.SalesAdjustmentToolStripMenuItem.Name = "SalesAdjustmentToolStripMenuItem"
-        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.SalesAdjustmentToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.SalesAdjustmentToolStripMenuItem.Text = "Sales Adjustment"
         '
         'LoadingSummaryToolStripMenuItem
         '
         Me.LoadingSummaryToolStripMenuItem.Name = "LoadingSummaryToolStripMenuItem"
-        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.LoadingSummaryToolStripMenuItem.Size = New System.Drawing.Size(236, 26)
         Me.LoadingSummaryToolStripMenuItem.Text = "Loading Summary"
         '
         'ReceivablesToolStripMenuItem
@@ -453,12 +457,37 @@ Partial Class Menu_Form
         '
         'UsersToolStripMenuItem
         '
+        Me.UsersToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.UserToolStripMenuItem, Me.BackUpDatabaseToolStripMenuItem, Me.RestoreDatabaseToolStripMenuItem, Me.LogOutToolStripMenuItem})
         Me.UsersToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.UsersToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.UsersToolStripMenuItem.Name = "UsersToolStripMenuItem"
         Me.UsersToolStripMenuItem.Padding = New System.Windows.Forms.Padding(4, 0, 10, 0)
-        Me.UsersToolStripMenuItem.Size = New System.Drawing.Size(68, 41)
-        Me.UsersToolStripMenuItem.Text = "Users"
+        Me.UsersToolStripMenuItem.Size = New System.Drawing.Size(83, 41)
+        Me.UsersToolStripMenuItem.Text = "Utilities"
+        '
+        'UserToolStripMenuItem
+        '
+        Me.UserToolStripMenuItem.Name = "UserToolStripMenuItem"
+        Me.UserToolStripMenuItem.Size = New System.Drawing.Size(208, 26)
+        Me.UserToolStripMenuItem.Text = "Users"
+        '
+        'BackUpDatabaseToolStripMenuItem
+        '
+        Me.BackUpDatabaseToolStripMenuItem.Name = "BackUpDatabaseToolStripMenuItem"
+        Me.BackUpDatabaseToolStripMenuItem.Size = New System.Drawing.Size(208, 26)
+        Me.BackUpDatabaseToolStripMenuItem.Text = "BackUp Database"
+        '
+        'RestoreDatabaseToolStripMenuItem
+        '
+        Me.RestoreDatabaseToolStripMenuItem.Name = "RestoreDatabaseToolStripMenuItem"
+        Me.RestoreDatabaseToolStripMenuItem.Size = New System.Drawing.Size(208, 26)
+        Me.RestoreDatabaseToolStripMenuItem.Text = "Restore Database"
+        '
+        'LogOutToolStripMenuItem
+        '
+        Me.LogOutToolStripMenuItem.Name = "LogOutToolStripMenuItem"
+        Me.LogOutToolStripMenuItem.Size = New System.Drawing.Size(208, 26)
+        Me.LogOutToolStripMenuItem.Text = "Log Out"
         '
         'Panel1
         '
@@ -498,7 +527,7 @@ Partial Class Menu_Form
         Me.Label1.Location = New System.Drawing.Point(0, 5)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(186, 16)
+        Me.Label1.Size = New System.Drawing.Size(185, 16)
         Me.Label1.TabIndex = 3
         Me.Label1.Text = "BELA STAR SYSTEM INC"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopRight
@@ -539,6 +568,7 @@ Partial Class Menu_Form
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox2.BackColor = System.Drawing.Color.Transparent
+        Me.PictureBox2.Image = Global.BelaStarWMS.My.Resources.Resources.Gemini_Generated_Image_wbccq5wbccq5wbcc_removebg_preview
         Me.PictureBox2.Location = New System.Drawing.Point(186, -1)
         Me.PictureBox2.Name = "PictureBox2"
         Me.PictureBox2.Size = New System.Drawing.Size(108, 39)
@@ -557,7 +587,7 @@ Partial Class Menu_Form
         Me.Label3.ForeColor = System.Drawing.Color.White
         Me.Label3.Location = New System.Drawing.Point(63, 10)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(113, 16)
+        Me.Label3.Size = New System.Drawing.Size(112, 16)
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "POWERED BY:"
         '
@@ -650,4 +680,8 @@ Partial Class Menu_Form
     Friend WithEvents SalesmanToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents CategoryToolStripMenuItem1 As ToolStripMenuItem
     Friend WithEvents RouteToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents UserToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents BackUpDatabaseToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents RestoreDatabaseToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents LogOutToolStripMenuItem As ToolStripMenuItem
 End Class

@@ -34,6 +34,8 @@ Partial Class Report_perCustomerSKU
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.Label5 = New System.Windows.Forms.Label()
+        Me.txtCustCode = New System.Windows.Forms.TextBox()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -46,7 +48,7 @@ Partial Class Report_perCustomerSKU
         Me.KryptonPanel1.Dock = System.Windows.Forms.DockStyle.Top
         Me.KryptonPanel1.Location = New System.Drawing.Point(0, 0)
         Me.KryptonPanel1.Name = "KryptonPanel1"
-        Me.KryptonPanel1.Size = New System.Drawing.Size(1330, 33)
+        Me.KryptonPanel1.Size = New System.Drawing.Size(1494, 33)
         Me.KryptonPanel1.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel1.TabIndex = 8
         '
@@ -56,7 +58,7 @@ Partial Class Report_perCustomerSKU
         Me.Label1.AutoSize = True
         Me.Label1.BackColor = System.Drawing.Color.Transparent
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(473, 6)
+        Me.Label1.Location = New System.Drawing.Point(555, 6)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(308, 24)
         Me.Label1.TabIndex = 0
@@ -64,6 +66,8 @@ Partial Class Report_perCustomerSKU
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.Label5)
+        Me.KryptonPanel2.Controls.Add(Me.txtCustCode)
         Me.KryptonPanel2.Controls.Add(Me.cbSalesman)
         Me.KryptonPanel2.Controls.Add(Me.Label4)
         Me.KryptonPanel2.Controls.Add(Me.dtpDateTo)
@@ -75,7 +79,7 @@ Partial Class Report_perCustomerSKU
         Me.KryptonPanel2.Dock = System.Windows.Forms.DockStyle.Top
         Me.KryptonPanel2.Location = New System.Drawing.Point(0, 33)
         Me.KryptonPanel2.Name = "KryptonPanel2"
-        Me.KryptonPanel2.Size = New System.Drawing.Size(1330, 33)
+        Me.KryptonPanel2.Size = New System.Drawing.Size(1494, 33)
         Me.KryptonPanel2.StateCommon.Color1 = System.Drawing.Color.White
         Me.KryptonPanel2.TabIndex = 9
         '
@@ -85,9 +89,9 @@ Partial Class Report_perCustomerSKU
         Me.cbSalesman.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems
         Me.cbSalesman.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cbSalesman.FormattingEnabled = True
-        Me.cbSalesman.Location = New System.Drawing.Point(98, 4)
+        Me.cbSalesman.Location = New System.Drawing.Point(390, 4)
         Me.cbSalesman.Name = "cbSalesman"
-        Me.cbSalesman.Size = New System.Drawing.Size(297, 24)
+        Me.cbSalesman.Size = New System.Drawing.Size(273, 24)
         Me.cbSalesman.TabIndex = 18
         '
         'Label4
@@ -95,7 +99,7 @@ Partial Class Report_perCustomerSKU
         Me.Label4.AutoSize = True
         Me.Label4.BackColor = System.Drawing.Color.Transparent
         Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(5, 5)
+        Me.Label4.Location = New System.Drawing.Point(297, 5)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(98, 20)
         Me.Label4.TabIndex = 7
@@ -106,7 +110,7 @@ Partial Class Report_perCustomerSKU
         Me.dtpDateTo.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateTo.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateTo.Location = New System.Drawing.Point(765, 6)
+        Me.dtpDateTo.Location = New System.Drawing.Point(1057, 6)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(159, 21)
         Me.dtpDateTo.TabIndex = 3
@@ -116,7 +120,7 @@ Partial Class Report_perCustomerSKU
         Me.Label3.AutoSize = True
         Me.Label3.BackColor = System.Drawing.Color.Transparent
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(684, 7)
+        Me.Label3.Location = New System.Drawing.Point(976, 7)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(78, 20)
         Me.Label3.TabIndex = 5
@@ -127,7 +131,7 @@ Partial Class Report_perCustomerSKU
         Me.dtpDateFrom.CustomFormat = "MMMM dd, yyyy"
         Me.dtpDateFrom.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateFrom.Location = New System.Drawing.Point(512, 5)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(804, 5)
         Me.dtpDateFrom.Name = "dtpDateFrom"
         Me.dtpDateFrom.Size = New System.Drawing.Size(158, 21)
         Me.dtpDateFrom.TabIndex = 2
@@ -135,7 +139,7 @@ Partial Class Report_perCustomerSKU
         'btnClose
         '
         Me.btnClose.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnClose.Location = New System.Drawing.Point(1039, 6)
+        Me.btnClose.Location = New System.Drawing.Point(1329, 6)
         Me.btnClose.Name = "btnClose"
         Me.btnClose.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnClose.Size = New System.Drawing.Size(77, 22)
@@ -158,7 +162,7 @@ Partial Class Report_perCustomerSKU
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(944, 6)
+        Me.btnNew.Location = New System.Drawing.Point(1236, 6)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -183,7 +187,7 @@ Partial Class Report_perCustomerSKU
         Me.Label2.AutoSize = True
         Me.Label2.BackColor = System.Drawing.Color.Transparent
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(401, 6)
+        Me.Label2.Location = New System.Drawing.Point(693, 6)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(104, 20)
         Me.Label2.TabIndex = 1
@@ -195,13 +199,32 @@ Partial Class Report_perCustomerSKU
         Me.ReportViewer1.Location = New System.Drawing.Point(0, 66)
         Me.ReportViewer1.Name = "ReportViewer1"
         Me.ReportViewer1.ServerReport.BearerToken = Nothing
-        Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
+        Me.ReportViewer1.Size = New System.Drawing.Size(1494, 503)
         Me.ReportViewer1.TabIndex = 10
+        '
+        'Label5
+        '
+        Me.Label5.AutoSize = True
+        Me.Label5.BackColor = System.Drawing.Color.Transparent
+        Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.Location = New System.Drawing.Point(4, 5)
+        Me.Label5.Name = "Label5"
+        Me.Label5.Size = New System.Drawing.Size(143, 20)
+        Me.Label5.TabIndex = 19
+        Me.Label5.Text = "Customer Code: "
+        '
+        'txtCustCode
+        '
+        Me.txtCustCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCustCode.Location = New System.Drawing.Point(148, 3)
+        Me.txtCustCode.Name = "txtCustCode"
+        Me.txtCustCode.Size = New System.Drawing.Size(137, 26)
+        Me.txtCustCode.TabIndex = 20
         '
         'Report_perCustomerSKU
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
-        Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ClientSize = New System.Drawing.Size(1494, 569)
         Me.ControlBox = False
         Me.Controls.Add(Me.ReportViewer1)
         Me.Controls.Add(Me.KryptonPanel2)
@@ -232,4 +255,6 @@ Partial Class Report_perCustomerSKU
     Friend WithEvents ReportViewer1 As Microsoft.Reporting.WinForms.ReportViewer
     Friend WithEvents Label4 As Label
     Friend WithEvents cbSalesman As ComboBox
+    Friend WithEvents Label5 As Label
+    Friend WithEvents txtCustCode As TextBox
 End Class
