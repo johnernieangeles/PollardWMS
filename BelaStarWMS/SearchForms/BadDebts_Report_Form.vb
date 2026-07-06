@@ -92,7 +92,7 @@ Public Class BadDebts_Report_Form
             )
 
             Dim rptParam As New ReportParameter("Agent",
-    If(String.IsNullOrEmpty(agent), "All Agents", agent))
+    If(String.IsNullOrEmpty(agent), "All Agents", cboAgent.Text))
             rvBadDebts.LocalReport.SetParameters(rptParam)
 
             Dim pgSettings As New PageSettings()

@@ -55,7 +55,7 @@ Public Class Receivable_Town_Report_Form
 
                 conn.Open()
 
-                Dim query As String = "SELECT ROUTE_CODE FROM ROUTE Order by ROUTE_NAME Asc"
+                Dim query As String = "SELECT " & "ROUTE_CODE, " & "ROUTE_NAME, " & "ROUTE_CODE + ' - ' + ROUTE_NAME AS DisplayText " & "FROM ROUTE order by ROUTE_CODE asc"
 
                 Using cmd As New OleDbCommand(query, conn)
 
@@ -65,15 +65,15 @@ Public Class Receivable_Town_Report_Form
                     da.Fill(dt)
 
                     cbTown1.DataSource = dt.Copy()
-                    cbTown1.DisplayMember = "ROUTE_CODE"
+                    cbTown1.DisplayMember = "DisplayText"
                     cbTown1.ValueMember = "ROUTE_CODE"
 
                     cbTown2.DataSource = dt.Copy()
-                    cbTown2.DisplayMember = "ROUTE_CODE"
+                    cbTown2.DisplayMember = "DisplayText"
                     cbTown2.ValueMember = "ROUTE_CODE"
 
                     cbTown3.DataSource = dt.Copy()
-                    cbTown3.DisplayMember = "ROUTE_CODE"
+                    cbTown3.DisplayMember = "DisplayText"
                     cbTown3.ValueMember = "ROUTE_CODE"
 
                     cbTown1.SelectedIndex = -1
@@ -178,12 +178,23 @@ Public Class Receivable_Town_Report_Form
             pgSettings.Landscape = True
             pgSettings.Margins = New Printing.Margins(0, 0, 0, 0)
 
+            Dim folioFound As Boolean = False
+
             For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
-                If ps.PaperName.ToUpper().Contains("LETTER") Then
+                If ps.PaperName.ToUpper().Contains("FOLIO") Then
                     pgSettings.PaperSize = ps
+                    folioFound = True
                     Exit For
                 End If
             Next
+
+            If Not folioFound Then
+                Try
+                    pgSettings.PaperSize = New Printing.PaperSize("Folio", 850, 1300)
+                Catch ex As Exception
+                    MessageBox.Show("Folio paper size is not available on this printer.")
+                End Try
+            End If
 
             rvTown.SetPageSettings(pgSettings)
 
