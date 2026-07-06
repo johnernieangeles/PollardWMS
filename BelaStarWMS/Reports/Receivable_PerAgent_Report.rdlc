@@ -1561,10 +1561,22 @@ Tel:  (044) 676-16-10</Value>
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>0.32514in</Height>
+          <Height>0.59944in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
+            <Rectangle Name="Rectangle1">
+              <KeepTogether>true</KeepTogether>
+              <Top>0.06944in</Top>
+              <Left>0.06708in</Left>
+              <Height>0.45833in</Height>
+              <Width>8.22916in</Width>
+              <Style>
+                <Border>
+                  <Style>Solid</Style>
+                </Border>
+              </Style>
+            </Rectangle>
             <Textbox Name="Textbox1">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -1582,10 +1594,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.04167in</Top>
-              <Left>0.05778in</Left>
+              <Top>0.16667in</Top>
+              <Left>0.18278in</Left>
               <Height>0.25in</Height>
               <Width>4.31249in</Width>
+              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1616,11 +1629,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox3</rd:DefaultName>
-              <Top>0.02778in</Top>
-              <Left>5.03694in</Left>
+              <Top>0.16667in</Top>
+              <Left>4.91194in</Left>
               <Height>0.25in</Height>
               <Width>3.25in</Width>
-              <ZIndex>1</ZIndex>
+              <ZIndex>2</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>

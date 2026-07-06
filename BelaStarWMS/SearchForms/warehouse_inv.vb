@@ -68,4 +68,8 @@ Public Class warehouse_inv
 
     End Sub
 
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
+        Me.Close()
+        Menu_Form.Load_MDI(DashBoard)
+    End Sub
 End Class
