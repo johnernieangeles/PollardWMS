@@ -576,6 +576,13 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Resources\folder_masterfile.png" />
+    <Content Include="Resources\inventory.png" />
+    <Content Include="Resources\money.png" />
+    <Content Include="Resources\reports.png" />
+    <Content Include="Resources\takeover.png" />
+    <Content Include="Resources\transaction-history.png" />
+    <Content Include="Resources\utility.png" />
     <EmbeddedResource Include="CreateForms\CreateCollection.resx">
       <DependentUpon>CreateCollection.vb</DependentUpon>
     </EmbeddedResource>
@@ -937,6 +944,7 @@
   <ItemGroup>
     <Content Include="Resources\ChatGPT Image Mar 26, 2026, 04_52_29 PM.png" />
     <Content Include="Resources\download.jpg" />
+    <Content Include="Resources\folder.png" />
     <Content Include="Resources\Gemini_Generated_Image_wbccq5wbccq5wbcc-removebg-preview.png" />
     <Content Include="Resources\Gemini_Generated_Image_wbccq5wbccq5wbcc.png" />
   </ItemGroup>
