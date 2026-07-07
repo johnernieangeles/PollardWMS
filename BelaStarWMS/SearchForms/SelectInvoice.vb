@@ -59,8 +59,10 @@ Public Class SelectInvoice
         rpt.SetDisplayMode(DisplayMode.PrintLayout)
         rpt.ZoomMode = ZoomMode.Percent
         rpt.ZoomPercent = 100
+        Dim ps As New Printing.PaperSize("Custom", 650, 850) ' Hundredths of an inch
 
-
+        Dim pd As New Printing.PrintDocument()
+        pd.DefaultPageSettings.PaperSize = ps
         Dim pgSettings As New PageSettings()
         pgSettings.Margins = New Margins(0, 0, 0, 0)
 

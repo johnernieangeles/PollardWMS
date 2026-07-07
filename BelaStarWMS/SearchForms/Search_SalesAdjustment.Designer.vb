@@ -200,7 +200,7 @@ Partial Class Search_SalesAdjustment
         '
         'CsCode
         '
-        Me.CsCode.Location = New System.Drawing.Point(820, 5)
+        Me.CsCode.Location = New System.Drawing.Point(907, 4)
         Me.CsCode.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.CsCode.Name = "CsCode"
         Me.CsCode.Size = New System.Drawing.Size(210, 20)
@@ -210,7 +210,7 @@ Partial Class Search_SalesAdjustment
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(724, 10)
+        Me.Label4.Location = New System.Drawing.Point(811, 9)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(94, 15)
         Me.Label4.TabIndex = 4
@@ -218,7 +218,7 @@ Partial Class Search_SalesAdjustment
         '
         'dtpInvDate
         '
-        Me.dtpInvDate.Location = New System.Drawing.Point(401, 5)
+        Me.dtpInvDate.Location = New System.Drawing.Point(488, 4)
         Me.dtpInvDate.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.dtpInvDate.Name = "dtpInvDate"
         Me.dtpInvDate.Size = New System.Drawing.Size(203, 20)
@@ -228,7 +228,7 @@ Partial Class Search_SalesAdjustment
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Segoe UI Semibold", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(301, 9)
+        Me.Label3.Location = New System.Drawing.Point(388, 8)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(102, 15)
         Me.Label3.TabIndex = 2
@@ -239,7 +239,7 @@ Partial Class Search_SalesAdjustment
         Me.txtPoNumber.Location = New System.Drawing.Point(81, 6)
         Me.txtPoNumber.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtPoNumber.Name = "txtPoNumber"
-        Me.txtPoNumber.Size = New System.Drawing.Size(143, 20)
+        Me.txtPoNumber.Size = New System.Drawing.Size(192, 20)
         Me.txtPoNumber.TabIndex = 1
         '
         'Label2

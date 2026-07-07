@@ -127,7 +127,7 @@ Public Class Search_SalesAdjustment
                         getProduct.update_product_inv_add(row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
 
                     Next
-                    update_AR(txtPoNumber.Text)
+                    Delete_AR(txtPoNumber.Text)
                     KryptonDataGridView1.Rows.Clear()
                     txtPoNumber.Enabled = True
                     CsCode.Enabled = True
@@ -166,6 +166,11 @@ Public Class Search_SalesAdjustment
     Private Sub Cancel_Adjustment(salesInv As String, invDate As Date, custNo As String, prodCode As String)
         Dim con As New DB_Class
         con.ExecuteNonQuery("DELETE FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "'", CommandType.Text)
+
+    End Sub
+    Private Sub Delete_AR(salesInv As String)
+        Dim con As New DB_Class
+        con.ExecuteNonQuery("DELETE FROM AR  WHERE AR_INVNO = '" & salesInv & "'", CommandType.Text)
 
     End Sub
 
