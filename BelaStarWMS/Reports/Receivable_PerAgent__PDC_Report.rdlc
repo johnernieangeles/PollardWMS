@@ -1454,22 +1454,10 @@ Tel:  (044) 676-16-10</Value>
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>0.62375in</Height>
+          <Height>0.35292in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
-            <Rectangle Name="Rectangle1">
-              <KeepTogether>true</KeepTogether>
-              <Top>0.06944in</Top>
-              <Left>0.05279in</Left>
-              <Height>0.46181in</Height>
-              <Width>8.25447in</Width>
-              <Style>
-                <Border>
-                  <Style>Solid</Style>
-                </Border>
-              </Style>
-            </Rectangle>
             <Textbox Name="Textbox12">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -1487,14 +1475,16 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox12</rd:DefaultName>
-              <Top>0.16667in</Top>
+              <Top>0.04167in</Top>
               <Left>0.2175in</Left>
               <Height>0.25in</Height>
               <Width>2.28125in</Width>
-              <ZIndex>1</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -1523,14 +1513,17 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.16667in</Top>
-              <Left>3.05209in</Left>
+              <Top>0.04167in</Top>
+              <Left>3.42709in</Left>
               <Height>0.25in</Height>
               <Width>1.08992in</Width>
-              <ZIndex>2</ZIndex>
+              <ZIndex>1</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -1559,14 +1552,17 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.16667in</Top>
-              <Left>4.22271in</Left>
+              <Top>0.04167in</Top>
+              <Left>4.59771in</Left>
               <Height>0.25in</Height>
-              <Width>0.93911in</Width>
-              <ZIndex>3</ZIndex>
+              <Width>1.03286in</Width>
+              <ZIndex>2</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -1595,14 +1591,17 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.16667in</Top>
-              <Left>5.23126in</Left>
+              <Top>0.04167in</Top>
+              <Left>5.70001in</Left>
               <Height>0.25in</Height>
-              <Width>1.14889in</Width>
-              <ZIndex>4</ZIndex>
+              <Width>1.1107in</Width>
+              <ZIndex>3</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -1631,14 +1630,17 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.16667in</Top>
-              <Left>6.50515in</Left>
+              <Top>0.04167in</Top>
+              <Left>6.88015in</Left>
               <Height>0.25in</Height>
               <Width>1.42714in</Width>
-              <ZIndex>5</ZIndex>
+              <ZIndex>4</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>

@@ -61,7 +61,7 @@ Public Class Collection_Aging_Report_Form
 
                 conn.Open()
 
-                Using cmd As New OleDbCommand("sp_Select_Collection_Aging", conn)
+                Using cmd As New OleDbCommand("sp_Select_Collection_Aging_v2", conn)
 
                     cmd.CommandType = CommandType.StoredProcedure
 
@@ -76,7 +76,7 @@ Public Class Collection_Aging_Report_Form
 
             End Using
 
-            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Collection_Aging_Report.rdlc")
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Collection_Aging_Report_V2.rdlc")
 
             If Not File.Exists(reportPath) Then
                 MessageBox.Show("RDLC file not found: " & reportPath)

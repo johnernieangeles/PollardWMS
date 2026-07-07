@@ -1184,7 +1184,7 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>0.61111in</Height>
+        <Height>0.59028in</Height>
         <Style />
       </Body>
       <Width>8.40092in</Width>
@@ -1561,22 +1561,10 @@ Tel:  (044) 676-16-10</Value>
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>0.59944in</Height>
+          <Height>0.34944in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
-            <Rectangle Name="Rectangle1">
-              <KeepTogether>true</KeepTogether>
-              <Top>0.06944in</Top>
-              <Left>0.06708in</Left>
-              <Height>0.45833in</Height>
-              <Width>8.22916in</Width>
-              <Style>
-                <Border>
-                  <Style>Solid</Style>
-                </Border>
-              </Style>
-            </Rectangle>
             <Textbox Name="Textbox1">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -1594,14 +1582,16 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.16667in</Top>
+              <Top>0.04167in</Top>
               <Left>0.18278in</Left>
               <Height>0.25in</Height>
               <Width>4.31249in</Width>
-              <ZIndex>1</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -1629,14 +1619,17 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox3</rd:DefaultName>
-              <Top>0.16667in</Top>
+              <Top>0.04167in</Top>
               <Left>4.91194in</Left>
               <Height>0.25in</Height>
               <Width>3.25in</Width>
-              <ZIndex>2</ZIndex>
+              <ZIndex>1</ZIndex>
+              <Visibility>
+                <Hidden>=IIF(Globals!PageNumber = Globals!TotalPages, False, True)</Hidden>
+              </Visibility>
               <Style>
                 <Border>
-                  <Style>None</Style>
+                  <Style>Solid</Style>
                 </Border>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
