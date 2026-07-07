@@ -200,7 +200,7 @@ Public Class Collection_Report_Form
             If cbAllSalesCode.Checked Then
                 frm.SalesCode = "ALL"
             Else
-                frm.SalesCode = cbSalesmanCode.SelectedValue
+                frm.SalesCode = cbSalesmanCode.Text
             End If
 
             frm.CollectType = CollectType
