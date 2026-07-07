@@ -691,16 +691,16 @@ Public Class Menu_Form
 
         If result = DialogResult.Yes Then
 
-            'Close all MDI child forms
-            For Each child As Form In Me.MdiChildren
-                child.Close()
-            Next
-            'Close the MDI Parent
-            Me.Hide()
-            'Show Login Form
-            LogIn.txtPassword.Text = ""
-            LogIn.Show()
-
+            ''Close all MDI child forms
+            'For Each child As Form In Me.MdiChildren
+            '    child.Close()
+            'Next
+            ''Close the MDI Parent
+            'Me.Hide()
+            ''Show Login Form
+            'LogIn.txtPassword.Text = ""
+            'LogIn.Show()
+            Application.Exit()
         End If
     End Sub
 End Class
