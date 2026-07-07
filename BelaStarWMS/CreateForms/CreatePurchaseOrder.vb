@@ -29,28 +29,85 @@
     End Function
 
 
-    Private Sub KryptonDataGridView1_KeyDown(
-    sender As Object,
-    e As KeyEventArgs
-) Handles KryptonDataGridView1.KeyDown
-
+    Private Sub KryptonDataGridView1_KeyDown(sender As Object, e As KeyEventArgs) Handles KryptonDataGridView1.KeyDown
         If e.KeyCode = Keys.Enter Then
-            enterPressed = True
 
-            'Stop default Enter behavior: next row
             e.SuppressKeyPress = True
             e.Handled = True
 
+
             KryptonDataGridView1.EndEdit()
+            ' For Each row In KryptonDataGridView1.Columns
+            If KryptonDataGridView1.CurrentCell.ColumnIndex < 5 Then
+                    If KryptonDataGridView1.CurrentCell.ColumnIndex >= 0 Then
+
+                        Me.BeginInvoke(Sub()
+
+                                           Dim nextCol As Integer = KryptonDataGridView1.CurrentCell.ColumnIndex + 1
+
+                                           If nextCol < KryptonDataGridView1.ColumnCount Then
+                                               KryptonDataGridView1.CurrentCell = KryptonDataGridView1.CurrentRow.Cells(nextCol)
+                                           End If
+                                           KryptonDataGridView1.BeginEdit(True)
+
+                                       End Sub)
+
+                    End If
+                Else
+                    Dim _row As Integer = KryptonDataGridView1.CurrentCell.RowIndex
+                    Dim col As Integer = KryptonDataGridView1.CurrentCell.ColumnIndex
+
+                    Dim nextCol As Integer = col + 1
+                    Dim nextRow As Integer = _row
+
+                    'If last column, move to next row first column
+                    If nextCol >= KryptonDataGridView1.ColumnCount Then
+                        nextCol = 0
+                        nextRow += 1
+
+
+                    End If
+
+                    Me.BeginInvoke(Sub()
+
+                                       KryptonDataGridView1.CurrentCell = KryptonDataGridView1.Rows(nextRow).Cells(nextCol)
+                                       KryptonDataGridView1.BeginEdit(True)
+
+                                   End Sub)
+
+                End If
+           ' Next
         End If
+    End Sub
+
+    Private Sub KryptonDataGridView1_EditingControlShowing(sender As Object, e As DataGridViewEditingControlShowingEventArgs) Handles KryptonDataGridView1.EditingControlShowing
+
+        RemoveHandler e.Control.KeyDown, AddressOf Editing_KeyDown
+        AddHandler e.Control.KeyDown, AddressOf Editing_KeyDown
 
     End Sub
 
+    Private Sub Editing_KeyDown(sender As Object, e As KeyEventArgs)
+
+        If e.KeyCode = Keys.Enter Then
+
+            e.SuppressKeyPress = True
+            e.Handled = True
+
+
+            KryptonDataGridView1.EndEdit()
+
+        End If
+
+    End Sub
 
     Private Sub KryptonDataGridView1_CellEndEdit(sender As Object, e As DataGridViewCellEventArgs) Handles KryptonDataGridView1.CellEndEdit
 
 
         If KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value = "" Then Exit Sub
+
+
+
         Dim cellValue As String = KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value
 
 
@@ -113,6 +170,20 @@
         Next
         lblFreight.Text = CDbl(CDbl(txtFreight.Text).ToString("N2") * (txtTotalCase.Text)).ToString("N2")
         lblNetTotal.Text = CDbl(lblGrossTotal.Text - lblFreight.Text - lblDiscount.Text).ToString("N2")
+        If e.ColumnIndex >= 0 Then
+
+            Me.BeginInvoke(Sub()
+
+                               Dim nextCol As Integer = e.ColumnIndex + 1
+
+                               If nextCol < KryptonDataGridView1.ColumnCount Then
+                                   KryptonDataGridView1.CurrentCell = KryptonDataGridView1.Rows(e.RowIndex).Cells(nextCol)
+                               End If
+                               KryptonDataGridView1.BeginEdit(True)
+
+                           End Sub)
+
+        End If
     End Sub
 
     Private Sub CreatePurchaseOrder_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
@@ -317,4 +388,7 @@
 
         Me.WindowState = FormWindowState.Maximized
     End Sub
+
+
+
 End Class

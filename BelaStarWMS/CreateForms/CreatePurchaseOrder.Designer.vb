@@ -108,6 +108,7 @@ Partial Class CreatePurchaseOrder
         Me.KryptonDataGridView1.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.KryptonDataGridView1.Name = "KryptonDataGridView1"
         Me.KryptonDataGridView1.RowHeadersWidth = 51
+        Me.KryptonDataGridView1.RowTemplate.DefaultCellStyle.BackColor = System.Drawing.Color.White
         Me.KryptonDataGridView1.Size = New System.Drawing.Size(908, 301)
         Me.KryptonDataGridView1.StateCommon.BackStyle = Krypton.Toolkit.PaletteBackStyle.GridBackgroundList
         Me.KryptonDataGridView1.StateCommon.DataCell.Content.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -155,6 +156,7 @@ Partial Class CreatePurchaseOrder
         Me.pricecase.HeaderText = "Price / Case"
         Me.pricecase.MinimumWidth = 6
         Me.pricecase.Name = "pricecase"
+        Me.pricecase.ReadOnly = True
         '
         'cse
         '
