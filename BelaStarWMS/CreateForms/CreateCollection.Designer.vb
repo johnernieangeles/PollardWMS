@@ -22,6 +22,8 @@ Partial Class CreateCollection
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
+        Me.Panel5 = New System.Windows.Forms.Panel()
+        Me.btnCancel = New System.Windows.Forms.Button()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.txtCustCode = New System.Windows.Forms.TextBox()
         Me.txtPROR = New System.Windows.Forms.TextBox()
@@ -35,7 +37,6 @@ Partial Class CreateCollection
         Me.Label4 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.btnSelectAR = New System.Windows.Forms.Button()
         Me.txtAmountCollected = New System.Windows.Forms.TextBox()
@@ -60,11 +61,44 @@ Partial Class CreateCollection
         Me.Label16 = New System.Windows.Forms.Label()
         Me.btnSave = New System.Windows.Forms.Button()
         Me.btnReset = New System.Windows.Forms.Button()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Panel5.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.Panel4.SuspendLayout()
         Me.SuspendLayout()
+        '
+        'Panel5
+        '
+        Me.Panel5.Controls.Add(Me.btnCancel)
+        Me.Panel5.Controls.Add(Me.Panel2)
+        Me.Panel5.Controls.Add(Me.Panel1)
+        Me.Panel5.Controls.Add(Me.Panel3)
+        Me.Panel5.Controls.Add(Me.Panel4)
+        Me.Panel5.Controls.Add(Me.btnSave)
+        Me.Panel5.Controls.Add(Me.btnReset)
+        Me.Panel5.Controls.Add(Me.Label1)
+        Me.Panel5.Location = New System.Drawing.Point(83, 29)
+        Me.Panel5.Name = "Panel5"
+        Me.Panel5.Size = New System.Drawing.Size(1243, 568)
+        Me.Panel5.TabIndex = 33
+        '
+        'btnCancel
+        '
+        Me.btnCancel.BackColor = System.Drawing.Color.White
+        Me.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.Location = New System.Drawing.Point(738, 471)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(195, 37)
+        Me.btnCancel.TabIndex = 40
+        Me.btnCancel.Text = "CANCEL"
+        Me.btnCancel.UseVisualStyleBackColor = False
         '
         'Panel2
         '
@@ -81,10 +115,10 @@ Partial Class CreateCollection
         Me.Panel2.Controls.Add(Me.Label4)
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Location = New System.Drawing.Point(151, 81)
+        Me.Panel2.Location = New System.Drawing.Point(103, 96)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(1036, 101)
-        Me.Panel2.TabIndex = 18
+        Me.Panel2.TabIndex = 36
         '
         'txtCustCode
         '
@@ -205,17 +239,6 @@ Partial Class CreateCollection
         Me.Label2.TabIndex = 2
         Me.Label2.Text = "Collection Date :"
         '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Lucida Sans Typewriter", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(561, 46)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(230, 22)
-        Me.Label1.TabIndex = 17
-        Me.Label1.Text = "Record of Collection"
-        '
         'Panel1
         '
         Me.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
@@ -224,10 +247,10 @@ Partial Class CreateCollection
         Me.Panel1.Controls.Add(Me.txtInvoiceno)
         Me.Panel1.Controls.Add(Me.Label12)
         Me.Panel1.Controls.Add(Me.Label13)
-        Me.Panel1.Location = New System.Drawing.Point(151, 197)
+        Me.Panel1.Location = New System.Drawing.Point(103, 212)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(1036, 69)
-        Me.Panel1.TabIndex = 19
+        Me.Panel1.TabIndex = 37
         '
         'btnSelectAR
         '
@@ -297,10 +320,10 @@ Partial Class CreateCollection
         Me.Panel3.Controls.Add(Me.Label11)
         Me.Panel3.Controls.Add(Me.Label14)
         Me.Panel3.Controls.Add(Me.Label15)
-        Me.Panel3.Location = New System.Drawing.Point(151, 282)
+        Me.Panel3.Location = New System.Drawing.Point(103, 297)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(508, 131)
-        Me.Panel3.TabIndex = 20
+        Me.Panel3.TabIndex = 38
         '
         'cboFormPayment
         '
@@ -393,10 +416,10 @@ Partial Class CreateCollection
         Me.Panel4.Controls.Add(Me.txtPrevBalance)
         Me.Panel4.Controls.Add(Me.Label10)
         Me.Panel4.Controls.Add(Me.Label16)
-        Me.Panel4.Location = New System.Drawing.Point(679, 282)
+        Me.Panel4.Location = New System.Drawing.Point(631, 297)
         Me.Panel4.Name = "Panel4"
         Me.Panel4.Size = New System.Drawing.Size(508, 131)
-        Me.Panel4.TabIndex = 21
+        Me.Panel4.TabIndex = 39
         '
         'txtInvoiceAmount
         '
@@ -460,18 +483,18 @@ Partial Class CreateCollection
         '
         'btnSave
         '
-        Me.btnSave.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSave.BackColor = System.Drawing.Color.White
         Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSave.Enabled = False
         Me.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.Black
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSave.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(464, 454)
+        Me.btnSave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSave.Location = New System.Drawing.Point(310, 471)
         Me.btnSave.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(195, 37)
-        Me.btnSave.TabIndex = 10
+        Me.btnSave.TabIndex = 33
         Me.btnSave.Text = "SAVE"
         Me.btnSave.UseVisualStyleBackColor = False
         '
@@ -483,29 +506,36 @@ Partial Class CreateCollection
         Me.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnReset.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReset.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnReset.Location = New System.Drawing.Point(679, 454)
+        Me.btnReset.Location = New System.Drawing.Point(525, 471)
         Me.btnReset.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnReset.Name = "btnReset"
         Me.btnReset.Size = New System.Drawing.Size(195, 37)
-        Me.btnReset.TabIndex = 11
+        Me.btnReset.TabIndex = 34
         Me.btnReset.Text = "RESET"
         Me.btnReset.UseVisualStyleBackColor = False
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Lucida Sans Typewriter", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.Label1.Location = New System.Drawing.Point(513, 61)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(230, 22)
+        Me.Label1.TabIndex = 35
+        Me.Label1.Text = "Record of Collection"
         '
         'CreateCollection
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(1330, 569)
+        Me.ClientSize = New System.Drawing.Size(1406, 622)
         Me.ControlBox = False
-        Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.Panel1)
-        Me.Controls.Add(Me.Panel3)
-        Me.Controls.Add(Me.Panel4)
-        Me.Controls.Add(Me.btnSave)
-        Me.Controls.Add(Me.btnReset)
-        Me.Controls.Add(Me.Label1)
+        Me.Controls.Add(Me.Panel5)
         Me.Name = "CreateCollection"
         Me.Text = "CreateCollection"
+        Me.Panel5.ResumeLayout(False)
+        Me.Panel5.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
         Me.Panel1.ResumeLayout(False)
@@ -515,11 +545,13 @@ Partial Class CreateCollection
         Me.Panel4.ResumeLayout(False)
         Me.Panel4.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
-
+    Friend WithEvents Panel5 As Panel
+    Friend WithEvents btnCancel As Button
     Friend WithEvents Panel2 As Panel
+    Friend WithEvents txtCustCode As TextBox
+    Friend WithEvents txtPROR As TextBox
     Friend WithEvents dtpDue As DateTimePicker
     Friend WithEvents txtTerms As TextBox
     Friend WithEvents Label5 As Label
@@ -530,12 +562,14 @@ Partial Class CreateCollection
     Friend WithEvents Label4 As Label
     Friend WithEvents Label3 As Label
     Friend WithEvents Label2 As Label
-    Friend WithEvents Label1 As Label
     Friend WithEvents Panel1 As Panel
+    Friend WithEvents btnSelectAR As Button
+    Friend WithEvents txtAmountCollected As TextBox
+    Friend WithEvents txtInvoiceno As TextBox
     Friend WithEvents Label12 As Label
     Friend WithEvents Label13 As Label
-    Friend WithEvents txtAmountCollected As TextBox
     Friend WithEvents Panel3 As Panel
+    Friend WithEvents cboFormPayment As ComboBox
     Friend WithEvents dtpCheck As DateTimePicker
     Friend WithEvents txtBankName As TextBox
     Friend WithEvents Label8 As Label
@@ -544,17 +578,13 @@ Partial Class CreateCollection
     Friend WithEvents Label14 As Label
     Friend WithEvents Label15 As Label
     Friend WithEvents Panel4 As Panel
+    Friend WithEvents txtInvoiceAmount As TextBox
     Friend WithEvents txtEndingBalance As TextBox
     Friend WithEvents Label9 As Label
     Friend WithEvents txtPrevBalance As TextBox
     Friend WithEvents Label10 As Label
     Friend WithEvents Label16 As Label
-    Friend WithEvents txtInvoiceAmount As TextBox
     Friend WithEvents btnSave As Button
     Friend WithEvents btnReset As Button
-    Friend WithEvents txtInvoiceno As TextBox
-    Friend WithEvents txtPROR As TextBox
-    Friend WithEvents btnSelectAR As Button
-    Friend WithEvents cboFormPayment As ComboBox
-    Friend WithEvents txtCustCode As TextBox
+    Friend WithEvents Label1 As Label
 End Class

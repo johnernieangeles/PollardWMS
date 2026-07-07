@@ -453,17 +453,6 @@ Public Class Menu_Form
         End If
     End Sub
 
-    Private Sub UsersToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UsersToolStripMenuItem.Click
-        Dim User As New User_Class
-        ModuleName = "USERS LIST"
-        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
-            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
-            Exit Sub
-        Else
-            Load_MDI(Search_User)
-        End If
-
-    End Sub
 
     Private Sub PurchasePerInvoiceToolStripMenuItem_Click(sender As Object, e As EventArgs)
         With Purchase_Per_Invoice_Report
@@ -656,6 +645,62 @@ Public Class Menu_Form
             Exit Sub
         Else
             Load_MDI(Receivable_Aging_Report_Form)
+        End If
+    End Sub
+
+    Private Sub UserToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UserToolStripMenuItem.Click
+        Dim User As New User_Class
+        ModuleName = "USERS LIST"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        Else
+            Load_MDI(Search_User)
+        End If
+
+    End Sub
+
+    Private Sub BackUpDatabaseToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BackUpDatabaseToolStripMenuItem.Click
+        Dim User As New User_Class
+        ModuleName = "BACKUP DATABASE"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        Else
+            'Load_MDI(Search_User)
+        End If
+    End Sub
+
+    Private Sub RestoreDatabaseToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RestoreDatabaseToolStripMenuItem.Click
+        Dim User As New User_Class
+        ModuleName = "RESTORE DATABASE"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        Else
+            'Load_MDI(Search_User)
+        End If
+    End Sub
+
+    Private Sub LogOutToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles LogOutToolStripMenuItem.Click
+        Dim result As DialogResult = MessageBox.Show(
+    "Are you sure you want to log out?",
+    "Log Out",
+    MessageBoxButtons.YesNo,
+    MessageBoxIcon.Question)
+
+        If result = DialogResult.Yes Then
+
+            'Close all MDI child forms
+            For Each child As Form In Me.MdiChildren
+                child.Close()
+            Next
+            'Close the MDI Parent
+            Me.Hide()
+            'Show Login Form
+            LogIn.txtPassword.Text = ""
+            LogIn.Show()
+
         End If
     End Sub
 End Class

@@ -36,7 +36,7 @@ Public Class Report_SalesPerDay
             SUM(SALES_AMT) AS 'AMOUNT',
             COUNT(DISTINCT CUSTCODE) AS 'CustomerCount'
             FROM SALEHIST
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN  '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN  CAST('" & dtpDateFrom.Value.Date & "' AS DATE) AND CAST('" & dtpDateTo.Value.Date & "' AS DATE)) " & SmancodeQuery & "
             GROUP BY SALES_DATE
             ORDER BY SALES_DATE ASC", CommandType.Text)
 

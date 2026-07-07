@@ -84,31 +84,28 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>1.72314in</Width>
+                  <Width>1.80184in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.6656in</Width>
+                  <Width>0.7443in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.69094in</Width>
+                  <Width>0.76964in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.82347in</Width>
+                  <Width>0.90217in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.6891in</Width>
+                  <Width>0.7678in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.85187in</Width>
+                  <Width>0.93057in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.79702in</Width>
+                  <Width>0.87572in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.71881in</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>0.83333in</Width>
+                  <Width>0.92251in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -563,62 +560,6 @@
                         </Textbox>
                       </CellContents>
                     </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox4">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>TOTAL</Value>
-                                  <Style>
-                                    <FontSize>8pt</FontSize>
-                                    <FontWeight>Bold</FontWeight>
-                                    <Color>White</Color>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Center</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox4</rd:DefaultName>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                            <TopBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </TopBorder>
-                            <BottomBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </BottomBorder>
-                            <LeftBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </LeftBorder>
-                            <RightBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </RightBorder>
-                            <BackgroundColor>SeaGreen</BackgroundColor>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
@@ -924,40 +865,6 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!AR_AMOUNT.Value</Value>
-                                  <Style>
-                                    <FontSize>8pt</FontSize>
-                                    <Format>#,0.00</Format>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style>
-                                <TextAlign>Center</TextAlign>
-                              </Style>
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>AR_AMOUNT</rd:DefaultName>
-                          <Style>
-                            <Border>
-                              <Style>Solid</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                      </CellContents>
-                    </TablixCell>
-                    <TablixCell>
-                      <CellContents>
-                        <Textbox Name="Textbox10">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
                                   <Value>=IIF(
     RowNumber("AR_CODE1") = CountRows("AR_CODE1"),
     Sum(Fields!AR_AMOUNT.Value, "AR_CODE1"),
@@ -966,16 +873,16 @@
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
-                                    <Format>0.00</Format>
+                                    <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Center</TextAlign>
+                                <TextAlign>Right</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>Textbox10</rd:DefaultName>
+                          <rd:DefaultName>AR_AMOUNT</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>Solid</Style>
@@ -1002,14 +909,13 @@
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
-                <TablixMember />
               </TablixMembers>
             </TablixColumnHierarchy>
             <TablixRowHierarchy>
               <TablixMembers>
                 <TablixMember>
                   <TablixHeader>
-                    <Size>0.46122in</Size>
+                    <Size>0.53992in</Size>
                     <CellContents>
                       <Textbox Name="Textbox18">
                         <CanGrow>true</CanGrow>
@@ -1079,11 +985,11 @@
                   </Group>
                   <SortExpressions>
                     <SortExpression>
-                      <Value>=Fields!AR_CODE.Value</Value>
+                      <Value>=Fields!AR_CNAME.Value</Value>
                     </SortExpression>
                   </SortExpressions>
                   <TablixHeader>
-                    <Size>0.46122in</Size>
+                    <Size>0.53992in</Size>
                     <CellContents>
                       <Textbox Name="AR_CODE">
                         <CanGrow>true</CanGrow>
@@ -1163,7 +1069,7 @@
             <Top>0.03125in</Top>
             <Left>0.05279in</Left>
             <Height>0.48958in</Height>
-            <Width>8.2545in</Width>
+            <Width>8.25447in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1548,10 +1454,22 @@ Tel:  (044) 676-16-10</Value>
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>0.38416in</Height>
+          <Height>0.62375in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
+            <Rectangle Name="Rectangle1">
+              <KeepTogether>true</KeepTogether>
+              <Top>0.06944in</Top>
+              <Left>0.05279in</Left>
+              <Height>0.46181in</Height>
+              <Width>8.25447in</Width>
+              <Style>
+                <Border>
+                  <Style>Solid</Style>
+                </Border>
+              </Style>
+            </Rectangle>
             <Textbox Name="Textbox12">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -1569,10 +1487,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox12</rd:DefaultName>
-              <Top>0.04167in</Top>
-              <Left>0.0925in</Left>
+              <Top>0.16667in</Top>
+              <Left>0.2175in</Left>
               <Height>0.25in</Height>
               <Width>2.28125in</Width>
+              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1604,11 +1523,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.04167in</Top>
-              <Left>2.92709in</Left>
+              <Top>0.16667in</Top>
+              <Left>3.05209in</Left>
               <Height>0.25in</Height>
               <Width>1.08992in</Width>
-              <ZIndex>1</ZIndex>
+              <ZIndex>2</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1640,11 +1559,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.04167in</Top>
-              <Left>4.09771in</Left>
+              <Top>0.16667in</Top>
+              <Left>4.22271in</Left>
               <Height>0.25in</Height>
               <Width>0.93911in</Width>
-              <ZIndex>2</ZIndex>
+              <ZIndex>3</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1676,11 +1595,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.04167in</Top>
-              <Left>5.10626in</Left>
+              <Top>0.16667in</Top>
+              <Left>5.23126in</Left>
               <Height>0.25in</Height>
               <Width>1.14889in</Width>
-              <ZIndex>3</ZIndex>
+              <ZIndex>4</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1712,11 +1631,11 @@ Tel:  (044) 676-16-10</Value>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox15</rd:DefaultName>
-              <Top>0.04167in</Top>
-              <Left>6.38015in</Left>
+              <Top>0.16667in</Top>
+              <Left>6.50515in</Left>
               <Height>0.25in</Height>
               <Width>1.42714in</Width>
-              <ZIndex>4</ZIndex>
+              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>

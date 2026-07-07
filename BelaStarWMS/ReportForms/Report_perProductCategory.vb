@@ -36,8 +36,8 @@ Public Class Report_perProductCategory
             SUM(SALES_PACK)- (FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) * PRODUCT.QTY_CASE) AS 'PACK', 
             SUM(SALES_AMT) AS 'AMOUNT' FROM SALEHIST
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
-            INNER JOIN CATEGORY ON SALEHIST.SALE_CAT = CATEGORY.K_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & CategoryQuery & "
+            INNER JOIN CATEGORY ON PRODUCT.PROD_CAT = CATEGORY.K_CODE
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN CAST('" & dtpDateFrom.Value.Date & "' AS DATE) AND CAST('" & dtpDateTo.Value.Date & "' AS DATE)) " & CategoryQuery & "
             GROUP BY K_CODE, K_DES, SCODE_PROD, PRO_DES, QTY_CASE
             ORDER BY K_CODE, SCODE_PROD", CommandType.Text)
 

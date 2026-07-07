@@ -448,7 +448,7 @@ Public Class CreateSalesDataEntry
                                     prodDesc As String, qtycase As Decimal, qtypack As Decimal, salesamt As Decimal, pricecase As Decimal, discase As Decimal, salescat As Integer, sclass As String, discount As Decimal)
 
         Dim con As New DB_Class
-
+        con.TimeBomb()
         Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
         Dim cmd As OleDb.OleDbCommand
         conn.Open()

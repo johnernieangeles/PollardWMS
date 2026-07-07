@@ -22,6 +22,8 @@ Partial Class CreateReturnedChecks
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.btnCancel = New System.Windows.Forms.Button()
         Me.btnReset = New System.Windows.Forms.Button()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.txtSname = New System.Windows.Forms.TextBox()
@@ -45,8 +47,37 @@ Partial Class CreateReturnedChecks
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.btnSave = New System.Windows.Forms.Button()
+        Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         Me.SuspendLayout()
+        '
+        'Panel1
+        '
+        Me.Panel1.Controls.Add(Me.btnCancel)
+        Me.Panel1.Controls.Add(Me.btnReset)
+        Me.Panel1.Controls.Add(Me.Panel2)
+        Me.Panel1.Controls.Add(Me.Label1)
+        Me.Panel1.Controls.Add(Me.btnSave)
+        Me.Panel1.Location = New System.Drawing.Point(90, 12)
+        Me.Panel1.Name = "Panel1"
+        Me.Panel1.Size = New System.Drawing.Size(1092, 545)
+        Me.Panel1.TabIndex = 27
+        '
+        'btnCancel
+        '
+        Me.btnCancel.BackColor = System.Drawing.Color.White
+        Me.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand
+        Me.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black
+        Me.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnCancel.Location = New System.Drawing.Point(692, 451)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
+        Me.btnCancel.Name = "btnCancel"
+        Me.btnCancel.Size = New System.Drawing.Size(195, 37)
+        Me.btnCancel.TabIndex = 31
+        Me.btnCancel.Text = "CANCEL"
+        Me.btnCancel.UseVisualStyleBackColor = False
         '
         'btnReset
         '
@@ -56,11 +87,11 @@ Partial Class CreateReturnedChecks
         Me.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnReset.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReset.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnReset.Location = New System.Drawing.Point(675, 470)
+        Me.btnReset.Location = New System.Drawing.Point(475, 451)
         Me.btnReset.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnReset.Name = "btnReset"
         Me.btnReset.Size = New System.Drawing.Size(195, 37)
-        Me.btnReset.TabIndex = 8
+        Me.btnReset.TabIndex = 28
         Me.btnReset.Text = "RESET"
         Me.btnReset.UseVisualStyleBackColor = False
         '
@@ -86,10 +117,10 @@ Partial Class CreateReturnedChecks
         Me.Panel2.Controls.Add(Me.Label4)
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Location = New System.Drawing.Point(147, 97)
+        Me.Panel2.Location = New System.Drawing.Point(28, 78)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(1036, 338)
-        Me.Panel2.TabIndex = 25
+        Me.Panel2.TabIndex = 30
         '
         'txtSname
         '
@@ -280,25 +311,25 @@ Partial Class CreateReturnedChecks
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Lucida Sans Typewriter", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(545, 62)
+        Me.Label1.Location = New System.Drawing.Point(426, 43)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(285, 22)
-        Me.Label1.TabIndex = 24
+        Me.Label1.TabIndex = 29
         Me.Label1.Text = "Recording Returned Checks"
         '
         'btnSave
         '
-        Me.btnSave.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSave.BackColor = System.Drawing.Color.White
         Me.btnSave.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.Black
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnSave.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnSave.ForeColor = System.Drawing.Color.White
-        Me.btnSave.Location = New System.Drawing.Point(460, 470)
+        Me.btnSave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnSave.Location = New System.Drawing.Point(260, 451)
         Me.btnSave.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(195, 37)
-        Me.btnSave.TabIndex = 7
+        Me.btnSave.TabIndex = 27
         Me.btnSave.Text = "SAVE"
         Me.btnSave.UseVisualStyleBackColor = False
         '
@@ -308,39 +339,39 @@ Partial Class CreateReturnedChecks
         Me.BackColor = System.Drawing.Color.White
         Me.ClientSize = New System.Drawing.Size(1330, 569)
         Me.ControlBox = False
-        Me.Controls.Add(Me.btnReset)
-        Me.Controls.Add(Me.Panel2)
-        Me.Controls.Add(Me.Label1)
-        Me.Controls.Add(Me.btnSave)
+        Me.Controls.Add(Me.Panel1)
         Me.Name = "CreateReturnedChecks"
         Me.Text = "Form2"
+        Me.Panel1.ResumeLayout(False)
+        Me.Panel1.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
         Me.ResumeLayout(False)
-        Me.PerformLayout()
 
     End Sub
+    Friend WithEvents Panel1 As Panel
+    Friend WithEvents btnCancel As Button
     Friend WithEvents btnReset As Button
     Friend WithEvents Panel2 As Panel
-    Friend WithEvents txtCustCode As TextBox
-    Friend WithEvents Label4 As Label
-    Friend WithEvents Label3 As Label
-    Friend WithEvents Label2 As Label
-    Friend WithEvents Label1 As Label
-    Friend WithEvents btnSave As Button
+    Friend WithEvents txtSname As TextBox
+    Friend WithEvents dtpDue As DateTimePicker
+    Friend WithEvents dtpTransDate As DateTimePicker
+    Friend WithEvents txtRemark As TextBox
+    Friend WithEvents Label10 As Label
+    Friend WithEvents txtAmount As TextBox
+    Friend WithEvents Label9 As Label
+    Friend WithEvents Label8 As Label
+    Friend WithEvents txtMemoNum As TextBox
     Friend WithEvents txtTerm As TextBox
     Friend WithEvents Label7 As Label
     Friend WithEvents txtScode As TextBox
     Friend WithEvents Label6 As Label
     Friend WithEvents txtCustName As TextBox
     Friend WithEvents Label5 As Label
-    Friend WithEvents txtAmount As TextBox
-    Friend WithEvents Label9 As Label
-    Friend WithEvents Label8 As Label
-    Friend WithEvents txtMemoNum As TextBox
-    Friend WithEvents txtRemark As TextBox
-    Friend WithEvents Label10 As Label
-    Friend WithEvents txtSname As TextBox
-    Friend WithEvents dtpDue As DateTimePicker
-    Friend WithEvents dtpTransDate As DateTimePicker
+    Friend WithEvents txtCustCode As TextBox
+    Friend WithEvents Label4 As Label
+    Friend WithEvents Label3 As Label
+    Friend WithEvents Label2 As Label
+    Friend WithEvents Label1 As Label
+    Friend WithEvents btnSave As Button
 End Class

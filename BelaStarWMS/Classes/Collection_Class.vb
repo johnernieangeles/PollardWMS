@@ -6,7 +6,7 @@ Imports System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel
 Public Class Collection_Class
     Public Sub Load_AR_by_Custcode(dgv As DataGridView, CustCode As String)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT AR_INVNO, AR_DATE, AR_CODE, AR_CNAME, AR_SRCODE, AR_TERMS, AR_DUEDATE, AR_AMOUNT, AR_BALANCE, AR_ROUTE FROM AR WHERE AR_BALANCE <> 0 AND AR_CODE = '" & CustCode & "'", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT AR_INVNO, AR_DATE, AR_CODE, AR_CNAME, AR_SRCODE, AR_TERMS, ISNULL(CAST(AR_DUEDATE AS DATE), CAST( DATEADD(DAY, AR_TERMS, AR_DATE) AS DATE)) AS AR_DUEDATE, AR_AMOUNT, AR_BALANCE, AR_ROUTE FROM AR WHERE AR_BALANCE <> 0 AND AR_CODE = '" & CustCode & "'", CommandType.Text)
         dgv.DataSource = dt
     End Sub
 
@@ -89,7 +89,7 @@ Public Class Collection_Class
         ISNULL(AGENT.ASALESMAN,'') AS 'Salesman Name'
         FROM COLLECT
         LEFT JOIN AGENT ON COLLECT.SMANCODE = AGENT.ACODE
-        WHERE CAST(INV_DATE AS DATE) = '" & invdate.ToString("MM/dd/yyyy") & "' AND COL_INVNO = " & invNo & " AND COL_CODE = '" & custcode & "'", CommandType.Text)
+        WHERE CAST(INV_DATE AS DATE) = CAST('" & invdate.ToString("MM/dd/yyyy") & "' AS DATE) AND COL_INVNO = " & invNo & " AND COL_CODE = '" & custcode & "'", CommandType.Text)
         dgv.DataSource = dt
     End Sub
 

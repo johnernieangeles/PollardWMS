@@ -8,10 +8,10 @@ Public Class CreateCollection
 
     Private Sub CreateCollection_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         dtpCollection.Focus()
-
+        CenterContent()
     End Sub
 
-    Private Sub btnSelectAR_Click(sender As Object, e As EventArgs) Handles btnSelectAR.Click
+    Private Sub btnSelectAR_Click(sender As Object, e As EventArgs)
         Dim frm As New SelectAccountReceivables(Me)
         With frm
             .CustomerCode = txtCustCode.Text
@@ -22,7 +22,7 @@ Public Class CreateCollection
         txtAmountCollected.Focus()
     End Sub
 
-    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
+    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs)
         If e.KeyChar = ChrW(Keys.Enter) Then
             txtPROR.Enabled = True
             txtPROR.Focus()
@@ -59,7 +59,7 @@ Public Class CreateCollection
         End Try
     End Sub
 
-    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
+    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs)
         If txtCustCode.Text <> "" Then
             Select_Customer()
         Else
@@ -67,7 +67,7 @@ Public Class CreateCollection
         End If
     End Sub
 
-    Private Sub txtAmountCollected_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtAmountCollected.KeyPress
+    Private Sub txtAmountCollected_KeyPress(sender As Object, e As KeyPressEventArgs)
         If Char.IsDigit(e.KeyChar) OrElse
        e.KeyChar = ChrW(Keys.Back) Then
             e.Handled = False
@@ -84,14 +84,14 @@ Public Class CreateCollection
         End If
     End Sub
 
-    Private Sub txtAmountCollected_Validating(sender As Object, e As CancelEventArgs) Handles txtAmountCollected.Validating
+    Private Sub txtAmountCollected_Validating(sender As Object, e As CancelEventArgs)
         If txtAmountCollected.Text <> "" Then
             txtAmountCollected.Text = CDbl(txtAmountCollected.Text.Replace(",", "")).ToString("N2")
             txtEndingBalance.Text = (CDbl(txtPrevBalance.Text).ToString("N2") - CDbl(txtAmountCollected.Text).ToString("N2")).ToString("N2")
         End If
     End Sub
 
-    Private Sub cboFormPayment_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cboFormPayment.SelectedIndexChanged
+    Private Sub cboFormPayment_SelectedIndexChanged(sender As Object, e As EventArgs)
         If cboFormPayment.Text <> "CHECK" Then
             txtCheckNum.Text = ""
             txtBankName.Text = ""
@@ -103,7 +103,7 @@ Public Class CreateCollection
         End If
     End Sub
 
-    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
+    Private Sub btnSave_Click(sender As Object, e As EventArgs)
         If CDbl(txtAmountCollected.Text).ToString("N2") = 0 Then
             MessageBox.Show("Please enter a valid collection amount greater than zero.", "Invalid Amount", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             txtAmountCollected.Focus()
@@ -139,7 +139,7 @@ Public Class CreateCollection
 
         If MessageBox.Show("All entries are correct. Continue saving?", "COLLECTION", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
 
-            Try
+        Try
             Dim objCollection As New Collection_Class
 
             objCollection.Insert_Collection(
@@ -169,7 +169,7 @@ Public Class CreateCollection
 
     End Sub
 
-    Private Sub txtPROR_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPROR.KeyPress
+    Private Sub txtPROR_KeyPress(sender As Object, e As KeyPressEventArgs)
         If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
@@ -203,7 +203,27 @@ Public Class CreateCollection
         dtpCollection.Focus()
     End Sub
 
-    Private Sub btnReset_Click(sender As Object, e As EventArgs) Handles btnReset.Click
+    Private Sub btnReset_Click(sender As Object, e As EventArgs)
         Reset_Collection()
+    End Sub
+
+    Private Sub CenterContent()
+
+        Panel5.Left = (Me.ClientSize.Width - Panel5.Width) \ 2
+        Panel5.Top = (Me.ClientSize.Height - Panel5.Height) \ 2
+
+    End Sub
+
+    Private Sub CreateCollection_Shown(sender As Object, e As EventArgs) Handles Me.Shown
+        Me.WindowState = FormWindowState.Maximized
+    End Sub
+
+    Private Sub CreateCollection_Resize(sender As Object, e As EventArgs) Handles Me.Resize
+        CenterContent()
+    End Sub
+
+    Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
     End Sub
 End Class

@@ -31,11 +31,12 @@ Public Class Report_TopAccount
             End If
 
             Dim con As New DB_Class
-            Dim dt As DataTable = con.ExecuteReader("SELECT " & IIf(txtRows.Text = "", "", "TOP(" & txtRows.Text & ")") & " SALEHIST.CUSTCODE, CUSTOMER.C_NAME, CUSTOMER.C_ADDRESS , SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
+            Dim dt As DataTable = con.ExecuteReader("SELECT " & IIf(txtRows.Text = "", "", "TOP(" & txtRows.Text & ")") & " SALEHIST.CUSTCODE, CUSTOMER.C_NAME, ROUTE.ROUTE_NAME AS 'C_ADDRESS' , SUM(SALES_CASE) AS 'CASE', SUM(SALES_PACK) AS 'PACK', SUM(SALES_AMT) AS 'AMOUNT'
             FROM SALEHIST
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
-            WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
-            GROUP BY CUSTCODE,C_NAME,C_ADDRESS
+            INNER JOIN ROUTE ON SALEHIST.S_ROUTCODE = ROUTE.ROUTE_CODE
+            WHERE (CAST(SALES_DATE AS DATE) BETWEEN CAST('" & dtpDateFrom.Value.Date & "' AS DATE) AND CAST('" & dtpDateTo.Value.Date & "' AS DATE)) " & SmancodeQuery & "
+            GROUP BY CUSTCODE,C_NAME,ROUTE.ROUTE_NAME
             ORDER BY " & IIf(rbAmount.Checked, "'AMOUNT' DESC, 'CASE' DESC, 'PACK'", "'CASE' DESC, 'PACK' DESC, 'AMOUNT'") & " DESC", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Sales_TopAccounts.rdlc")

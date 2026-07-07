@@ -28,6 +28,7 @@ Partial Class Search_User
         Me.btnNew = New Krypton.Toolkit.KryptonButton()
         Me.txtSearch = New System.Windows.Forms.TextBox()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
+        Me.btnExit = New Krypton.Toolkit.KryptonButton()
         CType(Me.dgvUser, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
@@ -65,6 +66,7 @@ Partial Class Search_User
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.btnExit)
         Me.KryptonPanel2.Controls.Add(Me.btnNew)
         Me.KryptonPanel2.Controls.Add(Me.txtSearch)
         Me.KryptonPanel2.Controls.Add(Me.KryptonLabel1)
@@ -100,6 +102,17 @@ Partial Class Search_User
         Me.KryptonLabel1.TabIndex = 1
         Me.KryptonLabel1.Values.Text = "SEARCH : "
         '
+        'btnExit
+        '
+        Me.btnExit.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnExit.Location = New System.Drawing.Point(1115, 8)
+        Me.btnExit.Name = "btnExit"
+        Me.btnExit.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
+        Me.btnExit.Size = New System.Drawing.Size(77, 22)
+        Me.btnExit.TabIndex = 5
+        Me.btnExit.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnExit.Values.Text = "EXIT"
+        '
         'Search_User
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -127,4 +140,5 @@ Partial Class Search_User
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
     Friend WithEvents txtSearch As TextBox
     Friend WithEvents KryptonLabel1 As Krypton.Toolkit.KryptonLabel
+    Friend WithEvents btnExit As Krypton.Toolkit.KryptonButton
 End Class
