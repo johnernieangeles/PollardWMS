@@ -65,6 +65,10 @@
           <DataField>ASALESMAN</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="TotalAR">
+          <DataField>TotalAR</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>BelastarDataSet</rd:DataSetName>
@@ -867,7 +871,7 @@
                                 <TextRun>
                                   <Value>=IIF(
     RowNumber("AR_CODE1") = CountRows("AR_CODE1"),
-    Sum(Fields!AR_AMOUNT.Value, "AR_CODE1"),
+    Sum(Fields!TotalAR.Value, "AR_CODE1"),
     Nothing
 )</Value>
                                   <Style>
@@ -1616,7 +1620,7 @@ Tel:  (044) 676-16-10</Value>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Sum(Fields!AR_AMOUNT.Value, "DataSet1")</Value>
+                      <Value>=Sum(Fields!TotalAR.Value, "DataSet1")</Value>
                       <Style>
                         <FontSize>9pt</FontSize>
                         <FontWeight>Bold</FontWeight>
