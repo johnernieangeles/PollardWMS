@@ -6,13 +6,51 @@ Public Class warehouse_inv
 
     Private Sub warehouse_inv_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
-        LoadInventoryReport()
-        Me.rvInventory.RefreshReport()
+        LoadProductCatehory()
+    End Sub
+
+    Private Sub LoadProductCatehory()
+
+        Try
+
+            Dim connString As String = My.Settings.ConnString
+
+            Using conn As New OleDbConnection(connString)
+
+                conn.Open()
+
+                Dim query As String = "SELECT " & "K_CODE, " & "K_DES, " & "K_CODE + ' - ' + K_DES AS DisplayText " & "FROM CATEGORY order by K_CODE asc"
+
+                Using cmd As New OleDbCommand(query, conn)
+
+                    Dim dt As New DataTable()
+                    Dim da As New OleDbDataAdapter(cmd)
+
+                    da.Fill(dt)
+
+                    cboCategory.DataSource = dt
+                    cboCategory.DisplayMember = "DisplayText"
+                    cboCategory.ValueMember = "K_CODE"
+
+                    cboCategory.SelectedIndex = -1
+
+                End Using
+
+            End Using
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+
+        End Try
     End Sub
 
     Private Sub LoadInventoryReport()
 
         Try
+            Dim Category As String = ""
+            If cboCategory.SelectedIndex <> -1 Then
+                Category = cboCategory.SelectedValue.Trim()
+            End If
 
             Dim connString As String = My.Settings.ConnString
 
@@ -25,6 +63,7 @@ Public Class warehouse_inv
                 Using cmd As New OleDbCommand("sp_Select_Inventory_Report", conn)
 
                     cmd.CommandType = CommandType.StoredProcedure
+                    cmd.Parameters.AddWithValue("@Category", Category)
 
                     Dim da As New OleDbDataAdapter(cmd)
                     da.Fill(dt)
@@ -71,5 +110,10 @@ Public Class warehouse_inv
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         Me.Close()
         Menu_Form.Load_MDI(DashBoard)
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        LoadInventoryReport()
+        Me.rvInventory.RefreshReport()
     End Sub
 End Class
