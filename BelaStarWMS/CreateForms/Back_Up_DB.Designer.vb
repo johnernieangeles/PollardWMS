@@ -23,13 +23,13 @@ Partial Class Back_Up_DB
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
+        Me.cbDatabase = New System.Windows.Forms.ComboBox()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.btnBackup = New Krypton.Toolkit.KryptonButton()
         Me.btnCancel = New Krypton.Toolkit.KryptonButton()
         Me.btnBrowse = New Krypton.Toolkit.KryptonButton()
         Me.txtLocation = New System.Windows.Forms.TextBox()
         Me.Label1 = New System.Windows.Forms.Label()
-        Me.btnBackup = New Krypton.Toolkit.KryptonButton()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.cbDatabase = New System.Windows.Forms.ComboBox()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -48,16 +48,63 @@ Partial Class Back_Up_DB
         Me.GroupBox1.ForeColor = System.Drawing.Color.White
         Me.GroupBox1.Location = New System.Drawing.Point(0, 0)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(522, 157)
+        Me.GroupBox1.Size = New System.Drawing.Size(638, 157)
         Me.GroupBox1.TabIndex = 4
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Back Up Database"
         '
+        'cbDatabase
+        '
+        Me.cbDatabase.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbDatabase.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cbDatabase.FormattingEnabled = True
+        Me.cbDatabase.Location = New System.Drawing.Point(99, 38)
+        Me.cbDatabase.Name = "cbDatabase"
+        Me.cbDatabase.Size = New System.Drawing.Size(254, 29)
+        Me.cbDatabase.TabIndex = 6
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(5, 39)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(86, 20)
+        Me.Label2.TabIndex = 5
+        Me.Label2.Text = "Database  :"
+        '
+        'btnBackup
+        '
+        Me.btnBackup.Location = New System.Drawing.Point(195, 113)
+        Me.btnBackup.Name = "btnBackup"
+        Me.btnBackup.Size = New System.Drawing.Size(92, 32)
+        Me.btnBackup.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnBackup.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.btnBackup.StateNormal.Border.Rounding = 20.0!
+        Me.btnBackup.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnBackup.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnBackup.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnBackup.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnBackup.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnBackup.StatePressed.Border.Rounding = 15.0!
+        Me.btnBackup.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnBackup.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnBackup.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnBackup.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.btnBackup.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.btnBackup.StateTracking.Border.Rounding = 15.0!
+        Me.btnBackup.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
+        Me.btnBackup.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
+        Me.btnBackup.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnBackup.TabIndex = 4
+        Me.btnBackup.Values.DropDownArrowColor = System.Drawing.Color.Empty
+        Me.btnBackup.Values.Text = "BACKUP"
+        '
         'btnCancel
         '
-        Me.btnCancel.Location = New System.Drawing.Point(424, 113)
+        Me.btnCancel.Location = New System.Drawing.Point(324, 113)
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(86, 32)
+        Me.btnCancel.Size = New System.Drawing.Size(93, 32)
         Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
         Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.btnCancel.StateNormal.Border.Rounding = 20.0!
@@ -82,7 +129,7 @@ Partial Class Back_Up_DB
         '
         'btnBrowse
         '
-        Me.btnBrowse.Location = New System.Drawing.Point(309, 113)
+        Me.btnBrowse.Location = New System.Drawing.Point(526, 73)
         Me.btnBrowse.Name = "btnBrowse"
         Me.btnBrowse.Size = New System.Drawing.Size(94, 32)
         Me.btnBrowse.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
@@ -112,6 +159,7 @@ Partial Class Back_Up_DB
         Me.txtLocation.Location = New System.Drawing.Point(99, 77)
         Me.txtLocation.MaxLength = 3
         Me.txtLocation.Name = "txtLocation"
+        Me.txtLocation.ReadOnly = True
         Me.txtLocation.Size = New System.Drawing.Size(411, 23)
         Me.txtLocation.TabIndex = 1
         '
@@ -125,58 +173,13 @@ Partial Class Back_Up_DB
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "Location  :"
         '
-        'btnBackup
-        '
-        Me.btnBackup.Location = New System.Drawing.Point(16, 113)
-        Me.btnBackup.Name = "btnBackup"
-        Me.btnBackup.Size = New System.Drawing.Size(90, 32)
-        Me.btnBackup.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnBackup.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnBackup.StateNormal.Border.Rounding = 20.0!
-        Me.btnBackup.StateNormal.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnBackup.StateNormal.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnBackup.StateNormal.Content.ShortText.Font = New System.Drawing.Font("Arial", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnBackup.StatePressed.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnBackup.StatePressed.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnBackup.StatePressed.Border.Rounding = 15.0!
-        Me.btnBackup.StatePressed.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnBackup.StatePressed.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnBackup.StatePressed.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.btnBackup.StateTracking.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(22, Byte), Integer), CType(CType(97, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.btnBackup.StateTracking.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
-        Me.btnBackup.StateTracking.Border.Rounding = 15.0!
-        Me.btnBackup.StateTracking.Content.ShortText.Color1 = System.Drawing.Color.White
-        Me.btnBackup.StateTracking.Content.ShortText.Color2 = System.Drawing.Color.White
-        Me.btnBackup.StateTracking.Content.ShortText.Font = New System.Drawing.Font("Arial", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.btnBackup.TabIndex = 4
-        Me.btnBackup.Values.DropDownArrowColor = System.Drawing.Color.Empty
-        Me.btnBackup.Values.Text = "BACKUP"
-        '
-        'Label2
-        '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(5, 39)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(86, 20)
-        Me.Label2.TabIndex = 5
-        Me.Label2.Text = "Database  :"
-        '
-        'cbDatabase
-        '
-        Me.cbDatabase.FormattingEnabled = True
-        Me.cbDatabase.Location = New System.Drawing.Point(99, 39)
-        Me.cbDatabase.Name = "cbDatabase"
-        Me.cbDatabase.Size = New System.Drawing.Size(254, 23)
-        Me.cbDatabase.TabIndex = 6
-        '
         'Back_Up_DB
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(522, 157)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
+        Me.ClientSize = New System.Drawing.Size(638, 157)
+        Me.ControlBox = False
         Me.Controls.Add(Me.GroupBox1)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "Back_Up_DB"

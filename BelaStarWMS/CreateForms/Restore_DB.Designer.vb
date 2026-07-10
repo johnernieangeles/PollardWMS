@@ -44,14 +44,14 @@ Partial Class Restore_DB
         Me.GroupBox1.ForeColor = System.Drawing.Color.White
         Me.GroupBox1.Location = New System.Drawing.Point(0, 0)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(526, 137)
+        Me.GroupBox1.Size = New System.Drawing.Size(639, 137)
         Me.GroupBox1.TabIndex = 5
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Restore Database"
         '
         'btnBackup
         '
-        Me.btnBackup.Location = New System.Drawing.Point(16, 90)
+        Me.btnBackup.Location = New System.Drawing.Point(202, 90)
         Me.btnBackup.Name = "btnBackup"
         Me.btnBackup.Size = New System.Drawing.Size(98, 32)
         Me.btnBackup.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
@@ -78,7 +78,7 @@ Partial Class Restore_DB
         '
         'btnCancel
         '
-        Me.btnCancel.Location = New System.Drawing.Point(424, 90)
+        Me.btnCancel.Location = New System.Drawing.Point(325, 90)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(86, 32)
         Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
@@ -105,7 +105,7 @@ Partial Class Restore_DB
         '
         'btnBrowse
         '
-        Me.btnBrowse.Location = New System.Drawing.Point(309, 90)
+        Me.btnBrowse.Location = New System.Drawing.Point(528, 39)
         Me.btnBrowse.Name = "btnBrowse"
         Me.btnBrowse.Size = New System.Drawing.Size(94, 32)
         Me.btnBrowse.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
@@ -135,6 +135,7 @@ Partial Class Restore_DB
         Me.txtLocation.Location = New System.Drawing.Point(99, 43)
         Me.txtLocation.MaxLength = 3
         Me.txtLocation.Name = "txtLocation"
+        Me.txtLocation.ReadOnly = True
         Me.txtLocation.Size = New System.Drawing.Size(411, 23)
         Me.txtLocation.TabIndex = 1
         '
@@ -152,9 +153,10 @@ Partial Class Restore_DB
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(526, 137)
+        Me.ClientSize = New System.Drawing.Size(639, 137)
+        Me.ControlBox = False
         Me.Controls.Add(Me.GroupBox1)
-        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.MaximizeBox = False
         Me.MinimizeBox = False
         Me.Name = "Restore_DB"

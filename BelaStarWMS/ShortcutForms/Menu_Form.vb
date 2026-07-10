@@ -667,7 +667,35 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-            'Load_MDI(Search_User)
+            For Each frm As Form In Me.MdiChildren
+                If frm.Name = Back_Up_DB.Name Then
+                    frm.Activate()
+                    Return
+                End If
+            Next
+
+            If Me.ActiveMdiChild IsNot Nothing Then
+                Me.ActiveMdiChild.Close()
+            End If
+
+            Back_Up_DB.MdiParent = Me
+            Back_Up_DB.Show()
+
+            'Center inside the MDI client
+            Dim mdiClient As MdiClient = Nothing
+
+            For Each c As Control In Me.Controls
+                If TypeOf c Is MdiClient Then
+                    mdiClient = CType(c, MdiClient)
+                    Exit For
+                End If
+            Next
+
+            If mdiClient IsNot Nothing Then
+                Back_Up_DB.Location = New Point(
+            (mdiClient.ClientSize.Width - Back_Up_DB.Width) \ 2,
+            (mdiClient.ClientSize.Height - Back_Up_DB.Height) \ 2)
+            End If
         End If
     End Sub
 
@@ -678,7 +706,35 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-            'Load_MDI(Search_User)
+            For Each frm As Form In Me.MdiChildren
+                If frm.Name = Restore_DB.Name Then
+                    frm.Activate()
+                    Return
+                End If
+            Next
+
+            If Me.ActiveMdiChild IsNot Nothing Then
+                Me.ActiveMdiChild.Close()
+            End If
+
+            Restore_DB.MdiParent = Me
+            Restore_DB.Show()
+
+            'Center inside the MDI client
+            Dim mdiClient As MdiClient = Nothing
+
+            For Each c As Control In Me.Controls
+                If TypeOf c Is MdiClient Then
+                    mdiClient = CType(c, MdiClient)
+                    Exit For
+                End If
+            Next
+
+            If mdiClient IsNot Nothing Then
+                Restore_DB.Location = New Point(
+            (mdiClient.ClientSize.Width - Restore_DB.Width) \ 2,
+            (mdiClient.ClientSize.Height - Restore_DB.Height) \ 2)
+            End If
         End If
     End Sub
 
