@@ -1,5 +1,5 @@
 ﻿Public Class Back_Up_DB
-    Dim conn As New OleDb.OleDbConnection("Provider=SQLOLEDB.1;Persist Security Info=FalSe;Data Source=.\BelaStarTWMS;Initial Catalog=master;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")
+    Dim conn As New OleDb.OleDbConnection("Provider=SQLOLEDB.1;Persist Security Info=FalSe;Data Source=.\BelaStarWMS;Initial Catalog=master;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")
     Private Sub Back_Up_DB_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadDbList()
     End Sub
@@ -67,7 +67,7 @@
             cmd = New OleDb.OleDbCommand
             cmd.Connection = conn
             cmd.CommandType = CommandType.Text
-            cmd.CommandText = "BACKUP DATABSE [" + cbDatabase.SelectedValue + "] TO DISK ='" + txtLocation.Text + "\" & cbDatabase.SelectedValue + "-" + DateTime.Now.ToString("yyyy-MM-dd") + ".bak'"
+            cmd.CommandText = "BACKUP DATABASE [" + cbDatabase.SelectedValue.ToString() + "] TO DISK ='" + txtLocation.Text + "\" & cbDatabase.SelectedValue.ToString() + "-" + DateTime.Now.ToString("yyyy-MM-dd") + ".bak'"
             cmd.ExecuteNonQuery()
             conn.Close()
             MessageBox.Show("The database backup was completed successfully.", "Backup Successful", MessageBoxButtons.OK, MessageBoxIcon.Information)

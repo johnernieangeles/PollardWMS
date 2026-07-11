@@ -11,13 +11,13 @@ Public Class CreateReturnedChecks
         CenterContent()
     End Sub
 
-    Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs)
+    Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtMemoNum.KeyPress
         If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
     End Sub
 
-    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs)
+    Private Sub txtCustCode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtCustCode.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
             txtScode.Focus()
         ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
@@ -58,7 +58,7 @@ Public Class CreateReturnedChecks
         End Try
     End Sub
 
-    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs)
+    Private Sub txtCustCode_Validating(sender As Object, e As CancelEventArgs) Handles txtCustCode.Validating
         If txtCustCode.Text <> "" Then
             Select_Customer()
         Else
@@ -71,7 +71,7 @@ Public Class CreateReturnedChecks
         End If
     End Sub
 
-    Private Sub txtAmount_KeyPress(sender As Object, e As KeyPressEventArgs)
+    Private Sub txtAmount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtAmount.KeyPress
         If Char.IsDigit(e.KeyChar) OrElse
        e.KeyChar = ChrW(Keys.Back) Then
             e.Handled = False
@@ -112,7 +112,7 @@ Public Class CreateReturnedChecks
         End Try
     End Sub
 
-    Private Sub txtScode_KeyPress(sender As Object, e As KeyPressEventArgs)
+    Private Sub txtScode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtScode.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
             txtScode.Focus()
         ElseIf Not Char.IsLetterOrDigit(e.KeyChar) AndAlso Not Char.IsControl(e.KeyChar) Then
@@ -120,7 +120,7 @@ Public Class CreateReturnedChecks
         End If
     End Sub
 
-    Private Sub txtScode_Validating(sender As Object, e As CancelEventArgs)
+    Private Sub txtScode_Validating(sender As Object, e As CancelEventArgs) Handles txtScode.Validating
         If txtScode.Text <> "" Then
             Select_Salesman()
         Else
@@ -146,13 +146,13 @@ Public Class CreateReturnedChecks
         Return LastInvno
     End Function
 
-    Private Sub txtAmount_Validating(sender As Object, e As CancelEventArgs)
+    Private Sub txtAmount_Validating(sender As Object, e As CancelEventArgs) Handles txtAmount.Validating
         If txtAmount.Text <> "" Then
             txtAmount.Text = CDbl(txtAmount.Text.Replace(",", "")).ToString("N2")
         End If
     End Sub
 
-    Private Sub btnReset_Click(sender As Object, e As EventArgs)
+    Private Sub btnReset_Click(sender As Object, e As EventArgs) Handles btnReset.Click
         Reset_RC()
     End Sub
 
@@ -170,13 +170,13 @@ Public Class CreateReturnedChecks
         txtMemoNum.Focus()
     End Sub
 
-    Private Sub dtpTransDate_ValueChanged(sender As Object, e As EventArgs)
+    Private Sub dtpTransDate_ValueChanged(sender As Object, e As EventArgs) Handles dtpTransDate.ValueChanged
         If txtTerm.Text <> "" Then
             dtpDue.Value = dtpTransDate.Value.AddDays(CInt(txtTerm.Text))
         End If
     End Sub
 
-    Private Sub btnSave_Click(sender As Object, e As EventArgs)
+    Private Sub btnSave_Click(sender As Object, e As EventArgs) Handles btnSave.Click
 
         If txtMemoNum.Text = "" Then
             MessageBox.Show("Please enter a Memo Number.", "Memo Number", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -254,4 +254,5 @@ Public Class CreateReturnedChecks
         Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
         parent.Load_MDI(New DashBoard())
     End Sub
+
 End Class
