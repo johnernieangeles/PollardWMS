@@ -242,4 +242,25 @@ Public Class User_Class
 
         Return exist
     End Function
+
+    Public Function ChangePassword(UserID As Integer, NewPassword As String) As Boolean
+
+        Try
+            Dim sql As String = "UPDATE Users SET [Password] = ? WHERE UserID = ?"
+
+            Dim params As New List(Of OleDbParameter) From {
+                New OleDbParameter("@Password", HashMD5(NewPassword)),
+                New OleDbParameter("@UserID", UserID)
+            }
+
+            DB.ExecuteNonQuery(sql, CommandType.Text, params)
+
+            Return True
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Return False
+        End Try
+
+    End Function
 End Class

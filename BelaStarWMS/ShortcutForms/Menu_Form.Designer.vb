@@ -78,6 +78,7 @@ Partial Class Menu_Form
         Me.BackUpDatabaseToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.RestoreDatabaseToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.LogOutToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ChangePasswordToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.UserLabel = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
@@ -435,36 +436,36 @@ Partial Class Menu_Form
         'PriceListToolStripMenuItem
         '
         Me.PriceListToolStripMenuItem.Name = "PriceListToolStripMenuItem"
-        Me.PriceListToolStripMenuItem.Size = New System.Drawing.Size(180, 26)
+        Me.PriceListToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
         Me.PriceListToolStripMenuItem.Text = "Price List"
         '
         'CustomerListToolStripMenuItem
         '
         Me.CustomerListToolStripMenuItem.Name = "CustomerListToolStripMenuItem"
-        Me.CustomerListToolStripMenuItem.Size = New System.Drawing.Size(180, 26)
+        Me.CustomerListToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
         Me.CustomerListToolStripMenuItem.Text = "Customer List"
         '
         'SalesmanToolStripMenuItem1
         '
         Me.SalesmanToolStripMenuItem1.Name = "SalesmanToolStripMenuItem1"
-        Me.SalesmanToolStripMenuItem1.Size = New System.Drawing.Size(180, 26)
+        Me.SalesmanToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
         Me.SalesmanToolStripMenuItem1.Text = "Salesman"
         '
         'CategoryToolStripMenuItem1
         '
         Me.CategoryToolStripMenuItem1.Name = "CategoryToolStripMenuItem1"
-        Me.CategoryToolStripMenuItem1.Size = New System.Drawing.Size(180, 26)
+        Me.CategoryToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
         Me.CategoryToolStripMenuItem1.Text = "Category"
         '
         'RouteToolStripMenuItem1
         '
         Me.RouteToolStripMenuItem1.Name = "RouteToolStripMenuItem1"
-        Me.RouteToolStripMenuItem1.Size = New System.Drawing.Size(180, 26)
+        Me.RouteToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
         Me.RouteToolStripMenuItem1.Text = "Route"
         '
         'UsersToolStripMenuItem
         '
-        Me.UsersToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.UserToolStripMenuItem, Me.BackUpDatabaseToolStripMenuItem, Me.RestoreDatabaseToolStripMenuItem, Me.LogOutToolStripMenuItem})
+        Me.UsersToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.UserToolStripMenuItem, Me.BackUpDatabaseToolStripMenuItem, Me.RestoreDatabaseToolStripMenuItem, Me.LogOutToolStripMenuItem, Me.ChangePasswordToolStripMenuItem})
         Me.UsersToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI Semibold", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.UsersToolStripMenuItem.ForeColor = System.Drawing.Color.Black
         Me.UsersToolStripMenuItem.Image = Global.BelaStarWMS.My.Resources.Resources.utility
@@ -496,6 +497,12 @@ Partial Class Menu_Form
         Me.LogOutToolStripMenuItem.Name = "LogOutToolStripMenuItem"
         Me.LogOutToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
         Me.LogOutToolStripMenuItem.Text = "Log Out"
+        '
+        'ChangePasswordToolStripMenuItem
+        '
+        Me.ChangePasswordToolStripMenuItem.Name = "ChangePasswordToolStripMenuItem"
+        Me.ChangePasswordToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.ChangePasswordToolStripMenuItem.Text = "Change Password"
         '
         'Panel1
         '
@@ -692,4 +699,5 @@ Partial Class Menu_Form
     Friend WithEvents BackUpDatabaseToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents RestoreDatabaseToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents LogOutToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents ChangePasswordToolStripMenuItem As ToolStripMenuItem
 End Class
