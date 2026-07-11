@@ -759,4 +759,11 @@ Public Class Menu_Form
             Application.Exit()
         End If
     End Sub
+
+    Private Sub ChangePasswordToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ChangePasswordToolStripMenuItem.Click
+        With ChangePassword
+            .StartPosition = FormStartPosition.CenterScreen
+            .ShowDialog()
+        End With
+    End Sub
 End Class

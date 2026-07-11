@@ -166,6 +166,12 @@
     <Compile Include="CreateForms\Back_Up_DB.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="CreateForms\ChangePassword.Designer.vb">
+      <DependentUpon>ChangePassword.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\ChangePassword.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="CreateForms\CreateCollection.Designer.vb">
       <DependentUpon>CreateCollection.vb</DependentUpon>
     </Compile>
@@ -597,6 +603,9 @@
     <Content Include="Resources\utility.png" />
     <EmbeddedResource Include="CreateForms\Back_Up_DB.resx">
       <DependentUpon>Back_Up_DB.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\ChangePassword.resx">
+      <DependentUpon>ChangePassword.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\CreateCollection.resx">
       <DependentUpon>CreateCollection.vb</DependentUpon>
