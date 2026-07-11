@@ -92,6 +92,24 @@
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information)
 
+            If isNewCategory Then
+
+                Masterfile_Logs.AddLog(
+            "Product Category",
+            "Add",
+            "Added Product Category: " & txtcatCode.Text.Trim &
+            " - " & txtcatDes.Text.Trim)
+
+            Else
+
+                Masterfile_Logs.AddLog(
+            "Product Category",
+            "Update",
+            "Updated Product Category: " & txtcatCode.Text.Trim &
+            " - " & txtcatDes.Text.Trim)
+
+            End If
+
             Me.Close()
 
         Else
@@ -118,6 +136,11 @@
 
             If obj.deleteProductCat(CategoryCode) Then
                 MessageBox.Show("category deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Masterfile_Logs.AddLog(
+            "Product Category",
+            "Delete",
+            "Deleted Product Category: " & txtcatCode.Text.Trim &
+            " - " & txtcatDes.Text.Trim)
                 Me.Close()
             Else
                 MessageBox.Show("Failed to delete category.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

@@ -38,6 +38,13 @@
             If obj.addNewSalesman(txtAcode.Text, txtAsalesman.Text) Then
 
                 MessageBox.Show("Salesman added successfully.")
+
+                Masterfile_Logs.AddLog(
+                "Salesman",
+                "Add",
+                "Added Salesman: " & txtAcode.Text.Trim &
+                " - " & txtAsalesman.Text.Trim)
+
                 Me.Close()
 
             Else
@@ -60,11 +67,16 @@
             End If
 
             If obj.UpdateSalesman(
-            Acode,                  ' original code
-            txtAcode.Text,          ' new code
+            Acode,
+            txtAcode.Text,
             txtAsalesman.Text) Then
 
                 MessageBox.Show("Salesman updated successfully.")
+                Masterfile_Logs.AddLog(
+                "Salesman",
+                "Update",
+                "Updated Salesman: " & txtAcode.Text.Trim &
+                " - " & txtAsalesman.Text.Trim)
                 Me.Close()
 
             Else
@@ -100,6 +112,11 @@
 
             If obj.deleteSalesMan(Acode) Then
                 MessageBox.Show("Salesman deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Masterfile_Logs.AddLog(
+                "Salesman",
+                "Delete",
+                "Deleted Salesman: " & txtAcode.Text.Trim &
+                " - " & txtAsalesman.Text.Trim)
                 Me.Close()
             Else
                 MessageBox.Show("Failed to delete Salesman.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

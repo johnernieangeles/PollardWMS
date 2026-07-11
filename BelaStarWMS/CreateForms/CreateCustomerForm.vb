@@ -146,6 +146,13 @@
     txtCSTelNo.Text)
         If True Then
             MessageBox.Show("Customer Added Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+            Masterfile_Logs.AddLog(
+                "Customer",
+                "Add",
+                "Added Customer: " & txtCSCode.Text.Trim &
+                " - " & txtCSName.Text.Trim)
+
             Me.Close()
         Else
             MessageBox.Show("Failed to add customer. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -193,6 +200,11 @@
     txtCSTelNo.Text)
         If isUpdated Then
             MessageBox.Show("Customer Updated Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Masterfile_Logs.AddLog(
+                "Customer",
+                "Update",
+                "Updated Customer: " & txtCSCode.Text.Trim &
+                " - " & txtCSName.Text.Trim)
             Me.Close()
         Else
             MessageBox.Show("Failed to update customer. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
@@ -210,6 +222,11 @@
 
             If objCustomer.deleteCustomer(CustomerCode) Then
                 MessageBox.Show("Customer deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Masterfile_Logs.AddLog(
+                "Customer",
+                "Delete",
+                "Deleted Customer: " & txtCSCode.Text.Trim &
+                " - " & txtCSName.Text.Trim)
                 Me.Close()
             Else
                 MessageBox.Show("Failed to delete customer.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
