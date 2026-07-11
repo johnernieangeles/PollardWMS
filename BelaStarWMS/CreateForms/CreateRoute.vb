@@ -72,6 +72,25 @@
         End If
         If success Then
             MessageBox.Show("Saved successfully.")
+
+            If isNew Then
+
+                Masterfile_Logs.AddLog(
+            "Route",
+            "Add",
+            "Added Route: " & txtRouteCode.Text.Trim &
+            " - " & txtRoutename.Text.Trim)
+
+            Else
+
+                Masterfile_Logs.AddLog(
+            "Route",
+            "Update",
+            "Updated Route: " & txtRouteCode.Text.Trim &
+            " - " & txtRoutename.Text.Trim)
+
+            End If
+
             Me.Close()
         Else
             MessageBox.Show("Failed to save.")
@@ -91,6 +110,11 @@
 
             If obj.deleteRoute(RouteCode) Then
                 MessageBox.Show("Route deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Masterfile_Logs.AddLog(
+                "Route",
+                "Delete",
+                "Deleted Route: " & txtRouteCode.Text.Trim &
+            " - " & txtRoutename.Text.Trim)
                 Me.Close()
             Else
                 MessageBox.Show("Failed to delete Route.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

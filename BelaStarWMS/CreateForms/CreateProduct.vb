@@ -110,6 +110,12 @@
                           Val(txtProdMinStock.Text)
         ) Then
 
+            Masterfile_Logs.AddLog(
+            "Product",
+            "Add",
+            "Added Product: " & txtProdCode.Text.Trim &
+            " - " & txtProdDesc.Text.Trim)
+
             MessageBox.Show("Product Added Successfully")
             Me.Close()
 
@@ -185,6 +191,11 @@
             CDec(txtProdMinStock.Text),
             ProductCode
         ) Then
+            Masterfile_Logs.AddLog(
+            "Product",
+            "Update",
+            "Updated Product: " & txtProdCode.Text.Trim &
+            " - " & txtProdDesc.Text.Trim)
 
             MessageBox.Show("Product Updated Successfully")
             Me.Close()
@@ -206,6 +217,11 @@
 
             If obj.deleteProduct(ProductCode) Then
                 MessageBox.Show("product deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Masterfile_Logs.AddLog(
+                "Product",
+                "Delete",
+                "Deleted Product: " & txtProdCode.Text.Trim &
+                " - " & txtProdDesc.Text.Trim)
                 Me.Close()
             Else
                 MessageBox.Show("Failed to delete product.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)

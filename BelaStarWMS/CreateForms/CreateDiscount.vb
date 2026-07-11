@@ -87,8 +87,24 @@ Public Class CreateDiscount
         End If
 
         If success Then
+            If isNew Then
 
-            MessageBox.Show("Saved successfully.")
+                Masterfile_Logs.AddLog(
+            "Discount",
+            "Add",
+            "Added Discount: " & txtClass.Text.Trim &
+            " - " & txtClassname.Text.Trim)
+
+            Else
+
+                Masterfile_Logs.AddLog(
+            "Discount",
+            "Update",
+            "Updated Discount: " & txtClass.Text.Trim &
+            " - " & txtClassname.Text.Trim)
+
+            End If
+
             Me.Close()
 
         Else
@@ -119,6 +135,15 @@ Public Class CreateDiscount
 
             If obj.deleteDiscount(ClassCode) Then
                 MessageBox.Show("discount deleted successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+
+                Masterfile_Logs.AddLog(
+                "Discount",
+                "Delete",
+                "Deleted Discount: " & txtClass.Text.Trim &
+                " - " & txtClassname.Text.Trim)
+
+
                 Me.Close()
             Else
                 MessageBox.Show("Failed to delete discount.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
