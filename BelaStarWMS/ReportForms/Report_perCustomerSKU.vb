@@ -87,13 +87,13 @@ Public Class Report_perCustomerSKU
         End Try
     End Sub
 
-    Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs)
-        If e.KeyChar = ChrW(Keys.Enter) Then
-            dtpDateFrom.Focus()
-        ElseIf e.KeyChar = ChrW(Keys.Space) Then
-            e.Handled = True
-        End If
-    End Sub
+    'Private Sub txtSmanCode_KeyPress(sender As Object, e As KeyPressEventArgs)
+    '    If e.KeyChar = ChrW(Keys.Enter) Then
+    '        dtpDateFrom.Focus()
+    '    ElseIf e.KeyChar = ChrW(Keys.Space) Then
+    '        e.Handled = True
+    '    End If
+    'End Sub
 
     Private Sub Report_perCustomerSKU_Shown(sender As Object, e As EventArgs) Handles Me.Shown
         Me.WindowState = FormWindowState.Maximized

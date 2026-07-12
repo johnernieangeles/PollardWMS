@@ -766,4 +766,15 @@ Public Class Menu_Form
             .ShowDialog()
         End With
     End Sub
+
+    Private Sub ToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem1.Click
+        Dim User As New User_Class
+        ModuleName = "SALES REPORTS"
+        If Not User.CheckUserAccess(gUsersId, ModuleName) Then
+            MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
+            Exit Sub
+        Else
+            Load_MDI(Report_SalesHistory)
+        End If
+    End Sub
 End Class

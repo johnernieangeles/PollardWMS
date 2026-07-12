@@ -12,6 +12,14 @@ Public Class Collection_Class
 
     Public Sub Insert_Collection(Invdate As Date, Coldate As Date, Days As Integer, Smancode As String, InvNo As Double, CustCode As String, CustName As String,
                                  ORnum As Double, ColAmount As Double, ColType As String, CheckNo As String, Checkdate As Date, Bank As String)
+
+        Try
+            Dim objColectionLogs As New Collection_Logs
+            objColectionLogs.InsertCollection_Logs(Invdate.Date, Coldate.Date, Smancode, InvNo, CustCode, ORnum, ColAmount, ColType, CheckNo, Checkdate.Date, Bank, gUsersId)
+        Catch ex As Exception
+            'Do Nothing muna
+        End Try
+
         Dim con As New DB_Class
         Dim sql As String = "INSERT INTO COLLECT " &
 "(INV_DATE, COL_DATE, DAYS, SMANCODE, COL_INVNO, COL_CODE, COL_NAME, COL_ORNO, COL_AMT, COL_TYPE, CHECKNO, CHECKDATE, BANK) " &
