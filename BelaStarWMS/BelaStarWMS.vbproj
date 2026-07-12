@@ -144,6 +144,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AuditTrail\CollectionAdjutment_Logs.vb" />
+    <Compile Include="AuditTrail\Collection_Logs.vb" />
     <Compile Include="AuditTrail\Masterfile_Logs.vb" />
     <Compile Include="AuditTrail\User_Logs.vb" />
     <Compile Include="BelaStarDataSet.Designer.vb">
@@ -382,6 +383,12 @@
       <DependentUpon>Report_routeList.vb</DependentUpon>
     </Compile>
     <Compile Include="ReportForms\Report_routeList.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportForms\Report_SalesHistory.Designer.vb">
+      <DependentUpon>Report_SalesHistory.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Report_SalesHistory.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ReportForms\Report_salesmanList.Designer.vb">
@@ -716,6 +723,9 @@
     <EmbeddedResource Include="ReportForms\Report_routeList.resx">
       <DependentUpon>Report_routeList.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="ReportForms\Report_SalesHistory.resx">
+      <DependentUpon>Report_SalesHistory.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\Report_salesmanList.resx">
       <DependentUpon>Report_salesmanList.vb</DependentUpon>
     </EmbeddedResource>
@@ -814,6 +824,9 @@
     </Content>
     <Content Include="Reports\Collection_Aging_Report_V2.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\Sales_SalesHistory.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
