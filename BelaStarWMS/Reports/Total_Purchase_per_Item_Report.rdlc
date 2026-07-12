@@ -17,6 +17,10 @@
         <CommandText>/* Local Query */</CommandText>
       </Query>
       <Fields>
+        <Field Name="PO_NO">
+          <DataField>PO_NO</DataField>
+          <rd:TypeName>System.Double</rd:TypeName>
+        </Field>
         <Field Name="CLASSNAME">
           <DataField>CLASSNAME</DataField>
           <rd:TypeName>System.String</rd:TypeName>
@@ -45,18 +49,18 @@
           <DataField>AMOUNT</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
         </Field>
-        <Field Name="FREIGHT">
-          <DataField>FREIGHT</DataField>
+        <Field Name="NET_TOTAL">
+          <DataField>NET_TOTAL</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>radieDataset</rd:DataSetName>
-        <rd:SchemaPath>C:\Users\radie\source\repos\BelaStar2.0\BelaStarWMS\radieDataset.xsd</rd:SchemaPath>
-        <rd:TableName>Report_per_Item</rd:TableName>
+        <rd:SchemaPath>C:\Users\radie\Source\Repos\BelaStar2.0\BelaStarWMS\radieDataset.xsd</rd:SchemaPath>
+        <rd:TableName>sp_Purchase_Report</rd:TableName>
         <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
         <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
-        <rd:TableAdapterName>Report_per_ItemTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterName>sp_Purchase_ReportTableAdapter</rd:TableAdapterName>
       </rd:DataSetInfo>
     </DataSet>
   </DataSets>
@@ -68,7 +72,7 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>7.83885in</Width>
+                  <Width>7.82483in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -837,7 +841,7 @@
                                                   <Paragraph>
                                                     <TextRuns>
                                                       <TextRun>
-                                                        <Value>=Sum(Fields!AMOUNT.Value) - FIRST(Fields!FREIGHT.Value)</Value>
+                                                        <Value>=Sum(Fields!NET_TOTAL.Value)</Value>
                                                         <Style>
                                                           <FontWeight>Bold</FontWeight>
                                                           <Format>N2</Format>
@@ -886,7 +890,21 @@
                                   </TablixColumnHierarchy>
                                   <TablixRowHierarchy>
                                     <TablixMembers>
-                                      <TablixMember />
+                                      <TablixMember>
+                                        <Group Name="CLASSNAME">
+                                          <GroupExpressions>
+                                            <GroupExpression>=Fields!CLASSNAME.Value</GroupExpression>
+                                          </GroupExpressions>
+                                        </Group>
+                                        <SortExpressions>
+                                          <SortExpression>
+                                            <Value>=Fields!CLASSNAME.Value</Value>
+                                          </SortExpression>
+                                        </SortExpressions>
+                                        <TablixMembers>
+                                          <TablixMember />
+                                        </TablixMembers>
+                                      </TablixMember>
                                     </TablixMembers>
                                   </TablixRowHierarchy>
                                   <DataSetName>DataSet1</DataSetName>
@@ -947,7 +965,7 @@
             <Top>0.04167in</Top>
             <Left>0.04116in</Left>
             <Height>2.04167in</Height>
-            <Width>7.83885in</Width>
+            <Width>7.82483in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -955,13 +973,13 @@
             </Style>
           </Tablix>
         </ReportItems>
-        <Height>4.34375in</Height>
+        <Height>2.79167in</Height>
         <Style />
       </Body>
-      <Width>7.94792in</Width>
+      <Width>7.93891in</Width>
       <Page>
         <PageHeader>
-          <Height>1.23958in</Height>
+          <Height>1.64583in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -1195,7 +1213,7 @@
                 </Textbox>
               </ReportItems>
               <KeepTogether>true</KeepTogether>
-              <Top>0.10752in</Top>
+              <Top>0.51215in</Top>
               <Left>0.08153in</Left>
               <Height>1.04539in</Height>
               <Width>7.68144in</Width>
@@ -1205,6 +1223,42 @@
                 </Border>
               </Style>
             </Rectangle>
+            <Textbox Name="Textbox1">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>TOTAL PURCHASE PER ITEM</Value>
+                      <Style>
+                        <FontStyle>Normal</FontStyle>
+                        <FontSize>16pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox1</rd:DefaultName>
+              <Top>0.10937in</Top>
+              <Left>1.44271in</Left>
+              <Height>0.33333in</Height>
+              <Width>5.5in</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
           </ReportItems>
           <Style>
             <Border>

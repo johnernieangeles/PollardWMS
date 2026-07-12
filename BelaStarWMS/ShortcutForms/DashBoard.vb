@@ -26,10 +26,21 @@
                             ", CommandType.Text)
 
         Dim dt2 As DataTable = con.ExecuteReader("
-                            SELECT PO_DATE,SUM(AMOUNT) as AMT FROM PURHIST WHERE (CONVERT(DATE,PO_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
+                              
+                             WITH CTE AS(
+                             SELECT PO_DATE,SUM(AMOUNT) as AMT,FREIGHT,
+                             ROW_NUMBER() OVER (PARTITION BY PURHIST.PO_NO ORDER BY PURHIST.PO_DATE) AS rn
+                             FROM PURHIST WHERE (CONVERT(DATE,PO_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
 
-                            GROUP BY PO_DATE
-                            ORDER BY PO_DATE
+                              GROUP BY PO_DATE,FREIGHT,PO_NO
+                             )
+                             SELECT PO_DATE,SUM(AMT) - CASE
+                                    WHEN rn = 1 THEN SUM(FREIGHT)
+                                    ELSE 0
+                                END AS AMT  FROM CTE
+                             GROUP BY PO_DATE,rn
+                             ORDER BY PO_DATE
+
                             ", CommandType.Text)
 
         'Chart1.Series.Clear()

@@ -17,12 +17,16 @@
         <CommandText>/* Local Query */</CommandText>
       </Query>
       <Fields>
-        <Field Name="date">
-          <DataField>date</DataField>
+        <Field Name="MONTHDATE">
+          <DataField>MONTHDATE</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="Year_Summary">
-          <DataField>_year</DataField>
+        <Field Name="PO_DATE">
+          <DataField>PO_DATE</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="YEARSUMMARY">
+          <DataField>YEARSUMMARY</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="PER_CASE">
@@ -37,18 +41,18 @@
           <DataField>QTY_PC</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
         </Field>
-        <Field Name="AMOUNT">
-          <DataField>AMOUNT</DataField>
+        <Field Name="NET_TOTAL">
+          <DataField>NET_TOTAL</DataField>
           <rd:TypeName>System.Double</rd:TypeName>
         </Field>
       </Fields>
       <rd:DataSetInfo>
         <rd:DataSetName>radieDataset</rd:DataSetName>
-        <rd:SchemaPath>C:\Users\radie\source\repos\BelaStar2.0\BelaStarWMS\radieDataset.xsd</rd:SchemaPath>
-        <rd:TableName>year</rd:TableName>
+        <rd:SchemaPath>C:\Users\radie\Source\Repos\BelaStar2.0\BelaStarWMS\radieDataset.xsd</rd:SchemaPath>
+        <rd:TableName>sp_Yearly_Purchase</rd:TableName>
         <rd:TableAdapterFillMethod>Fill</rd:TableAdapterFillMethod>
         <rd:TableAdapterGetDataMethod>GetData</rd:TableAdapterGetDataMethod>
-        <rd:TableAdapterName>yearTableAdapter</rd:TableAdapterName>
+        <rd:TableAdapterName>sp_Yearly_PurchaseTableAdapter</rd:TableAdapterName>
       </rd:DataSetInfo>
     </DataSet>
   </DataSets>
@@ -317,14 +321,14 @@
                       <TablixCells>
                         <TablixCell>
                           <CellContents>
-                            <Textbox Name="date">
+                            <Textbox Name="MONTHDATE">
                               <CanGrow>true</CanGrow>
                               <KeepTogether>true</KeepTogether>
                               <Paragraphs>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Fields!date.Value</Value>
+                                      <Value>=Fields!MONTHDATE.Value</Value>
                                       <Style>
                                         <FontSize>11pt</FontSize>
                                       </Style>
@@ -333,7 +337,7 @@
                                   <Style />
                                 </Paragraph>
                               </Paragraphs>
-                              <rd:DefaultName>date</rd:DefaultName>
+                              <rd:DefaultName>MONTHDATE</rd:DefaultName>
                               <Style>
                                 <Border>
                                   <Color>LightGrey</Color>
@@ -345,6 +349,7 @@
                                 <PaddingBottom>2pt</PaddingBottom>
                               </Style>
                             </Textbox>
+                            <rd:Selected>true</rd:Selected>
                           </CellContents>
                         </TablixCell>
                         <TablixCell>
@@ -384,14 +389,14 @@
                         </TablixCell>
                         <TablixCell>
                           <CellContents>
-                            <Textbox Name="AMOUNT">
+                            <Textbox Name="NET_TOTAL">
                               <CanGrow>true</CanGrow>
                               <KeepTogether>true</KeepTogether>
                               <Paragraphs>
                                 <Paragraph>
                                   <TextRuns>
                                     <TextRun>
-                                      <Value>=Sum(Fields!AMOUNT.Value)</Value>
+                                      <Value>=Sum(Fields!NET_TOTAL.Value)</Value>
                                       <Style>
                                         <FontSize>11pt</FontSize>
                                         <Format>N2</Format>
@@ -403,7 +408,7 @@
                                   </Style>
                                 </Paragraph>
                               </Paragraphs>
-                              <rd:DefaultName>AMOUNT</rd:DefaultName>
+                              <rd:DefaultName>NET_TOTAL</rd:DefaultName>
                               <Style>
                                 <Border>
                                   <Color>LightGrey</Color>
@@ -433,7 +438,7 @@
                     <TablixMember>
                       <Group Name="Details">
                         <GroupExpressions>
-                          <GroupExpression>=Fields!date.Value</GroupExpression>
+                          <GroupExpression>=Fields!MONTHDATE.Value</GroupExpression>
                         </GroupExpressions>
                       </Group>
                     </TablixMember>
@@ -559,7 +564,7 @@
                                     <Paragraph>
                                       <TextRuns>
                                         <TextRun>
-                                          <Value>=Sum(Fields!AMOUNT.Value)</Value>
+                                          <Value>=Sum(Fields!NET_TOTAL.Value)</Value>
                                           <Style>
                                             <FontWeight>Bold</FontWeight>
                                             <Format>N2</Format>
@@ -609,7 +614,7 @@
                         <TablixMember>
                           <Group Name="Group1">
                             <GroupExpressions>
-                              <GroupExpression>=Fields!Year_Summary.Value</GroupExpression>
+                              <GroupExpression>=Fields!YEARSUMMARY.Value</GroupExpression>
                             </GroupExpressions>
                           </Group>
                           <SortExpressions>
@@ -650,7 +655,7 @@
             </ReportItems>
             <KeepTogether>true</KeepTogether>
             <Top>1.12375in</Top>
-            <Left>0.22792in</Left>
+            <Left>0.23834in</Left>
             <Height>1.88542in</Height>
             <Width>7.86458in</Width>
             <ZIndex>1</ZIndex>

@@ -16,8 +16,24 @@ Public Class Purchase_Report_per_Year
         Try
 
             Dim dt As DataTable = con.ExecuteReader("
-                 SELECT DATENAME(MONTH,PURHIST.PO_DATE) as date,DATENAME(YEAR,PURHIST.PO_DATE) as _year,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
-            	INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE DATENAME(YEAR,PURHIST.PO_DATE) = '" & year.Text & "' 	ORDER BY DATEPART(MONTH,PURHIST.PO_DATE)
+                
+           
+
+                             WITH CTE AS(
+            SELECT DATENAME(MONTH,PURHIST.PO_DATE) as MONTHDATE,PURHIST.PO_DATE,DATENAME(YEAR,PURHIST.PO_DATE) as YEARSUMMARY,
+            PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT,PURHIST.FREIGHT,
+            ROW_NUMBER() OVER (PARTITION BY PURHIST.PO_NO ORDER BY PRODUCTCOD) AS rn
+            FROM 
+            PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+            INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  
+                             WHERE DATENAME(YEAR,PURHIST.PO_DATE) = '" & year.Text & "' 
+            )
+
+            SELECT MONTHDATE,PO_DATE,YEARSUMMARY,PER_CASE,QUANTITY,QTY_PC,AMOUNT - CASE
+                    WHEN rn = 1 THEN FREIGHT
+                    ELSE 0
+                END AS NET_TOTAL FROM CTE
+            ORDER BY DATEPART(MONTH,CTE.PO_DATE)
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Purchase_Report_per_Year.rdlc")
