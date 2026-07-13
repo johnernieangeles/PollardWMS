@@ -85,6 +85,21 @@ Public Class warehouse_inv
 
             ps.Margins = New System.Drawing.Printing.Margins(0, 0, 0, 0)
 
+            Dim paperFound As Boolean = False
+
+            For Each paper As System.Drawing.Printing.PaperSize In ps.PrinterSettings.PaperSizes
+                If paper.PaperName.ToUpper().Contains("LETTER") Then
+                    ps.PaperSize = paper
+                    paperFound = True
+                    Exit For
+                End If
+            Next
+
+            If Not paperFound Then
+
+                ps.PaperSize = New System.Drawing.Printing.PaperSize("Letter", 850, 1100)
+            End If
+
             rvInventory.SetPageSettings(ps)
 
             rvInventory.LocalReport.ReportPath = reportPath
