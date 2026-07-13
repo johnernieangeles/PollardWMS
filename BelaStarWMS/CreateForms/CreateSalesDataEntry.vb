@@ -202,7 +202,7 @@ Public Class CreateSalesDataEntry
             End If
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
 
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = CDbl(row("DISC").ToString()).ToString("N2")
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0.00
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(0.00).ToString("N2")
@@ -212,6 +212,10 @@ Public Class CreateSalesDataEntry
             'KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = 0.00
             'KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value = 0.00
         Next
+
+
+
+
         If IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value) = False Then
             KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = "0"
             'Exit Sub
@@ -225,10 +229,22 @@ Public Class CreateSalesDataEntry
 
                 Dim grossTotalCase As Decimal = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value * KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value
 
+
+                If CheckIfDefaultDiscount() = True Then
+
+                    Dim prodCategory As String = Check_Product_Category(KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value)
+                    Dim discount As Decimal = Check_Discount(txtCustomerCode.Text, prodCategory)
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = grossTotalCase * (discount)
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value / KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value
+
+                End If
+
                 KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(grossTotalCase - (grossTotalCase * txtDiscountRate.Text)).ToString("N2")
                 If (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") <> "" Or IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value)) = True Then
                     KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = CDbl(grossTotalCase - (grossTotalCase * txtDiscountRate.Text)).ToString("N2") - (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") * KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)
                 End If
+
+
             End If
             '     KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value).ToString("N2")
         End If
@@ -250,6 +266,10 @@ Public Class CreateSalesDataEntry
             End If
             '     KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value).ToString("N2")
         End If
+
+
+
+
         KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2")
         lblGrossTotal.Text = 0.00
         lblDiscount.Text = 0.00
@@ -282,6 +302,8 @@ Public Class CreateSalesDataEntry
     End Sub
 
     Private Sub CreateSalesDataEntry_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        'TODO: This line of code loads data into the 'RadieDataset.PRODUCT' table. You can move, or remove it, as needed.
+        Me.PRODUCTTableAdapter1.Fill(Me.RadieDataset.PRODUCT)
         'TODO: This line of code loads data into the 'BelastarDataSet.PRODUCT' table. You can move, or remove it, as needed.
         Me.PRODUCTTableAdapter.Fill(Me.BelastarDataSet.PRODUCT)
         clearFields()
@@ -496,6 +518,59 @@ Public Class CreateSalesDataEntry
         Return Newid
     End Function
 
+
+    Public Function CheckIfDefaultDiscount() As Boolean
+        Dim con As New DB_Class
+        Dim isExist As Boolean = False
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE PRODUCT.PROD_CAT IN('01','02','03','04') ORDER BY PROD_CODE", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+
+            isExist = True
+
+        Else
+            isExist = False
+        End If
+        Return isExist
+    End Function
+
+    Public Function Check_Product_Category(productid As String) As String
+        Dim con As New DB_Class
+        Dim productcat As String = ""
+        Dim dt As DataTable = con.ExecuteReader("SELECT PRODUCT.PROD_CAT FROM PRODUCT  WHERE PRODUCT.PROD_CODE = '" & productid & "'", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+
+            productcat = dt.Rows(0)("PROD_CAT").ToString()
+
+        Else
+            productcat = ""
+        End If
+        Return productcat
+    End Function
+
+    Public Function Check_Discount(CustomerCode As String, category As String) As Decimal
+        Dim con As New DB_Class
+        Dim discount As Decimal = 0.00
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer WHERE C_Code = '" & CustomerCode & "'", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+
+            If category = "01" Then
+                discount = dt.Rows(0)("C_Flour").ToString()
+            ElseIf category = "02" Then
+                discount = dt.Rows(0)("C_Sugar").ToString()
+            ElseIf category = "03" Then
+                discount = dt.Rows(0)("C_Oil").ToString()
+            Else
+                discount = dt.Rows(0)("C_Ing").ToString()
+
+            End If
+
+        Else
+            discount = 0.00
+        End If
+        Return discount
+    End Function
+
+
     Private Sub InvoiceDate_ValueChanged(sender As Object, e As EventArgs) Handles InvoiceDate.ValueChanged
         txtDueDate.Value = InvoiceDate.Value.AddDays(CInt(txtTerms.Text))
     End Sub
@@ -506,7 +581,7 @@ Public Class CreateSalesDataEntry
         Dim con As New DB_Class
         Dim isExist = False
 
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE SALES_INV = '" & search & "'", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("Select * FROM SALEHIST WHERE SALES_INV = '" & search & "'", CommandType.Text)
 
         If dt.Rows.Count <> 0 Then
 

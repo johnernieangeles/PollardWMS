@@ -100,7 +100,7 @@ Public Class LoadingSummary
                 FROM SALEHIST INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE =  CUSTOMER.C_CODE
             WHERE (SALEHIST.SALES_DATE BETWEEN '" & dateFrom & "' and '" & dateTo & "')
             GROUP BY SALES_INV,SALES_DATE,CUSTCODE,CUSTOMER.C_NAME,CUSTOMER.C_SRCODE
-			ORDER BY SALES_DATE,SALES_INV,CUSTOMER.C_NAME
+			ORDER BY SALES_DATE,CUSTOMER.C_NAME
             ", CommandType.Text
         )
         Return dt

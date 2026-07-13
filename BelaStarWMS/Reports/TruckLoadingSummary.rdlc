@@ -414,7 +414,6 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -511,6 +510,11 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet1</DataSetName>
+            <SortExpressions>
+              <SortExpression>
+                <Value>=Fields!S_DESC.Value</Value>
+              </SortExpression>
+            </SortExpressions>
             <Top>0.47308cm</Top>
             <Left>0.3414cm</Left>
             <Height>2.1175cm</Height>
@@ -958,6 +962,11 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet1</DataSetName>
+            <SortExpressions>
+              <SortExpression>
+                <Value>=Fields!SALES_INV.Value</Value>
+              </SortExpression>
+            </SortExpressions>
             <Top>1.3425in</Top>
             <Left>0.14458in</Left>
             <Height>0.75in</Height>

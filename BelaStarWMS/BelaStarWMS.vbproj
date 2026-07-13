@@ -147,6 +147,11 @@
     <Compile Include="AuditTrail\Collection_Logs.vb" />
     <Compile Include="AuditTrail\Masterfile_Logs.vb" />
     <Compile Include="AuditTrail\User_Logs.vb" />
+    <Compile Include="BelaStar2DataSet.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BelaStar2DataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="BelaStarDataSet.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -908,6 +913,17 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="BelaStar2DataSet.xsc">
+      <DependentUpon>BelaStar2DataSet.xsd</DependentUpon>
+    </None>
+    <None Include="BelaStar2DataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>BelaStar2DataSet.Designer.vb</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="BelaStar2DataSet.xss">
+      <DependentUpon>BelaStar2DataSet.xsd</DependentUpon>
+    </None>
     <None Include="BelaStarDataSet.xsc">
       <DependentUpon>BelaStarDataSet.xsd</DependentUpon>
     </None>

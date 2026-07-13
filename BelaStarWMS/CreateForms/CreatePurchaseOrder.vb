@@ -4,13 +4,15 @@
     Private enterPressed As Boolean = False
 
     Private Sub CreatePurchaseOrder_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        'TODO: This line of code loads data into the 'RadieDataset.PRODUCT' table. You can move, or remove it, as needed.
+        Me.PRODUCTTableAdapter1.Fill(Me.RadieDataset.PRODUCT)
         'TODO: This line of code loads data into the 'BelastarDataSet.PRODUCT' table. You can move, or remove it, as needed.
         Me.PRODUCTTableAdapter.Fill(Me.BelastarDataSet.PRODUCT)
         Dim dt As DataTable = load_Supplier()
         With cboSupplier
             .DataSource = Nothing
             .ValueMember = "CLASS"
-            .DisplayMember = "CLASSNAME"
+            .DisplayMember = "DISPLAY"
             .DataSource = dt
             .SelectedIndex = -1
         End With
@@ -19,7 +21,7 @@
 
     Private Function load_Supplier() As DataTable
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM DISCOUNT ", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT CLASS,CLASSNAME,CONCAT(CLASS,' - ',CLASSNAME) as DISPLAY FROM DISCOUNT ", CommandType.Text)
         Return dt
     End Function
     Private Function load_Supplier_by_cbo(supplier As String) As DataTable

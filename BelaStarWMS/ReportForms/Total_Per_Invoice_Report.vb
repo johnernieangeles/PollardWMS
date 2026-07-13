@@ -69,8 +69,41 @@ Public Class Total_Per_Invoice_Report
         Try
 
             Dim dt As DataTable = con.ExecuteReader("
-                  SELECT DISCOUNT.CLASSNAME,PRODUCTCOD,PRODUCT.PRO_DES,PURHIST.PER_CASE,PURHIST.QUANTITY,PURHIST.QTY_PC,PURHIST.AMOUNT,PURHIST.FREIGHT FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
-	              INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE  WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
+                  WITH CTE AS
+(
+    SELECT
+        PURHIST.PO_NO,
+        DISCOUNT.CLASSNAME,
+        PRODUCTCOD,
+        PRODUCT.PRO_DES,
+        PURHIST.PER_CASE,
+        PURHIST.QUANTITY,
+        PURHIST.QTY_PC,
+        PURHIST.AMOUNT,
+        PURHIST.FREIGHT,
+        ROW_NUMBER() OVER (PARTITION BY PURHIST.PO_NO ORDER BY PRODUCTCOD) AS rn
+    FROM PURHIST
+    INNER JOIN DISCOUNT
+        ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
+    INNER JOIN PRODUCT
+        ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE
+    (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
+)
+SELECT
+    PO_NO,
+    CLASSNAME,
+    PRODUCTCOD,
+    PRO_DES,
+    PER_CASE,
+    QUANTITY,
+    QTY_PC,
+    AMOUNT,AMOUNT-
+    CASE
+        WHEN rn = 1 THEN FREIGHT
+        ELSE 0
+    END AS NET_TOTAL
+FROM CTE
+ORDER BY PO_NO;
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_Purchase_per_Item_Report.rdlc")
