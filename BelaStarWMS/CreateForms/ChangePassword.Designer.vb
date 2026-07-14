@@ -38,18 +38,21 @@ Partial Class ChangePassword
         Me.GroupBox1.Controls.Add(Me.Label1)
         Me.GroupBox1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox1.ForeColor = System.Drawing.Color.White
-        Me.GroupBox1.Location = New System.Drawing.Point(11, 11)
+        Me.GroupBox1.Location = New System.Drawing.Point(15, 14)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(390, 111)
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.GroupBox1.Size = New System.Drawing.Size(520, 137)
         Me.GroupBox1.TabIndex = 5
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Change Password"
         '
         'btnCancel
         '
-        Me.btnCancel.Location = New System.Drawing.Point(284, 73)
+        Me.btnCancel.Location = New System.Drawing.Point(379, 90)
+        Me.btnCancel.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.btnCancel.Name = "btnCancel"
-        Me.btnCancel.Size = New System.Drawing.Size(100, 32)
+        Me.btnCancel.Size = New System.Drawing.Size(133, 39)
         Me.btnCancel.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
         Me.btnCancel.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.btnCancel.StateNormal.Border.Rounding = 20.0!
@@ -74,9 +77,10 @@ Partial Class ChangePassword
         '
         'btnsave
         '
-        Me.btnsave.Location = New System.Drawing.Point(200, 73)
+        Me.btnsave.Location = New System.Drawing.Point(267, 90)
+        Me.btnsave.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.btnsave.Name = "btnsave"
-        Me.btnsave.Size = New System.Drawing.Size(79, 32)
+        Me.btnsave.Size = New System.Drawing.Size(105, 39)
         Me.btnsave.StateNormal.Back.Color1 = System.Drawing.Color.FromArgb(CType(CType(18, Byte), Integer), CType(CType(85, Byte), Integer), CType(CType(90, Byte), Integer))
         Me.btnsave.StateNormal.Back.Color2 = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.btnsave.StateNormal.Border.Rounding = 20.0!
@@ -101,30 +105,32 @@ Partial Class ChangePassword
         '
         'txtNewPassword
         '
-        Me.txtNewPassword.Location = New System.Drawing.Point(137, 37)
-        Me.txtNewPassword.Margin = New System.Windows.Forms.Padding(2)
+        Me.txtNewPassword.Location = New System.Drawing.Point(183, 46)
+        Me.txtNewPassword.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.txtNewPassword.Name = "txtNewPassword"
         Me.txtNewPassword.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
-        Me.txtNewPassword.Size = New System.Drawing.Size(236, 23)
+        Me.txtNewPassword.Size = New System.Drawing.Size(313, 27)
         Me.txtNewPassword.TabIndex = 3
         '
         'Label1
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(12, 36)
+        Me.Label1.Location = New System.Drawing.Point(16, 44)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(120, 20)
+        Me.Label1.Size = New System.Drawing.Size(152, 25)
         Me.Label1.TabIndex = 2
         Me.Label1.Text = "New Password :"
         '
         'ChangePassword
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(413, 132)
+        Me.ClientSize = New System.Drawing.Size(551, 162)
         Me.Controls.Add(Me.GroupBox1)
+        Me.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.Name = "ChangePassword"
         Me.Text = "ChangePassword"
         Me.GroupBox1.ResumeLayout(False)
