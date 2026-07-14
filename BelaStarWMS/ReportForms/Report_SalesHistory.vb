@@ -36,7 +36,7 @@ Public Class Report_SalesHistory
     Private Function CheckCustCode(Custcode As String)
         Dim isExist As Boolean = False
         Dim DB As New DB_Class
-        Dim sql As String = "SELECT TOP 1 C_CODE FROM CUSTOMER WHERE C_CODE = ?"
+        Dim sql As String = "SELECT TOP 1 C_CODE, C_NAME FROM CUSTOMER WHERE C_CODE = ?"
         Dim params As New List(Of OleDbParameter) From {
             New OleDbParameter("@CustCode", txtCustCode.Text)
         }
@@ -44,6 +44,7 @@ Public Class Report_SalesHistory
         If dt.Rows.Count > 0 Then
             For Each row In dt.Rows
                 isExist = True
+                SManName = row("C_CODE") + "  " + row("C_NAME")
             Next
         Else
             MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -54,6 +55,7 @@ Public Class Report_SalesHistory
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+            SManName = ""
             Dim SmancodeQuery As String = ""
             If txtCustCode.Text <> "" Then
                 If CheckCustCode(txtCustCode.Text) Then
@@ -70,10 +72,16 @@ Public Class Report_SalesHistory
                     MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     Exit Sub
                 End If
-                SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                If SManName = "" Then
+                    SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                Else
+                    SManName = SManName + "  |  " + cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                End If
                 SmancodeQuery = SmancodeQuery + "AND SALEHIST.S_SRCODE = '" & cbSalesman.SelectedValue & "' "
             Else
-                SManName = " "
+                If SManName = "" Then
+                    SManName = " "
+                End If
             End If
 
             Dim con As New DB_Class
@@ -82,7 +90,7 @@ Public Class Report_SalesHistory
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
             WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
-            ORDER BY CUSTOMER.C_NAME, SALES_DATE, S_DESC", CommandType.Text)
+            ORDER BY  SALES_DATE, SALES_INV ,S_DESC", CommandType.Text)
 
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Sales_SalesHistory.rdlc")
