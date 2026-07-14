@@ -36,7 +36,7 @@ Public Class Report_SalesHistory
     Private Function CheckCustCode(Custcode As String)
         Dim isExist As Boolean = False
         Dim DB As New DB_Class
-        Dim sql As String = "SELECT TOP 1 C_CODE FROM CUSTOMER WHERE C_CODE = ?"
+        Dim sql As String = "SELECT TOP 1 C_CODE, C_NAME FROM CUSTOMER WHERE C_CODE = ?"
         Dim params As New List(Of OleDbParameter) From {
             New OleDbParameter("@CustCode", txtCustCode.Text)
         }
@@ -90,7 +90,7 @@ Public Class Report_SalesHistory
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
             WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
-            ORDER BY CUSTOMER.C_NAME, SALES_DATE, S_DESC", CommandType.Text)
+            ORDER BY  SALES_DATE, SALES_INV ,S_DESC", CommandType.Text)
 
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Sales_SalesHistory.rdlc")
