@@ -44,6 +44,7 @@ Public Class Report_SalesHistory
         If dt.Rows.Count > 0 Then
             For Each row In dt.Rows
                 isExist = True
+                SManName = row("C_CODE") + "  " + row("C_NAME")
             Next
         Else
             MessageBox.Show("Customer does not exist.", "Customer Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -54,6 +55,7 @@ Public Class Report_SalesHistory
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
         Try
+            SManName = ""
             Dim SmancodeQuery As String = ""
             If txtCustCode.Text <> "" Then
                 If CheckCustCode(txtCustCode.Text) Then
@@ -70,10 +72,16 @@ Public Class Report_SalesHistory
                     MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     Exit Sub
                 End If
-                SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                If SManName = "" Then
+                    SManName = cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                Else
+                    SManName = SManName + "  |  " + cbSalesman.GetItemText(cbSalesman.SelectedItem)
+                End If
                 SmancodeQuery = SmancodeQuery + "AND SALEHIST.S_SRCODE = '" & cbSalesman.SelectedValue & "' "
             Else
-                SManName = " "
+                If SManName = "" Then
+                    SManName = " "
+                End If
             End If
 
             Dim con As New DB_Class
