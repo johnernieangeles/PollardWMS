@@ -23,15 +23,21 @@ Partial Class SelectInvoice
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.txtReceiptNo = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.btnCancel = New Krypton.Toolkit.KryptonButton()
         Me.btnsave = New Krypton.Toolkit.KryptonButton()
+        Me.txtReceiptNo = New System.Windows.Forms.TextBox()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.DateTimePicker1 = New System.Windows.Forms.DateTimePicker()
+        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.CheckBox1)
+        Me.GroupBox1.Controls.Add(Me.DateTimePicker1)
+        Me.GroupBox1.Controls.Add(Me.Label2)
         Me.GroupBox1.Controls.Add(Me.btnCancel)
         Me.GroupBox1.Controls.Add(Me.btnsave)
         Me.GroupBox1.Controls.Add(Me.txtReceiptNo)
@@ -42,32 +48,14 @@ Partial Class SelectInvoice
         Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4)
-        Me.GroupBox1.Size = New System.Drawing.Size(520, 137)
+        Me.GroupBox1.Size = New System.Drawing.Size(520, 217)
         Me.GroupBox1.TabIndex = 4
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Print Salesinvoice"
         '
-        'txtReceiptNo
-        '
-        Me.txtReceiptNo.Location = New System.Drawing.Point(142, 45)
-        Me.txtReceiptNo.Name = "txtReceiptNo"
-        Me.txtReceiptNo.Size = New System.Drawing.Size(355, 27)
-        Me.txtReceiptNo.TabIndex = 3
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(16, 44)
-        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(119, 25)
-        Me.Label1.TabIndex = 2
-        Me.Label1.Text = "Receipt No :"
-        '
         'btnCancel
         '
-        Me.btnCancel.Location = New System.Drawing.Point(379, 90)
+        Me.btnCancel.Location = New System.Drawing.Point(379, 170)
         Me.btnCancel.Margin = New System.Windows.Forms.Padding(4)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(133, 39)
@@ -95,7 +83,7 @@ Partial Class SelectInvoice
         '
         'btnsave
         '
-        Me.btnsave.Location = New System.Drawing.Point(267, 90)
+        Me.btnsave.Location = New System.Drawing.Point(267, 170)
         Me.btnsave.Margin = New System.Windows.Forms.Padding(4)
         Me.btnsave.Name = "btnsave"
         Me.btnsave.Size = New System.Drawing.Size(105, 39)
@@ -121,12 +109,58 @@ Partial Class SelectInvoice
         Me.btnsave.Values.DropDownArrowColor = System.Drawing.Color.Empty
         Me.btnsave.Values.Text = "PRINT"
         '
+        'txtReceiptNo
+        '
+        Me.txtReceiptNo.Location = New System.Drawing.Point(142, 45)
+        Me.txtReceiptNo.Name = "txtReceiptNo"
+        Me.txtReceiptNo.Size = New System.Drawing.Size(355, 27)
+        Me.txtReceiptNo.TabIndex = 3
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(16, 44)
+        Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(119, 25)
+        Me.Label1.TabIndex = 2
+        Me.Label1.Text = "Receipt No :"
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Segoe UI", 11.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(16, 85)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(119, 25)
+        Me.Label2.TabIndex = 16
+        Me.Label2.Text = "Receipt No :"
+        '
+        'DateTimePicker1
+        '
+        Me.DateTimePicker1.Location = New System.Drawing.Point(143, 87)
+        Me.DateTimePicker1.Name = "DateTimePicker1"
+        Me.DateTimePicker1.Size = New System.Drawing.Size(354, 27)
+        Me.DateTimePicker1.TabIndex = 17
+        '
+        'CheckBox1
+        '
+        Me.CheckBox1.AutoSize = True
+        Me.CheckBox1.Location = New System.Drawing.Point(142, 131)
+        Me.CheckBox1.Name = "CheckBox1"
+        Me.CheckBox1.Size = New System.Drawing.Size(111, 24)
+        Me.CheckBox1.TabIndex = 18
+        Me.CheckBox1.Text = "is Returned"
+        Me.CheckBox1.UseVisualStyleBackColor = True
+        '
         'SelectInvoice
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(551, 163)
+        Me.ClientSize = New System.Drawing.Size(551, 243)
         Me.Controls.Add(Me.GroupBox1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle
         Me.Name = "SelectInvoice"
@@ -142,4 +176,7 @@ Partial Class SelectInvoice
     Friend WithEvents txtReceiptNo As TextBox
     Friend WithEvents btnCancel As Krypton.Toolkit.KryptonButton
     Friend WithEvents btnsave As Krypton.Toolkit.KryptonButton
+    Friend WithEvents Label2 As Label
+    Friend WithEvents CheckBox1 As CheckBox
+    Friend WithEvents DateTimePicker1 As DateTimePicker
 End Class
