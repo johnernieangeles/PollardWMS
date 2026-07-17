@@ -90,7 +90,7 @@ Public Class Report_SalesHistory
             INNER JOIN CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
             INNER JOIN PRODUCT ON SALEHIST.SCODE_PROD = PRODUCT.PROD_CODE
             WHERE (CAST(SALES_DATE AS DATE) BETWEEN '" & dtpDateFrom.Value.Date & "' AND '" & dtpDateTo.Value.Date & "') " & SmancodeQuery & "
-            ORDER BY  SALES_DATE, SALES_INV ,S_DESC", CommandType.Text)
+            ORDER BY  SALES_DATE, SALES_INV ,CUSTOMER.C_NAME, S_DESC", CommandType.Text)
 
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Sales_SalesHistory.rdlc")
