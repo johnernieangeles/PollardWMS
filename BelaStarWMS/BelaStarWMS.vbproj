@@ -318,6 +318,12 @@
     <Compile Include="radieDataset.vb">
       <DependentUpon>radieDataset.xsd</DependentUpon>
     </Compile>
+    <Compile Include="ReportForms\Invoice_Print.Designer.vb">
+      <DependentUpon>Invoice_Print.vb</DependentUpon>
+    </Compile>
+    <Compile Include="ReportForms\Invoice_Print.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="ReportForms\LoadingSummary.Designer.vb">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </Compile>
@@ -692,6 +698,9 @@
     <Content Include="Reports\Receivable_PerAgent_Report.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="ReportForms\Invoice_Print.resx">
+      <DependentUpon>Invoice_Print.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReportForms\LoadingSummary.resx">
       <DependentUpon>LoadingSummary.vb</DependentUpon>
     </EmbeddedResource>
@@ -865,6 +874,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\Search_User.resx">
       <DependentUpon>Search_User.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SearchForms\SelectInvoice.resx">
+      <DependentUpon>SelectInvoice.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SearchForms\WarehouseReceiving.resx">
       <DependentUpon>WarehouseReceiving.vb</DependentUpon>
