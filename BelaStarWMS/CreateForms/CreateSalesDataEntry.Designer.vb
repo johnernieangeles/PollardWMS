@@ -60,6 +60,9 @@ Partial Class CreateSalesDataEntry
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
+        Me.PRODUCTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
+        Me.RadieDatasetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.RadieDataset = New BelaStarWMS.radieDataset()
         Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
@@ -81,11 +84,8 @@ Partial Class CreateSalesDataEntry
         Me.Label16 = New System.Windows.Forms.Label()
         Me.lblQuantityCase = New System.Windows.Forms.Label()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
-        Me.RadieDataset = New BelaStarWMS.radieDataset()
-        Me.RadieDatasetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.PRODUCTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
         Me.PRODUCTTableAdapter1 = New BelaStarWMS.radieDatasetTableAdapters.PRODUCTTableAdapter()
-        Me.Code = New System.Windows.Forms.DataGridViewComboBoxColumn()
+        Me.Code = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.ProductDescription = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.ProductCase = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Packs = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -94,6 +94,9 @@ Partial Class CreateSalesDataEntry
         Me.Amount = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.GroupBox1.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.BelastarDataSetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -101,9 +104,6 @@ Partial Class CreateSalesDataEntry
         Me.Panel3.SuspendLayout()
         Me.Panel4.SuspendLayout()
         Me.Panel2.SuspendLayout()
-        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'GroupBox1
@@ -453,6 +453,21 @@ Partial Class CreateSalesDataEntry
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextV = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
         '
+        'PRODUCTBindingSource1
+        '
+        Me.PRODUCTBindingSource1.DataMember = "PRODUCT"
+        Me.PRODUCTBindingSource1.DataSource = Me.RadieDatasetBindingSource
+        '
+        'RadieDatasetBindingSource
+        '
+        Me.RadieDatasetBindingSource.DataSource = Me.RadieDataset
+        Me.RadieDatasetBindingSource.Position = 0
+        '
+        'RadieDataset
+        '
+        Me.RadieDataset.DataSetName = "radieDataset"
+        Me.RadieDataset.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
         'PRODUCTBindingSource
         '
         Me.PRODUCTBindingSource.DataMember = "PRODUCT"
@@ -571,7 +586,7 @@ Partial Class CreateSalesDataEntry
         Me.Label18.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.Location = New System.Drawing.Point(6, 49)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(241, 16)
+        Me.Label18.Size = New System.Drawing.Size(242, 16)
         Me.Label18.TabIndex = 6
         Me.Label18.Text = "ESC : CLOSE PURCHASE ENTRY"
         '
@@ -581,7 +596,7 @@ Partial Class CreateSalesDataEntry
         Me.Label17.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.Location = New System.Drawing.Point(6, 17)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(219, 16)
+        Me.Label17.Size = New System.Drawing.Size(220, 16)
         Me.Label17.TabIndex = 5
         Me.Label17.Text = "F1 : SAVE PURCHASE ENTRY"
         '
@@ -653,21 +668,6 @@ Partial Class CreateSalesDataEntry
         '
         Me.PRODUCTTableAdapter.ClearBeforeFill = True
         '
-        'RadieDataset
-        '
-        Me.RadieDataset.DataSetName = "radieDataset"
-        Me.RadieDataset.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
-        '
-        'RadieDatasetBindingSource
-        '
-        Me.RadieDatasetBindingSource.DataSource = Me.RadieDataset
-        Me.RadieDatasetBindingSource.Position = 0
-        '
-        'PRODUCTBindingSource1
-        '
-        Me.PRODUCTBindingSource1.DataMember = "PRODUCT"
-        Me.PRODUCTBindingSource1.DataSource = Me.RadieDatasetBindingSource
-        '
         'PRODUCTTableAdapter1
         '
         Me.PRODUCTTableAdapter1.ClearBeforeFill = True
@@ -675,14 +675,9 @@ Partial Class CreateSalesDataEntry
         'Code
         '
         Me.Code.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None
-        Me.Code.DataSource = Me.PRODUCTBindingSource1
-        Me.Code.DisplayMember = "ProdCode"
-        Me.Code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
         Me.Code.HeaderText = "Code"
         Me.Code.Name = "Code"
         Me.Code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
-        Me.Code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
-        Me.Code.ValueMember = "PROD_CODE"
         '
         'ProductDescription
         '
@@ -750,6 +745,9 @@ Partial Class CreateSalesDataEntry
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BelastarDataSetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
@@ -760,9 +758,6 @@ Partial Class CreateSalesDataEntry
         Me.Panel4.PerformLayout()
         Me.Panel2.ResumeLayout(False)
         Me.Panel2.PerformLayout()
-        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -824,7 +819,7 @@ Partial Class CreateSalesDataEntry
     Friend WithEvents RadieDatasetBindingSource As BindingSource
     Friend WithEvents PRODUCTBindingSource1 As BindingSource
     Friend WithEvents PRODUCTTableAdapter1 As radieDatasetTableAdapters.PRODUCTTableAdapter
-    Friend WithEvents Code As DataGridViewComboBoxColumn
+    Friend WithEvents Code As DataGridViewTextBoxColumn
     Friend WithEvents ProductDescription As DataGridViewTextBoxColumn
     Friend WithEvents ProductCase As DataGridViewTextBoxColumn
     Friend WithEvents Packs As DataGridViewTextBoxColumn

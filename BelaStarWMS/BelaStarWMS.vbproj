@@ -143,6 +143,7 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AuditTrail\SalesEntry_Logs.vb" />
     <Compile Include="AuditTrail\CollectionAdjutment_Logs.vb" />
     <Compile Include="AuditTrail\Collection_Logs.vb" />
     <Compile Include="AuditTrail\Masterfile_Logs.vb" />
@@ -273,6 +274,12 @@
       <DependentUpon>SalesAdjustment.vb</DependentUpon>
     </Compile>
     <Compile Include="CreateForms\SalesAdjustment.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CreateForms\SelectProductForm.Designer.vb">
+      <DependentUpon>SelectProductForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="CreateForms\SelectProductForm.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="CreateForms\UserModule_Access.Designer.vb">
@@ -673,6 +680,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\SalesAdjustment.resx">
       <DependentUpon>SalesAdjustment.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CreateForms\SelectProductForm.resx">
+      <DependentUpon>SelectProductForm.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CreateForms\UserModule_Access.resx">
       <DependentUpon>UserModule_Access.vb</DependentUpon>

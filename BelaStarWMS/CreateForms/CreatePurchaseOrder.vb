@@ -109,6 +109,17 @@
         If KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value = "" Then Exit Sub
 
 
+        If checkproductexists(KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value) = False Then
+            With SelectProductForm
+                .ComboBox1.SelectedIndex = -1
+                .rowindex = e.RowIndex
+                .isFromSales = False
+                .ShowDialog()
+            End With
+            Exit Sub
+        End If
+
+
 
         Dim cellValue As String = KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value
 
@@ -392,5 +403,19 @@
     End Sub
 
 
+
+    Private Function checkproductexists(productId As String) As Boolean
+        Dim con As New DB_Class
+        Dim isExist As Boolean = False
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PRODUCT WHERE  PRODUCT.PROD_CODE = '" & productId & "' ORDER BY PROD_CODE", CommandType.Text)
+        If dt.Rows.Count > 0 Then
+
+            isExist = True
+
+        Else
+            isExist = False
+        End If
+        Return isExist
+    End Function
 
 End Class
