@@ -2,9 +2,12 @@
 
 Public Class Invoice_Print
     Public Property InvoiceNo As Integer
-
+    Public Property isreturn As Boolean
+    Public Property InvoiceDate As Date
     Private Sub Invoice_Print_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
+        CheckBox1.Checked = isreturn
+        dtpDateFrom.Value = InvoiceDate
         Center_Label()
         LoadReport()
         txtInvoice.Text = InvoiceNo
@@ -29,7 +32,8 @@ Public Class Invoice_Print
         Dim con As New DB_Class
 
         Dim dt As DataTable =
-        con.ExecuteReader("EXEC sp_select_invoice " & InvoiceNo, CommandType.Text)
+        con.ExecuteReader($"EXEC sp_select_invoice {InvoiceNo}, '{InvoiceDate:yyyy-MM-dd}', {CheckBox1.Checked}",
+            CommandType.Text)
 
         ReportViewer1.ProcessingMode = ProcessingMode.Local
         ReportViewer1.LocalReport.ReportPath =
@@ -68,6 +72,12 @@ Public Class Invoice_Print
         ReportViewer1.PrintDialog()
         InvoiceNo += 1
         txtInvoice.Text = InvoiceNo.ToString()
+
         LoadReport()
+    End Sub
+
+    Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
+        Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
+        parent.Load_MDI(New DashBoard())
     End Sub
 End Class
