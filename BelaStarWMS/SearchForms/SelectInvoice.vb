@@ -25,7 +25,9 @@ Public Class SelectInvoice
         Dim dt As New DataTable()
         Dim con As New DB_Class
 
-        dt = con.ExecuteReader("EXEC sp_select_invoice " & txtReceiptNo.Text, CommandType.Text)
+        dt = con.ExecuteReader(
+    $"EXEC sp_select_invoice {txtReceiptNo.Text}, '{DateTimePicker1.Value:yyyy-MM-dd}', {CheckBox1.Checked}",
+    CommandType.Text)
 
         If dt Is Nothing OrElse dt.Rows.Count = 0 Then
             MessageBox.Show("Receipt number does not exist!", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -37,7 +39,8 @@ Public Class SelectInvoice
         Dim frm As New Invoice_Print
 
         frm.InvoiceNo = CInt(txtReceiptNo.Text)
-
+        frm.isreturn = CheckBox1.Checked
+        frm.InvoiceDate = DateTimePicker1.Value.Date
         Menu_Form.Load_MDI(frm)
         Me.Close()
 

@@ -33,6 +33,7 @@ Partial Class Invoice_Print
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.KryptonPanel1 = New Krypton.Toolkit.KryptonPanel()
         Me.Label1 = New System.Windows.Forms.Label()
+        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel2.SuspendLayout()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -136,6 +137,7 @@ Partial Class Invoice_Print
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.CheckBox1)
         Me.KryptonPanel2.Controls.Add(Me.KryptonButton1)
         Me.KryptonPanel2.Controls.Add(Me.Label5)
         Me.KryptonPanel2.Controls.Add(Me.txtInvoice)
@@ -195,6 +197,17 @@ Partial Class Invoice_Print
         Me.Label1.TabIndex = 0
         Me.Label1.Text = "Invoice Printing"
         '
+        'CheckBox1
+        '
+        Me.CheckBox1.AutoSize = True
+        Me.CheckBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CheckBox1.Location = New System.Drawing.Point(392, 2)
+        Me.CheckBox1.Name = "CheckBox1"
+        Me.CheckBox1.Size = New System.Drawing.Size(128, 28)
+        Me.CheckBox1.TabIndex = 19
+        Me.CheckBox1.Text = "is Returned"
+        Me.CheckBox1.UseVisualStyleBackColor = True
+        '
         'Invoice_Print
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
@@ -228,4 +241,5 @@ Partial Class Invoice_Print
     Friend WithEvents KryptonPanel1 As Krypton.Toolkit.KryptonPanel
     Friend WithEvents Label1 As Label
     Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
+    Friend WithEvents CheckBox1 As CheckBox
 End Class
