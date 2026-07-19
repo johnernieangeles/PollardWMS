@@ -30,8 +30,9 @@ Partial Class CreatePurchaseOrder
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
-        Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
+        Me.PRODUCTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
+        Me.RadieDatasetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.RadieDataset = New BelaStarWMS.radieDataset()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
@@ -58,14 +59,13 @@ Partial Class CreatePurchaseOrder
         Me.txtFreight = New System.Windows.Forms.TextBox()
         Me.txtRrno = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
+        Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
         Me.RicDataSet = New BelaStarWMS.RicDataSet()
         Me.RicDataSetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.RadieDataset = New BelaStarWMS.radieDataset()
-        Me.RadieDatasetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.PRODUCTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
         Me.PRODUCTTableAdapter1 = New BelaStarWMS.radieDatasetTableAdapters.PRODUCTTableAdapter()
-        Me.code = New System.Windows.Forms.DataGridViewComboBoxColumn()
+        Me.code = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.productdesc = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.pricecase = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.cse = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -74,15 +74,15 @@ Partial Class CreatePurchaseOrder
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox2.SuspendLayout()
+        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RicDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RicDataSetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
-        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'Panel1
@@ -130,15 +130,20 @@ Partial Class CreatePurchaseOrder
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
         '
-        'PRODUCTBindingSource
+        'PRODUCTBindingSource1
         '
-        Me.PRODUCTBindingSource.DataMember = "PRODUCT"
-        Me.PRODUCTBindingSource.DataSource = Me.BelastarDataSet
+        Me.PRODUCTBindingSource1.DataMember = "PRODUCT"
+        Me.PRODUCTBindingSource1.DataSource = Me.RadieDatasetBindingSource
         '
-        'BelastarDataSet
+        'RadieDatasetBindingSource
         '
-        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
-        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        Me.RadieDatasetBindingSource.DataSource = Me.RadieDataset
+        Me.RadieDatasetBindingSource.Position = 0
+        '
+        'RadieDataset
+        '
+        Me.RadieDataset.DataSetName = "radieDataset"
+        Me.RadieDataset.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
         'GroupBox1
         '
@@ -416,7 +421,7 @@ Partial Class CreatePurchaseOrder
         Me.Label6.ForeColor = System.Drawing.SystemColors.ActiveCaptionText
         Me.Label6.Location = New System.Drawing.Point(520, 83)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(72, 15)
+        Me.Label6.Size = New System.Drawing.Size(71, 15)
         Me.Label6.TabIndex = 0
         Me.Label6.Text = "Total Cases :"
         '
@@ -468,6 +473,16 @@ Partial Class CreatePurchaseOrder
         Me.Label4.TabIndex = 0
         Me.Label4.Text = "RR No :"
         '
+        'PRODUCTBindingSource
+        '
+        Me.PRODUCTBindingSource.DataMember = "PRODUCT"
+        Me.PRODUCTBindingSource.DataSource = Me.BelastarDataSet
+        '
+        'BelastarDataSet
+        '
+        Me.BelastarDataSet.DataSetName = "BelastarDataSet"
+        Me.BelastarDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
         'PRODUCTTableAdapter
         '
         Me.PRODUCTTableAdapter.ClearBeforeFill = True
@@ -482,36 +497,17 @@ Partial Class CreatePurchaseOrder
         Me.RicDataSetBindingSource.DataSource = Me.RicDataSet
         Me.RicDataSetBindingSource.Position = 0
         '
-        'RadieDataset
-        '
-        Me.RadieDataset.DataSetName = "radieDataset"
-        Me.RadieDataset.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
-        '
-        'RadieDatasetBindingSource
-        '
-        Me.RadieDatasetBindingSource.DataSource = Me.RadieDataset
-        Me.RadieDatasetBindingSource.Position = 0
-        '
-        'PRODUCTBindingSource1
-        '
-        Me.PRODUCTBindingSource1.DataMember = "PRODUCT"
-        Me.PRODUCTBindingSource1.DataSource = Me.RadieDatasetBindingSource
-        '
         'PRODUCTTableAdapter1
         '
         Me.PRODUCTTableAdapter1.ClearBeforeFill = True
         '
         'code
         '
-        Me.code.DataSource = Me.PRODUCTBindingSource1
-        Me.code.DisplayMember = "ProdCode"
-        Me.code.DisplayStyle = System.Windows.Forms.DataGridViewComboBoxDisplayStyle.ComboBox
         Me.code.HeaderText = "Code"
         Me.code.MinimumWidth = 6
         Me.code.Name = "code"
         Me.code.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
         Me.code.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic
-        Me.code.ValueMember = "PROD_CODE"
         '
         'productdesc
         '
@@ -575,17 +571,17 @@ Partial Class CreatePurchaseOrder
         Me.Panel1.ResumeLayout(False)
         Me.Panel2.ResumeLayout(False)
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()
+        CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RicDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RicDataSetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub
@@ -636,7 +632,7 @@ Partial Class CreatePurchaseOrder
     Friend WithEvents RadieDatasetBindingSource As BindingSource
     Friend WithEvents PRODUCTBindingSource1 As BindingSource
     Friend WithEvents PRODUCTTableAdapter1 As radieDatasetTableAdapters.PRODUCTTableAdapter
-    Friend WithEvents code As DataGridViewComboBoxColumn
+    Friend WithEvents code As DataGridViewTextBoxColumn
     Friend WithEvents productdesc As DataGridViewTextBoxColumn
     Friend WithEvents pricecase As DataGridViewTextBoxColumn
     Friend WithEvents cse As DataGridViewTextBoxColumn
