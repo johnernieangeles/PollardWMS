@@ -69,7 +69,7 @@ Public Class Invoice_Print
     End Sub
 
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
-        ReportViewer1.PrintDialog()
+        PrintReportDirect()
         InvoiceNo += 1
         txtInvoice.Text = InvoiceNo.ToString()
 
@@ -79,5 +79,15 @@ Public Class Invoice_Print
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
         Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
         parent.Load_MDI(New DashBoard())
+    End Sub
+
+    Private Sub PrintReportDirect()
+        Dim rvType As Type = GetType(ReportViewer)
+
+        Dim mi = rvType.GetMethod("Print", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+
+        If mi IsNot Nothing Then
+            mi.Invoke(ReportViewer1, Nothing)
+        End If
     End Sub
 End Class
