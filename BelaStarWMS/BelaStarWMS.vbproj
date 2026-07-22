@@ -852,6 +852,9 @@
     <Content Include="Reports\Sales_SalesHistory.rdlc">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Reports\Purchase_per_Invoice_Report2.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <EmbeddedResource Include="SearchForms\Adjustment_Receivable_Report_Form.resx">
       <DependentUpon>Adjustment_Receivable_Report_Form.vb</DependentUpon>
     </EmbeddedResource>

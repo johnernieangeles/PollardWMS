@@ -18,7 +18,7 @@ Public Class Purchase_Per_Invoice_Report
 	                    INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE PURHIST.PO_NO = '" & txtSalesInv.Text & "'
             ", CommandType.Text)
 
-            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Purchase_per_Invoice_Report.rdlc")
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Purchase_per_Invoice_Report2.rdlc")
 
 
             If Not File.Exists(reportPath) Then
