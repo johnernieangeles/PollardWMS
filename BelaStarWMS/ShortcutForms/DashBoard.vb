@@ -1,12 +1,12 @@
 ﻿Public Class DashBoard
     Private Sub DashBoard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        'loadSalesHist()
-        'LoadMonthlySales()
-        'ComboBox3.Text = Date.Now.ToString("MMMM")
-        'ComboBox2.Text = 10
-        'load_Critical_Product()
-        'ComboBox1.Text = Date.Now.ToString("MMMM")
-        'load_top_Agent()
+        loadSalesHist()
+        LoadMonthlySales()
+        ComboBox3.Text = Date.Now.ToString("MMMM")
+        ComboBox2.Text = 10
+        load_Critical_Product()
+        ComboBox1.Text = Date.Now.ToString("MMMM")
+        load_top_Agent()
 
     End Sub
 
