@@ -446,10 +446,7 @@ Public Class Menu_Form
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
         Else
-            With SelectInvoice
-                .StartPosition = FormStartPosition.CenterScreen
-                .ShowDialog()
-            End With
+            Load_MDI(Invoice_Print)
         End If
     End Sub
 
