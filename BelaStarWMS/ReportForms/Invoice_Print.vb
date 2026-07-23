@@ -1,17 +1,23 @@
 ﻿Imports Microsoft.Reporting.WinForms
+Imports System.IO
+Imports System.Drawing.Imaging
+Imports System.Drawing.Printing
 
 Public Class Invoice_Print
-    Public Property InvoiceNo As Integer
-    Public Property isreturn As Boolean
-    Public Property InvoiceDate As Date
+    'Public Property InvoiceNo As Integer
+    'Public Property isreturn As Boolean
+    'Public Property InvoiceDate As Date
+
+    Private m_streams As IList(Of Stream)
+    Private m_currentPageIndex As Integer
     Private Sub Invoice_Print_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.WindowState = FormWindowState.Maximized
-        CheckBox1.Checked = isreturn
-        dtpDateFrom.Value = InvoiceDate
+        'CheckBox1.Checked = isreturn
+        'dtpDateFrom.Value = InvoiceDate
         Center_Label()
-        LoadReport()
-        txtInvoice.Text = InvoiceNo
-        Me.ReportViewer1.RefreshReport()
+        'LoadReport()
+        'txtInvoice.Text = InvoiceNo
+        'Me.ReportViewer1.RefreshReport()
     End Sub
     Private Sub Center_Label()
         Label1.Left = (KryptonPanel1.Width - Label1.Width) \ 2
@@ -30,9 +36,10 @@ Public Class Invoice_Print
     Private Sub LoadReport()
 
         Dim con As New DB_Class
-
+        Dim invoiceNo As Integer = Val(txtInvoice.Text)
+        Dim invoiceDate As String = dtpDateFrom.Value.ToString("yyyy-MM-dd")
         Dim dt As DataTable =
-        con.ExecuteReader($"EXEC sp_select_invoice {InvoiceNo}, '{InvoiceDate:yyyy-MM-dd}', {CheckBox1.Checked}",
+        con.ExecuteReader($"EXEC sp_select_invoice {invoiceNo}, '{invoiceDate}', {CheckBox1.Checked}",
             CommandType.Text)
 
         ReportViewer1.ProcessingMode = ProcessingMode.Local
@@ -65,15 +72,24 @@ Public Class Invoice_Print
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
+        If Not CheckInvoice() Then
+            Exit Sub
+        End If
+
         LoadReport()
     End Sub
 
     Private Sub KryptonButton1_Click(sender As Object, e As EventArgs) Handles KryptonButton1.Click
-        PrintReportDirect()
-        InvoiceNo += 1
-        txtInvoice.Text = InvoiceNo.ToString()
+        If Not CheckInvoice() Then
+            Exit Sub
+        End If
 
         LoadReport()
+        Application.DoEvents()
+        PrintReport()
+        txtInvoice.Text = (CInt(txtInvoice.Text) + 1).ToString()
+        LoadReport()
+
     End Sub
 
     Private Sub btnClose_Click(sender As Object, e As EventArgs) Handles btnClose.Click
@@ -81,13 +97,97 @@ Public Class Invoice_Print
         parent.Load_MDI(New DashBoard())
     End Sub
 
-    Private Sub PrintReportDirect()
-        Dim rvType As Type = GetType(ReportViewer)
+    Private Function CreateStream(name As String,
+                              extension As String,
+                              encoding As System.Text.Encoding,
+                              mimeType As String,
+                              willSeek As Boolean) As Stream
 
-        Dim mi = rvType.GetMethod("Print", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Dim stream As Stream = New MemoryStream()
+        m_streams.Add(stream)
+        Return stream
 
-        If mi IsNot Nothing Then
-            mi.Invoke(ReportViewer1, Nothing)
-        End If
+    End Function
+
+    Private Sub ExportReport()
+
+        Dim deviceInfo As String =
+"<DeviceInfo>
+    <OutputFormat>EMF</OutputFormat>
+    <PageWidth>8.5in</PageWidth>
+    <PageHeight>11in</PageHeight>
+    <MarginTop>0in</MarginTop>
+    <MarginLeft>0in</MarginLeft>
+    <MarginRight>0in</MarginRight>
+    <MarginBottom>0in</MarginBottom>
+</DeviceInfo>"
+
+        m_streams = New List(Of Stream)
+
+        ReportViewer1.LocalReport.Render(
+        "Image",
+        deviceInfo,
+        AddressOf CreateStream,
+        Nothing)
+
+        For Each s As Stream In m_streams
+            s.Position = 0
+        Next
+
     End Sub
+
+    Private Sub PrintPage(sender As Object, e As PrintPageEventArgs)
+
+        Using pageImage As New Metafile(m_streams(m_currentPageIndex))
+            e.Graphics.DrawImage(pageImage, e.PageBounds)
+        End Using
+
+        m_currentPageIndex += 1
+        e.HasMorePages = (m_currentPageIndex < m_streams.Count)
+
+    End Sub
+
+    Private Sub PrintReport()
+
+        ExportReport()
+
+        Dim pd As New PrintDocument()
+
+        AddHandler pd.PrintPage, AddressOf PrintPage
+
+        m_currentPageIndex = 0
+
+        pd.Print()
+
+        RemoveHandler pd.PrintPage, AddressOf PrintPage
+
+
+    End Sub
+
+
+    Private Function CheckInvoice() As Boolean
+
+        If txtInvoice.Text = "" Then
+            MessageBox.Show("No invoice number found!", "Not Found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information)
+            txtInvoice.Focus()
+            Return False
+        End If
+
+        Dim con As New DB_Class
+
+        Dim dt As DataTable = con.ExecuteReader(
+            $"EXEC sp_select_invoice {txtInvoice.Text}, '{dtpDateFrom.Value:yyyy-MM-dd}', {CheckBox1.Checked}",
+            CommandType.Text)
+
+        If dt Is Nothing OrElse dt.Rows.Count = 0 Then
+            MessageBox.Show("Receipt number does not exist!", "Not Found",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information)
+            txtInvoice.Focus()
+            Return False
+        End If
+
+        Return True
+
+    End Function
 End Class

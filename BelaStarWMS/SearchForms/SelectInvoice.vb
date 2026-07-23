@@ -38,9 +38,9 @@ Public Class SelectInvoice
 
         Dim frm As New Invoice_Print
 
-        frm.InvoiceNo = CInt(txtReceiptNo.Text)
-        frm.isreturn = CheckBox1.Checked
-        frm.InvoiceDate = DateTimePicker1.Value.Date
+        'frm.InvoiceNo = CInt(txtReceiptNo.Text)
+        'frm.isreturn = CheckBox1.Checked
+        'frm.InvoiceDate = DateTimePicker1.Value.Date
         Menu_Form.Load_MDI(frm)
         Me.Close()
 
