@@ -27,9 +27,10 @@ Public Class Total_Per_Invoice_Report
                     FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
 	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
 	                GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,PURHIST.FREIGHT
+                    ORDER BY CLASSNAME
             ", CommandType.Text)
 
-            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_per_Invoice_Report.rdlc")
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_per_Invoice_Report2.rdlc")
 
 
             If Not File.Exists(reportPath) Then
@@ -90,23 +91,24 @@ Public Class Total_Per_Invoice_Report
     (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
 )
 SELECT
-    PO_NO,
     CLASSNAME,
     PRODUCTCOD,
     PRO_DES,
-    PER_CASE,
-    QUANTITY,
-    QTY_PC,
-    AMOUNT,AMOUNT-
+    SUM(PER_CASE) as 'PER_CASE',
+    SUM(QUANTITY) as 'QUANTITY',
+    Sum(QTY_PC) as 'QTY_PC',
+    SUM(AMOUNT)as 'AMOUNT',
+	SUM(AMOUNT-
     CASE
         WHEN rn = 1 THEN FREIGHT
         ELSE 0
-    END AS NET_TOTAL
+    END) AS NET_TOTAL
 FROM CTE
-ORDER BY PO_NO;
+GROUP BY CLASSNAME,PRODUCTCOD,PRO_DES
+ORDER BY CLASSNAME;
             ", CommandType.Text)
 
-            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_Purchase_per_Item_Report.rdlc")
+            Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "Total_Purchase_per_Item_Report2.rdlc")
 
 
             If Not File.Exists(reportPath) Then
