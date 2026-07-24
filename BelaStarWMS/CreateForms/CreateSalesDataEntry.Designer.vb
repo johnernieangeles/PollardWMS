@@ -586,7 +586,7 @@ Partial Class CreateSalesDataEntry
         Me.Label18.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label18.Location = New System.Drawing.Point(6, 49)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(242, 16)
+        Me.Label18.Size = New System.Drawing.Size(241, 16)
         Me.Label18.TabIndex = 6
         Me.Label18.Text = "ESC : CLOSE PURCHASE ENTRY"
         '
@@ -596,7 +596,7 @@ Partial Class CreateSalesDataEntry
         Me.Label17.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label17.Location = New System.Drawing.Point(6, 17)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(220, 16)
+        Me.Label17.Size = New System.Drawing.Size(219, 16)
         Me.Label17.TabIndex = 5
         Me.Label17.Text = "F1 : SAVE PURCHASE ENTRY"
         '
@@ -708,13 +708,14 @@ Partial Class CreateSalesDataEntry
         Me.Price.DefaultCellStyle = DataGridViewCellStyle3
         Me.Price.HeaderText = "Price"
         Me.Price.Name = "Price"
+        Me.Price.ReadOnly = True
         '
         'Discount
         '
         DataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
         DataGridViewCellStyle4.Format = "N2"
         Me.Discount.DefaultCellStyle = DataGridViewCellStyle4
-        Me.Discount.HeaderText = "Discount"
+        Me.Discount.HeaderText = "Discount Case"
         Me.Discount.Name = "Discount"
         '
         'Amount
