@@ -7,7 +7,6 @@
         load_Critical_Product()
         ComboBox1.Text = Date.Now.ToString("MMMM")
         load_top_Agent()
-
     End Sub
 
 
