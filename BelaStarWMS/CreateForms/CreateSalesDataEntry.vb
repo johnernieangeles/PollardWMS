@@ -1,7 +1,8 @@
 ﻿Imports Microsoft.Reporting.WinForms
 Public Class CreateSalesDataEntry
     Dim itemcode As String = ""
-
+    Dim currentprice As Decimal = 0
+    Dim currentdiscount As Decimal
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs)
 
     End Sub
@@ -200,15 +201,22 @@ Public Class CreateSalesDataEntry
         Dim adjusted_price_case As Decimal
         Dim adjusted_price_packs As Decimal
         Dim qtyCase As Decimal
+
+
         For Each row In dt.Rows
             KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value = row("PRO_DES").ToString()
+
+
             If itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value Then
+                If KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = 0 Then
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(row("PRICE_CASE").ToString()).ToString("N2")
+                Else
 
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value).ToString("N2")
-
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value).ToString("N2")
+                End If
             Else
 
-                If KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = 0 Then
+                    If KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = 0 Then
 
                     KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value = CDbl(row("PRICE_CASE").ToString()).ToString("N2")
                 Else
@@ -220,6 +228,7 @@ Public Class CreateSalesDataEntry
             If KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
 
                 KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0.00
+
             End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
             price_case = CDbl(row("PRICE_CASE").ToString()).ToString("N2")
@@ -228,27 +237,30 @@ Public Class CreateSalesDataEntry
             lblQuantityCase.Text = CDbl(row("Stock_Case").ToString()).ToString("N2")
             lblQuantityPacks.Text = CDbl(row("Stock_Pack").ToString()).ToString("N2")
             itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value
-            'KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value = 0.00
-            'KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value = 0.00
+
         Next
 
 
 
         If CheckIfDefaultDiscount(KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value) = True Then
-
+            'KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0
             Dim prodCategory As String = Check_Product_Category(KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value)
             Dim discount As Decimal = Check_Discount(txtCustomerCode.Text, prodCategory)
             If (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") = "" Or IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value)) = False Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
 
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = price_case * discount
+                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value * discount
 
+            Else
+                If currentprice <> KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value Then
+                    KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value * discount
+                End If
             End If
-
-            adjusted_price_case = price_case - KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value
+            currentprice = KryptonDataGridView1.Rows(e.RowIndex).Cells("PRICE").Value
+            adjusted_price_case = KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value - KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value
             adjusted_price_packs = adjusted_price_case / qtyCase
 
         Else
-            adjusted_price_case = price_case - KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value
+            adjusted_price_case = KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value - KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value
             adjusted_price_packs = adjusted_price_case / qtyCase
         End If
 
@@ -279,12 +291,15 @@ Public Class CreateSalesDataEntry
             KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = "0"
             ' Exit Sub
         Else
-            If KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > CDbl(lblQuantityPacks.Text) Then
+            If (KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > CDbl(lblQuantityPacks.Text)) And (KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > (CDbl(lblQuantityCase.Text) * qtyCase)) Then
 
                 MsgBox("Input Packs is Greater Than Inventory Qty ?", MsgBoxStyle.Critical, "ERROR")
                 KryptonDataGridView1.Rows(e.RowIndex).Cells("Packs").Value = "0"
                 Exit Sub
             Else
+
+
+
                 Dim grossTotalPacks As Decimal = KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value * adjusted_price_packs
 
 
@@ -323,10 +338,14 @@ Public Class CreateSalesDataEntry
         totalDiscount = totalDiscount + (lblGrossTotal.Text - totalAmount)
         lblDiscount.Text = CDbl(CDbl(lblDiscount.Text) + (totalAmount * txtDiscountRate.Text) + totalDiscount).ToString("N2")
         lblNetTotal.Text = CDbl(CDbl(lblGrossTotal.Text - lblDiscount.Text).ToString("N2")).ToString("N2")
-
-        lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)).ToString("N2")
-        lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value)).ToString("N2")
-        itemcode = ""
+        If (KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value > CDbl(lblQuantityPacks.Text)) Then
+            lblQuantityCase.Text = (CDbl(lblQuantityCase.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)).ToString("N2")) - 1.0
+            lblQuantityPacks.Text = (CDbl(lblQuantityPacks.Text + CDbl(qtyCase)) - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value)).ToString("N2")
+        Else
+            lblQuantityCase.Text = CDbl(lblQuantityCase.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductCase").Value)).ToString("N2")
+            lblQuantityPacks.Text = CDbl(lblQuantityPacks.Text - CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("packs").Value)).ToString("N2")
+        End If
+        itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("ProductDescription").Value
         If e.ColumnIndex >= 0 Then
 
             Me.BeginInvoke(Sub()
@@ -427,6 +446,8 @@ Public Class CreateSalesDataEntry
                         Dim salesClass As String = dt.Rows(0)("PROD_CLAS").ToString()
                         Dim pricepack As Decimal = dt.Rows(0)("PRICE_PACK").ToString()
                         Dim qtyCase As Decimal = CDbl(dt.Rows(0)("QTY_CASE").ToString())
+                        Dim invcase As Decimal = CDbl(dt.Rows(0)("STOCK_CASE").ToString())
+                        Dim invpack As Decimal = CDbl(dt.Rows(0)("STOCK_PACK").ToString())
                         adjusted_price_case = row.cells("Price").value - CDbl(row.cells("discount").Value).ToString("N2")
                         adjusted_price_packs = adjusted_price_case / qtyCase
                         If row.cells("ProductCase").Value = 0 And row.cells("packs").value = 0 Then Continue For
@@ -441,9 +462,22 @@ Public Class CreateSalesDataEntry
                         Save_transaction(txtSalesInvoice.Text, InvoiceDate.Value, txtCustomerCode.Text, txtSalesmanCode.SelectedValue, txtAreaName.SelectedValue, txtRoute.SelectedValue, row.cells("code").Value, row.cells("ProductDescription").Value,
                                      row.cells("ProductCase").Value, row.cells("packs").Value, netamount, row.cells("price").Value, row.cells("discount").Value, salesCat, salesClass, netTotalProduct)
 
-                        getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
+                        Dim qtypack As Decimal = row.cells("packs").Value
+
+                        If (qtypack > invpack) Then
+                            Dim qtycasetoupdate As Decimal = (invcase - row.cells("ProductCase").Value) - 1
+                            Dim qtypackstoupdate As Decimal = (invpack + qtyCase) - row.cells("packs").Value
+                            getProduct.update_product_inv_new(row.cells("code").Value, qtycasetoupdate, qtypackstoupdate)
+
+                        Else
+
+                            getProduct.update_product_inv(row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value)
+
+                        End If
+
                         Dim insertlogs As New SalesEntry_Logs
-                        insertlogs.insertlogs(1, txtSalesInvoice.Text, txtCustomerCode.Text, row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("price").Value, netamount, gUsersId, DateTime.Now)
+                        insertlogs.insertlogs("Add", txtSalesInvoice.Text, txtCustomerCode.Text, row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("price").Value, netamount, gUsersId, DateTime.Now, txtCustomerName.Text, row.Cells("ProductDescription").Value,
+                                              String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
                     Next
                     MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
                         clearFields()
