@@ -45,9 +45,34 @@
 
                         'getProduct.update_product_inv_add(row.Cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
                         If row.Cells("poNO").Value = "" Then Continue For
+                        Dim dt As DataTable = load_summary_code_Product(row.Cells("poNO").Value, row.cells("productCod").Value)
                         Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
                         getProduct.update_product_inv_add(row.cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
+                        Dim insertlogs As New SalesEntry_Logs
+                        Dim price As Decimal = 0
+                        Dim total As Decimal = 0
+                        Dim proddesc As String = ""
+                        Dim class_ As String = ""
+                        Dim classname As String = ""
 
+                        For Each row1 In dt.Rows
+                            price = row1("PER_CASE").ToString
+                            total = row1("AMOUNT").ToString()
+                        Next
+
+                        Dim dt2 As DataTable = getProduct.loadBycode(row.Cells("productCod").Value)
+                        For Each row2 In dt2.Rows
+                            proddesc = row2("PRO_DES").ToString()
+                        Next
+
+                        Dim dt3 As DataTable = load_Supplier(row.cells("prodClass").Value)
+
+                        For Each row3 In dt3.Rows
+                            class_ = row3("CLASS").ToString()
+                            classname = row3("CLASSNAME").ToString()
+                        Next
+                        insertlogs.insertPurchaselogs("RECEIVE", row.Cells("poNO").Value, class_, row.Cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value, price, total, gUsersId, DateTime.Now,
+                                                      proddesc, classname, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
                         '   Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
                     Next
                 End If
@@ -104,4 +129,14 @@
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE PURHIST SET QUANTITY = " & qtycase & " ,QTY_PC = " & qtypck & ",AMOUNT = " & amount & " WHERE PO_NO = '" & po_no & "' AND PRODUCTCOD = '" & prodcode & "'", CommandType.Text)
     End Sub
+    Private Function load_Supplier(classname As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT CLASS,CLASSNAME,CONCAT(CLASS,' - ',CLASSNAME) as DISPLAY FROM DISCOUNT WHERE CLASS = '" & classname & "' ", CommandType.Text)
+        Return dt
+    End Function
+    Private Function load_summary_code_Product(po As String, prodcode As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURCHASE WHERE PO_NO = '" & po & "' and PRODUCTCOD = '" & prodcode & "'", CommandType.Text)
+        Return dt
+    End Function
 End Class

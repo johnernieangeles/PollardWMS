@@ -708,7 +708,6 @@ Partial Class CreateSalesDataEntry
         Me.Price.DefaultCellStyle = DataGridViewCellStyle3
         Me.Price.HeaderText = "Price"
         Me.Price.Name = "Price"
-        Me.Price.ReadOnly = True
         '
         'Discount
         '

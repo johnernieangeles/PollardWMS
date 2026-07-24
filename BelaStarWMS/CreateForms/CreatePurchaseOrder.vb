@@ -120,9 +120,7 @@
         End If
 
 
-
-        Dim cellValue As String = KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value
-
+        Dim cellValue As String = KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value.ToString.ToUpper
 
         Dim getProduct As New Product_Class
         Dim dt As DataTable = getProduct.loadBycode(cellValue)
@@ -278,7 +276,9 @@
                             Dim dt As DataTable = getProduct.loadBycode(row.cells("code").Value)
                             If row.cells("code").Value = "" Then Continue For
                             Insert_update_purchase_order(txtReceiptNo.Text, dtppodate.Value, row.Cells("Code").Value, cboSupplier.SelectedValue, row.Cells("cse").Value, row.Cells("pack").Value, lblFreight.Text, txtDiscount.Text, row.Cells("amount").Value, row.Cells("pricecase").Value, txtRrno.Text)
-
+                            Dim insertlogs As New SalesEntry_Logs
+                            insertlogs.insertPurchaselogs("ADD", txtReceiptNo.Text, cboSupplier.SelectedValue, row.Cells("Code").Value, row.Cells("cse").Value, row.Cells("pack").Value, row.Cells("pricecase").Value, row.Cells("amount").Value, gUsersId, DateTime.Now,
+                                                          row.Cells("productdesc").Value, cboSupplier.Text, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
                         Next
                         MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
                         clearFields()

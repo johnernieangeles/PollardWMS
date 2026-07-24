@@ -83,12 +83,43 @@
                     '    Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
                     With KryptonDataGridView1.SelectedRows.Item(0)
                         If .Cells("PONo").Value = "" Then Exit Sub
+                        Dim dt As DataTable = load_summary_code_Product(.Cells("poNO").Value, .Cells("productCod").Value)
                         Delete_Order(.Cells("poNO").Value, .Cells("poDate").Value, .Cells("productCod").Value, .Cells("ProdClass").Value)
                         Dim qtyCase As Decimal = .Cells("quantity").Value
                         Dim qtyPck As Decimal = .Cells("qtypc").Value
                         getProduct.update_product_inv(.Cells("productCod").Value, qtyCase, qtyPck)
+
+                        Dim insertlogs As New SalesEntry_Logs
+                        Dim price As Decimal = 0
+                        Dim total As Decimal = 0
+                        Dim proddesc As String = ""
+                        Dim class_ As String = ""
+                        Dim classname As String = ""
+
+                        For Each row1 In dt.Rows
+                            price = row1("PER_CASE").ToString
+                            total = row1("AMOUNT").ToString()
+                        Next
+
+                        Dim dt2 As DataTable = getProduct.loadBycode(.Cells("productCod").Value)
+                        For Each row2 In dt2.Rows
+                            proddesc = row2("PRO_DES").ToString()
+                        Next
+
+                        Dim dt3 As DataTable = load_Supplier(.cells("prodClass").Value)
+
+                        For Each row3 In dt3.Rows
+                            class_ = row3("CLASS").ToString()
+                            classname = row3("CLASSNAME").ToString()
+                        Next
+                        insertlogs.insertPurchaselogs("DELETE", .Cells("poNO").Value, class_, .Cells("productCod").Value, .Cells("quantity").Value, .Cells("qtypc").Value, price, total, gUsersId, DateTime.Now,
+                                                      proddesc, classname, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
+                        '   Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
+
                     End With
                     ' Next
+
+
 
                 End If
                 MessageBox.Show("Cancel Purchased Succesfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -104,10 +135,38 @@
                 If MsgBox("Are you sure you want to Delete All Item From Purchase Order ?", MsgBoxStyle.YesNo, "Confirm Cancel") = MsgBoxResult.Yes Then
                     For Each row In KryptonDataGridView1.Rows
                         If row.Cells("poNO").Value = "" Then Continue For
+                        Dim dt As DataTable = load_summary_code_Product(row.Cells("poNO").Value, row.Cells("productCod").Value)
                         Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
                         Dim qtyCase As Decimal = row.Cells("quantity").Value
                         Dim qtyPck As Decimal = row.Cells("qtypc").Value
                         getProduct.update_product_inv(row.Cells("productCod").Value, qtyCase, qtyPck)
+                        Dim insertlogs As New SalesEntry_Logs
+                        Dim price As Decimal = 0
+                        Dim total As Decimal = 0
+                        Dim proddesc As String = ""
+                        Dim class_ As String = ""
+                        Dim classname As String = ""
+
+                        For Each row1 In dt.Rows
+                            price = row1("PER_CASE").ToString
+                            total = row1("AMOUNT").ToString()
+                        Next
+
+                        Dim dt2 As DataTable = getProduct.loadBycode(row.Cells("productCod").Value)
+                        For Each row2 In dt2.Rows
+                            proddesc = row2("PRO_DES").ToString()
+                        Next
+
+                        Dim dt3 As DataTable = load_Supplier(
+                            row.cells("prodClass").Value)
+
+                        For Each row3 In dt3.Rows
+                            class_ = row3("CLASS").ToString()
+                            classname = row3("CLASSNAME").ToString()
+                        Next
+                        insertlogs.insertPurchaselogs("CANCEL", row.Cells("poNO").Value, class_, row.Cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value, price, total, gUsersId, DateTime.Now,
+                                                      proddesc, classname, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
+                        '   Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
 
                     Next
                 End If
@@ -150,4 +209,15 @@
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE PURHIST SET QUANTITY = " & qtycase & " ,QTY_PC = " & qtypck & ",AMOUNT = " & amount & " WHERE PO_NO = '" & po_no & "' AND PRODUCTCOD = '" & prodcode & "'", CommandType.Text)
     End Sub
+
+    Private Function load_summary_code_Product(po As String, prodcode As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURHIST WHERE PO_NO = '" & po & "' and PRODUCTCOD  = '" & prodcode & "'", CommandType.Text)
+        Return dt
+    End Function
+    Private Function load_Supplier(classname As String) As DataTable
+        Dim con As New DB_Class
+        Dim dt As DataTable = con.ExecuteReader("SELECT CLASS,CLASSNAME,CONCAT(CLASS,' - ',CLASSNAME) as DISPLAY FROM DISCOUNT WHERE CLASS = '" & classname & "' ", CommandType.Text)
+        Return dt
+    End Function
 End Class

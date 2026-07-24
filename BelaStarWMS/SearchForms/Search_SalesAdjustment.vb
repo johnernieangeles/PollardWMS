@@ -125,6 +125,15 @@ Public Class Search_SalesAdjustment
                         Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
                         Dim getProduct As New Product_Class
                         getProduct.update_product_inv_add(row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
+                        Dim dt As DataTable = getProduct.loadBycode(row.Cells("SCODE_PROD").Value)
+                        Dim pricecase As Decimal = dt.Rows(0)("PRICE_CASE").ToString()
+                        Dim getcustomer As New CustomerClass
+                        Dim dt2 As DataTable = getcustomer.loadByCode(row.Cells("CUSTCODE").Value)
+                        Dim customername As String = dt2.Rows(0)("C_NAME").ToString()
+                        Dim insertlogs As New SalesEntry_Logs
+                        insertlogs.insertlogs("CANCEL", salesInv, custNo, row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value, pricecase, row.Cells("SALES_AMT").Value, gUsersId, DateTime.Now, row.Cells("S_DESC").Value,
+                                                        customername, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
+
 
                     Next
                     Delete_AR(txtPoNumber.Text)
@@ -149,6 +158,17 @@ Public Class Search_SalesAdjustment
                         Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
                         Dim getProduct As New Product_Class
                         getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
+
+                        Dim dt As DataTable = getProduct.loadBycode(.Cells("SCODE_PROD").Value)
+                        Dim pricecase As Decimal = dt.Rows(0)("PRICE_CASE").ToString()
+                        Dim getcustomer As New CustomerClass
+                        Dim dt2 As DataTable = getcustomer.loadByCode(.Cells("CUSTCODE").Value)
+                        Dim customername As String = dt2.Rows(0)("C_NAME").ToString()
+
+                        Dim insertlogs As New SalesEntry_Logs
+                        insertlogs.insertlogs("DELETE", salesInv, custNo, .Cells("SCODE_PROD").Value, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value, pricecase, .Cells("SALES_AMT").Value, gUsersId, DateTime.Now, .Cells("S_DESC").Value,
+                                                customername, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
+
 
                     End With
                     update_AR(txtPoNumber.Text)
