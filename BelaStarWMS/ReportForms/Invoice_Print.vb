@@ -119,7 +119,7 @@ Public Class Invoice_Print
     <MarginTop>0in</MarginTop>
     <MarginLeft>0in</MarginLeft>
     <MarginRight>0in</MarginRight>
-    <MarginBottom>0in</MarginBottom>
+    <MarginBottom>2.5in</MarginBottom>
 </DeviceInfo>"
 
         m_streams = New List(Of Stream)
