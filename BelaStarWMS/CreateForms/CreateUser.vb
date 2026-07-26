@@ -19,6 +19,7 @@ Public Class CreateUser
         Else
             txtUserID.Enabled = False
             KryptonButton1.Visible = False
+            'CbActive.Enabled = False
         End If
     End Sub
 

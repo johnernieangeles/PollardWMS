@@ -109,7 +109,7 @@ Public Class User_Class
                     New OleDbParameter("@UserFname", UserFName),
                     New OleDbParameter("@UserMname", UserMName),
                     New OleDbParameter("@CreatedBy", CreatedBy),
-                    New OleDbParameter("@isActive", True),
+                    New OleDbParameter("@isActive", isActive),
                     New OleDbParameter("@UpdatedBy", CreatedBy)
                 }
 
@@ -123,6 +123,7 @@ Public Class User_Class
                 UserFname = '" & UserFName & "',
                 UserMname = '" & UserMName & "',
                 UserLname ='" & UserLName & "',
+                isActive = " & IIf(isActive, 1, 0) & ",
                 UpdatedBy = " & CreatedBy & ",
                 UpdatedStamp = '" & DateTime.Now & "'
                 WHERE UserID = " & UserID & ""
@@ -133,6 +134,7 @@ Public Class User_Class
                 UserMname = '" & UserMName & "',
                 UserLname ='" & UserLName & "',
                 Password = '" & HashMD5(Password) & "',
+                isActive = " & IIf(isActive, 1, 0) & ",
                 UpdatedBy = " & CreatedBy & ",
                 UpdatedStamp = '" & DateTime.Now & "'
                 WHERE UserID = " & UserID & ""
