@@ -30,9 +30,6 @@ Partial Class CreatePurchaseOrder
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.Panel2 = New System.Windows.Forms.Panel()
         Me.KryptonDataGridView1 = New Krypton.Toolkit.KryptonDataGridView()
-        Me.PRODUCTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
-        Me.RadieDatasetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
-        Me.RadieDataset = New BelaStarWMS.radieDataset()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.KryptonLabel2 = New Krypton.Toolkit.KryptonLabel()
         Me.KryptonLabel1 = New Krypton.Toolkit.KryptonLabel()
@@ -59,6 +56,9 @@ Partial Class CreatePurchaseOrder
         Me.txtFreight = New System.Windows.Forms.TextBox()
         Me.txtRrno = New System.Windows.Forms.TextBox()
         Me.Label4 = New System.Windows.Forms.Label()
+        Me.PRODUCTBindingSource1 = New System.Windows.Forms.BindingSource(Me.components)
+        Me.RadieDatasetBindingSource = New System.Windows.Forms.BindingSource(Me.components)
+        Me.RadieDataset = New BelaStarWMS.radieDataset()
         Me.PRODUCTBindingSource = New System.Windows.Forms.BindingSource(Me.components)
         Me.BelastarDataSet = New BelaStarWMS.BelastarDataSet()
         Me.PRODUCTTableAdapter = New BelaStarWMS.BelastarDataSetTableAdapters.PRODUCTTableAdapter()
@@ -74,11 +74,11 @@ Partial Class CreatePurchaseOrder
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.GroupBox1.SuspendLayout()
+        Me.GroupBox2.SuspendLayout()
         CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).BeginInit()
-        Me.GroupBox1.SuspendLayout()
-        Me.GroupBox2.SuspendLayout()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.RicDataSet, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -129,21 +129,6 @@ Partial Class CreatePurchaseOrder
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.Color2 = System.Drawing.Color.White
         Me.KryptonDataGridView1.StateCommon.HeaderColumn.Content.TextH = Krypton.Toolkit.PaletteRelativeAlign.Center
         Me.KryptonDataGridView1.TabIndex = 1
-        '
-        'PRODUCTBindingSource1
-        '
-        Me.PRODUCTBindingSource1.DataMember = "PRODUCT"
-        Me.PRODUCTBindingSource1.DataSource = Me.RadieDatasetBindingSource
-        '
-        'RadieDatasetBindingSource
-        '
-        Me.RadieDatasetBindingSource.DataSource = Me.RadieDataset
-        Me.RadieDatasetBindingSource.Position = 0
-        '
-        'RadieDataset
-        '
-        Me.RadieDataset.DataSetName = "radieDataset"
-        Me.RadieDataset.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
         '
         'GroupBox1
         '
@@ -473,6 +458,21 @@ Partial Class CreatePurchaseOrder
         Me.Label4.TabIndex = 0
         Me.Label4.Text = "RR No :"
         '
+        'PRODUCTBindingSource1
+        '
+        Me.PRODUCTBindingSource1.DataMember = "PRODUCT"
+        Me.PRODUCTBindingSource1.DataSource = Me.RadieDatasetBindingSource
+        '
+        'RadieDatasetBindingSource
+        '
+        Me.RadieDatasetBindingSource.DataSource = Me.RadieDataset
+        Me.RadieDatasetBindingSource.Position = 0
+        '
+        'RadieDataset
+        '
+        Me.RadieDataset.DataSetName = "radieDataset"
+        Me.RadieDataset.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema
+        '
         'PRODUCTBindingSource
         '
         Me.PRODUCTBindingSource.DataMember = "PRODUCT"
@@ -524,7 +524,6 @@ Partial Class CreatePurchaseOrder
         Me.pricecase.HeaderText = "Price / Case"
         Me.pricecase.MinimumWidth = 6
         Me.pricecase.Name = "pricecase"
-        Me.pricecase.ReadOnly = True
         '
         'cse
         '
@@ -571,13 +570,13 @@ Partial Class CreatePurchaseOrder
         Me.Panel1.ResumeLayout(False)
         Me.Panel2.ResumeLayout(False)
         CType(Me.KryptonDataGridView1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).EndInit()
         Me.GroupBox1.ResumeLayout(False)
         Me.GroupBox1.PerformLayout()
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()
+        CType(Me.PRODUCTBindingSource1, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadieDatasetBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.RadieDataset, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.PRODUCTBindingSource, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.BelastarDataSet, System.ComponentModel.ISupportInitialize).EndInit()
         CType(Me.RicDataSet, System.ComponentModel.ISupportInitialize).EndInit()
