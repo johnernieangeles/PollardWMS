@@ -126,10 +126,10 @@ Public Class Collection_Report_Form
 
     Private Sub btnView_Click(sender As Object, e As EventArgs) Handles btnView.Click
         Try
-            If cbCustomeCode.SelectedIndex = -1 And cbCustomerAll.Checked = False Then
-                MessageBox.Show("Please select a customer or check the 'All Customers' option.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                Exit Sub
-            End If
+            'If cbCustomeCode.SelectedIndex = -1 And cbCustomerAll.Checked = False Then
+            '    MessageBox.Show("Please select a customer or check the 'All Customers' option.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            '    Exit Sub
+            'End If
 
             If cbSalesmanCode.SelectedIndex = -1 And cbAllSalesCode.Checked = False Then
                 MessageBox.Show("Please select a Salesman or check the 'All Salesman Code' option.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -140,9 +140,37 @@ Public Class Collection_Report_Form
             Dim SalesCode As String = ""
             Dim CollectType As String = "ALL"
 
-            If cbCustomerAll.Checked = False Then
-                CustomerCode = cbCustomeCode.SelectedValue
+            'Dim CustomerCode As String = ""
+
+            If Not cbCustomerAll.Checked Then
+
+                If cbCustomeCode.SelectedIndex >= 0 Then
+                    ' User selected from the dropdown
+                    CustomerCode = cbCustomeCode.SelectedValue.ToString()
+
+                Else
+                    ' User typed a customer code
+                    Dim dtCustomer As DataTable = CType(cbCustomeCode.DataSource, DataTable)
+
+                    Dim rows = dtCustomer.Select("COL_CODE = '" &
+                                     cbCustomeCode.Text.Trim().Replace("'", "''") &
+                                     "'")
+
+                    If rows.Length > 0 Then
+                        CustomerCode = rows(0)("COL_CODE").ToString()
+                    Else
+                        MessageBox.Show("Customer code does not exist.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                        cbCustomeCode.Focus()
+                        Exit Sub
+                    End If
+
+                End If
+
             End If
+
+            'If cbCustomerAll.Checked = False Then
+            '    CustomerCode = cbCustomeCode.SelectedValue
+            'End If
 
             If cbAllSalesCode.Checked = False Then
                 SalesCode = cbSalesmanCode.SelectedValue
