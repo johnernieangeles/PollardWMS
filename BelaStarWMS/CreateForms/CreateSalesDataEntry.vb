@@ -225,11 +225,11 @@ Public Class CreateSalesDataEntry
 
 
             End If
-            If KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
+            'If KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = "" Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
 
-                KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0.00
+            '    KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0.00
 
-            End If
+            'End If
             price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
             price_case = CDbl(row("PRICE_CASE").ToString()).ToString("N2")
             qtyCase = CDbl(row("QTY_CASE").ToString()).ToString("N2")
@@ -246,7 +246,7 @@ Public Class CreateSalesDataEntry
             'KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0
             Dim prodCategory As String = Check_Product_Category(KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value)
             Dim discount As Decimal = Check_Discount(txtCustomerCode.Text, prodCategory)
-            If (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") = "" Or IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value)) = False Or KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = 0 Then
+            If (CDbl(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value).ToString("N2") = "" Or IsNumeric(KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value)) = False Then
 
                 KryptonDataGridView1.Rows(e.RowIndex).Cells("discount").Value = KryptonDataGridView1.Rows(e.RowIndex).Cells("price").Value * discount
 

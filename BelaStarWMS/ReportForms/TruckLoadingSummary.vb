@@ -20,11 +20,15 @@ Public Class TruckLoadingSummary
             Dim invoices = _dt.AsEnumerable().
                   Select(Function(r) "'" & r("CS_INV").ToString().Replace("'", "''") & "'")
             Dim dt As DataTable = con.ExecuteReader("           
-                     SELECT SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCODE_PROD , 
-                     S_DESC,sum(SALES_CASE) as SALES_CASE,sum(SALES_PACK) as  SALES_PACK,SALEHIST.SALES_AMT FROM SALEHIST INNER JOIN
+                     SELECT SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCODE_PROD , S_DESC,
+					 sum(SALES_CASE) + FLOOR(SUM(SALES_PACK) / PRODUCT.QTY_CASE) as SALES_CASE,
+					 CAST(SUM(SALES_PACK) as int) % CAST(PRODUCT.QTY_CASE AS INT) as  SALES_PACK,
+					 SALEHIST.SALES_AMT 
+					 FROM SALEHIST INNER JOIN
                      CUSTOMER ON SALEHIST.CUSTCODE = CUSTOMER.C_CODE
+					 INNER JOIN PRODUCT ON PRODUCT.PROD_CODE = SALEHIST.SCODE_PROD
                      WHERE SALES_INV IN (" & String.Join(",", invoices) & ")
-                     GROUP BY SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCODE_PROD,S_DESC,SALEHIST.SALES_AMT ORDER BY SCODE_PROD
+                     GROUP BY SALEHIST.SALES_INV,SALEHIST.SALES_DATE,CUSTOMER.C_CODE,CUSTOMER.C_NAME,SCODE_PROD,S_DESC,SALEHIST.SALES_AMT,PRODUCT.QTY_CASE,SALES_PACK ORDER BY SCODE_PROD
             ", CommandType.Text)
 
             Dim reportPath As String = Path.Combine(Application.StartupPath, "Reports", "TruckLoadingSummary.rdlc")
