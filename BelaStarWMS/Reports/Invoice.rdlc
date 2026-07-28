@@ -898,7 +898,9 @@
                     </TextRun>
                     <TextRun>
                       <Value>=Fields!SALES_DATE.Value</Value>
-                      <Style />
+                      <Style>
+                        <Format>d</Format>
+                      </Style>
                     </TextRun>
                   </TextRuns>
                   <Style />
@@ -1135,7 +1137,7 @@
               <Top>1.91701cm</Top>
               <Left>0.35135cm</Left>
               <Height>0.6cm</Height>
-              <Width>4.46378cm</Width>
+              <Width>4.88711cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
@@ -1267,7 +1269,7 @@
               <rd:DefaultName>SALES_AMT1</rd:DefaultName>
               <Top>0.49073in</Top>
               <Left>3.87626in</Left>
-              <Height>0.25in</Height>
+              <Height>0.22244in</Height>
               <Width>1.06759in</Width>
               <ZIndex>10</ZIndex>
               <Style>
@@ -1301,7 +1303,7 @@
               <rd:DefaultName>DISCOUNT1</rd:DefaultName>
               <Top>0.49073in</Top>
               <Left>5.01329in</Left>
-              <Height>0.25in</Height>
+              <Height>0.22244in</Height>
               <Width>1.18425in</Width>
               <ZIndex>11</ZIndex>
               <Style>
@@ -1324,7 +1326,7 @@
                     <TextRun>
                       <Value>=Sum(Fields!SALES_AMT.Value, "dsInvoice")</Value>
                       <Style>
-                        <FontSize>9pt</FontSize>
+                        <FontSize>12pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Format>'₱'#,0.00;('₱'#,0.00)</Format>
                       </Style>
@@ -1336,10 +1338,10 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>SALES_AMT1</rd:DefaultName>
-              <Top>0.75484in</Top>
+              <Top>0.74095in</Top>
               <Left>4.59954in</Left>
               <Height>0.25in</Height>
-              <Width>1.63623in</Width>
+              <Width>1.8779in</Width>
               <ZIndex>12</ZIndex>
               <Style>
                 <Border>
@@ -1429,7 +1431,7 @@
                     <TextRun>
                       <Value>=DateAdd("d", CInt(Fields!C_TERMS.Value), Fields!SALES_DATE.Value)</Value>
                       <Style>
-                        <FontSize>9pt</FontSize>
+                        <FontSize>12pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Format>d</Format>
                       </Style>
@@ -1442,9 +1444,9 @@
               </Paragraphs>
               <rd:DefaultName>SALES_AMT1</rd:DefaultName>
               <Top>0.74095in</Top>
-              <Left>1.95128in</Left>
+              <Left>2.07628in</Left>
               <Height>0.25in</Height>
-              <Width>1.24397in</Width>
+              <Width>1.58564in</Width>
               <ZIndex>15</ZIndex>
               <Style>
                 <Border>
