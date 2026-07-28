@@ -17,15 +17,23 @@ Public Class Collection_Report_Viewer_Form
         rvCollection.LocalReport.SetParameters(paramList)
 
         Dim pgSettings As New PageSettings()
+
         pgSettings.Margins = New Margins(0, 0, 0, 0)
+
+        For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
+            If ps.PaperName.ToUpper().Contains("LETTER") Then
+                pgSettings.PaperSize = ps
+                Exit For
+            End If
+        Next
 
         rvCollection.SetPageSettings(pgSettings)
 
         rvCollection.RefreshReport()
+
         rvCollection.SetDisplayMode(DisplayMode.PrintLayout)
 
         rvCollection.ZoomMode = ZoomMode.Percent
         rvCollection.ZoomPercent = 100
-
     End Sub
 End Class

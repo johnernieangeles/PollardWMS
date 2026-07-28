@@ -98,12 +98,18 @@ Public Class Collection_Aging_Report_Form
     New ReportParameter("DateFrom", dtpDateFrom.Value.ToString("MM/dd/yyyy")),
     New ReportParameter("DateTo", dtpDateTo.Value.ToString("MM/dd/yyyy"))
 }
-
-            rvCollectionAging.LocalReport.SetParameters(params)
-
             Dim pgSettings As New PageSettings()
+
             pgSettings.Margins = New Margins(0, 0, 0, 0)
 
+            For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
+                If ps.PaperName.ToUpper().Contains("LETTER") Then
+                    pgSettings.PaperSize = ps
+                    Exit For
+                End If
+            Next
+
+            rvCollectionAging.LocalReport.SetParameters(params)
             rvCollectionAging.SetPageSettings(pgSettings)
 
             rvCollectionAging.RefreshReport()

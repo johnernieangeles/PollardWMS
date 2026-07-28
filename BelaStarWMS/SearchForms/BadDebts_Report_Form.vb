@@ -96,11 +96,20 @@ Public Class BadDebts_Report_Form
             rvBadDebts.LocalReport.SetParameters(rptParam)
 
             Dim pgSettings As New PageSettings()
+
             pgSettings.Margins = New Margins(0, 0, 0, 0)
+
+            For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
+                If ps.PaperName.ToUpper().Contains("LETTER") Then
+                    pgSettings.PaperSize = ps
+                    Exit For
+                End If
+            Next
 
             rvBadDebts.SetPageSettings(pgSettings)
 
             rvBadDebts.RefreshReport()
+
             rvBadDebts.SetDisplayMode(DisplayMode.PrintLayout)
 
             rvBadDebts.ZoomMode = ZoomMode.Percent

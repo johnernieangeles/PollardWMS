@@ -106,12 +106,22 @@ Public Class Receivable_Aging_Report_Form
             rvCollectionAging.LocalReport.SetParameters(params)
 
             Dim pgSettings As New PageSettings()
+
             pgSettings.Margins = New Margins(0, 0, 0, 0)
+
+            For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
+                If ps.PaperName.ToUpper().Contains("LETTER") Then
+                    pgSettings.PaperSize = ps
+                    Exit For
+                End If
+            Next
 
             rvCollectionAging.SetPageSettings(pgSettings)
 
             rvCollectionAging.RefreshReport()
+
             rvCollectionAging.SetDisplayMode(DisplayMode.PrintLayout)
+
             rvCollectionAging.ZoomMode = ZoomMode.Percent
             rvCollectionAging.ZoomPercent = 100
 

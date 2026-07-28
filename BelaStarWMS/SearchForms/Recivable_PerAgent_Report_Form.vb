@@ -100,11 +100,21 @@ Public Class Recivable_PerAgent_Report_Form
             rvReceivable.LocalReport.SetParameters(rptParam)
 
             Dim pgSettings As New PageSettings()
+
+
             pgSettings.Margins = New Margins(0, 0, 0, 0)
+
+            For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
+                If ps.PaperName.ToUpper().Contains("LETTER") Then
+                    pgSettings.PaperSize = ps
+                    Exit For
+                End If
+            Next
 
             rvReceivable.SetPageSettings(pgSettings)
 
             rvReceivable.RefreshReport()
+
             rvReceivable.SetDisplayMode(DisplayMode.PrintLayout)
 
             rvReceivable.ZoomMode = ZoomMode.Percent

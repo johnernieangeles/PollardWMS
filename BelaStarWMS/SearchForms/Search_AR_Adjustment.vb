@@ -314,34 +314,57 @@ Public Class Search_AR_Adjustment
 
     End Sub
 
+    'Private Sub Remark_KeyDown(sender As Object, e As KeyEventArgs)
+
+    '    If e.KeyCode = Keys.F1 Then
+
+    '        Try
+
+    '            If DataGridView1.CurrentRow Is Nothing Then Exit Sub
+
+    '            Dim tb As TextBox = DirectCast(sender, TextBox)
+
+    '            Dim remark As String = tb.Text.Trim()
+
+    '            DataGridView1.CurrentCell.Value = remark
+
+    '            DataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
+    '            DataGridView1.EndEdit()
+
+    '            SaveRemark()
+
+    '            e.SuppressKeyPress = True
+    '            e.Handled = True
+
+    '        Catch ex As Exception
+
+    '            MessageBox.Show(ex.Message,
+    '                        "Error",
+    '                        MessageBoxButtons.OK,
+    '                        MessageBoxIcon.Error)
+
+    '        End Try
+
+    '    End If
+
+    'End Sub
+
     Private Sub Remark_KeyDown(sender As Object, e As KeyEventArgs)
 
         If e.KeyCode = Keys.F1 Then
 
             Try
 
-                If DataGridView1.CurrentRow Is Nothing Then Exit Sub
-
-                Dim tb As TextBox = DirectCast(sender, TextBox)
-
-                Dim remark As String = tb.Text.Trim()
-
-                DataGridView1.CurrentCell.Value = remark
-
-                DataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
                 DataGridView1.EndEdit()
 
-                SaveRemark()
+                SaveAllRemarks()
 
                 e.SuppressKeyPress = True
                 e.Handled = True
 
             Catch ex As Exception
 
-                MessageBox.Show(ex.Message,
-                            "Error",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Error)
+                MessageBox.Show(ex.Message)
 
             End Try
 
@@ -349,74 +372,154 @@ Public Class Search_AR_Adjustment
 
     End Sub
 
-    Private Sub SaveRemark()
+    Private Sub SaveAllRemarks()
 
-        Try
-
-            Dim arInv As String =
-            DataGridView1.CurrentRow.Cells("AR_INVNO").Value.ToString().Trim()
-
-            Dim remark As String = ""
-
-            If DataGridView1.CurrentRow.Cells("RC_REMARK").Value IsNot Nothing Then
-                remark = DataGridView1.CurrentRow.Cells("RC_REMARK").Value.ToString().Trim()
-            End If
-
-            Dim result As DialogResult = MessageBox.Show(
-            "Do you want to save this remark?",
+        Dim result As DialogResult = MessageBox.Show(
+            "Do you want to save all remarks?",
             "Confirm Save",
             MessageBoxButtons.YesNo,
             MessageBoxIcon.Question)
 
-            If result = DialogResult.No Then
-                Exit Sub
-            End If
+        If result = DialogResult.No Then Exit Sub
+
+        Try
 
             Using conn As New OleDbConnection(My.Settings.ConnString)
 
-                Dim sql As String =
-                "UPDATE AR SET RC_REMARK = ? WHERE AR_INVNO = ?"
+                conn.Open()
 
-                Using cmd As New OleDbCommand(sql, conn)
+                Dim trans As OleDbTransaction = conn.BeginTransaction()
 
-                    cmd.Parameters.AddWithValue("@p1", remark)
-                    cmd.Parameters.AddWithValue("@p2", arInv)
+                Try
 
-                    conn.Open()
+                    Dim sql As String =
+                        "UPDATE AR SET RC_REMARK=? WHERE AR_INVNO=?"
 
-                    Dim rowsAffected As Integer = cmd.ExecuteNonQuery()
+                    Using cmd As New OleDbCommand(sql, conn, trans)
 
-                    If rowsAffected > 0 Then
+                        cmd.Parameters.Add("@Remark", OleDbType.VarChar)
+                        cmd.Parameters.Add("@InvNo", OleDbType.VarChar)
 
-                        MessageBox.Show("Remark saved successfully.",
+                        Dim updated As Integer = 0
+
+                        For Each row As DataGridViewRow In DataGridView1.Rows
+
+                            If row.IsNewRow Then Continue For
+
+                            Dim arInv As String =
+                                row.Cells("AR_INVNO").Value.ToString()
+
+                            Dim remark As String = ""
+
+                            If row.Cells("RC_REMARK").Value IsNot Nothing Then
+                                remark = row.Cells("RC_REMARK").Value.ToString().Trim()
+                            End If
+
+                            cmd.Parameters(0).Value = remark
+                            cmd.Parameters(1).Value = arInv
+
+                            updated += cmd.ExecuteNonQuery()
+
+                        Next
+
+                    End Using
+
+                    trans.Commit()
+
+                    MessageBox.Show(" remarks saved successfully.",
                                     "Success",
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Information)
 
-                    Else
+                Catch ex As Exception
 
-                        MessageBox.Show("No record was updated." &
-                                    vbCrLf &
-                                    "AR_INVNO = " & arInv,
-                                    "Warning",
-                                    MessageBoxButtons.OK,
-                                    MessageBoxIcon.Warning)
+                    trans.Rollback()
 
-                    End If
+                    Throw
 
-                End Using
+                End Try
 
             End Using
 
         Catch ex As Exception
 
             MessageBox.Show(ex.Message,
-                        "Error",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error)
+                            "Error",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error)
 
         End Try
 
     End Sub
+
+    'Private Sub SaveRemark()
+
+    '    Try
+
+    '        Dim arInv As String =
+    '        DataGridView1.CurrentRow.Cells("AR_INVNO").Value.ToString().Trim()
+
+    '        Dim remark As String = ""
+
+    '        If DataGridView1.CurrentRow.Cells("RC_REMARK").Value IsNot Nothing Then
+    '            remark = DataGridView1.CurrentRow.Cells("RC_REMARK").Value.ToString().Trim()
+    '        End If
+
+    '        Dim result As DialogResult = MessageBox.Show(
+    '        "Do you want to save this remark?",
+    '        "Confirm Save",
+    '        MessageBoxButtons.YesNo,
+    '        MessageBoxIcon.Question)
+
+    '        If result = DialogResult.No Then
+    '            Exit Sub
+    '        End If
+
+    '        Using conn As New OleDbConnection(My.Settings.ConnString)
+
+    '            Dim sql As String =
+    '            "UPDATE AR SET RC_REMARK = ? WHERE AR_INVNO = ?"
+
+    '            Using cmd As New OleDbCommand(sql, conn)
+
+    '                cmd.Parameters.AddWithValue("@p1", remark)
+    '                cmd.Parameters.AddWithValue("@p2", arInv)
+
+    '                conn.Open()
+
+    '                Dim rowsAffected As Integer = cmd.ExecuteNonQuery()
+
+    '                If rowsAffected > 0 Then
+
+    '                    MessageBox.Show("Remark saved successfully.",
+    '                                "Success",
+    '                                MessageBoxButtons.OK,
+    '                                MessageBoxIcon.Information)
+
+    '                Else
+
+    '                    MessageBox.Show("No record was updated." &
+    '                                vbCrLf &
+    '                                "AR_INVNO = " & arInv,
+    '                                "Warning",
+    '                                MessageBoxButtons.OK,
+    '                                MessageBoxIcon.Warning)
+
+    '                End If
+
+    '            End Using
+
+    '        End Using
+
+    '    Catch ex As Exception
+
+    '        MessageBox.Show(ex.Message,
+    '                    "Error",
+    '                    MessageBoxButtons.OK,
+    '                    MessageBoxIcon.Error)
+
+    '    End Try
+
+    'End Sub
 
 End Class

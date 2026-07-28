@@ -101,16 +101,25 @@ Public Class Receivable_PerAgent_PDC_Report_Form
 
             pgSettings.Margins = New Margins(0, 0, 0, 0)
 
+
+            Dim isLetterFound As Boolean = False
+
             For Each ps As Printing.PaperSize In pgSettings.PrinterSettings.PaperSizes
                 If ps.PaperName.ToUpper().Contains("LETTER") Then
                     pgSettings.PaperSize = ps
+                    isLetterFound = True
                     Exit For
                 End If
             Next
 
+            If Not isLetterFound Then
+                pgSettings.PaperSize = New Printing.PaperSize("Short Bond", 850, 1100)
+            End If
+
             rvReceivable.SetPageSettings(pgSettings)
 
             rvReceivable.RefreshReport()
+
             rvReceivable.SetDisplayMode(DisplayMode.PrintLayout)
 
             rvReceivable.ZoomMode = ZoomMode.Percent

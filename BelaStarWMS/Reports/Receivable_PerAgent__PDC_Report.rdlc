@@ -1068,7 +1068,6 @@
                 </TablixMember>
               </TablixMembers>
             </TablixRowHierarchy>
-            <KeepTogether>true</KeepTogether>
             <DataSetName>DataSet1</DataSetName>
             <Top>0.03125in</Top>
             <Left>0.05279in</Left>
