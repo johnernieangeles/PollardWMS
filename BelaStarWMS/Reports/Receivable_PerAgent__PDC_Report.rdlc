@@ -839,6 +839,7 @@
                                   <Value>=Fields!COL_AMT.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
+                                    <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
