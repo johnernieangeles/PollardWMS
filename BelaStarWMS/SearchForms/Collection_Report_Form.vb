@@ -249,4 +249,57 @@ Public Class Collection_Report_Form
     Private Sub Collection_Report_Viewer_Form_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Me.Dispose()
     End Sub
+
+    Private Sub cbCustomeCode_KeyDown(sender As Object, e As KeyEventArgs) Handles cbCustomeCode.KeyDown
+
+        If e.KeyCode <> Keys.Enter Then Exit Sub
+
+        e.SuppressKeyPress = True
+
+        Dim customerCode As String = cbCustomeCode.Text.Trim()
+
+        If customerCode = "" Then Exit Sub
+
+        Try
+
+            Using conn As New OleDbConnection(My.Settings.ConnString)
+
+                conn.Open()
+
+                Dim sql As String = "SELECT COL_NAME FROM COLLECT WHERE COL_CODE = ?"
+
+                Using cmd As New OleDbCommand(sql, conn)
+
+                    cmd.Parameters.AddWithValue("@COL_CODE", customerCode)
+
+                    Dim result = cmd.ExecuteScalar()
+
+                    If result IsNot Nothing Then
+
+                        tbCustomerName.Text = result.ToString()
+
+                    Else
+
+                        tbCustomerName.Clear()
+
+                        MessageBox.Show("Customer Code does not exist.",
+                                        "Invalid Customer",
+                                        MessageBoxButtons.OK,
+                                        MessageBoxIcon.Error)
+
+                        cbCustomeCode.Focus()
+                        cbCustomeCode.SelectAll()
+
+                    End If
+
+                End Using
+
+            End Using
+
+        Catch ex As Exception
+            MessageBox.Show(ex.Message)
+
+        End Try
+
+    End Sub
 End Class
