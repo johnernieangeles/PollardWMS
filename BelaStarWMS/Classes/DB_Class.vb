@@ -80,7 +80,7 @@ Public Class DB_Class
     End Sub
 
     Public Sub TimeBomb()
-        If Date.Today >= New Date(2026, 8, 1) Then
+        If Date.Today >= New Date(2026, 8, 10) Then
             MessageBox.Show(
             "The system has been locked and will now close." & vbCrLf & vbCrLf &
             "Please contact your AERRB system developer to unlock the system.",
