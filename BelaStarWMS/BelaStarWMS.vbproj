@@ -844,7 +844,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Reports\Receivable_PerAgent__PDC_Report.rdlc">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Reports\Collection_Aging_Report_V2.rdlc">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
