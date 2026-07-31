@@ -250,7 +250,7 @@ Public Class Menu_Form
 
     Private Sub COLLECTIONREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONREPORTToolStripMenuItem.Click
         Dim User As New User_Class
-        ModuleName = "COLLECTION"
+        ModuleName = "COLLECTION REPORT"
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
@@ -280,7 +280,7 @@ Public Class Menu_Form
 
     Private Sub RECEIVABLEREPORTToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEREPORTToolStripMenuItem.Click
         Dim User As New User_Class
-        ModuleName = "RECEIVABLES"
+        ModuleName = "RECEIVABLES REPORT"
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
@@ -291,7 +291,7 @@ Public Class Menu_Form
 
     Private Sub RECEIVABLEPDCToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEPDCToolStripMenuItem.Click
         Dim User As New User_Class
-        ModuleName = "RECEIVABLES"
+        ModuleName = "RECEIVABLES PDC"
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
@@ -365,7 +365,7 @@ Public Class Menu_Form
 
     Private Sub COLLECTIONAGINGToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles COLLECTIONAGINGToolStripMenuItem.Click
         Dim User As New User_Class
-        ModuleName = "COLLECTION"
+        ModuleName = "COLLECTION AGING"
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
@@ -376,7 +376,7 @@ Public Class Menu_Form
 
     Private Sub RECEIVABLESPERTOWNToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLESPERTOWNToolStripMenuItem.Click
         Dim User As New User_Class
-        ModuleName = "RECEIVABLES"
+        ModuleName = "RECEIVABLES PER TOWN"
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
@@ -636,7 +636,7 @@ Public Class Menu_Form
 
     Private Sub RECEIVABLEAGINGToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles RECEIVABLEAGINGToolStripMenuItem.Click
         Dim User As New User_Class
-        ModuleName = "RECEIVABLES"
+        ModuleName = "RECEIVABLES AGING"
         If Not User.CheckUserAccess(gUsersId, ModuleName) Then
             MsgBox("You're not authorized to do this task.", vbExclamation, ModuleName)
             Exit Sub
