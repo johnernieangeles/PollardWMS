@@ -71,6 +71,7 @@ Partial Class CreateCollection
         '
         'Panel5
         '
+        Me.Panel5.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
         Me.Panel5.Controls.Add(Me.btnCancel)
         Me.Panel5.Controls.Add(Me.Panel2)
         Me.Panel5.Controls.Add(Me.Panel1)
@@ -79,9 +80,9 @@ Partial Class CreateCollection
         Me.Panel5.Controls.Add(Me.btnSave)
         Me.Panel5.Controls.Add(Me.btnReset)
         Me.Panel5.Controls.Add(Me.Label1)
-        Me.Panel5.Location = New System.Drawing.Point(83, 29)
+        Me.Panel5.Location = New System.Drawing.Point(12, 29)
         Me.Panel5.Name = "Panel5"
-        Me.Panel5.Size = New System.Drawing.Size(1243, 568)
+        Me.Panel5.Size = New System.Drawing.Size(1366, 620)
         Me.Panel5.TabIndex = 33
         '
         'btnCancel
@@ -90,19 +91,20 @@ Partial Class CreateCollection
         Me.btnCancel.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black
         Me.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnCancel.Font = New System.Drawing.Font("Microsoft Sans Serif", 17.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnCancel.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnCancel.Location = New System.Drawing.Point(738, 471)
+        Me.btnCancel.Location = New System.Drawing.Point(781, 558)
         Me.btnCancel.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnCancel.Name = "btnCancel"
         Me.btnCancel.Size = New System.Drawing.Size(195, 37)
-        Me.btnCancel.TabIndex = 40
+        Me.btnCancel.TabIndex = 35
         Me.btnCancel.Text = "CANCEL"
         Me.btnCancel.UseVisualStyleBackColor = False
         '
         'Panel2
         '
-        Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel2.BackColor = System.Drawing.Color.Transparent
+        Me.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Panel2.Controls.Add(Me.txtCustCode)
         Me.Panel2.Controls.Add(Me.txtPROR)
         Me.Panel2.Controls.Add(Me.dtpDue)
@@ -115,115 +117,125 @@ Partial Class CreateCollection
         Me.Panel2.Controls.Add(Me.Label4)
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.Label2)
-        Me.Panel2.Location = New System.Drawing.Point(103, 96)
+        Me.Panel2.Location = New System.Drawing.Point(3, 84)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(1036, 101)
+        Me.Panel2.Size = New System.Drawing.Size(1360, 145)
         Me.Panel2.TabIndex = 36
         '
         'txtCustCode
         '
-        Me.txtCustCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCustCode.Location = New System.Drawing.Point(156, 36)
+        Me.txtCustCode.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCustCode.Location = New System.Drawing.Point(217, 51)
         Me.txtCustCode.Name = "txtCustCode"
-        Me.txtCustCode.Size = New System.Drawing.Size(245, 23)
+        Me.txtCustCode.Size = New System.Drawing.Size(355, 30)
         Me.txtCustCode.TabIndex = 2
         '
         'txtPROR
         '
         Me.txtPROR.Enabled = False
-        Me.txtPROR.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPROR.Location = New System.Drawing.Point(740, 65)
+        Me.txtPROR.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPROR.Location = New System.Drawing.Point(1000, 96)
         Me.txtPROR.Name = "txtPROR"
-        Me.txtPROR.Size = New System.Drawing.Size(228, 23)
+        Me.txtPROR.Size = New System.Drawing.Size(346, 30)
         Me.txtPROR.TabIndex = 3
         '
         'dtpDue
         '
         Me.dtpDue.Checked = False
         Me.dtpDue.Enabled = False
-        Me.dtpDue.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dtpDue.Location = New System.Drawing.Point(740, 38)
+        Me.dtpDue.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpDue.Location = New System.Drawing.Point(1000, 53)
         Me.dtpDue.Name = "dtpDue"
-        Me.dtpDue.Size = New System.Drawing.Size(228, 23)
+        Me.dtpDue.Size = New System.Drawing.Size(346, 30)
         Me.dtpDue.TabIndex = 12
         Me.dtpDue.TabStop = False
         '
         'txtTerms
         '
         Me.txtTerms.Enabled = False
-        Me.txtTerms.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtTerms.Location = New System.Drawing.Point(740, 9)
+        Me.txtTerms.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtTerms.Location = New System.Drawing.Point(1000, 9)
         Me.txtTerms.Name = "txtTerms"
-        Me.txtTerms.Size = New System.Drawing.Size(104, 23)
+        Me.txtTerms.Size = New System.Drawing.Size(225, 30)
         Me.txtTerms.TabIndex = 11
         Me.txtTerms.TabStop = False
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(623, 69)
+        Me.Label5.BackColor = System.Drawing.Color.Transparent
+        Me.Label5.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label5.ForeColor = System.Drawing.Color.White
+        Me.Label5.Location = New System.Drawing.Point(833, 100)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(111, 16)
+        Me.Label5.Size = New System.Drawing.Size(166, 23)
         Me.Label5.TabIndex = 10
         Me.Label5.Text = "PR# / OR#   :"
         '
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(623, 40)
+        Me.Label6.BackColor = System.Drawing.Color.Transparent
+        Me.Label6.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label6.ForeColor = System.Drawing.Color.White
+        Me.Label6.Location = New System.Drawing.Point(833, 55)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(111, 16)
+        Me.Label6.Size = New System.Drawing.Size(166, 23)
         Me.Label6.TabIndex = 9
         Me.Label6.Text = "Due Date    :"
         '
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(623, 11)
+        Me.Label7.BackColor = System.Drawing.Color.Transparent
+        Me.Label7.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label7.ForeColor = System.Drawing.Color.White
+        Me.Label7.Location = New System.Drawing.Point(833, 11)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(111, 16)
+        Me.Label7.Size = New System.Drawing.Size(166, 23)
         Me.Label7.TabIndex = 8
         Me.Label7.Text = "Terms       :"
         '
         'dtpCollection
         '
         Me.dtpCollection.Checked = False
-        Me.dtpCollection.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dtpCollection.Location = New System.Drawing.Point(156, 9)
+        Me.dtpCollection.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpCollection.Location = New System.Drawing.Point(217, 9)
         Me.dtpCollection.Name = "dtpCollection"
-        Me.dtpCollection.Size = New System.Drawing.Size(245, 23)
+        Me.dtpCollection.Size = New System.Drawing.Size(355, 30)
         Me.dtpCollection.TabIndex = 1
         '
         'txtCustName
         '
         Me.txtCustName.Enabled = False
-        Me.txtCustName.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCustName.Location = New System.Drawing.Point(156, 65)
+        Me.txtCustName.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCustName.Location = New System.Drawing.Point(217, 96)
         Me.txtCustName.Name = "txtCustName"
-        Me.txtCustName.Size = New System.Drawing.Size(459, 23)
+        Me.txtCustName.Size = New System.Drawing.Size(599, 30)
         Me.txtCustName.TabIndex = 0
         Me.txtCustName.TabStop = False
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(7, 69)
+        Me.Label4.BackColor = System.Drawing.Color.Transparent
+        Me.Label4.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label4.ForeColor = System.Drawing.Color.White
+        Me.Label4.Location = New System.Drawing.Point(7, 100)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(143, 16)
+        Me.Label4.Size = New System.Drawing.Size(214, 23)
         Me.Label4.TabIndex = 4
         Me.Label4.Text = "Customer Name   :"
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(7, 40)
+        Me.Label3.BackColor = System.Drawing.Color.Transparent
+        Me.Label3.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label3.ForeColor = System.Drawing.Color.White
+        Me.Label3.Location = New System.Drawing.Point(7, 55)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(143, 16)
+        Me.Label3.Size = New System.Drawing.Size(214, 23)
         Me.Label3.TabIndex = 3
         Me.Label3.Text = "Customer Code   :"
         '
@@ -232,24 +244,26 @@ Partial Class CreateCollection
         Me.Label2.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.BackColor = System.Drawing.Color.Transparent
+        Me.Label2.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.ForeColor = System.Drawing.Color.White
         Me.Label2.Location = New System.Drawing.Point(7, 11)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(143, 16)
+        Me.Label2.Size = New System.Drawing.Size(214, 23)
         Me.Label2.TabIndex = 2
         Me.Label2.Text = "Collection Date :"
         '
         'Panel1
         '
-        Me.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Panel1.Controls.Add(Me.btnSelectAR)
         Me.Panel1.Controls.Add(Me.txtAmountCollected)
         Me.Panel1.Controls.Add(Me.txtInvoiceno)
         Me.Panel1.Controls.Add(Me.Label12)
         Me.Panel1.Controls.Add(Me.Label13)
-        Me.Panel1.Location = New System.Drawing.Point(103, 212)
+        Me.Panel1.Location = New System.Drawing.Point(3, 242)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1036, 69)
+        Me.Panel1.Size = New System.Drawing.Size(1360, 110)
         Me.Panel1.TabIndex = 37
         '
         'btnSelectAR
@@ -258,12 +272,12 @@ Partial Class CreateCollection
         Me.btnSelectAR.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnSelectAR.FlatAppearance.BorderColor = System.Drawing.Color.Black
         Me.btnSelectAR.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSelectAR.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSelectAR.Font = New System.Drawing.Font("Microsoft Sans Serif", 13.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSelectAR.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnSelectAR.Location = New System.Drawing.Point(570, 7)
+        Me.btnSelectAR.Location = New System.Drawing.Point(826, 6)
         Me.btnSelectAR.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnSelectAR.Name = "btnSelectAR"
-        Me.btnSelectAR.Size = New System.Drawing.Size(69, 23)
+        Me.btnSelectAR.Size = New System.Drawing.Size(110, 31)
         Me.btnSelectAR.TabIndex = 4
         Me.btnSelectAR.Text = "SELECT"
         Me.btnSelectAR.UseVisualStyleBackColor = False
@@ -272,28 +286,30 @@ Partial Class CreateCollection
         'txtAmountCollected
         '
         Me.txtAmountCollected.Enabled = False
-        Me.txtAmountCollected.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtAmountCollected.Location = New System.Drawing.Point(332, 36)
+        Me.txtAmountCollected.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtAmountCollected.Location = New System.Drawing.Point(492, 50)
         Me.txtAmountCollected.Name = "txtAmountCollected"
-        Me.txtAmountCollected.Size = New System.Drawing.Size(232, 23)
+        Me.txtAmountCollected.Size = New System.Drawing.Size(324, 30)
         Me.txtAmountCollected.TabIndex = 5
         '
         'txtInvoiceno
         '
         Me.txtInvoiceno.Enabled = False
-        Me.txtInvoiceno.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtInvoiceno.Location = New System.Drawing.Point(332, 7)
+        Me.txtInvoiceno.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtInvoiceno.Location = New System.Drawing.Point(492, 7)
         Me.txtInvoiceno.Name = "txtInvoiceno"
-        Me.txtInvoiceno.Size = New System.Drawing.Size(232, 23)
+        Me.txtInvoiceno.Size = New System.Drawing.Size(324, 30)
         Me.txtInvoiceno.TabIndex = 4
         '
         'Label12
         '
         Me.Label12.AutoSize = True
-        Me.Label12.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label12.Location = New System.Drawing.Point(7, 40)
+        Me.Label12.BackColor = System.Drawing.Color.Transparent
+        Me.Label12.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label12.ForeColor = System.Drawing.Color.White
+        Me.Label12.Location = New System.Drawing.Point(7, 54)
         Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(167, 16)
+        Me.Label12.Size = New System.Drawing.Size(250, 23)
         Me.Label12.TabIndex = 3
         Me.Label12.Text = "Amount Collected   :"
         '
@@ -302,16 +318,18 @@ Partial Class CreateCollection
         Me.Label13.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label13.AutoSize = True
-        Me.Label13.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.BackColor = System.Drawing.Color.Transparent
+        Me.Label13.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label13.ForeColor = System.Drawing.Color.White
         Me.Label13.Location = New System.Drawing.Point(7, 11)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(319, 16)
+        Me.Label13.Size = New System.Drawing.Size(478, 23)
         Me.Label13.TabIndex = 2
         Me.Label13.Text = "Partial / Full settlement of INVOICE# :"
         '
         'Panel3
         '
-        Me.Panel3.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Panel3.Controls.Add(Me.cboFormPayment)
         Me.Panel3.Controls.Add(Me.dtpCheck)
         Me.Panel3.Controls.Add(Me.txtBankName)
@@ -320,78 +338,84 @@ Partial Class CreateCollection
         Me.Panel3.Controls.Add(Me.Label11)
         Me.Panel3.Controls.Add(Me.Label14)
         Me.Panel3.Controls.Add(Me.Label15)
-        Me.Panel3.Location = New System.Drawing.Point(103, 297)
+        Me.Panel3.Location = New System.Drawing.Point(3, 370)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(508, 131)
+        Me.Panel3.Size = New System.Drawing.Size(653, 167)
         Me.Panel3.TabIndex = 38
         '
         'cboFormPayment
         '
         Me.cboFormPayment.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cboFormPayment.Enabled = False
-        Me.cboFormPayment.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.cboFormPayment.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cboFormPayment.FormattingEnabled = True
         Me.cboFormPayment.Items.AddRange(New Object() {"CHECK", "CASH", "DISCOUNT", "B.O.", "EWT"})
-        Me.cboFormPayment.Location = New System.Drawing.Point(156, 6)
+        Me.cboFormPayment.Location = New System.Drawing.Point(222, 6)
         Me.cboFormPayment.Name = "cboFormPayment"
-        Me.cboFormPayment.Size = New System.Drawing.Size(292, 24)
+        Me.cboFormPayment.Size = New System.Drawing.Size(414, 33)
         Me.cboFormPayment.TabIndex = 6
         '
         'dtpCheck
         '
         Me.dtpCheck.Checked = False
         Me.dtpCheck.Enabled = False
-        Me.dtpCheck.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.dtpCheck.Location = New System.Drawing.Point(156, 36)
+        Me.dtpCheck.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.dtpCheck.Location = New System.Drawing.Point(222, 47)
         Me.dtpCheck.Name = "dtpCheck"
-        Me.dtpCheck.Size = New System.Drawing.Size(245, 23)
+        Me.dtpCheck.Size = New System.Drawing.Size(350, 30)
         Me.dtpCheck.TabIndex = 7
         '
         'txtBankName
         '
         Me.txtBankName.Enabled = False
-        Me.txtBankName.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtBankName.Location = New System.Drawing.Point(156, 94)
+        Me.txtBankName.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtBankName.Location = New System.Drawing.Point(222, 123)
         Me.txtBankName.Name = "txtBankName"
-        Me.txtBankName.Size = New System.Drawing.Size(292, 23)
+        Me.txtBankName.Size = New System.Drawing.Size(414, 30)
         Me.txtBankName.TabIndex = 9
         '
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label8.Location = New System.Drawing.Point(7, 98)
+        Me.Label8.BackColor = System.Drawing.Color.Transparent
+        Me.Label8.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.ForeColor = System.Drawing.Color.White
+        Me.Label8.Location = New System.Drawing.Point(7, 127)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(143, 16)
+        Me.Label8.Size = New System.Drawing.Size(214, 23)
         Me.Label8.TabIndex = 8
         Me.Label8.Text = "Bank Name       :"
         '
         'txtCheckNum
         '
         Me.txtCheckNum.Enabled = False
-        Me.txtCheckNum.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtCheckNum.Location = New System.Drawing.Point(156, 65)
+        Me.txtCheckNum.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtCheckNum.Location = New System.Drawing.Point(222, 85)
         Me.txtCheckNum.Name = "txtCheckNum"
-        Me.txtCheckNum.Size = New System.Drawing.Size(292, 23)
+        Me.txtCheckNum.Size = New System.Drawing.Size(414, 30)
         Me.txtCheckNum.TabIndex = 8
         '
         'Label11
         '
         Me.Label11.AutoSize = True
-        Me.Label11.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label11.Location = New System.Drawing.Point(7, 69)
+        Me.Label11.BackColor = System.Drawing.Color.Transparent
+        Me.Label11.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.ForeColor = System.Drawing.Color.White
+        Me.Label11.Location = New System.Drawing.Point(7, 89)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(143, 16)
+        Me.Label11.Size = New System.Drawing.Size(214, 23)
         Me.Label11.TabIndex = 4
         Me.Label11.Text = "Check Number    :"
         '
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label14.Location = New System.Drawing.Point(7, 40)
+        Me.Label14.BackColor = System.Drawing.Color.Transparent
+        Me.Label14.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label14.ForeColor = System.Drawing.Color.White
+        Me.Label14.Location = New System.Drawing.Point(7, 51)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(143, 16)
+        Me.Label14.Size = New System.Drawing.Size(214, 23)
         Me.Label14.TabIndex = 3
         Me.Label14.Text = "Date of Check   :"
         '
@@ -400,84 +424,92 @@ Partial Class CreateCollection
         Me.Label15.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label15.AutoSize = True
-        Me.Label15.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.BackColor = System.Drawing.Color.Transparent
+        Me.Label15.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label15.ForeColor = System.Drawing.Color.White
         Me.Label15.Location = New System.Drawing.Point(7, 11)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(143, 16)
+        Me.Label15.Size = New System.Drawing.Size(214, 23)
         Me.Label15.TabIndex = 2
         Me.Label15.Text = "Form of Payment :"
         '
         'Panel4
         '
-        Me.Panel4.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Panel4.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.Panel4.Controls.Add(Me.txtInvoiceAmount)
         Me.Panel4.Controls.Add(Me.txtEndingBalance)
         Me.Panel4.Controls.Add(Me.Label9)
         Me.Panel4.Controls.Add(Me.txtPrevBalance)
         Me.Panel4.Controls.Add(Me.Label10)
         Me.Panel4.Controls.Add(Me.Label16)
-        Me.Panel4.Location = New System.Drawing.Point(631, 297)
+        Me.Panel4.Location = New System.Drawing.Point(690, 369)
         Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(508, 131)
+        Me.Panel4.Size = New System.Drawing.Size(673, 168)
         Me.Panel4.TabIndex = 39
         '
         'txtInvoiceAmount
         '
         Me.txtInvoiceAmount.Enabled = False
-        Me.txtInvoiceAmount.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtInvoiceAmount.Location = New System.Drawing.Point(205, 36)
+        Me.txtInvoiceAmount.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtInvoiceAmount.Location = New System.Drawing.Point(281, 25)
         Me.txtInvoiceAmount.Name = "txtInvoiceAmount"
-        Me.txtInvoiceAmount.Size = New System.Drawing.Size(188, 23)
+        Me.txtInvoiceAmount.Size = New System.Drawing.Size(378, 30)
         Me.txtInvoiceAmount.TabIndex = 0
         Me.txtInvoiceAmount.TabStop = False
         '
         'txtEndingBalance
         '
         Me.txtEndingBalance.Enabled = False
-        Me.txtEndingBalance.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtEndingBalance.Location = New System.Drawing.Point(205, 98)
+        Me.txtEndingBalance.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtEndingBalance.Location = New System.Drawing.Point(281, 106)
         Me.txtEndingBalance.Name = "txtEndingBalance"
-        Me.txtEndingBalance.Size = New System.Drawing.Size(188, 23)
+        Me.txtEndingBalance.Size = New System.Drawing.Size(378, 30)
         Me.txtEndingBalance.TabIndex = 0
         Me.txtEndingBalance.TabStop = False
         '
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label9.Location = New System.Drawing.Point(32, 98)
+        Me.Label9.BackColor = System.Drawing.Color.Transparent
+        Me.Label9.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label9.ForeColor = System.Drawing.Color.White
+        Me.Label9.Location = New System.Drawing.Point(32, 106)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(167, 16)
+        Me.Label9.Size = New System.Drawing.Size(250, 23)
         Me.Label9.TabIndex = 8
         Me.Label9.Text = "Ending Balance     :"
         '
         'txtPrevBalance
         '
         Me.txtPrevBalance.Enabled = False
-        Me.txtPrevBalance.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.txtPrevBalance.Location = New System.Drawing.Point(205, 65)
+        Me.txtPrevBalance.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.txtPrevBalance.Location = New System.Drawing.Point(281, 65)
         Me.txtPrevBalance.Name = "txtPrevBalance"
-        Me.txtPrevBalance.Size = New System.Drawing.Size(188, 23)
+        Me.txtPrevBalance.Size = New System.Drawing.Size(378, 30)
         Me.txtPrevBalance.TabIndex = 0
         Me.txtPrevBalance.TabStop = False
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.BackColor = System.Drawing.Color.Transparent
+        Me.Label10.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label10.ForeColor = System.Drawing.Color.White
         Me.Label10.Location = New System.Drawing.Point(32, 69)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(167, 16)
+        Me.Label10.Size = New System.Drawing.Size(250, 23)
         Me.Label10.TabIndex = 4
         Me.Label10.Text = "Previous Balance   :"
         '
         'Label16
         '
         Me.Label16.AutoSize = True
-        Me.Label16.Font = New System.Drawing.Font("Lucida Sans Typewriter", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label16.Location = New System.Drawing.Point(32, 40)
+        Me.Label16.BackColor = System.Drawing.Color.Transparent
+        Me.Label16.Font = New System.Drawing.Font("Lucida Sans Typewriter", 15.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label16.ForeColor = System.Drawing.Color.White
+        Me.Label16.Location = New System.Drawing.Point(32, 29)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(167, 16)
+        Me.Label16.Size = New System.Drawing.Size(250, 23)
         Me.Label16.TabIndex = 3
         Me.Label16.Text = "Invoice Amount     :"
         '
@@ -488,9 +520,9 @@ Partial Class CreateCollection
         Me.btnSave.Enabled = False
         Me.btnSave.FlatAppearance.BorderColor = System.Drawing.Color.Black
         Me.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnSave.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnSave.Font = New System.Drawing.Font("Microsoft Sans Serif", 17.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnSave.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnSave.Location = New System.Drawing.Point(310, 471)
+        Me.btnSave.Location = New System.Drawing.Point(353, 558)
         Me.btnSave.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnSave.Name = "btnSave"
         Me.btnSave.Size = New System.Drawing.Size(195, 37)
@@ -504,9 +536,9 @@ Partial Class CreateCollection
         Me.btnReset.Cursor = System.Windows.Forms.Cursors.Hand
         Me.btnReset.FlatAppearance.BorderColor = System.Drawing.Color.Black
         Me.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.btnReset.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.btnReset.Font = New System.Drawing.Font("Microsoft Sans Serif", 17.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnReset.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.btnReset.Location = New System.Drawing.Point(525, 471)
+        Me.btnReset.Location = New System.Drawing.Point(568, 558)
         Me.btnReset.Margin = New System.Windows.Forms.Padding(3, 2, 3, 2)
         Me.btnReset.Name = "btnReset"
         Me.btnReset.Size = New System.Drawing.Size(195, 37)
@@ -517,19 +549,20 @@ Partial Class CreateCollection
         'Label1
         '
         Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("Lucida Sans Typewriter", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.ForeColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
-        Me.Label1.Location = New System.Drawing.Point(513, 61)
+        Me.Label1.BackColor = System.Drawing.Color.Transparent
+        Me.Label1.Font = New System.Drawing.Font("Lucida Sans Typewriter", 22.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.ForeColor = System.Drawing.Color.White
+        Me.Label1.Location = New System.Drawing.Point(452, 24)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(230, 22)
+        Me.Label1.Size = New System.Drawing.Size(375, 34)
         Me.Label1.TabIndex = 35
         Me.Label1.Text = "Record of Collection"
         '
         'CreateCollection
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
-        Me.BackColor = System.Drawing.Color.White
-        Me.ClientSize = New System.Drawing.Size(1406, 622)
+        Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(12, Byte), Integer), CType(CType(70, Byte), Integer), CType(CType(74, Byte), Integer))
+        Me.ClientSize = New System.Drawing.Size(1406, 661)
         Me.ControlBox = False
         Me.Controls.Add(Me.Panel5)
         Me.Name = "CreateCollection"

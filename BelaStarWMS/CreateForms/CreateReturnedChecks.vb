@@ -12,7 +12,10 @@ Public Class CreateReturnedChecks
     End Sub
 
     Private Sub txtMemoNum_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtMemoNum.KeyPress
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            dtpTransDate.Focus()
+        ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
     End Sub
@@ -72,8 +75,11 @@ Public Class CreateReturnedChecks
     End Sub
 
     Private Sub txtAmount_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtAmount.KeyPress
-        If Char.IsDigit(e.KeyChar) OrElse
-       e.KeyChar = ChrW(Keys.Back) Then
+
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            btnSave.Focus()
+        ElseIf Char.IsDigit(e.KeyChar) OrElse e.KeyChar = ChrW(Keys.Back) Then
             e.Handled = False
 
         ElseIf e.KeyChar = "."c Then
@@ -114,7 +120,7 @@ Public Class CreateReturnedChecks
 
     Private Sub txtScode_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtScode.KeyPress
         If e.KeyChar = ChrW(Keys.Enter) Then
-            txtScode.Focus()
+            txtAmount.Focus()
         ElseIf Not Char.IsLetterOrDigit(e.KeyChar) AndAlso Not Char.IsControl(e.KeyChar) Then
             e.Handled = True
         End If
@@ -255,4 +261,10 @@ Public Class CreateReturnedChecks
         parent.Load_MDI(New DashBoard())
     End Sub
 
+    Private Sub dtpTransDate_KeyDown(sender As Object, e As KeyEventArgs) Handles dtpTransDate.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            txtCustCode.Focus()
+        End If
+    End Sub
 End Class
