@@ -1,6 +1,7 @@
 ﻿Imports System.ComponentModel
 Imports System.Data.OleDb
 Imports System.Reflection
+Imports System.Windows.Forms.VisualStyles.VisualStyleElement
 
 Public Class CreateCollection
     Public SManCode As String
@@ -174,7 +175,10 @@ Public Class CreateCollection
     End Sub
 
     Private Sub txtPROR_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txtPROR.KeyPress
-        If Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
+        If e.KeyChar = ChrW(Keys.Enter) Then
+            e.Handled = True
+            btnSelectAR.Focus()
+        ElseIf Not Char.IsDigit(e.KeyChar) AndAlso e.KeyChar <> ChrW(Keys.Back) Then
             e.Handled = True
         End If
     End Sub
@@ -232,4 +236,72 @@ Public Class CreateCollection
         parent.Load_MDI(New DashBoard())
     End Sub
 
+    Private Sub dtpCollection_KeyDown(sender As Object, e As KeyEventArgs) Handles dtpCollection.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            txtCustCode.Focus()
+        End If
+    End Sub
+
+    'Private Sub txtCustCode_KeyDown(sender As Object, e As KeyEventArgs) Handles txtCustCode.KeyDown
+    '    If e.KeyCode = Keys.Enter Then
+    '        e.SuppressKeyPress = True
+    '        txtPROR.Focus()
+    '    End If
+    'End Sub
+
+    'Private Sub txtPROR_KeyDown(sender As Object, e As KeyEventArgs) Handles txtPROR.KeyDown
+    '    If e.KeyCode = Keys.Enter Then
+    '        e.SuppressKeyPress = True
+    '        txtInvoiceno.Focus()
+    '    End If
+    'End Sub
+
+    Private Sub txtAmountCollected_KeyDown(sender As Object, e As KeyEventArgs) Handles txtAmountCollected.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            cboFormPayment.Focus()
+        End If
+    End Sub
+
+    Private Sub txtInvoiceno_KeyDown(sender As Object, e As KeyEventArgs) Handles txtInvoiceno.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            Dim frm As New SelectAccountReceivables(Me)
+            With frm
+                .CustomerCode = txtCustCode.Text
+                .StartPosition = FormStartPosition.CenterParent
+                .ShowDialog()
+
+            End With
+            txtAmountCollected.Focus()
+        End If
+    End Sub
+
+    Private Sub cboFormPayment_KeyDown(sender As Object, e As KeyEventArgs) Handles cboFormPayment.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            dtpCheck.Focus()
+        End If
+    End Sub
+
+    Private Sub dtpCheck_KeyDown(sender As Object, e As KeyEventArgs) Handles dtpCheck.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            txtCheckNum.Focus()
+        End If
+    End Sub
+
+    Private Sub txtCheckNum_KeyDown(sender As Object, e As KeyEventArgs) Handles txtCheckNum.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            txtBankName.Focus()
+        End If
+    End Sub
+
+    Private Sub txtBankName_KeyDown(sender As Object, e As KeyEventArgs) Handles txtBankName.KeyDown
+        If e.KeyCode = Keys.Enter Then
+            e.SuppressKeyPress = True
+            btnSave.Focus()
+        End If
+    End Sub
 End Class

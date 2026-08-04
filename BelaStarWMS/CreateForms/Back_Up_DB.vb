@@ -1,5 +1,5 @@
 ﻿Public Class Back_Up_DB
-    Dim conn As New OleDb.OleDbConnection("Provider=SQLOLEDB.1;Persist Security Info=FalSe;Data Source=.\BelaStarWMS;Initial Catalog=master;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")
+    Dim conn As New OleDb.OleDbConnection("Provider=SQLOLEDB.1;Persist Security Info=FalSe;Data Source=BelaStarWMS;Initial Catalog=master;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")
     Private Sub Back_Up_DB_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LoadDbList()
     End Sub
