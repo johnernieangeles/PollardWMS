@@ -121,7 +121,7 @@
 
 
         Dim cellValue As String = KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value.ToString.ToUpper
-
+        KryptonDataGridView1.Rows(e.RowIndex).Cells("code").Value = cellValue
         Dim getProduct As New Product_Class
         Dim dt As DataTable = getProduct.loadBycode(cellValue)
         Dim price_packs As Decimal
@@ -138,7 +138,13 @@
                     KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = CDbl(row("COST_CASE").ToString()).ToString("N2")
                 End If
             End If
-            price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
+            If KryptonDataGridView1.Rows(e.RowIndex).Cells("pricecase").Value = 0 Then
+                price_packs = 0.00
+            Else
+
+                price_packs = CDbl(row("Price_Pack").ToString()).ToString("N2")
+            End If
+
             KryptonDataGridView1.Rows(e.RowIndex).Cells("amount").Value = 0.00
 
             itemcode = KryptonDataGridView1.Rows(e.RowIndex).Cells("productdesc").Value
