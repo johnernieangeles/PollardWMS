@@ -1,4 +1,5 @@
 ﻿Imports System.IO
+Imports System.Runtime.Remoting.Metadata.W3cXsd2001
 Imports Microsoft.Reporting.WinForms
 
 Public Class Total_Per_Invoice_Report
@@ -8,6 +9,8 @@ Public Class Total_Per_Invoice_Report
 
     Private Sub Total_Per_Invoice_Report_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Me.ReportViewer1.RefreshReport()
+        Dim DBClass As New DB_Class
+        DBClass.Load_to_combo(cboSupplier, "SELECT CLASS, LEFT(CLASS + SPACE(8), 8) + CLASSNAME AS 'aCLASSNAME' FROM DISCOUNT ORDER BY CLASSNAME")
     End Sub
 
     Private Sub btnNew_Click(sender As Object, e As EventArgs) Handles btnNew.Click
@@ -21,11 +24,20 @@ Public Class Total_Per_Invoice_Report
     Public Sub loadreport_perInvoice()
         Dim con As New DB_Class
         Try
-
+            Dim SuppliercodeQuery As String
+            If cboSupplier.Text <> "" Then
+                If cboSupplier.SelectedIndex = -1 Then
+                    MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                SuppliercodeQuery = "AND PURHIST.PROD_CLASS = '" & cboSupplier.SelectedValue & "' "
+            Else
+                SuppliercodeQuery = " "
+            End If
             Dim dt As DataTable = con.ExecuteReader("
                     SELECT PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,(SUM(PURHIST.AMOUNT) - (PURHIST.FREIGHT))as purchase,(SUM(PURHIST.AMOUNT)- (PURHIST.FREIGHT)) - ((SUM(PURHIST.AMOUNT) - (PURHIST.FREIGHT)) / 1.12) as VAT 
                     FROM PURHIST INNER JOIN DISCOUNT ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
-	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
+	                INNER JOIN PRODUCT ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "') " & SuppliercodeQuery & "
 	                GROUP BY PURHIST.PO_DATE,PO_NO,PURHIST.RRNO,DISCOUNT.CLASSNAME,PURHIST.FREIGHT
                     ORDER BY CLASSNAME
             ", CommandType.Text)
@@ -68,7 +80,16 @@ Public Class Total_Per_Invoice_Report
     Public Sub loadreport_per_Items()
         Dim con As New DB_Class
         Try
-
+            Dim SuppliercodeQuery As String
+            If cboSupplier.Text <> "" Then
+                If cboSupplier.SelectedIndex = -1 Then
+                    MessageBox.Show("Salesman does not exist.", "Salesman Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Exit Sub
+                End If
+                SuppliercodeQuery = "AND PURHIST.PROD_CLASS = '" & cboSupplier.SelectedValue & "' "
+            Else
+                SuppliercodeQuery = " "
+            End If
             Dim dt As DataTable = con.ExecuteReader("
                   WITH CTE AS
 (
@@ -88,7 +109,7 @@ Public Class Total_Per_Invoice_Report
         ON PURHIST.PROD_CLASS = DISCOUNT.CLASS
     INNER JOIN PRODUCT
         ON PURHIST.PRODUCTCOD = PRODUCT.PROD_CODE WHERE
-    (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "')
+    (CONVERT(DATE,PURHIST.PO_DATE) BETWEEN '" & datefrom.Value.ToString("MM-dd-yyyy") & "' and '" & dateto.Value.ToString("MM-dd-yyyy") & "') " & SuppliercodeQuery & "
 )
 SELECT
     CLASSNAME,
