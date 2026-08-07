@@ -18,7 +18,7 @@
 
         Dim conn As New OleDb.OleDbConnection(My.Settings.ConnString)
         Dim dt As DataTable = con.ExecuteReader("SET DATEFIRST 1
-                            SELECT SALES_DATE,SUM(SALES_AMT) as SALES_AMT FROM SALEHIST WHERE (CONVERT(DATE,SALES_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
+                            SELECT CONVERT(DATE,SALES_DATE) AS SALES_DATE,SUM(SALES_AMT) as SALES_AMT FROM SALEHIST WHERE (CONVERT(DATE,SALES_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
 
                             GROUP BY SALES_DATE
                             ORDER BY SALES_DATE ASC
@@ -27,7 +27,7 @@
         Dim dt2 As DataTable = con.ExecuteReader("
                               
                              WITH CTE AS(
-                             SELECT PO_DATE,SUM(AMOUNT) as AMT,FREIGHT,
+                             SELECT CONVERT(DATE,PO_DATE) AS  PO_DATE ,SUM(AMOUNT) as AMT,FREIGHT,
                              ROW_NUMBER() OVER (PARTITION BY PURHIST.PO_NO ORDER BY PURHIST.PO_DATE) AS rn
                              FROM PURHIST WHERE (CONVERT(DATE,PO_DATE) BETWEEN DATEADD(DAY,-7,'" & Date.Now.ToString("MM-dd-yyyy") & "') AND '" & Date.Now.ToString("MM-dd-yyyy") & "'  )
 
