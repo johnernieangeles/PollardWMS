@@ -35,9 +35,12 @@ Partial Class DashBoard
         Dim Legend3 As System.Windows.Forms.DataVisualization.Charting.Legend = New System.Windows.Forms.DataVisualization.Charting.Legend()
         Dim Series4 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
         Dim Series5 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.Panel3 = New System.Windows.Forms.Panel()
+        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
+        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -53,8 +56,6 @@ Partial Class DashBoard
         Me.Chart2 = New System.Windows.Forms.DataVisualization.Charting.Chart()
         Me.Panel8 = New System.Windows.Forms.Panel()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
         Me.no = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.ProductId = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.productName = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -124,6 +125,24 @@ Partial Class DashBoard
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(663, 36)
         Me.Panel3.TabIndex = 1
+        '
+        'ComboBox3
+        '
+        Me.ComboBox3.FormattingEnabled = True
+        Me.ComboBox3.Items.AddRange(New Object() {"JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"})
+        Me.ComboBox3.Location = New System.Drawing.Point(97, 6)
+        Me.ComboBox3.Name = "ComboBox3"
+        Me.ComboBox3.Size = New System.Drawing.Size(141, 21)
+        Me.ComboBox3.TabIndex = 3
+        '
+        'ComboBox2
+        '
+        Me.ComboBox2.FormattingEnabled = True
+        Me.ComboBox2.Items.AddRange(New Object() {"10", "20", "30", "40", "50"})
+        Me.ComboBox2.Location = New System.Drawing.Point(7, 6)
+        Me.ComboBox2.Name = "ComboBox2"
+        Me.ComboBox2.Size = New System.Drawing.Size(72, 21)
+        Me.ComboBox2.TabIndex = 2
         '
         'Label1
         '
@@ -373,24 +392,6 @@ Partial Class DashBoard
         Me.Label4.TabIndex = 0
         Me.Label4.Text = "MONTHLY PURCHASED AND SALES"
         '
-        'ComboBox2
-        '
-        Me.ComboBox2.FormattingEnabled = True
-        Me.ComboBox2.Items.AddRange(New Object() {"10", "20", "30", "40", "50"})
-        Me.ComboBox2.Location = New System.Drawing.Point(7, 6)
-        Me.ComboBox2.Name = "ComboBox2"
-        Me.ComboBox2.Size = New System.Drawing.Size(72, 21)
-        Me.ComboBox2.TabIndex = 2
-        '
-        'ComboBox3
-        '
-        Me.ComboBox3.FormattingEnabled = True
-        Me.ComboBox3.Items.AddRange(New Object() {"JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"})
-        Me.ComboBox3.Location = New System.Drawing.Point(97, 6)
-        Me.ComboBox3.Name = "ComboBox3"
-        Me.ComboBox3.Size = New System.Drawing.Size(141, 21)
-        Me.ComboBox3.TabIndex = 3
-        '
         'no
         '
         Me.no.FillWeight = 40.32258!
@@ -425,6 +426,8 @@ Partial Class DashBoard
         '
         'Quantity
         '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Quantity.DefaultCellStyle = DataGridViewCellStyle3
         Me.Quantity.FillWeight = 73.50298!
         Me.Quantity.HeaderText = "TOTAL AMOUNT"
         Me.Quantity.Name = "Quantity"
