@@ -9,7 +9,7 @@ Public Class DB_Class
 
 
     Private Function CreateConnection() As OleDbConnection
-        TimeBomb()
+        'TimeBomb()
         Return New OleDbConnection(_connectionString)
     End Function
 
