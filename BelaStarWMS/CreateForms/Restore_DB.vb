@@ -20,19 +20,20 @@ Public Class Restore_DB
 
         If String.IsNullOrWhiteSpace(txtLocation.Text) Then
             MessageBox.Show("Please select a backup file before proceeding.",
-                        "Restore Database",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning)
+                            "Restore Database",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning)
             txtLocation.Focus()
             Exit Sub
         End If
 
         Dim backupFile As String = txtLocation.Text.Trim()
+        Dim dbName As String = ""
 
         Try
 
             '=========================================================
-            ' CONNECT TO MASTER DATABASE
+            ' CONNECT TO MASTER
             '=========================================================
             Dim csb As New SqlConnectionStringBuilder(conn.ConnectionString)
             csb.InitialCatalog = "master"
@@ -46,16 +47,17 @@ Public Class Restore_DB
                 '=========================================================
                 Dim dtHeader As New DataTable()
 
-                Dim backupPathSql As String =
-                backupFile.Replace("'", "''")
+                Dim escapedBackupPath As String =
+                    backupFile.Replace("'", "''")
 
-                Using cmdHeader As New SqlCommand(
-                "RESTORE HEADERONLY FROM DISK = N'" & backupPathSql & "'",
-                restoreConn)
+                Using cmd As New SqlCommand(
+                    "RESTORE HEADERONLY FROM DISK = N'" &
+                    escapedBackupPath & "'",
+                    restoreConn)
 
-                    cmdHeader.CommandTimeout = 0
+                    cmd.CommandTimeout = 0
 
-                    Using da As New SqlDataAdapter(cmdHeader)
+                    Using da As New SqlDataAdapter(cmd)
                         da.Fill(dtHeader)
                     End Using
 
@@ -63,78 +65,88 @@ Public Class Restore_DB
 
                 If dtHeader.Rows.Count = 0 Then
                     MessageBox.Show(
-                    "The selected backup file is invalid.",
-                    "Restore Database",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error)
+                        "The selected backup file is invalid.",
+                        "Restore Database",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
                     Exit Sub
                 End If
 
-                Dim dbName As String =
-                dtHeader.Rows(0)("DatabaseName").ToString()
+                dbName = dtHeader.Rows(0)("DatabaseName").ToString().Trim()
+
+                If String.IsNullOrWhiteSpace(dbName) Then
+                    MessageBox.Show(
+                        "The backup does not contain a valid database name.",
+                        "Restore Database",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error)
+                    Exit Sub
+                End If
 
                 '=========================================================
-                ' CONFIRM RESTORE
+                ' CONFIRM
                 '=========================================================
                 Dim result As DialogResult =
-                MessageBox.Show(
-                    "Are you sure you want to restore the database '" &
-                    dbName & "'?" &
-                    vbCrLf & vbCrLf &
-                    "This operation will overwrite the existing database " &
-                    "and cannot be undone.",
-                    "Confirm Restore",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Warning)
+                    MessageBox.Show(
+                        "Are you sure you want to restore the database '" &
+                        dbName & "'?" &
+                        vbCrLf & vbCrLf &
+                        "The existing database will be overwritten.",
+                        "Confirm Restore",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning)
 
                 If result = DialogResult.No Then
                     Exit Sub
                 End If
 
                 '=========================================================
-                ' GET LOGICAL FILE NAMES FROM BACKUP
+                ' GET FILE INFORMATION FROM BACKUP
                 '=========================================================
                 Dim dtFiles As New DataTable()
 
-                Using cmdFileList As New SqlCommand(
-                "RESTORE FILELISTONLY FROM DISK = N'" &
-                backupPathSql & "'",
-                restoreConn)
+                Using cmd As New SqlCommand(
+                    "RESTORE FILELISTONLY FROM DISK = N'" &
+                    escapedBackupPath & "'",
+                    restoreConn)
 
-                    cmdFileList.CommandTimeout = 0
+                    cmd.CommandTimeout = 0
 
-                    Using da As New SqlDataAdapter(cmdFileList)
+                    Using da As New SqlDataAdapter(cmd)
                         da.Fill(dtFiles)
                     End Using
 
                 End Using
 
                 If dtFiles.Rows.Count = 0 Then
-                    MessageBox.Show(
-                    "Unable to read the database files from the backup.",
-                    "Restore Database",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error)
-                    Exit Sub
+                    Throw New Exception(
+                        "No database files were found in the backup.")
                 End If
 
                 '=========================================================
-                ' GET SQL SERVER DEFAULT DATA / LOG PATH
+                ' GET CURRENT SQL SERVER DATA / LOG PATH
                 '=========================================================
                 Dim dataPath As String = ""
                 Dim logPath As String = ""
 
-                Using cmdPath As New SqlCommand(
-                "SELECT " &
-                "SERVERPROPERTY('InstanceDefaultDataPath') AS DataPath, " &
-                "SERVERPROPERTY('InstanceDefaultLogPath') AS LogPath",
-                restoreConn)
+                Using cmd As New SqlCommand(
+                    "SELECT " &
+                    "CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(500)) AS DataPath, " &
+                    "CAST(SERVERPROPERTY('InstanceDefaultLogPath') AS nvarchar(500)) AS LogPath",
+                    restoreConn)
 
-                    Using reader As SqlDataReader = cmdPath.ExecuteReader()
+                    Using reader As SqlDataReader = cmd.ExecuteReader()
 
                         If reader.Read() Then
-                            dataPath = reader("DataPath").ToString()
-                            logPath = reader("LogPath").ToString()
+
+                            If Not IsDBNull(reader("DataPath")) Then
+                                dataPath = reader("DataPath").ToString()
+                            End If
+
+                            If Not IsDBNull(reader("LogPath")) Then
+                                logPath = reader("LogPath").ToString()
+                            End If
+
                         End If
 
                     End Using
@@ -143,7 +155,7 @@ Public Class Restore_DB
 
                 If String.IsNullOrWhiteSpace(dataPath) Then
                     Throw New Exception(
-                    "Unable to determine the SQL Server DATA folder.")
+                        "SQL Server DATA path could not be determined.")
                 End If
 
                 If String.IsNullOrWhiteSpace(logPath) Then
@@ -151,98 +163,143 @@ Public Class Restore_DB
                 End If
 
                 '=========================================================
-                ' BUILD RESTORE COMMAND
+                ' BUILD MOVE COMMANDS
                 '=========================================================
-                Dim sql As New Text.StringBuilder()
-
-                ' Check if database already exists
-                sql.AppendLine(
-                "IF DB_ID(N'" & dbName.Replace("'", "''") & "') IS NOT NULL")
-                sql.AppendLine("BEGIN")
-                sql.AppendLine(
-                "    ALTER DATABASE [" &
-                dbName.Replace("]", "]]") &
-                "] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;")
-                sql.AppendLine("END")
-
-                sql.AppendLine()
-
-                sql.AppendLine(
-                "RESTORE DATABASE [" &
-                dbName.Replace("]", "]]") &
-                "]")
-
-                sql.AppendLine(
-                "FROM DISK = N'" &
-                backupPathSql &
-                "'")
-
-                sql.AppendLine("WITH")
-
-                '=========================================================
-                ' ADD MOVE FOR EVERY DATABASE FILE
-                '=========================================================
-                Dim moveStatements As New List(Of String)
+                Dim moveList As New List(Of String)
 
                 For Each row As DataRow In dtFiles.Rows
 
                     Dim logicalName As String =
-                    row("LogicalName").ToString()
-
-                    Dim fileType As String =
-                    row("Type").ToString()
+                        row("LogicalName").ToString().Trim()
 
                     Dim physicalName As String =
-                    System.IO.Path.GetFileName(
-                        row("PhysicalName").ToString())
+                        row("PhysicalName").ToString().Trim()
 
-                    Dim destinationPath As String
+                    Dim fileType As String =
+                        row("Type").ToString().Trim()
 
-                    If fileType = "L" Then
-                        destinationPath =
-                        System.IO.Path.Combine(logPath, physicalName)
-                    Else
-                        destinationPath =
-                        System.IO.Path.Combine(dataPath, physicalName)
+                    If String.IsNullOrWhiteSpace(logicalName) Then
+                        Throw New Exception(
+                            "A database file in the backup has an empty LogicalName.")
                     End If
 
-                    Dim moveStatement As String =
-                    "    MOVE N'" &
-                    logicalName.Replace("'", "''") &
-                    "' TO N'" &
-                    destinationPath.Replace("'", "''") &
-                    "'"
+                    Dim fileName As String =
+                        IO.Path.GetFileName(physicalName)
 
-                    moveStatements.Add(moveStatement)
+                    If String.IsNullOrWhiteSpace(fileName) Then
+                        Throw New Exception(
+                            "A database file in the backup has an invalid physical file name.")
+                    End If
+
+                    Dim destination As String
+
+                    If fileType = "L" Then
+                        destination = IO.Path.Combine(logPath, fileName)
+                    Else
+                        destination = IO.Path.Combine(dataPath, fileName)
+                    End If
+
+                    moveList.Add(
+                        "MOVE N'" &
+                        logicalName.Replace("'", "''") &
+                        "' TO N'" &
+                        destination.Replace("'", "''") &
+                        "'"
+                    )
 
                 Next
 
-                sql.AppendLine(
-                String.Join("," & Environment.NewLine,
-                            moveStatements))
+                If moveList.Count = 0 Then
+                    Throw New Exception(
+                        "No valid database files were found in the backup.")
+                End If
 
-                sql.AppendLine(",")
+                '=========================================================
+                ' DATABASE NAME SAFE FOR [DATABASE]
+                '=========================================================
+                Dim safeDbName As String =
+                    dbName.Replace("]", "]]")
+
+                '=========================================================
+                ' SET SINGLE USER IF DATABASE EXISTS
+                '=========================================================
+                Dim sql As New Text.StringBuilder()
+
+                sql.AppendLine(
+                    "IF DB_ID(N'" &
+                    dbName.Replace("'", "''") &
+                    "') IS NOT NULL")
+
+                sql.AppendLine("BEGIN")
+
+                sql.AppendLine(
+                    "    ALTER DATABASE [" &
+                    safeDbName &
+                    "] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;")
+
+                sql.AppendLine("END;")
+
+                sql.AppendLine()
+
+                '=========================================================
+                ' RESTORE
+                '=========================================================
+                sql.AppendLine(
+                    "RESTORE DATABASE [" &
+                    safeDbName &
+                    "]")
+
+                sql.AppendLine(
+                    "FROM DISK = N'" &
+                    escapedBackupPath &
+                    "'")
+
+                sql.AppendLine("WITH")
+
+                ' Add MOVE statements
+                For i As Integer = 0 To moveList.Count - 1
+
+                    If i < moveList.Count - 1 Then
+                        sql.AppendLine(
+                            "    " & moveList(i) & ",")
+                    Else
+                        sql.AppendLine(
+                            "    " & moveList(i) & ",")
+                    End If
+
+                Next
+
                 sql.AppendLine("    REPLACE,")
                 sql.AppendLine("    RECOVERY;")
 
-                '=========================================================
-                ' SET DATABASE BACK TO MULTI USER
-                '=========================================================
                 sql.AppendLine()
 
+                '=========================================================
+                ' SET MULTI USER
+                '=========================================================
                 sql.AppendLine(
-                "ALTER DATABASE [" &
-                dbName.Replace("]", "]]") &
-                "] SET MULTI_USER;")
+                    "IF DB_ID(N'" &
+                    dbName.Replace("'", "''") &
+                    "') IS NOT NULL")
+
+                sql.AppendLine("BEGIN")
+
+                sql.AppendLine(
+                    "    ALTER DATABASE [" &
+                    safeDbName &
+                    "] SET MULTI_USER;")
+
+                sql.AppendLine("END;")
 
                 '=========================================================
-                ' EXECUTE RESTORE
+                ' EXECUTE
                 '=========================================================
                 Using cmdRestore As New SqlCommand(
-                sql.ToString(),
-                restoreConn)
+                    sql.ToString(),
+                    restoreConn)
 
                     cmdRestore.CommandTimeout = 0
+
                     cmdRestore.ExecuteNonQuery()
 
                 End Using
@@ -250,24 +307,27 @@ Public Class Restore_DB
             End Using
 
             MessageBox.Show(
-            "The database '" & "BelaStar2" & "' was restored successfully.",
-            "Restore Successful",
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Information)
+                "The database '" & dbName &
+                "' was restored successfully.",
+                "Restore Successful",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information)
 
             txtLocation.Clear()
 
         Catch ex As Exception
 
             MessageBox.Show(
-            "Restore failed." &
-            vbCrLf & vbCrLf &
-            ex.Message,
-            "Restore Database",
-            MessageBoxButtons.OK,
-            MessageBoxIcon.Error)
+                "Restore failed." &
+                vbCrLf & vbCrLf &
+                ex.Message,
+                "Restore Database",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error)
 
         End Try
 
     End Sub
+
+
 End Class
