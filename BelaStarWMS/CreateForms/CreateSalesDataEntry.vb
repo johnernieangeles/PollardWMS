@@ -476,7 +476,7 @@ Public Class CreateSalesDataEntry
                         End If
 
                         Dim insertlogs As New SalesEntry_Logs
-                        insertlogs.insertlogs("Add", txtSalesInvoice.Text, txtCustomerCode.Text, row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("price").Value, netamount, gUsersId, DateTime.Now, txtCustomerName.Text, row.Cells("ProductDescription").Value,
+                        insertlogs.insertlogs("ADD", txtSalesInvoice.Text, txtCustomerCode.Text, row.cells("code").Value, row.cells("ProductCase").Value, row.cells("packs").Value, row.cells("price").Value, netamount, gUsersId, DateTime.Now, row.Cells("ProductDescription").Value, txtCustomerName.Text,
                                               String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
                     Next
                     MessageBox.Show("Transaction saved successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
