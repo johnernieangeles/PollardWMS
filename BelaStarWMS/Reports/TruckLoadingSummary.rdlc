@@ -107,7 +107,7 @@
                   <Width>2.952cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>9.72533cm</Width>
+                  <Width>10.04283cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>3.11135cm</Width>
@@ -118,7 +118,7 @@
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.75875cm</Height>
+                  <Height>0.6cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -145,8 +145,7 @@
                           <rd:DefaultName>Textbox2</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>White</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -181,8 +180,7 @@
                           <rd:DefaultName>Textbox4</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>White</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -217,8 +215,7 @@
                           <rd:DefaultName>Textbox6</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>White</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -253,8 +250,7 @@
                           <rd:DefaultName>Textbox8</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>White</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -267,7 +263,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.75875cm</Height>
+                  <Height>0.62646cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -433,10 +429,10 @@
                 <Value>=Fields!S_DESC.Value</Value>
               </SortExpression>
             </SortExpressions>
-            <Top>1.42559cm</Top>
+            <Top>1.21392cm</Top>
             <Left>0.31552cm</Left>
-            <Height>1.5175cm</Height>
-            <Width>19.12874cm</Width>
+            <Height>1.22646cm</Height>
+            <Width>19.44624cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -453,15 +449,15 @@
                   <Width>1.38542in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.67857in</Width>
+                  <Width>3.66836in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.31498in</Width>
+                  <Width>1.44in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.25in</Height>
+                  <Height>0.21875in</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -472,7 +468,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>SALES INV</Value>
+                                  <Value>INVOICE NO.</Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -480,14 +476,15 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox3</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -506,7 +503,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>SALES DATE</Value>
+                                  <Value>INVOICE DATE</Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -514,14 +511,15 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox7</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -540,7 +538,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>C NAME</Value>
+                                  <Value>CUSTOMER NAME</Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -548,14 +546,15 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox17</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -574,7 +573,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>SALES AMT</Value>
+                                  <Value>SALES AMOUNT</Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -582,14 +581,15 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Textbox19</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -602,7 +602,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.25in</Height>
+                  <Height>0.23958in</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -654,7 +654,9 @@
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>SALES_DATE</rd:DefaultName>
@@ -741,7 +743,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.25in</Height>
+                  <Height>0.23958in</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -812,7 +814,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>TOTAL</Value>
+                                  <Value>TOTAL : </Value>
                                   <Style>
                                     <FontFamily>Times New Roman</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -826,8 +828,7 @@
                           <rd:DefaultName>Textbox15</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -861,8 +862,7 @@
                           <rd:DefaultName>Textbox16</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
@@ -907,10 +907,10 @@
                 <Value>=Fields!SALES_INV.Value</Value>
               </SortExpression>
             </SortExpressions>
-            <Top>1.57167in</Top>
-            <Left>0.12422in</Left>
-            <Height>0.75in</Height>
-            <Width>7.531in</Width>
+            <Top>1.29411in</Top>
+            <Left>0.12419in</Left>
+            <Height>0.69792in</Height>
+            <Width>7.64581in</Width>
             <ZIndex>1</ZIndex>
             <Style>
               <Border>
@@ -939,10 +939,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox18</rd:DefaultName>
-            <Top>2.54042in</Top>
-            <Left>0.1344in</Left>
-            <Height>0.375in</Height>
-            <Width>7.531in</Width>
+            <Top>2.00592in</Top>
+            <Left>0.12419in</Left>
+            <Height>0.31944in</Height>
+            <Width>7.65602in</Width>
             <ZIndex>2</ZIndex>
             <Style>
               <Border>
@@ -1007,33 +1007,7 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value />
-                    <Style>
-                      <FontFamily>Times New Roman</FontFamily>
-                      <FontSize>11pt</FontSize>
-                      <FontWeight>Bold</FontWeight>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style />
-              </Paragraph>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
                     <Value>                       2. ______________________________</Value>
-                    <Style>
-                      <FontFamily>Times New Roman</FontFamily>
-                      <FontSize>11pt</FontSize>
-                      <FontWeight>Bold</FontWeight>
-                    </Style>
-                  </TextRun>
-                </TextRuns>
-                <Style />
-              </Paragraph>
-              <Paragraph>
-                <TextRuns>
-                  <TextRun>
-                    <Value />
                     <Style>
                       <FontFamily>Times New Roman</FontFamily>
                       <FontSize>11pt</FontSize>
@@ -1071,10 +1045,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox20</rd:DefaultName>
-            <Top>2.97098in</Top>
-            <Left>0.13441in</Left>
-            <Height>1.30208in</Height>
-            <Width>7.53099in</Width>
+            <Top>2.38092in</Top>
+            <Left>0.1242in</Left>
+            <Height>1.02083in</Height>
+            <Width>7.65601in</Width>
             <ZIndex>3</ZIndex>
             <Style>
               <Border>
@@ -1093,7 +1067,7 @@
                   <Width>1.1622in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.82887in</Width>
+                  <Width>3.95387in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.22495in</Width>
@@ -1161,9 +1135,11 @@
                           <rd:DefaultName>Textbox28</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
+                            <LeftBorder>
+                              <Color>Black</Color>
+                            </LeftBorder>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1196,9 +1172,11 @@
                           <rd:DefaultName>Textbox30</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
+                            <LeftBorder>
+                              <Color>Black</Color>
+                            </LeftBorder>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1231,9 +1209,11 @@
                           <rd:DefaultName>Textbox31</rd:DefaultName>
                           <Style>
                             <Border>
-                              <Color>LightGrey</Color>
-                              <Style>None</Style>
+                              <Style>Double</Style>
                             </Border>
+                            <LeftBorder>
+                              <Color>Black</Color>
+                            </LeftBorder>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1260,10 +1240,10 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet2</DataSetName>
-            <Top>1.15869in</Top>
+            <Top>0.97467in</Top>
             <Left>0.12422in</Left>
             <Height>0.25in</Height>
-            <Width>7.531in</Width>
+            <Width>7.656in</Width>
             <ZIndex>4</ZIndex>
             <Style>
               <Border>
@@ -1310,8 +1290,8 @@
             <rd:DefaultName>Textbox18</rd:DefaultName>
             <Top>0.04167in</Top>
             <Left>0.13441in</Left>
-            <Height>0.46875in</Height>
-            <Width>7.52081in</Width>
+            <Height>0.40847in</Height>
+            <Width>7.64581in</Width>
             <ZIndex>5</ZIndex>
             <Style>
               <Border>
@@ -1325,13 +1305,13 @@
             </Style>
           </Textbox>
         </ReportItems>
-        <Height>4.41666in</Height>
+        <Height>3.58333in</Height>
         <Style />
       </Body>
       <Width>8.01042in</Width>
       <Page>
         <PageHeader>
-          <Height>0.83333in</Height>
+          <Height>0.67708in</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -1342,8 +1322,16 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Bela Star Distribution System Inc.
-Truck loading Summary</Value>
+                      <Value>Bela Star Distribution System Inc.</Value>
+                      <Style>
+                        <FontFamily>Times New Roman</FontFamily>
+                        <FontSize>16pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                    <TextRun>
+                      <Value xml:space="preserve">
+</Value>
                       <Style>
                         <FontFamily>Times New Roman</FontFamily>
                         <FontSize>15pt</FontSize>
@@ -1359,7 +1347,7 @@ Truck loading Summary</Value>
               <rd:DefaultName>Textbox1</rd:DefaultName>
               <Top>0.42016cm</Top>
               <Left>3.96148cm</Left>
-              <Height>1.36729cm</Height>
+              <Height>1.20854cm</Height>
               <Width>11.15187cm</Width>
               <Style>
                 <Border>
@@ -1417,8 +1405,8 @@ TO      :  </Value>
               <rd:DefaultName>Textbox10</rd:DefaultName>
               <Top>0.42016cm</Top>
               <Left>15.28974cm</Left>
-              <Height>1.36729cm</Height>
-              <Width>4.20625cm</Width>
+              <Height>1.20854cm</Height>
+              <Width>4.47202cm</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <Border>
