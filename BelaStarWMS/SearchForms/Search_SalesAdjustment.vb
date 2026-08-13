@@ -8,7 +8,7 @@ Public Class Search_SalesAdjustment
 
     Public Sub load_summary_by_SalesInVoice()
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE SALES_INV = '" & txtPoNumber.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE SALES_INV = '" & txtPoNumber.Text & "' and CUSTCODE = '" & CsCode.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
 
         If dt.Rows.Count > 0 Then
             For Each row In dt.Rows
@@ -25,7 +25,7 @@ Public Class Search_SalesAdjustment
     End Sub
     Public Sub load_summary_by_CustomerCode()
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE CUSTCODE = '" & CsCode.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
+        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM SALEHIST WHERE CUSTCODE = '" & CsCode.Text & "' and SALES_INV = '" & txtPoNumber.Text & "' and SALES_DATE = '" & CDate(dtpInvDate.Value).ToString("MM-dd-yyyy") & "'", CommandType.Text)
 
 
         If dt.Rows.Count > 0 Then
