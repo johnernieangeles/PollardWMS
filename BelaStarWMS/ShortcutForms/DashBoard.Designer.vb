@@ -24,10 +24,12 @@ Partial Class DashBoard
     Private Sub InitializeComponent()
         Dim DataGridViewCellStyle1 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim DataGridViewCellStyle2 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
+        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Dim ChartArea1 As System.Windows.Forms.DataVisualization.Charting.ChartArea = New System.Windows.Forms.DataVisualization.Charting.ChartArea()
         Dim Legend1 As System.Windows.Forms.DataVisualization.Charting.Legend = New System.Windows.Forms.DataVisualization.Charting.Legend()
         Dim Series1 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
         Dim ChartArea2 As System.Windows.Forms.DataVisualization.Charting.ChartArea = New System.Windows.Forms.DataVisualization.Charting.ChartArea()
+        Dim CustomLabel1 As System.Windows.Forms.DataVisualization.Charting.CustomLabel = New System.Windows.Forms.DataVisualization.Charting.CustomLabel()
         Dim Legend2 As System.Windows.Forms.DataVisualization.Charting.Legend = New System.Windows.Forms.DataVisualization.Charting.Legend()
         Dim Series2 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
         Dim Series3 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
@@ -35,9 +37,13 @@ Partial Class DashBoard
         Dim Legend3 As System.Windows.Forms.DataVisualization.Charting.Legend = New System.Windows.Forms.DataVisualization.Charting.Legend()
         Dim Series4 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
         Dim Series5 As System.Windows.Forms.DataVisualization.Charting.Series = New System.Windows.Forms.DataVisualization.Charting.Series()
-        Dim DataGridViewCellStyle3 As System.Windows.Forms.DataGridViewCellStyle = New System.Windows.Forms.DataGridViewCellStyle()
         Me.Panel1 = New System.Windows.Forms.Panel()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.no = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.ProductId = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.productName = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.criticalLevel = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Quantity = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.ComboBox3 = New System.Windows.Forms.ComboBox()
         Me.ComboBox2 = New System.Windows.Forms.ComboBox()
@@ -56,11 +62,6 @@ Partial Class DashBoard
         Me.Chart2 = New System.Windows.Forms.DataVisualization.Charting.Chart()
         Me.Panel8 = New System.Windows.Forms.Panel()
         Me.Label4 = New System.Windows.Forms.Label()
-        Me.no = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.ProductId = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.productName = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.criticalLevel = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Quantity = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel3.SuspendLayout()
@@ -114,6 +115,48 @@ Partial Class DashBoard
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.Size = New System.Drawing.Size(663, 270)
         Me.DataGridView1.TabIndex = 0
+        '
+        'no
+        '
+        Me.no.FillWeight = 40.32258!
+        Me.no.HeaderText = "RANK"
+        Me.no.Name = "no"
+        Me.no.ReadOnly = True
+        Me.no.Width = 50
+        '
+        'ProductId
+        '
+        Me.ProductId.FillWeight = 113.0994!
+        Me.ProductId.HeaderText = "CUSTOMER CODE"
+        Me.ProductId.Name = "ProductId"
+        Me.ProductId.ReadOnly = True
+        Me.ProductId.Width = 150
+        '
+        'productName
+        '
+        Me.productName.FillWeight = 147.0191!
+        Me.productName.HeaderText = "CUSTOMER NAME"
+        Me.productName.Name = "productName"
+        Me.productName.ReadOnly = True
+        Me.productName.Width = 250
+        '
+        'criticalLevel
+        '
+        Me.criticalLevel.FillWeight = 126.0559!
+        Me.criticalLevel.HeaderText = "ADDRESS"
+        Me.criticalLevel.Name = "criticalLevel"
+        Me.criticalLevel.ReadOnly = True
+        Me.criticalLevel.Width = 250
+        '
+        'Quantity
+        '
+        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
+        Me.Quantity.DefaultCellStyle = DataGridViewCellStyle3
+        Me.Quantity.FillWeight = 73.50298!
+        Me.Quantity.HeaderText = "TOTAL AMOUNT"
+        Me.Quantity.Name = "Quantity"
+        Me.Quantity.ReadOnly = True
+        Me.Quantity.Width = 150
         '
         'Panel3
         '
@@ -188,6 +231,8 @@ Partial Class DashBoard
         '
         Me.Chart3.BorderlineColor = System.Drawing.Color.Black
         Me.Chart3.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
+        ChartArea1.AxisX.LabelStyle.Format = "#,##0"
+        ChartArea1.AxisY.LabelStyle.Format = "#,##0"
         ChartArea1.Name = "ChartArea1"
         Me.Chart3.ChartAreas.Add(ChartArea1)
         Me.Chart3.Dock = System.Windows.Forms.DockStyle.Fill
@@ -263,6 +308,9 @@ Partial Class DashBoard
         Me.Chart1.BackColor = System.Drawing.Color.LightGray
         Me.Chart1.BorderlineColor = System.Drawing.Color.Black
         Me.Chart1.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
+        ChartArea2.AxisX.CustomLabels.Add(CustomLabel1)
+        ChartArea2.AxisX.LabelStyle.Format = "#,##0"
+        ChartArea2.AxisY.LabelStyle.Format = "#,##0"
         ChartArea2.Name = "ChartArea1"
         Me.Chart1.ChartAreas.Add(ChartArea2)
         Me.Chart1.Dock = System.Windows.Forms.DockStyle.Fill
@@ -334,6 +382,8 @@ Partial Class DashBoard
         Me.Chart2.BackSecondaryColor = System.Drawing.Color.Lime
         Me.Chart2.BorderlineColor = System.Drawing.Color.Black
         Me.Chart2.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
+        ChartArea3.AxisX.LabelStyle.Format = "#,##0"
+        ChartArea3.AxisY.LabelStyle.Format = "#,##0"
         ChartArea3.Name = "ChartArea1"
         Me.Chart2.ChartAreas.Add(ChartArea3)
         Me.Chart2.Dock = System.Windows.Forms.DockStyle.Fill
@@ -349,6 +399,7 @@ Partial Class DashBoard
         Series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line
         Series4.Color = System.Drawing.Color.DarkGreen
         Series4.CustomProperties = "IsXAxisQuantitative=False, DrawingStyle=Cylinder"
+        Series4.EmptyPointStyle.LabelFormat = "N2"
         Series4.IsValueShownAsLabel = True
         Series4.LabelForeColor = System.Drawing.Color.DarkGreen
         Series4.LabelFormat = "n2"
@@ -357,6 +408,7 @@ Partial Class DashBoard
         Series4.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Diamond
         Series4.Name = "MONTHLY_SALES"
         Series4.ShadowColor = System.Drawing.Color.Maroon
+        Series4.YValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.[Double]
         Series5.BackGradientStyle = System.Windows.Forms.DataVisualization.Charting.GradientStyle.LeftRight
         Series5.ChartArea = "ChartArea1"
         Series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line
@@ -391,48 +443,6 @@ Partial Class DashBoard
         Me.Label4.Size = New System.Drawing.Size(361, 24)
         Me.Label4.TabIndex = 0
         Me.Label4.Text = "MONTHLY PURCHASED AND SALES"
-        '
-        'no
-        '
-        Me.no.FillWeight = 40.32258!
-        Me.no.HeaderText = "RANK"
-        Me.no.Name = "no"
-        Me.no.ReadOnly = True
-        Me.no.Width = 50
-        '
-        'ProductId
-        '
-        Me.ProductId.FillWeight = 113.0994!
-        Me.ProductId.HeaderText = "CUSTOMER CODE"
-        Me.ProductId.Name = "ProductId"
-        Me.ProductId.ReadOnly = True
-        Me.ProductId.Width = 150
-        '
-        'productName
-        '
-        Me.productName.FillWeight = 147.0191!
-        Me.productName.HeaderText = "CUSTOMER NAME"
-        Me.productName.Name = "productName"
-        Me.productName.ReadOnly = True
-        Me.productName.Width = 250
-        '
-        'criticalLevel
-        '
-        Me.criticalLevel.FillWeight = 126.0559!
-        Me.criticalLevel.HeaderText = "ADDRESS"
-        Me.criticalLevel.Name = "criticalLevel"
-        Me.criticalLevel.ReadOnly = True
-        Me.criticalLevel.Width = 250
-        '
-        'Quantity
-        '
-        DataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight
-        Me.Quantity.DefaultCellStyle = DataGridViewCellStyle3
-        Me.Quantity.FillWeight = 73.50298!
-        Me.Quantity.HeaderText = "TOTAL AMOUNT"
-        Me.Quantity.Name = "Quantity"
-        Me.Quantity.ReadOnly = True
-        Me.Quantity.Width = 150
         '
         'DashBoard
         '
