@@ -45,14 +45,116 @@
         'Chart1.Series.Clear()
         ''    Chart1.Series("SALES").ChartType = DataVisualization.Charting.SeriesChartType.Column
         ''Chart1.Series("PURCHASE").ChartType = DataVisualization.Charting.SeriesChartType.Column
+        Chart1.Series("SALES").Points.Clear()
+        Chart1.Series("PURCHASE").Points.Clear()
 
-        For Each row As DataRow In dt.Rows
-            Chart1.Series("SALES").Points.AddXY(CDate(row("SALES_DATE")).ToString("MMM,dd"), CDec(row("SALES_AMT")).ToString("N2"))
-        Next
-        For Each row2 As DataRow In dt2.Rows
-            Chart1.Series("PURCHASE").Points.AddXY(CDate(row2("PO_DATE")).ToString("MMM,dd"), CDec(row2("AMT")).ToString("N2"))
+        Chart1.Series("SALES").ChartType =
+    DataVisualization.Charting.SeriesChartType.Column
+
+        Chart1.Series("PURCHASE").ChartType =
+    DataVisualization.Charting.SeriesChartType.Column
+
+
+        '========================================
+        ' ADD 8 DAYS
+        '========================================
+        For d As Integer = 7 To 0 Step -1
+
+            Dim currentDate As Date = Date.Today.AddDays(-d)
+            Dim label As String = currentDate.ToString("MMM dd")
+
+            Dim salesAmount As Double = 0
+            Dim purchaseAmount As Double = 0
+
+
+            'SALES
+            For Each row As DataRow In dt.Rows
+
+                If CDate(row("SALES_DATE")).Date = currentDate.Date Then
+
+                    salesAmount = CDbl(row("SALES_AMT"))
+                    Exit For
+
+                End If
+
+            Next
+
+
+            'PURCHASE
+            For Each row As DataRow In dt2.Rows
+
+                If CDate(row("PO_DATE")).Date = currentDate.Date Then
+
+                    purchaseAmount = CDbl(row("AMT"))
+                    Exit For
+
+                End If
+
+            Next
+
+
+            'Add same X category to both series
+            Chart1.Series("SALES").Points.AddXY(label, salesAmount)
+            Chart1.Series("PURCHASE").Points.AddXY(label, purchaseAmount)
+
         Next
 
+
+        '========================================
+        ' FORMAT VALUES
+        '========================================
+        Chart1.Series("SALES").LabelFormat = "N2"
+        Chart1.Series("PURCHASE").LabelFormat = "N2"
+
+
+        '========================================
+        ' X AXIS
+        '========================================
+        With Chart1.ChartAreas("ChartArea1").AxisX
+
+            .Enabled = DataVisualization.Charting.AxisEnabled.True
+
+            .CustomLabels.Clear()
+
+            .Minimum = 0.5
+            .Maximum = 8.5
+
+            .Interval = 1
+
+            .MajorTickMark.Enabled = True
+            .MajorGrid.Enabled = True
+
+            .LabelStyle.Enabled = True
+            .LabelStyle.ForeColor = Color.Black
+            .LabelStyle.Font =
+        New Font("Microsoft Sans Serif", 8)
+
+            .IsMarginVisible = False
+
+        End With
+
+
+        '========================================
+        ' FORCE X AXIS LABELS
+        '========================================
+        For i As Integer = 0 To 7
+
+            Dim currentDate As Date =
+        Date.Today.AddDays(i - 7)
+
+            Dim lbl As New DataVisualization.Charting.CustomLabel()
+
+            lbl.FromPosition = i + 0.5
+            lbl.ToPosition = i + 1.5
+            lbl.Text = currentDate.ToString("MMM dd")
+
+            Chart1.ChartAreas("ChartArea1").AxisX.CustomLabels.Add(lbl)
+
+        Next
+
+
+        Chart1.Invalidate()
+        Chart1.Update()
     End Sub
 
     Private Sub LoadMonthlySales()
@@ -159,4 +261,6 @@
         If ComboBox3.Text = "" Or ComboBox2.Text = "" Then Exit Sub
         load_Critical_Product()
     End Sub
+
+
 End Class

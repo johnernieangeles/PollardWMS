@@ -309,7 +309,6 @@ Partial Class DashBoard
         Me.Chart1.BorderlineColor = System.Drawing.Color.Black
         Me.Chart1.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid
         ChartArea2.AxisX.CustomLabels.Add(CustomLabel1)
-        ChartArea2.AxisX.LabelStyle.Format = "#,##0"
         ChartArea2.AxisY.LabelStyle.Format = "#,##0"
         ChartArea2.Name = "ChartArea1"
         Me.Chart1.ChartAreas.Add(ChartArea2)
