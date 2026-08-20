@@ -95,7 +95,7 @@
                   <Width>0.45401in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.25077in</Width>
+                  <Width>1.20342in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.52696in</Width>
@@ -107,7 +107,7 @@
                   <Width>0.70112in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.57382in</Width>
+                  <Width>0.72534in</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>0.62649in</Width>
@@ -122,7 +122,7 @@
                   <Width>0.67054in</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>0.94469in</Width>
+                  <Width>0.84052in</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -2319,6 +2319,7 @@
                                   <Value>=Sum(Fields!AR_BALANCE.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
+                                    <Format>#,0.00</Format>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -2332,26 +2333,6 @@
                             <Border>
                               <Style>Solid</Style>
                             </Border>
-                            <TopBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </TopBorder>
-                            <BottomBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </BottomBorder>
-                            <LeftBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </LeftBorder>
-                            <RightBorder>
-                              <Color>Black</Color>
-                              <Style>Solid</Style>
-                              <Width>1pt</Width>
-                            </RightBorder>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
