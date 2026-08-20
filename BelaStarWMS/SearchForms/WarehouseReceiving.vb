@@ -46,8 +46,10 @@
                         'getProduct.update_product_inv_add(row.Cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
                         If row.Cells("poNO").Value = "" Then Continue For
                         Dim dt As DataTable = load_summary_code_Product(row.Cells("poNO").Value, row.cells("productCod").Value)
-                        Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
-                        getProduct.update_product_inv_add(row.cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
+                        Dim qtycasetoupdate As Decimal
+                        Dim qtypackstoupdate As Decimal
+
+
                         Dim insertlogs As New SalesEntry_Logs
                         Dim price As Decimal = 0
                         Dim total As Decimal = 0
@@ -60,10 +62,33 @@
                             total = row1("AMOUNT").ToString()
                         Next
 
+
+                        Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
+
                         Dim dt2 As DataTable = getProduct.loadBycode(row.Cells("productCod").Value)
                         For Each row2 In dt2.Rows
                             proddesc = row2("PRO_DES").ToString()
+
+                            Dim salesCat As Integer = row2("PROD_CAT").ToString()
+                            Dim salesClass As String = row2("PROD_CLAS").ToString()
+                            Dim pricepack As Decimal = row2("PRICE_PACK").ToString()
+                            Dim qtyCase As Decimal = CDbl(row2("QTY_CASE").ToString())
+                            Dim invcase As Decimal = CDbl(row2("STOCK_CASE").ToString())
+                            Dim invpack As Decimal = CDbl(row2("STOCK_PACK").ToString())
+                            If invpack + row.cells("qtypc").Value >= qtyCase Then
+
+                                Dim addedcase As Integer = (invpack + row.cells("qtypc").Value) / qtyCase
+
+                                qtycasetoupdate = invcase + (row.cells("quantity").Value + addedcase)
+                                qtypackstoupdate = (invpack + row.cells("qtypc").Value) - (qtyCase * addedcase)
+                                getProduct.update_product_inv_new(row.cells("productCod").Value, qtycasetoupdate, qtypackstoupdate)
+
+                            Else
+
+                                getProduct.update_product_inv_add(row.cells("productCod").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
+                            End If
                         Next
+
 
                         Dim dt3 As DataTable = load_Supplier(row.cells("prodClass").Value)
 

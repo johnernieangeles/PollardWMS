@@ -137,10 +137,16 @@ Public Class Product_Class
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE PRODUCT SET Stock_Case = Stock_Case - " & qtyCase & ", Stock_Pack = Stock_Pack - " & qtyPack & " WHERE PROD_CODE = '" & productCode & "'", CommandType.Text)
     End Sub
+
+
+
     Public Sub update_product_inv_add(productCode As String, qtyCase As Decimal, qtyPack As Decimal)
         Dim con As New DB_Class
         con.ExecuteNonQuery("UPDATE PRODUCT SET Stock_Case = Stock_Case + " & qtyCase & ", Stock_Pack = Stock_Pack + " & qtyPack & " WHERE PROD_CODE = '" & productCode & "'", CommandType.Text)
     End Sub
+
+
+
 
     Public Sub update_product_inv_new(productCode As String, qtyCase As Decimal, qtyPack As Decimal)
         Dim con As New DB_Class
