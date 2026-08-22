@@ -122,14 +122,46 @@ Public Class Search_SalesAdjustment
                         Dim invDate As Date = row.Cells("SALES_DATE").Value
                         Dim custNo As String = row.Cells("CUSTCODE").Value
                         Dim prodCode As String = row.Cells("SCODE_PROD").Value
-                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+
                         Dim getProduct As New Product_Class
-                        getProduct.update_product_inv_add(row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
-                        Dim dt As DataTable = getProduct.loadBycode(row.Cells("SCODE_PROD").Value)
-                        Dim pricecase As Decimal = dt.Rows(0)("PRICE_CASE").ToString()
                         Dim getcustomer As New CustomerClass
-                        Dim dt2 As DataTable = getcustomer.loadByCode(row.Cells("CUSTCODE").Value)
-                        Dim customername As String = dt2.Rows(0)("C_NAME").ToString()
+                        Dim proddesc As String = ""
+                        Dim qtycasetoupdate As Decimal
+                        Dim qtypackstoupdate As Decimal
+                        Dim dt2 As DataTable = getProduct.loadBycode(row.Cells("SCODE_PROD").Value)
+                        Dim dt As DataTable = getcustomer.loadByCode(row.Cells("CUSTCODE").Value)
+                        For Each row2 In dt2.Rows
+                            proddesc = row2("PRO_DES").ToString()
+
+                            Dim salesCat As Integer = row2("PROD_CAT").ToString()
+                            Dim salesClass As String = row2("PROD_CLAS").ToString()
+                            Dim pricepack As Decimal = row2("PRICE_PACK").ToString()
+                            Dim qtyCase As Decimal = CDbl(row2("QTY_CASE").ToString())
+                            Dim invcase As Decimal = CDbl(row2("STOCK_CASE").ToString())
+                            Dim invpack As Decimal = CDbl(row2("STOCK_PACK").ToString())
+                            If invpack + row.cells("SALES_PACK").Value >= qtyCase Then
+
+                                Dim addedcase As Integer = (invpack + row.cells("SALES_PACK").Value) / qtyCase
+
+                                qtycasetoupdate = invcase + (row.cells("SALES_CASE").Value + addedcase)
+                                qtypackstoupdate = (invpack + row.cells("SALES_PACK").Value) - (qtyCase * addedcase)
+
+                                getProduct.update_product_inv_new(row.cells("SCODE_PROD").Value, qtycasetoupdate, qtypackstoupdate)
+
+                            Else
+
+                                getProduct.update_product_inv_add(row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
+                            End If
+                        Next
+
+
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+
+
+                        Dim pricecase As Decimal = dt2.Rows(0)("PRICE_CASE").ToString()
+
+
+                        Dim customername As String = dt.Rows(0)("C_NAME").ToString()
                         Dim insertlogs As New SalesEntry_Logs
                         insertlogs.insertlogs("CANCEL", salesInv, custNo, row.Cells("SCODE_PROD").Value, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value, pricecase, row.Cells("SALES_AMT").Value, gUsersId, DateTime.Now, row.Cells("S_DESC").Value,
                                                         customername, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
@@ -155,15 +187,50 @@ Public Class Search_SalesAdjustment
                         Dim invDate As Date = .Cells("SALES_DATE").Value
                         Dim custNo As String = .Cells("CUSTCODE").Value
                         Dim prodCode As String = .Cells("SCODE_PROD").Value
-                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+
+
                         Dim getProduct As New Product_Class
+                        Dim getcustomer As New CustomerClass
+                        Dim proddesc As String = ""
+                        Dim qtycasetoupdate As Decimal
+                        Dim qtypackstoupdate As Decimal
+
+                        Dim dt As DataTable = getcustomer.loadByCode(.Cells("CUSTCODE").Value)
+
+                        Dim dt2 As DataTable = getProduct.loadBycode(.Cells("SCODE_PROD").Value)
+                        Dim pricecase As Decimal = dt2.Rows(0)("PRICE_CASE").ToString()
+
+                        Dim customername As String = dt.Rows(0)("C_NAME").ToString()
+                        For Each row2 In dt2.Rows
+                            proddesc = row2("PRO_DES").ToString()
+
+                            Dim salesCat As Integer = row2("PROD_CAT").ToString()
+                            Dim salesClass As String = row2("PROD_CLAS").ToString()
+                            Dim pricepack As Decimal = row2("PRICE_PACK").ToString()
+                            Dim qtyCase As Decimal = CDbl(row2("QTY_CASE").ToString())
+                            Dim invcase As Decimal = CDbl(row2("STOCK_CASE").ToString())
+                            Dim invpack As Decimal = CDbl(row2("STOCK_PACK").ToString())
+                            If invpack + .Cells("SALES_PACK").Value >= qtyCase Then
+
+                                Dim addedcase As Integer = (invpack + .Cells("SALES_PACK").Value) / qtyCase
+
+                                qtycasetoupdate = invcase + (.Cells("SALES_CASE").Value + addedcase)
+                                qtypackstoupdate = (invpack + .Cells("SALES_PACK").Value) - (qtyCase * addedcase)
+
+                                getProduct.update_product_inv_new(.Cells("SCODE_PROD").Value, qtycasetoupdate, qtypackstoupdate)
+
+                            Else
+
+                                getProduct.update_product_inv_add(.Cells("SCODE_PROD").Value, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
+                            End If
+                        Next
+
+
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+
                         getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
 
-                        Dim dt As DataTable = getProduct.loadBycode(.Cells("SCODE_PROD").Value)
-                        Dim pricecase As Decimal = dt.Rows(0)("PRICE_CASE").ToString()
-                        Dim getcustomer As New CustomerClass
-                        Dim dt2 As DataTable = getcustomer.loadByCode(.Cells("CUSTCODE").Value)
-                        Dim customername As String = dt2.Rows(0)("C_NAME").ToString()
+
 
                         Dim insertlogs As New SalesEntry_Logs
                         insertlogs.insertlogs("DELETE", salesInv, custNo, .Cells("SCODE_PROD").Value, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value, pricecase, .Cells("SALES_AMT").Value, gUsersId, DateTime.Now, .Cells("S_DESC").Value,
