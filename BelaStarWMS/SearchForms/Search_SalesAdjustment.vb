@@ -143,8 +143,8 @@ Public Class Search_SalesAdjustment
 
                                 Dim addedcase As Integer = (invpack + row.cells("SALES_PACK").Value) / qtyCase
 
-                                qtycasetoupdate = invcase + (row.cells("SALES_CASE").Value + addedcase)
-                                qtypackstoupdate = (invpack + row.cells("SALES_PACK").Value) - (qtyCase * addedcase)
+                                qtycasetoupdate = invcase + (row.cells("SALES_CASE").Value + 1)
+                                qtypackstoupdate = (invpack + row.cells("SALES_PACK").Value) - (qtyCase * 1)
 
                                 getProduct.update_product_inv_new(row.cells("SCODE_PROD").Value, qtycasetoupdate, qtypackstoupdate)
 

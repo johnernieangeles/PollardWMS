@@ -77,7 +77,7 @@
                             Dim invpack As Decimal = CDbl(row2("STOCK_PACK").ToString())
                             If invpack + row.cells("qtypc").Value >= qtyCase Then
 
-                                Dim addedcase As Integer = (invpack + row.cells("qtypc").Value) / qtyCase
+                                Dim addedCase As Integer = CInt(Math.Floor((invpack + CInt(row.Cells("qtypc").Value)) / qtyCase))
 
                                 qtycasetoupdate = invcase + (row.cells("quantity").Value + addedcase)
                                 qtypackstoupdate = (invpack + row.cells("qtypc").Value) - (qtyCase * addedcase)
