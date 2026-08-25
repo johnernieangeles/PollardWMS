@@ -114,12 +114,12 @@
                             Dim qtyCases As Decimal = CDbl(row2("QTY_CASE").ToString())
                             Dim invcase As Decimal = CDbl(row2("STOCK_CASE").ToString())
                             Dim invpack As Decimal = CDbl(row2("STOCK_PACK").ToString())
-                            If invpack + .Cells("qtypc").Value >= qtyCase Then
+                            If invpack + .Cells("qtypc").Value >= qtyCases Then
 
-                                Dim addedcase As Integer = (invpack + .Cells("qtypc").Value) / qtyCases
+                                Dim addedcase As Integer = CInt(Math.Floor((invpack + CInt(.Cells("qtypc").Value)) / qtyCases))
 
-                                qtycasetoupdate = (invcase - .Cells("quantity").Value) + addedcase
-                                qtypackstoupdate = (invpack + .Cells("qtypc").Value) - qtyCases
+                                qtycasetoupdate = (invcase - .Cells("quantity").Value) - 1
+                                qtypackstoupdate = (invpack + qtyCases) - .Cells("qtypc").Value
                                 getProduct.update_product_inv_new(.Cells("productCod").Value, qtycasetoupdate, qtypackstoupdate)
 
                             Else
@@ -188,12 +188,12 @@
                             Dim qtyCases As Decimal = CDbl(row2("QTY_CASE").ToString())
                             Dim invcase As Decimal = CDbl(row2("STOCK_CASE").ToString())
                             Dim invpack As Decimal = CDbl(row2("STOCK_PACK").ToString())
-                            If invpack + row.Cells("qtypc").Value >= qtyCase Then
+                            If invpack + row.Cells("qtypc").Value >= qtyCases Then
 
-                                Dim addedcase As Integer = (invpack + row.Cells("qtypc").Value) / qtyCases
+                                Dim addedcase As Integer = CInt(Math.Floor((invpack + CInt(row.Cells("qtypc").Value)) / qtyCases))
 
-                                qtycasetoupdate = (invcase - row.Cells("quantity").Value) + addedcase
-                                qtypackstoupdate = (invpack + row.Cells("qtypc").Value) - qtyCases
+                                qtycasetoupdate = (invcase - row.Cells("quantity").Value) - 1
+                                qtypackstoupdate = (invpack + qtyCases) - row.Cells("qtypc").Value
                                 getProduct.update_product_inv_new(row.Cells("productCod").Value, qtycasetoupdate, qtypackstoupdate)
 
                             Else
