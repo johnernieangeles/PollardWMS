@@ -38,11 +38,19 @@ Public Class CustomerClass
             .SelectedIndex = -1
         End With
     End Sub
+    Public Sub loadBySearch(dgv As DataGridView, search As String, Optional salesmanCode As String = "")
 
-    Public Sub loadBySearch(dgv As DataGridView, search As String)
         Dim con As New DB_Class
-        Dim dt As DataTable = con.ExecuteReader("SELECT * FROM Customer WHERE C_Name LIKE '%" & search & "%'", CommandType.Text)
+
+        Dim sql As String = "SELECT * FROM Customer WHERE C_Name LIKE '%" & search & "%'"
+
+        If salesmanCode <> "" Then
+            sql &= " AND C_SRCODE = '" & salesmanCode & "'"
+        End If
+
+        Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
         dgv.DataSource = dt
+
     End Sub
 
     Public Function loadByCode(search As String) As DataTable
@@ -273,5 +281,18 @@ Public Class CustomerClass
         Dim dt As DataTable = con.ExecuteReader("SELECT * from AR Where  ", CommandType.Text)
 
     End Function
+    Public Sub Load_CustomerswithAcode(dgv As DataGridView, Optional salesmanCode As String = "")
 
+        Dim con As New DB_Class
+
+        Dim sql As String = "SELECT * FROM Customer"
+
+        If salesmanCode <> "" Then
+            sql &= " WHERE C_SRCODE = '" & salesmanCode & "'"
+        End If
+
+        Dim dt As DataTable = con.ExecuteReader(sql, CommandType.Text)
+        dgv.DataSource = dt
+
+    End Sub
 End Class
