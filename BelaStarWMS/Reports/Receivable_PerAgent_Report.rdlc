@@ -842,7 +842,7 @@
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Center</TextAlign>
+                                <TextAlign>Right</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
@@ -896,7 +896,7 @@
                                 </TextRun>
                               </TextRuns>
                               <Style>
-                                <TextAlign>Center</TextAlign>
+                                <TextAlign>Right</TextAlign>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
@@ -1716,7 +1716,7 @@
             <Top>0.04861in</Top>
             <Left>0.18166in</Left>
             <Height>1in</Height>
-            <Width>8.11458in</Width>
+            <Width>8.11462in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
