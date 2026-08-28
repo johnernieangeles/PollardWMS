@@ -92,12 +92,12 @@ Public Class Search_AR_Adjustment
 
             If DataGridView1.Columns.Contains("AR_AMOUNT") Then
                 DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Format = "N2"
-                DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                DataGridView1.Columns("AR_AMOUNT").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
             End If
 
             If DataGridView1.Columns.Contains("AR_BALANCE") Then
                 DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Format = "N2"
-                DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+                DataGridView1.Columns("AR_BALANCE").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
             End If
 
             If DataGridView1.Columns.Contains("AR_CNAME") Then
