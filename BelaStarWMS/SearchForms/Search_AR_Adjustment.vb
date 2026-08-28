@@ -116,8 +116,12 @@ Public Class Search_AR_Adjustment
 
                 For Each col As DataGridViewColumn In .Columns
 
-                    If col.Name <> "RC_REMARK" Then
+                    If col.Name <> "RC_REMARK" AndAlso
+                       col.Name <> "AR_AMOUNT" AndAlso
+                       col.Name <> "AR_BALANCE" Then
+
                         col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+
                     End If
 
                 Next
