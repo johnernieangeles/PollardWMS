@@ -1105,14 +1105,14 @@ Check</Value>
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="ROUTE_NAME">
+                        <Textbox Name="AR_ROUTE">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Fields!ROUTE_NAME.Value</Value>
+                                  <Value>=Fields!AR_ROUTE.Value</Value>
                                   <Style>
                                     <FontSize>8pt</FontSize>
                                   </Style>
@@ -1123,7 +1123,7 @@ Check</Value>
                               </Style>
                             </Paragraph>
                           </Paragraphs>
-                          <rd:DefaultName>ROUTE_NAME</rd:DefaultName>
+                          <rd:DefaultName>AR_ROUTE</rd:DefaultName>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -8375,8 +8375,8 @@ Check</Value>
                 </TablixRowHierarchy>
                 <Top>0.10417in</Top>
                 <Left>0.14502in</Left>
-                <Height>7.1875in</Height>
-                <Width>10.06178in</Width>
+                <Height>7.1874in</Height>
+                <Width>10.06179in</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -8594,7 +8594,9 @@ Check</Value>
                     <TextRun>
                       <Value>=Format(Today, "MM, dd, yyyy")</Value>
                       <Style>
+                        <FontSize>9pt</FontSize>
                         <FontWeight>Bold</FontWeight>
+                        <Format>MMMM d, yyyy</Format>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -8605,7 +8607,7 @@ Check</Value>
               <Top>0.43728in</Top>
               <Left>10.99326in</Left>
               <Height>0.25in</Height>
-              <Width>1.58882in</Width>
+              <Width>1.74482in</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
