@@ -620,6 +620,11 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Pictures\bela logo 3.png" />
+    <Content Include="Pictures\Bela_LOGO.png" />
+    <None Include="Resources\Bela_LOGO.png" />
+    <None Include="Resources\bela logo 2.png" />
+    <None Include="Resources\bela logo 3.png" />
     <Content Include="Resources\folder_masterfile.png" />
     <Content Include="Resources\inventory.png" />
     <Content Include="Resources\money.png" />
