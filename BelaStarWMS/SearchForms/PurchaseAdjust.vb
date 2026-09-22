@@ -84,9 +84,10 @@
                     With KryptonDataGridView1.SelectedRows.Item(0)
                         If .Cells("PONo").Value = "" Then Exit Sub
                         Dim dt As DataTable = load_summary_code_Product(.Cells("poNO").Value, .Cells("productCod").Value)
-                        Delete_Order(.Cells("poNO").Value, .Cells("poDate").Value, .Cells("productCod").Value, .Cells("ProdClass").Value)
+
                         Dim qtyCase As Decimal = .Cells("quantity").Value
                         Dim qtyPck As Decimal = .Cells("qtypc").Value
+                        Delete_Order(.Cells("poNO").Value, .Cells("poDate").Value, .Cells("productCod").Value, .Cells("ProdClass").Value, qtyCase, qtyPck)
                         'getProduct.update_product_inv(.Cells("productCod").Value, qtyCase, qtyPck)
 
                         Dim insertlogs As New SalesEntry_Logs
@@ -158,9 +159,10 @@
                     For Each row In KryptonDataGridView1.Rows
                         If row.Cells("poNO").Value = "" Then Continue For
                         Dim dt As DataTable = load_summary_code_Product(row.Cells("poNO").Value, row.Cells("productCod").Value)
-                        Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value)
+
                         Dim qtyCase As Decimal = row.Cells("quantity").Value
                         Dim qtyPck As Decimal = row.Cells("qtypc").Value
+                        Delete_Order(row.Cells("poNO").Value, CDate(row.Cells("poDate").Value), row.Cells("productCod").Value, row.Cells("prodClass").Value, qtyCase, qtyPck)
                         'getProduct.update_product_inv(row.Cells("productCod").Value, qtyCase, qtyPck)
                         Dim insertlogs As New SalesEntry_Logs
                         Dim price As Decimal = 0
@@ -225,9 +227,9 @@
 
     End Sub
 
-    Private Sub Delete_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String)
+    Private Sub Delete_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String, qtycase As Decimal, qtypacl As Decimal)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM PURHIST WHERE PO_NO = '" & PoNO & "' AND PRODUCTCOD = '" & prodCode & "'   and PROD_CLASS = '" & prodClass & "'", CommandType.Text)
+        con.ExecuteNonQuery("DELETE FROM PURHIST WHERE PO_NO = '" & PoNO & "' AND PRODUCTCOD = '" & prodCode & "'   and PROD_CLASS = '" & prodClass & "' and QUANTITY = '" & qtycase & "'  and QTY_PC = '" & qtypacl & "' ", CommandType.Text)
     End Sub
 
 
