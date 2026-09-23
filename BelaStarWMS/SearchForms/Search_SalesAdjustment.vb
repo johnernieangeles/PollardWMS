@@ -155,7 +155,7 @@ Public Class Search_SalesAdjustment
                         Next
 
 
-                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode, row.cells("SALES_CASE").Value)
 
 
                         Dim pricecase As Decimal = dt2.Rows(0)("PRICE_CASE").ToString()
@@ -226,7 +226,7 @@ Public Class Search_SalesAdjustment
                         Next
 
 
-                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode, .Cells("SALES_CASE").Value)
 
                         getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
 
@@ -250,9 +250,9 @@ Public Class Search_SalesAdjustment
 
     End Sub
 
-    Private Sub Cancel_Adjustment(salesInv As String, invDate As Date, custNo As String, prodCode As String)
+    Private Sub Cancel_Adjustment(salesInv As String, invDate As Date, custNo As String, prodCode As String, SALES_CASE As Integer)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "'", CommandType.Text)
+        con.ExecuteNonQuery("DELETE FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "' and SALES_CASE ='" & SALES_CASE & "' ", CommandType.Text)
 
     End Sub
     Private Sub Delete_AR(salesInv As String)
