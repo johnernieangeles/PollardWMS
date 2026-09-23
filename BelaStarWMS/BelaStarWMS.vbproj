@@ -28,8 +28,8 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>22</ApplicationRevision>
-    <ApplicationVersion>1.0.0.22</ApplicationVersion>
+    <ApplicationRevision>30</ApplicationRevision>
+    <ApplicationVersion>1.0.0.30</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -620,6 +620,11 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Pictures\bela logo 3.png" />
+    <Content Include="Pictures\Bela_LOGO.png" />
+    <None Include="Resources\Bela_LOGO.png" />
+    <None Include="Resources\bela logo 2.png" />
+    <None Include="Resources\bela logo 3.png" />
     <Content Include="Resources\folder_masterfile.png" />
     <Content Include="Resources\inventory.png" />
     <Content Include="Resources\money.png" />
