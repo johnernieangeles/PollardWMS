@@ -96,12 +96,19 @@ Public Class Search_SalesAdjustment
                         Dim invDate As Date = CDate(.Cells("SALES_DATE").Value)
                         Dim custNo As String = .Cells("CUSTCODE").Value
                         Dim prodCode As String = .Cells("SCODE_PROD").Value
-
+                        Dim scase As Decimal = .Cells("SALES_CASE").Value
+                        Dim spack As Decimal = .Cells("SALES_PACK").Value
+                        Dim getcustomer As New CustomerClass
+                        Dim dt As DataTable = getcustomer.loadByCode(.Cells("CUSTCODE").Value)
+                        Dim custname As String = dt.Rows(0)("C_NAME").ToString()
                         With SalesAdjustment
                             ._salesInv = salesinv
                             ._salesDate = CDate(invDate)
                             ._custCode = custNo
                             ._prodCode = prodCode
+                            ._custName = custname
+                            ._case = scase
+                            ._pack = spack
                             .StartPosition = FormStartPosition.CenterScreen
                             .ShowDialog()
                         End With
@@ -155,7 +162,7 @@ Public Class Search_SalesAdjustment
                         Next
 
 
-                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode, row.Cells("SALES_CASE").Value, row.Cells("SALES_PACK").Value)
 
 
                         Dim pricecase As Decimal = dt2.Rows(0)("PRICE_CASE").ToString()
@@ -226,9 +233,9 @@ Public Class Search_SalesAdjustment
                         Next
 
 
-                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode)
+                        Cancel_Adjustment(salesInv, invDate, custNo, prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
 
-                        getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
+                        'getProduct.update_product_inv_add(prodCode, .Cells("SALES_CASE").Value, .Cells("SALES_PACK").Value)
 
 
 
@@ -239,7 +246,7 @@ Public Class Search_SalesAdjustment
 
                     End With
                     update_AR(txtPoNumber.Text)
-                    KryptonDataGridView1.Rows.Clear()
+                    'KryptonDataGridView1.Rows.Clear()
                     txtPoNumber.Enabled = True
                     CsCode.Enabled = True
                 Else
@@ -250,14 +257,14 @@ Public Class Search_SalesAdjustment
 
     End Sub
 
-    Private Sub Cancel_Adjustment(salesInv As String, invDate As Date, custNo As String, prodCode As String)
+    Private Sub Cancel_Adjustment(salesInv As String, invDate As Date, custNo As String, prodCode As String, qtyCase As Decimal, qtyPack As Decimal)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "'", CommandType.Text)
+        con.ExecuteNonQuery("DELETE TOP (1) FROM SALEHIST  WHERE SALES_INV = '" & salesInv & "'  and CUSTCODE =  '" & custNo & "' and SCODE_PROD =  '" & prodCode & "'and CAST(SALES_DATE AS DATE) =  '" & invDate.Date.ToString("yyyy-MM-dd") & "'and SALES_CASE =  '" & qtyCase & "'and SALES_PACK =  '" & qtyPack & "'", CommandType.Text)
 
     End Sub
     Private Sub Delete_AR(salesInv As String)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM AR  WHERE AR_INVNO = '" & salesInv & "'", CommandType.Text)
+        con.ExecuteNonQuery("DELETE TOP (1) FROM AR  WHERE AR_INVNO = '" & salesInv & "'", CommandType.Text)
 
     End Sub
 
