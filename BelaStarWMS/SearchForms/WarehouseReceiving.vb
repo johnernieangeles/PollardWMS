@@ -63,7 +63,7 @@
                         Next
 
 
-                        Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value)
+                        Receive_Order(row.Cells("poNO").Value, row.Cells("poDate").Value, row.Cells("productCod").Value, row.Cells("prodClass").Value, row.Cells("quantity").Value, row.Cells("qtypc").Value)
 
                         Dim dt2 As DataTable = getProduct.loadBycode(row.Cells("productCod").Value)
                         For Each row2 In dt2.Rows
@@ -112,7 +112,7 @@
 
     End Sub
 
-    Private Sub Receive_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String)
+    Private Sub Receive_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String, quantity As Decimal, qty_pc As Decimal)
         Dim con As New DB_Class
 
 
@@ -125,6 +125,8 @@
         cmd.Parameters.AddWithValue("@PO_DATE", PoDate)
         cmd.Parameters.AddWithValue("@PRODUCTCOD", prodCode)
         cmd.Parameters.AddWithValue("@PROD_CLASS", prodClass)
+        cmd.Parameters.AddWithValue("@QUANTITY", quantity)
+        cmd.Parameters.AddWithValue("@QTY_PC", qty_pc)
 
         cmd.ExecuteNonQuery()
 

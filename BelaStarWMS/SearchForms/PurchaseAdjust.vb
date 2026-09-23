@@ -53,7 +53,14 @@
                         Dim prodClass As String = .Cells("ProdClass").Value
                         Dim qtyCase As Decimal = .Cells("quantity").Value
                         Dim qtyPck As Decimal = .Cells("qtypc").Value
+                        Dim classcode As String = ""
+                        Dim classNM As String = ""
+                        Dim dt3 As DataTable = load_Supplier(.Cells("prodClass").Value)
 
+                        For Each row3 In dt3.Rows
+                            classcode = row3("CLASS").ToString()
+                            classNM = row3("CLASSNAME").ToString()
+                        Next
 
                         With Purchase_Adjustment
                             ._poNo = pono
@@ -62,6 +69,8 @@
                             ._prodClass = prodClass
                             ._qtycase = qtyCase
                             ._qytpck = qtyPck
+                            ._class = classcode
+                            ._classname = classNM
                             .StartPosition = FormStartPosition.CenterScreen
                             .ShowDialog()
                         End With
@@ -146,8 +155,10 @@
 
                 End If
                 MessageBox.Show("Cancel Purchased Succesfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                KryptonDataGridView1.Rows.Clear()
-                load_summary()
+                ''KryptonDataGridView1.Rows.Clear()
+                'load_summary()
+                Dim rowIndex As Integer = KryptonDataGridView1.SelectedRows(0).Index
+                KryptonDataGridView1.Rows.RemoveAt(rowIndex)
             Else
                 MessageBox.Show("No data to save", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             End If
@@ -229,7 +240,7 @@
 
     Private Sub Delete_Order(PoNO As String, PoDate As Date, prodCode As String, prodClass As String, qtycase As Decimal, qtypacl As Decimal)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("DELETE FROM PURHIST WHERE PO_NO = '" & PoNO & "' AND PRODUCTCOD = '" & prodCode & "'   and PROD_CLASS = '" & prodClass & "' and QUANTITY = '" & qtycase & "'  and QTY_PC = '" & qtypacl & "' ", CommandType.Text)
+        con.ExecuteNonQuery("DELETE TOP(1) FROM PURHIST WHERE PO_NO = '" & PoNO & "' AND PRODUCTCOD = '" & prodCode & "'   and PROD_CLASS = '" & prodClass & "' and QUANTITY = " & qtycase & "  and QTY_PC = " & qtypacl & " and CAST(PO_DATE AS DATE) = '" & PoDate.Date.ToString("yyyy-MM-dd") & "'", CommandType.Text)
     End Sub
 
 
@@ -238,6 +249,7 @@
         Dim dt As DataTable = con.ExecuteReader("SELECT * FROM PURHIST WHERE PO_NO = '" & txtPoNumber.Text & "' ", CommandType.Text)
 
         If dt.Rows.Count > 0 Then
+            KryptonDataGridView1.Rows.Clear()
             For Each row In dt.Rows
                 KryptonDataGridView1.Rows.Add(row("PO_NO").ToString(), row("PO_DATE").ToString(), row("PRODUCTCOD").ToString(), row("PROD_CLASS").ToString, row("QUANTITY"), row("QTY_PC"))
             Next
