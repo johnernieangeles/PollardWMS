@@ -6,6 +6,8 @@
     Public _prodClass As String
     Public _qtycase As Decimal
     Public _qytpck As Decimal
+    Public _class As String
+    Public _classname As String
 
 
     Public Sub Purchase_Adjustment_Load(sender As Object, e As EventArgs) Handles MyBase.Load
@@ -64,6 +66,7 @@
 
     Private Sub Purchase_Adjustment_KeyDown(sender As Object, e As KeyEventArgs) Handles MyBase.KeyDown
         Dim getProduct As New Product_Class
+        Dim insertlogs As New SalesEntry_Logs
         If KryptonDataGridView1.Rows.Count > 0 Then
             If e.KeyCode = Keys.F1 Then
                 If MsgBox("Are you sure you want to Update Item From Purchase Order?", MsgBoxStyle.YesNo, "Confirm Receive") = MsgBoxResult.Yes Then
@@ -80,6 +83,9 @@
                         update_adjustment(_poNo, prodCode, qtyCase, qtyPack, row.cells("amount").Value)
                         getProduct.update_product_inv(_prodCode, _qtycase, _qytpck)
                         getProduct.update_product_inv_add(row.Cells("code").Value, qtyCase, qtyPack)
+
+                        insertlogs.insertPurchaselogs("ADJUST", _poNo, _class, row.Cells("code").value, qtyCase, qtyPack, CDec(row.cells("amount").Value), CDec(row.cells("amount").Value), gUsersId, DateTime.Now,
+                                                      row.cells("productdesc").Value, _classname, String.Concat(gUsersFName, " ", gUsersMName, ". ", gUsersLName))
                     Next
 
                     MessageBox.Show("Purchase Order Adjustment Updated Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -108,7 +114,7 @@
 
     Private Sub update_adjustment(po_no As String, prodcode As String, qtycase As Decimal, qtypck As Decimal, amount As Decimal)
         Dim con As New DB_Class
-        con.ExecuteNonQuery("UPDATE PURHIST SET PRODUCTCOD = '" & prodcode & "' ,QUANTITY = " & qtycase & " ,QTY_PC = " & qtypck & ",AMOUNT = " & amount & " WHERE PO_NO = '" & _poNo & "' AND PRODUCTCOD = '" & _prodCode & "'", CommandType.Text)
+        con.ExecuteNonQuery("UPDATE TOP(1) PURHIST SET PRODUCTCOD = '" & prodcode & "' ,QUANTITY = " & qtycase & " ,QTY_PC = " & qtypck & ",AMOUNT = " & amount & " WHERE PO_NO = '" & _poNo & "' AND PRODUCTCOD = '" & _prodCode & "' AND QUANTITY = " & _qtycase & " AND QTY_PC = " & _qytpck & " AND CAST (PO_DATE AS DATE) = '" & _PoDate.Date.ToString("yyyy-MM-dd") & "'", CommandType.Text)
     End Sub
 
     Private Sub Purchase_Adjustment_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
