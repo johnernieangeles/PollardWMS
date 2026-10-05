@@ -30,6 +30,7 @@ Partial Class SOA_Report
         Me.Label2 = New System.Windows.Forms.Label()
         Me.txtCustCode = New System.Windows.Forms.TextBox()
         Me.ReportViewer1 = New Microsoft.Reporting.WinForms.ReportViewer()
+        Me.CbBadDebts = New System.Windows.Forms.CheckBox()
         CType(Me.KryptonPanel1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.KryptonPanel1.SuspendLayout()
         CType(Me.KryptonPanel2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -60,6 +61,7 @@ Partial Class SOA_Report
         '
         'KryptonPanel2
         '
+        Me.KryptonPanel2.Controls.Add(Me.CbBadDebts)
         Me.KryptonPanel2.Controls.Add(Me.btnClose)
         Me.KryptonPanel2.Controls.Add(Me.btnNew)
         Me.KryptonPanel2.Controls.Add(Me.Label2)
@@ -74,7 +76,7 @@ Partial Class SOA_Report
         'btnClose
         '
         Me.btnClose.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnClose.Location = New System.Drawing.Point(510, 5)
+        Me.btnClose.Location = New System.Drawing.Point(757, 5)
         Me.btnClose.Name = "btnClose"
         Me.btnClose.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnClose.Size = New System.Drawing.Size(77, 22)
@@ -97,7 +99,7 @@ Partial Class SOA_Report
         'btnNew
         '
         Me.btnNew.Anchor = System.Windows.Forms.AnchorStyles.Left
-        Me.btnNew.Location = New System.Drawing.Point(415, 5)
+        Me.btnNew.Location = New System.Drawing.Point(662, 5)
         Me.btnNew.Name = "btnNew"
         Me.btnNew.PaletteMode = Krypton.Toolkit.PaletteMode.Office2007SilverLightMode
         Me.btnNew.Size = New System.Drawing.Size(77, 22)
@@ -145,6 +147,19 @@ Partial Class SOA_Report
         Me.ReportViewer1.Size = New System.Drawing.Size(1330, 503)
         Me.ReportViewer1.TabIndex = 7
         '
+        'CbBadDebts
+        '
+        Me.CbBadDebts.AutoSize = True
+        Me.CbBadDebts.Checked = True
+        Me.CbBadDebts.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.CbBadDebts.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.CbBadDebts.Location = New System.Drawing.Point(455, 8)
+        Me.CbBadDebts.Name = "CbBadDebts"
+        Me.CbBadDebts.Size = New System.Drawing.Size(158, 20)
+        Me.CbBadDebts.TabIndex = 4
+        Me.CbBadDebts.Text = "Exclude Bad Debts"
+        Me.CbBadDebts.UseVisualStyleBackColor = True
+        '
         'SOA_Report
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
@@ -173,4 +188,5 @@ Partial Class SOA_Report
     Friend WithEvents btnNew As Krypton.Toolkit.KryptonButton
     Friend WithEvents ReportViewer1 As Microsoft.Reporting.WinForms.ReportViewer
     Friend WithEvents btnClose As Krypton.Toolkit.KryptonButton
+    Friend WithEvents CbBadDebts As CheckBox
 End Class

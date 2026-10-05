@@ -52,7 +52,8 @@ Public Class SOA_Report
             FROM CUSTOMER C
             LEFT JOIN AR ON C.C_CODE = AR.AR_CODE AND AR.AR_BALANCE <> 0
             LEFT JOIN COLLECT ON AR.AR_INVNO = COLLECT.COL_INVNO AND AR.AR_CODE = COLLECT.COL_CODE
-            WHERE C.C_CODE = '" & CustCode & "'
+            WHERE C.C_CODE = '" & CustCode & "' 
+            " & IIf(CbBadDebts.Checked, "AND (AR.RC_REMARK IS NULL OR AR.RC_REMARK <> 'B')", "") & "
             GROUP BY C.C_CODE,C.C_NAME,C.C_ADDRESS,C.C_TELNO,AR.AR_DATE,AR.AR_INVNO,AR.AR_DUEDATE,AR.AR_AMOUNT,AR.AR_BALANCE,AR.AR_TERMS", CommandType.Text)
 
             Dim dt2 As DataTable = con.ExecuteReader("SELECT COL_INVNO,CHECKNO,BANK,FORMAT(CHECKDATE,'MM/dd/yyyy') AS CHECKDATE,COL_AMT
