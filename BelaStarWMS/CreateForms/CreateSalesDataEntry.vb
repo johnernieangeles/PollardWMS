@@ -14,6 +14,13 @@ Public Class CreateSalesDataEntry
             Dim geCustomer As New CustomerClass
             Dim dt As DataTable = geCustomer.loadByCode(txtCustomerCode.Text)
 
+            If dt.Rows.Count = 0 Then
+                MsgBox("No Customer Found! Please Enter Valid Customer Code.", MsgBoxStyle.Critical, "ERROR")
+                txtCustomerCode.Focus()
+                clearFields()
+                Exit Sub
+            End If
+
             For Each row In dt.Rows
                 txtCustomerName.Text = row("C_Name").ToString()
                 txtAreaName.Text = row("C_AreaName").ToString()
@@ -40,6 +47,13 @@ Public Class CreateSalesDataEntry
         If e.KeyCode = Keys.Enter Or e.KeyCode = Keys.Tab Then
             Dim geCustomer As New CustomerClass
             Dim dt As DataTable = geCustomer.loadByName(txtCustomerName.Text)
+
+            If dt.Rows.Count = 0 Then
+                MsgBox("No Customer Found! Please Enter Valid Customer Name.", MsgBoxStyle.Critical, "ERROR")
+                txtCustomerName.Focus()
+                clearFields()
+                Exit Sub
+            End If
 
             For Each row In dt.Rows
                 txtCustomerCode.Text = row("C_Code").ToString()
@@ -723,7 +737,12 @@ Public Class CreateSalesDataEntry
         If txtCustomerCode.Text = "" Then Exit Sub
         Dim geCustomer As New CustomerClass
         Dim dt As DataTable = geCustomer.loadByCode(txtCustomerCode.Text)
-
+        If dt.Rows.Count = 0 Then
+            MsgBox("No Customer Found! Please Enter Valid Customer Code.", MsgBoxStyle.Critical, "ERROR")
+            txtCustomerCode.Focus()
+            clearFields()
+            Exit Sub
+        End If
         For Each row In dt.Rows
             txtCustomerName.Text = row("C_Name").ToString()
             txtAreaName.Text = row("C_AreaName").ToString()
@@ -745,6 +764,13 @@ Public Class CreateSalesDataEntry
         If txtCustomerName.Text = "" Then Exit Sub
         Dim geCustomer As New CustomerClass
         Dim dt As DataTable = geCustomer.loadByName(txtCustomerName.Text)
+
+        If dt.Rows.Count = 0 Then
+            MsgBox("No Customer Found! Please Enter Valid Customer Name.", MsgBoxStyle.Critical, "ERROR")
+            txtCustomerName.Focus()
+            clearFields()
+            Exit Sub
+        End If
 
         For Each row In dt.Rows
             txtCustomerCode.Text = row("C_code").ToString()
@@ -795,4 +821,6 @@ Public Class CreateSalesDataEntry
         End If
         Return isExist
     End Function
+
+
 End Class
