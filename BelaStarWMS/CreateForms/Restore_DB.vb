@@ -1,7 +1,7 @@
 ﻿Imports System.Data.SqlClient
 
 Public Class Restore_DB
-    Dim conn As New SqlConnection("Persist Security Info=FalSe;Data Source=BelaStarWMS;Initial Catalog=master;User ID=aerrbusers;Password=aerrb;TrustServerCertificate=True")
+    Dim conn As New SqlConnection("Persist Security Info=FalSe;Data Source=.\POLLARDWMS;Initial Catalog=master;User ID=sa;Password=aerrb;TrustServerCertificate=True")
     Private Sub btnCancel_Click(sender As Object, e As EventArgs) Handles btnCancel.Click
         Dim parent As Menu_Form = CType(Me.MdiParent, Menu_Form)
         parent.Load_MDI(New DashBoard())
