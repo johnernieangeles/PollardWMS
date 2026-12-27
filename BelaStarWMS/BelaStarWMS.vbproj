@@ -615,9 +615,7 @@
     <Compile Include="ShortcutForms\Menu_Form.Designer.vb">
       <DependentUpon>Menu_Form.vb</DependentUpon>
     </Compile>
-    <Compile Include="ShortcutForms\Menu_Form.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="ShortcutForms\Menu_Form.vb" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pictures\bela logo 3.png" />

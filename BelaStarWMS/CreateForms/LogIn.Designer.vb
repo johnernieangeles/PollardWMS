@@ -23,13 +23,14 @@ Partial Class LogIn
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.KryptonButton3 = New Krypton.Toolkit.KryptonButton()
         Me.KryptonButton1 = New Krypton.Toolkit.KryptonButton()
         Me.txtPassword = New Krypton.Toolkit.KryptonTextBox()
         Me.txtUsername = New Krypton.Toolkit.KryptonTextBox()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.USERNAME = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.Panel1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -49,6 +50,17 @@ Partial Class LogIn
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(321, 417)
         Me.Panel1.TabIndex = 3
+        '
+        'PictureBox1
+        '
+        Me.PictureBox1.BackColor = System.Drawing.Color.Transparent
+        Me.PictureBox1.Image = Global.BelaStarWMS.My.Resources.Resources.bela_logo_3
+        Me.PictureBox1.Location = New System.Drawing.Point(66, 3)
+        Me.PictureBox1.Name = "PictureBox1"
+        Me.PictureBox1.Size = New System.Drawing.Size(189, 140)
+        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.PictureBox1.TabIndex = 4
+        Me.PictureBox1.TabStop = False
         '
         'KryptonButton3
         '
@@ -145,16 +157,15 @@ Partial Class LogIn
         Me.USERNAME.TabIndex = 5
         Me.USERNAME.Text = "Username"
         '
-        'PictureBox1
+        'Label1
         '
-        Me.PictureBox1.BackColor = System.Drawing.Color.Transparent
-        Me.PictureBox1.Image = Global.BelaStarWMS.My.Resources.Resources.bela_logo_3
-        Me.PictureBox1.Location = New System.Drawing.Point(66, 3)
-        Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(189, 140)
-        Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
-        Me.PictureBox1.TabIndex = 4
-        Me.PictureBox1.TabStop = False
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(12, 9)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(121, 17)
+        Me.Label1.TabIndex = 4
+        Me.Label1.Text = "POLLARD WMS"
         '
         'LogIn
         '
@@ -163,6 +174,7 @@ Partial Class LogIn
         Me.BackgroundImage = Global.BelaStarWMS.My.Resources.Resources.ChatGPT_Image_Mar_26__2026__04_52_29_PM
         Me.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch
         Me.ClientSize = New System.Drawing.Size(783, 489)
+        Me.Controls.Add(Me.Label1)
         Me.Controls.Add(Me.Panel1)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Name = "LogIn"
@@ -172,6 +184,7 @@ Partial Class LogIn
         Me.Panel1.PerformLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
     Friend WithEvents Panel1 As Panel
@@ -182,4 +195,5 @@ Partial Class LogIn
     Friend WithEvents KryptonButton1 As Krypton.Toolkit.KryptonButton
     Friend WithEvents KryptonButton3 As Krypton.Toolkit.KryptonButton
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Label1 As Label
 End Class

@@ -549,9 +549,9 @@ Partial Class Menu_Form
         Me.Label1.Location = New System.Drawing.Point(0, 5)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(236, 16)
+        Me.Label1.Size = New System.Drawing.Size(175, 16)
         Me.Label1.TabIndex = 3
-        Me.Label1.Text = "Bela Star Distribution System Inc."
+        Me.Label1.Text = "ECB Enterprises-Pollard"
         Me.Label1.TextAlign = System.Drawing.ContentAlignment.TopRight
         '
         'Panel2
@@ -627,7 +627,7 @@ Partial Class Menu_Form
         Me.Margin = New System.Windows.Forms.Padding(4)
         Me.Name = "Menu_Form"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
-        Me.Text = "Bela Star Menu"
+        Me.Text = "Pollard Menu"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
         Me.MenuStrip1.ResumeLayout(False)
         Me.MenuStrip1.PerformLayout()
