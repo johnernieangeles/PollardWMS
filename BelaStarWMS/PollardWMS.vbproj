@@ -9,7 +9,7 @@
     <OutputType>WinExe</OutputType>
     <StartupObject>BelaStarWMS.My.MyApplication</StartupObject>
     <RootNamespace>BelaStarWMS</RootNamespace>
-    <AssemblyName>BelaStarWMS</AssemblyName>
+    <AssemblyName>PollardWMS</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
@@ -18,7 +18,7 @@
     <NuGetPackageImportStamp>
     </NuGetPackageImportStamp>
     <IsWebBootstrapper>false</IsWebBootstrapper>
-    <PublishUrl>C:\BelaStar WMS For Publish\</PublishUrl>
+    <PublishUrl>C:\Pollard WMS For Publish\</PublishUrl>
     <Install>false</Install>
     <InstallFrom>Disk</InstallFrom>
     <UpdateEnabled>false</UpdateEnabled>
@@ -28,8 +28,8 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>31</ApplicationRevision>
-    <ApplicationVersion>1.0.0.31</ApplicationVersion>
+    <ApplicationRevision>1</ApplicationRevision>
+    <ApplicationVersion>1.0.0.1</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -41,7 +41,7 @@
     <DefineDebug>true</DefineDebug>
     <DefineTrace>true</DefineTrace>
     <OutputPath>bin\Debug\</OutputPath>
-    <DocumentationFile>BelaStarWMS.xml</DocumentationFile>
+    <DocumentationFile>PollardWMS.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
@@ -51,7 +51,7 @@
     <DefineTrace>true</DefineTrace>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
-    <DocumentationFile>BelaStarWMS.xml</DocumentationFile>
+    <DocumentationFile>PollardWMS.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
   </PropertyGroup>
   <PropertyGroup>
@@ -615,7 +615,9 @@
     <Compile Include="ShortcutForms\Menu_Form.Designer.vb">
       <DependentUpon>Menu_Form.vb</DependentUpon>
     </Compile>
-    <Compile Include="ShortcutForms\Menu_Form.vb" />
+    <Compile Include="ShortcutForms\Menu_Form.vb">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Pictures\bela logo 3.png" />

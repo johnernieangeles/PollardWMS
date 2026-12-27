@@ -550,72 +550,72 @@
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="sp_Report_TopAccounts" msprop:Generator_RowClassName="sp_Report_TopAccountsRow" msprop:Generator_RowEvHandlerName="sp_Report_TopAccountsRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Report_TopAccountsRowDeleted" msprop:Generator_RowDeletingName="sp_Report_TopAccountsRowDeleting" msprop:Generator_RowEvArgName="sp_Report_TopAccountsRowChangeEvent" msprop:Generator_TablePropName="sp_Report_TopAccounts" msprop:Generator_RowChangedName="sp_Report_TopAccountsRowChanged" msprop:Generator_UserTableName="sp_Report_TopAccounts" msprop:Generator_RowChangingName="sp_Report_TopAccountsRowChanging" msprop:Generator_TableClassName="sp_Report_TopAccountsDataTable" msprop:Generator_TableVarName="tablesp_Report_TopAccounts">
+        <xs:element name="sp_Report_TopAccounts" msprop:Generator_RowEvHandlerName="sp_Report_TopAccountsRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Report_TopAccountsRowDeleted" msprop:Generator_RowDeletingName="sp_Report_TopAccountsRowDeleting" msprop:Generator_RowEvArgName="sp_Report_TopAccountsRowChangeEvent" msprop:Generator_TablePropName="sp_Report_TopAccounts" msprop:Generator_RowChangedName="sp_Report_TopAccountsRowChanged" msprop:Generator_UserTableName="sp_Report_TopAccounts" msprop:Generator_RowChangingName="sp_Report_TopAccountsRowChanging" msprop:Generator_RowClassName="sp_Report_TopAccountsRow" msprop:Generator_TableClassName="sp_Report_TopAccountsDataTable" msprop:Generator_TableVarName="tablesp_Report_TopAccounts">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="CUSTCODE" msprop:Generator_UserColumnName="CUSTCODE" msprop:Generator_ColumnPropNameInTable="CUSTCODEColumn" msprop:Generator_ColumnPropNameInRow="CUSTCODE" msprop:Generator_ColumnVarNameInTable="columnCUSTCODE" minOccurs="0">
+              <xs:element name="CUSTCODE" msprop:Generator_ColumnPropNameInTable="CUSTCODEColumn" msprop:Generator_ColumnPropNameInRow="CUSTCODE" msprop:Generator_UserColumnName="CUSTCODE" msprop:Generator_ColumnVarNameInTable="columnCUSTCODE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="8" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_NAME" msprop:Generator_UserColumnName="C_NAME" msprop:Generator_ColumnPropNameInTable="C_NAMEColumn" msprop:Generator_ColumnPropNameInRow="C_NAME" msprop:Generator_ColumnVarNameInTable="columnC_NAME" minOccurs="0">
+              <xs:element name="C_NAME" msprop:Generator_ColumnPropNameInTable="C_NAMEColumn" msprop:Generator_ColumnPropNameInRow="C_NAME" msprop:Generator_UserColumnName="C_NAME" msprop:Generator_ColumnVarNameInTable="columnC_NAME" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="25" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_ADDRESS" msprop:Generator_UserColumnName="C_ADDRESS" msprop:Generator_ColumnPropNameInTable="C_ADDRESSColumn" msprop:Generator_ColumnPropNameInRow="C_ADDRESS" msprop:Generator_ColumnVarNameInTable="columnC_ADDRESS" minOccurs="0">
+              <xs:element name="C_ADDRESS" msprop:Generator_ColumnPropNameInTable="C_ADDRESSColumn" msprop:Generator_ColumnPropNameInRow="C_ADDRESS" msprop:Generator_UserColumnName="C_ADDRESS" msprop:Generator_ColumnVarNameInTable="columnC_ADDRESS" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="35" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="CASE" msdata:ReadOnly="true" msprop:Generator_UserColumnName="CASE" msprop:Generator_ColumnPropNameInTable="CASEColumn" msprop:Generator_ColumnPropNameInRow="_CASE" msprop:Generator_ColumnVarNameInTable="columnCASE" type="xs:double" minOccurs="0" />
-              <xs:element name="PACK" msdata:ReadOnly="true" msprop:Generator_UserColumnName="PACK" msprop:Generator_ColumnPropNameInTable="PACKColumn" msprop:Generator_ColumnPropNameInRow="PACK" msprop:Generator_ColumnVarNameInTable="columnPACK" type="xs:double" minOccurs="0" />
-              <xs:element name="AMOUNT" msdata:ReadOnly="true" msprop:Generator_UserColumnName="AMOUNT" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" type="xs:double" minOccurs="0" />
+              <xs:element name="CASE" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="CASEColumn" msprop:Generator_ColumnPropNameInRow="_CASE" msprop:Generator_UserColumnName="CASE" msprop:Generator_ColumnVarNameInTable="columnCASE" type="xs:double" minOccurs="0" />
+              <xs:element name="PACK" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="PACKColumn" msprop:Generator_ColumnPropNameInRow="PACK" msprop:Generator_UserColumnName="PACK" msprop:Generator_ColumnVarNameInTable="columnPACK" type="xs:double" minOccurs="0" />
+              <xs:element name="AMOUNT" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_UserColumnName="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" type="xs:double" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="sp_Report_SalesHist" msprop:Generator_RowEvHandlerName="sp_Report_SalesHistRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Report_SalesHistRowDeleted" msprop:Generator_RowDeletingName="sp_Report_SalesHistRowDeleting" msprop:Generator_RowEvArgName="sp_Report_SalesHistRowChangeEvent" msprop:Generator_TablePropName="sp_Report_SalesHist" msprop:Generator_RowChangedName="sp_Report_SalesHistRowChanged" msprop:Generator_RowChangingName="sp_Report_SalesHistRowChanging" msprop:Generator_TableClassName="sp_Report_SalesHistDataTable" msprop:Generator_RowClassName="sp_Report_SalesHistRow" msprop:Generator_TableVarName="tablesp_Report_SalesHist" msprop:Generator_UserTableName="sp_Report_SalesHist">
+        <xs:element name="sp_Report_SalesHist" msprop:Generator_RowEvHandlerName="sp_Report_SalesHistRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Report_SalesHistRowDeleted" msprop:Generator_RowDeletingName="sp_Report_SalesHistRowDeleting" msprop:Generator_RowEvArgName="sp_Report_SalesHistRowChangeEvent" msprop:Generator_TablePropName="sp_Report_SalesHist" msprop:Generator_RowChangedName="sp_Report_SalesHistRowChanged" msprop:Generator_UserTableName="sp_Report_SalesHist" msprop:Generator_RowChangingName="sp_Report_SalesHistRowChanging" msprop:Generator_RowClassName="sp_Report_SalesHistRow" msprop:Generator_TableClassName="sp_Report_SalesHistDataTable" msprop:Generator_TableVarName="tablesp_Report_SalesHist">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="CUSTCODE" msprop:Generator_ColumnPropNameInRow="CUSTCODE" msprop:Generator_ColumnPropNameInTable="CUSTCODEColumn" msprop:Generator_ColumnVarNameInTable="columnCUSTCODE" msprop:Generator_UserColumnName="CUSTCODE" minOccurs="0">
+              <xs:element name="CUSTCODE" msprop:Generator_ColumnPropNameInTable="CUSTCODEColumn" msprop:Generator_ColumnPropNameInRow="CUSTCODE" msprop:Generator_UserColumnName="CUSTCODE" msprop:Generator_ColumnVarNameInTable="columnCUSTCODE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="8" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_NAME" msprop:Generator_ColumnPropNameInRow="C_NAME" msprop:Generator_ColumnPropNameInTable="C_NAMEColumn" msprop:Generator_ColumnVarNameInTable="columnC_NAME" msprop:Generator_UserColumnName="C_NAME" minOccurs="0">
+              <xs:element name="C_NAME" msprop:Generator_ColumnPropNameInTable="C_NAMEColumn" msprop:Generator_ColumnPropNameInRow="C_NAME" msprop:Generator_UserColumnName="C_NAME" msprop:Generator_ColumnVarNameInTable="columnC_NAME" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="25" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="SALES_INV" msprop:Generator_ColumnPropNameInRow="SALES_INV" msprop:Generator_ColumnPropNameInTable="SALES_INVColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_INV" msprop:Generator_UserColumnName="SALES_INV" type="xs:double" minOccurs="0" />
-              <xs:element name="SalesDate" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="SalesDate" msprop:Generator_ColumnPropNameInTable="SalesDateColumn" msprop:Generator_ColumnVarNameInTable="columnSalesDate" msprop:Generator_UserColumnName="SalesDate" type="xs:dateTime" minOccurs="0" />
-              <xs:element name="SCODE_PROD" msprop:Generator_ColumnPropNameInRow="SCODE_PROD" msprop:Generator_ColumnPropNameInTable="SCODE_PRODColumn" msprop:Generator_ColumnVarNameInTable="columnSCODE_PROD" msprop:Generator_UserColumnName="SCODE_PROD" minOccurs="0">
+              <xs:element name="SALES_INV" msprop:Generator_ColumnPropNameInTable="SALES_INVColumn" msprop:Generator_ColumnPropNameInRow="SALES_INV" msprop:Generator_UserColumnName="SALES_INV" msprop:Generator_ColumnVarNameInTable="columnSALES_INV" type="xs:double" minOccurs="0" />
+              <xs:element name="SalesDate" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="SalesDateColumn" msprop:Generator_ColumnPropNameInRow="SalesDate" msprop:Generator_UserColumnName="SalesDate" msprop:Generator_ColumnVarNameInTable="columnSalesDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="SCODE_PROD" msprop:Generator_ColumnPropNameInTable="SCODE_PRODColumn" msprop:Generator_ColumnPropNameInRow="SCODE_PROD" msprop:Generator_UserColumnName="SCODE_PROD" msprop:Generator_ColumnVarNameInTable="columnSCODE_PROD" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="6" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="S_DESC" msprop:Generator_ColumnPropNameInRow="S_DESC" msprop:Generator_ColumnPropNameInTable="S_DESCColumn" msprop:Generator_ColumnVarNameInTable="columnS_DESC" msprop:Generator_UserColumnName="S_DESC" minOccurs="0">
+              <xs:element name="S_DESC" msprop:Generator_ColumnPropNameInTable="S_DESCColumn" msprop:Generator_ColumnPropNameInRow="S_DESC" msprop:Generator_UserColumnName="S_DESC" msprop:Generator_ColumnVarNameInTable="columnS_DESC" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="30" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="SALES_CASE" msprop:Generator_ColumnPropNameInRow="SALES_CASE" msprop:Generator_ColumnPropNameInTable="SALES_CASEColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_CASE" msprop:Generator_UserColumnName="SALES_CASE" type="xs:double" minOccurs="0" />
-              <xs:element name="SALES_PACK" msprop:Generator_ColumnPropNameInRow="SALES_PACK" msprop:Generator_ColumnPropNameInTable="SALES_PACKColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_PACK" msprop:Generator_UserColumnName="SALES_PACK" type="xs:double" minOccurs="0" />
-              <xs:element name="SALES_AMT" msprop:Generator_ColumnPropNameInRow="SALES_AMT" msprop:Generator_ColumnPropNameInTable="SALES_AMTColumn" msprop:Generator_ColumnVarNameInTable="columnSALES_AMT" msprop:Generator_UserColumnName="SALES_AMT" type="xs:double" minOccurs="0" />
+              <xs:element name="SALES_CASE" msprop:Generator_ColumnPropNameInTable="SALES_CASEColumn" msprop:Generator_ColumnPropNameInRow="SALES_CASE" msprop:Generator_UserColumnName="SALES_CASE" msprop:Generator_ColumnVarNameInTable="columnSALES_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="SALES_PACK" msprop:Generator_ColumnPropNameInTable="SALES_PACKColumn" msprop:Generator_ColumnPropNameInRow="SALES_PACK" msprop:Generator_UserColumnName="SALES_PACK" msprop:Generator_ColumnVarNameInTable="columnSALES_PACK" type="xs:double" minOccurs="0" />
+              <xs:element name="SALES_AMT" msprop:Generator_ColumnPropNameInTable="SALES_AMTColumn" msprop:Generator_ColumnPropNameInRow="SALES_AMT" msprop:Generator_UserColumnName="SALES_AMT" msprop:Generator_ColumnVarNameInTable="columnSALES_AMT" type="xs:double" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

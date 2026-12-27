@@ -65,61 +65,61 @@
   <xs:element name="BelaStar2DataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="BelaStar2DataSet" msprop:EnableTableAdapterManager="True" msprop:Generator_DataSetName="BelaStar2DataSet">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="sp_Purchase_Report" msprop:Generator_RowClassName="sp_Purchase_ReportRow" msprop:Generator_RowEvHandlerName="sp_Purchase_ReportRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Purchase_ReportRowDeleted" msprop:Generator_RowDeletingName="sp_Purchase_ReportRowDeleting" msprop:Generator_RowEvArgName="sp_Purchase_ReportRowChangeEvent" msprop:Generator_TablePropName="sp_Purchase_Report" msprop:Generator_RowChangedName="sp_Purchase_ReportRowChanged" msprop:Generator_UserTableName="sp_Purchase_Report" msprop:Generator_RowChangingName="sp_Purchase_ReportRowChanging" msprop:Generator_TableClassName="sp_Purchase_ReportDataTable" msprop:Generator_TableVarName="tablesp_Purchase_Report">
+        <xs:element name="sp_Purchase_Report" msprop:Generator_RowEvHandlerName="sp_Purchase_ReportRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Purchase_ReportRowDeleted" msprop:Generator_RowDeletingName="sp_Purchase_ReportRowDeleting" msprop:Generator_RowEvArgName="sp_Purchase_ReportRowChangeEvent" msprop:Generator_TablePropName="sp_Purchase_Report" msprop:Generator_RowChangedName="sp_Purchase_ReportRowChanged" msprop:Generator_UserTableName="sp_Purchase_Report" msprop:Generator_RowChangingName="sp_Purchase_ReportRowChanging" msprop:Generator_RowClassName="sp_Purchase_ReportRow" msprop:Generator_TableClassName="sp_Purchase_ReportDataTable" msprop:Generator_TableVarName="tablesp_Purchase_Report">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="PO_NO" msprop:Generator_UserColumnName="PO_NO" msprop:Generator_ColumnPropNameInTable="PO_NOColumn" msprop:Generator_ColumnPropNameInRow="PO_NO" msprop:Generator_ColumnVarNameInTable="columnPO_NO" type="xs:double" minOccurs="0" />
-              <xs:element name="CLASSNAME" msprop:Generator_UserColumnName="CLASSNAME" msprop:Generator_ColumnPropNameInTable="CLASSNAMEColumn" msprop:Generator_ColumnPropNameInRow="CLASSNAME" msprop:Generator_ColumnVarNameInTable="columnCLASSNAME" minOccurs="0">
+              <xs:element name="PO_NO" msprop:Generator_ColumnPropNameInTable="PO_NOColumn" msprop:Generator_ColumnPropNameInRow="PO_NO" msprop:Generator_UserColumnName="PO_NO" msprop:Generator_ColumnVarNameInTable="columnPO_NO" type="xs:double" minOccurs="0" />
+              <xs:element name="CLASSNAME" msprop:Generator_ColumnPropNameInTable="CLASSNAMEColumn" msprop:Generator_ColumnPropNameInRow="CLASSNAME" msprop:Generator_UserColumnName="CLASSNAME" msprop:Generator_ColumnVarNameInTable="columnCLASSNAME" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="20" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PRODUCTCOD" msprop:Generator_UserColumnName="PRODUCTCOD" msprop:Generator_ColumnPropNameInTable="PRODUCTCODColumn" msprop:Generator_ColumnPropNameInRow="PRODUCTCOD" msprop:Generator_ColumnVarNameInTable="columnPRODUCTCOD" minOccurs="0">
+              <xs:element name="PRODUCTCOD" msprop:Generator_ColumnPropNameInTable="PRODUCTCODColumn" msprop:Generator_ColumnPropNameInRow="PRODUCTCOD" msprop:Generator_UserColumnName="PRODUCTCOD" msprop:Generator_ColumnVarNameInTable="columnPRODUCTCOD" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="6" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PRO_DES" msprop:Generator_UserColumnName="PRO_DES" msprop:Generator_ColumnPropNameInTable="PRO_DESColumn" msprop:Generator_ColumnPropNameInRow="PRO_DES" msprop:Generator_ColumnVarNameInTable="columnPRO_DES" minOccurs="0">
+              <xs:element name="PRO_DES" msprop:Generator_ColumnPropNameInTable="PRO_DESColumn" msprop:Generator_ColumnPropNameInRow="PRO_DES" msprop:Generator_UserColumnName="PRO_DES" msprop:Generator_ColumnVarNameInTable="columnPRO_DES" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="40" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PER_CASE" msprop:Generator_UserColumnName="PER_CASE" msprop:Generator_ColumnPropNameInTable="PER_CASEColumn" msprop:Generator_ColumnPropNameInRow="PER_CASE" msprop:Generator_ColumnVarNameInTable="columnPER_CASE" type="xs:double" minOccurs="0" />
-              <xs:element name="QUANTITY" msprop:Generator_UserColumnName="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" type="xs:double" minOccurs="0" />
-              <xs:element name="QTY_PC" msprop:Generator_UserColumnName="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" type="xs:double" minOccurs="0" />
-              <xs:element name="AMOUNT" msprop:Generator_UserColumnName="AMOUNT" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" type="xs:double" minOccurs="0" />
-              <xs:element name="NET_TOTAL" msdata:ReadOnly="true" msprop:Generator_UserColumnName="NET_TOTAL" msprop:Generator_ColumnPropNameInTable="NET_TOTALColumn" msprop:Generator_ColumnPropNameInRow="NET_TOTAL" msprop:Generator_ColumnVarNameInTable="columnNET_TOTAL" type="xs:double" minOccurs="0" />
+              <xs:element name="PER_CASE" msprop:Generator_ColumnPropNameInTable="PER_CASEColumn" msprop:Generator_ColumnPropNameInRow="PER_CASE" msprop:Generator_UserColumnName="PER_CASE" msprop:Generator_ColumnVarNameInTable="columnPER_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_UserColumnName="QUANTITY" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" type="xs:double" minOccurs="0" />
+              <xs:element name="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_UserColumnName="QTY_PC" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" type="xs:double" minOccurs="0" />
+              <xs:element name="AMOUNT" msprop:Generator_ColumnPropNameInTable="AMOUNTColumn" msprop:Generator_ColumnPropNameInRow="AMOUNT" msprop:Generator_UserColumnName="AMOUNT" msprop:Generator_ColumnVarNameInTable="columnAMOUNT" type="xs:double" minOccurs="0" />
+              <xs:element name="NET_TOTAL" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="NET_TOTALColumn" msprop:Generator_ColumnPropNameInRow="NET_TOTAL" msprop:Generator_UserColumnName="NET_TOTAL" msprop:Generator_ColumnVarNameInTable="columnNET_TOTAL" type="xs:double" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="sp_Yearly_Purchase" msprop:Generator_RowEvHandlerName="sp_Yearly_PurchaseRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Yearly_PurchaseRowDeleted" msprop:Generator_RowDeletingName="sp_Yearly_PurchaseRowDeleting" msprop:Generator_RowEvArgName="sp_Yearly_PurchaseRowChangeEvent" msprop:Generator_TablePropName="sp_Yearly_Purchase" msprop:Generator_RowChangedName="sp_Yearly_PurchaseRowChanged" msprop:Generator_RowChangingName="sp_Yearly_PurchaseRowChanging" msprop:Generator_TableClassName="sp_Yearly_PurchaseDataTable" msprop:Generator_RowClassName="sp_Yearly_PurchaseRow" msprop:Generator_TableVarName="tablesp_Yearly_Purchase" msprop:Generator_UserTableName="sp_Yearly_Purchase">
+        <xs:element name="sp_Yearly_Purchase" msprop:Generator_RowEvHandlerName="sp_Yearly_PurchaseRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_Yearly_PurchaseRowDeleted" msprop:Generator_RowDeletingName="sp_Yearly_PurchaseRowDeleting" msprop:Generator_RowEvArgName="sp_Yearly_PurchaseRowChangeEvent" msprop:Generator_TablePropName="sp_Yearly_Purchase" msprop:Generator_RowChangedName="sp_Yearly_PurchaseRowChanged" msprop:Generator_UserTableName="sp_Yearly_Purchase" msprop:Generator_RowChangingName="sp_Yearly_PurchaseRowChanging" msprop:Generator_RowClassName="sp_Yearly_PurchaseRow" msprop:Generator_TableClassName="sp_Yearly_PurchaseDataTable" msprop:Generator_TableVarName="tablesp_Yearly_Purchase">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="DATE" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="_DATE" msprop:Generator_ColumnPropNameInTable="DATEColumn" msprop:Generator_ColumnVarNameInTable="columnDATE" msprop:Generator_UserColumnName="DATE" minOccurs="0">
+              <xs:element name="DATE" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="DATEColumn" msprop:Generator_ColumnPropNameInRow="_DATE" msprop:Generator_UserColumnName="DATE" msprop:Generator_ColumnVarNameInTable="columnDATE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="30" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PO_DATE" msprop:Generator_ColumnPropNameInRow="PO_DATE" msprop:Generator_ColumnPropNameInTable="PO_DATEColumn" msprop:Generator_ColumnVarNameInTable="columnPO_DATE" msprop:Generator_UserColumnName="PO_DATE" type="xs:dateTime" minOccurs="0" />
-              <xs:element name="_year" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="_year" msprop:Generator_ColumnPropNameInTable="_yearColumn" msprop:Generator_ColumnVarNameInTable="column_year" msprop:Generator_UserColumnName="_year" minOccurs="0">
+              <xs:element name="PO_DATE" msprop:Generator_ColumnPropNameInTable="PO_DATEColumn" msprop:Generator_ColumnPropNameInRow="PO_DATE" msprop:Generator_UserColumnName="PO_DATE" msprop:Generator_ColumnVarNameInTable="columnPO_DATE" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="_year" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="_yearColumn" msprop:Generator_ColumnPropNameInRow="_year" msprop:Generator_UserColumnName="_year" msprop:Generator_ColumnVarNameInTable="column_year" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="30" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PER_CASE" msprop:Generator_ColumnPropNameInRow="PER_CASE" msprop:Generator_ColumnPropNameInTable="PER_CASEColumn" msprop:Generator_ColumnVarNameInTable="columnPER_CASE" msprop:Generator_UserColumnName="PER_CASE" type="xs:double" minOccurs="0" />
-              <xs:element name="QUANTITY" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" msprop:Generator_UserColumnName="QUANTITY" type="xs:double" minOccurs="0" />
-              <xs:element name="QTY_PC" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" msprop:Generator_UserColumnName="QTY_PC" type="xs:double" minOccurs="0" />
-              <xs:element name="NET_TOTAL" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInRow="NET_TOTAL" msprop:Generator_ColumnPropNameInTable="NET_TOTALColumn" msprop:Generator_ColumnVarNameInTable="columnNET_TOTAL" msprop:Generator_UserColumnName="NET_TOTAL" type="xs:double" minOccurs="0" />
+              <xs:element name="PER_CASE" msprop:Generator_ColumnPropNameInTable="PER_CASEColumn" msprop:Generator_ColumnPropNameInRow="PER_CASE" msprop:Generator_UserColumnName="PER_CASE" msprop:Generator_ColumnVarNameInTable="columnPER_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="QUANTITY" msprop:Generator_ColumnPropNameInTable="QUANTITYColumn" msprop:Generator_ColumnPropNameInRow="QUANTITY" msprop:Generator_UserColumnName="QUANTITY" msprop:Generator_ColumnVarNameInTable="columnQUANTITY" type="xs:double" minOccurs="0" />
+              <xs:element name="QTY_PC" msprop:Generator_ColumnPropNameInTable="QTY_PCColumn" msprop:Generator_ColumnPropNameInRow="QTY_PC" msprop:Generator_UserColumnName="QTY_PC" msprop:Generator_ColumnVarNameInTable="columnQTY_PC" type="xs:double" minOccurs="0" />
+              <xs:element name="NET_TOTAL" msdata:ReadOnly="true" msprop:Generator_ColumnPropNameInTable="NET_TOTALColumn" msprop:Generator_ColumnPropNameInRow="NET_TOTAL" msprop:Generator_UserColumnName="NET_TOTAL" msprop:Generator_ColumnVarNameInTable="columnNET_TOTAL" type="xs:double" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

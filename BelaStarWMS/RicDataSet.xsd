@@ -115,92 +115,92 @@ FROM            AREA</CommandText>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="sp_select_productprice" msprop:Generator_RowClassName="sp_select_productpriceRow" msprop:Generator_RowEvHandlerName="sp_select_productpriceRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_select_productpriceRowDeleted" msprop:Generator_RowDeletingName="sp_select_productpriceRowDeleting" msprop:Generator_RowEvArgName="sp_select_productpriceRowChangeEvent" msprop:Generator_TablePropName="sp_select_productprice" msprop:Generator_RowChangedName="sp_select_productpriceRowChanged" msprop:Generator_UserTableName="sp_select_productprice" msprop:Generator_RowChangingName="sp_select_productpriceRowChanging" msprop:Generator_TableClassName="sp_select_productpriceDataTable" msprop:Generator_TableVarName="tablesp_select_productprice">
+        <xs:element name="sp_select_productprice" msprop:Generator_RowEvHandlerName="sp_select_productpriceRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_select_productpriceRowDeleted" msprop:Generator_RowDeletingName="sp_select_productpriceRowDeleting" msprop:Generator_RowEvArgName="sp_select_productpriceRowChangeEvent" msprop:Generator_TablePropName="sp_select_productprice" msprop:Generator_RowChangedName="sp_select_productpriceRowChanged" msprop:Generator_UserTableName="sp_select_productprice" msprop:Generator_RowChangingName="sp_select_productpriceRowChanging" msprop:Generator_RowClassName="sp_select_productpriceRow" msprop:Generator_TableClassName="sp_select_productpriceDataTable" msprop:Generator_TableVarName="tablesp_select_productprice">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="PROD_CAT" msprop:Generator_UserColumnName="PROD_CAT" msprop:Generator_ColumnPropNameInTable="PROD_CATColumn" msprop:Generator_ColumnPropNameInRow="PROD_CAT" msprop:Generator_ColumnVarNameInTable="columnPROD_CAT" minOccurs="0">
+              <xs:element name="PROD_CAT" msprop:Generator_ColumnPropNameInTable="PROD_CATColumn" msprop:Generator_ColumnPropNameInRow="PROD_CAT" msprop:Generator_UserColumnName="PROD_CAT" msprop:Generator_ColumnVarNameInTable="columnPROD_CAT" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="3" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="K_DES" msprop:Generator_UserColumnName="K_DES" msprop:Generator_ColumnPropNameInTable="K_DESColumn" msprop:Generator_ColumnPropNameInRow="K_DES" msprop:Generator_ColumnVarNameInTable="columnK_DES" minOccurs="0">
+              <xs:element name="K_DES" msprop:Generator_ColumnPropNameInTable="K_DESColumn" msprop:Generator_ColumnPropNameInRow="K_DES" msprop:Generator_UserColumnName="K_DES" msprop:Generator_ColumnVarNameInTable="columnK_DES" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="20" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PROD_CODE" msprop:Generator_UserColumnName="PROD_CODE" msprop:Generator_ColumnPropNameInTable="PROD_CODEColumn" msprop:Generator_ColumnPropNameInRow="PROD_CODE" msprop:Generator_ColumnVarNameInTable="columnPROD_CODE" minOccurs="0">
+              <xs:element name="PROD_CODE" msprop:Generator_ColumnPropNameInTable="PROD_CODEColumn" msprop:Generator_ColumnPropNameInRow="PROD_CODE" msprop:Generator_UserColumnName="PROD_CODE" msprop:Generator_ColumnVarNameInTable="columnPROD_CODE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="6" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="PRO_DES" msprop:Generator_UserColumnName="PRO_DES" msprop:Generator_ColumnPropNameInTable="PRO_DESColumn" msprop:Generator_ColumnPropNameInRow="PRO_DES" msprop:Generator_ColumnVarNameInTable="columnPRO_DES" minOccurs="0">
+              <xs:element name="PRO_DES" msprop:Generator_ColumnPropNameInTable="PRO_DESColumn" msprop:Generator_ColumnPropNameInRow="PRO_DES" msprop:Generator_UserColumnName="PRO_DES" msprop:Generator_ColumnVarNameInTable="columnPRO_DES" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="40" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="QTY_CASE" msprop:Generator_UserColumnName="QTY_CASE" msprop:Generator_ColumnPropNameInTable="QTY_CASEColumn" msprop:Generator_ColumnPropNameInRow="QTY_CASE" msprop:Generator_ColumnVarNameInTable="columnQTY_CASE" type="xs:double" minOccurs="0" />
-              <xs:element name="PRICE_PACK" msprop:Generator_UserColumnName="PRICE_PACK" msprop:Generator_ColumnPropNameInTable="PRICE_PACKColumn" msprop:Generator_ColumnPropNameInRow="PRICE_PACK" msprop:Generator_ColumnVarNameInTable="columnPRICE_PACK" type="xs:double" minOccurs="0" />
-              <xs:element name="PRICE_CASE" msprop:Generator_UserColumnName="PRICE_CASE" msprop:Generator_ColumnPropNameInTable="PRICE_CASEColumn" msprop:Generator_ColumnPropNameInRow="PRICE_CASE" msprop:Generator_ColumnVarNameInTable="columnPRICE_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="QTY_CASE" msprop:Generator_ColumnPropNameInTable="QTY_CASEColumn" msprop:Generator_ColumnPropNameInRow="QTY_CASE" msprop:Generator_UserColumnName="QTY_CASE" msprop:Generator_ColumnVarNameInTable="columnQTY_CASE" type="xs:double" minOccurs="0" />
+              <xs:element name="PRICE_PACK" msprop:Generator_ColumnPropNameInTable="PRICE_PACKColumn" msprop:Generator_ColumnPropNameInRow="PRICE_PACK" msprop:Generator_UserColumnName="PRICE_PACK" msprop:Generator_ColumnVarNameInTable="columnPRICE_PACK" type="xs:double" minOccurs="0" />
+              <xs:element name="PRICE_CASE" msprop:Generator_ColumnPropNameInTable="PRICE_CASEColumn" msprop:Generator_ColumnPropNameInRow="PRICE_CASE" msprop:Generator_UserColumnName="PRICE_CASE" msprop:Generator_ColumnVarNameInTable="columnPRICE_CASE" type="xs:double" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
-        <xs:element name="sp_CustomerPerSalesMan" msprop:Generator_RowEvHandlerName="sp_CustomerPerSalesManRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_CustomerPerSalesManRowDeleted" msprop:Generator_RowDeletingName="sp_CustomerPerSalesManRowDeleting" msprop:Generator_RowEvArgName="sp_CustomerPerSalesManRowChangeEvent" msprop:Generator_TablePropName="sp_CustomerPerSalesMan" msprop:Generator_RowChangedName="sp_CustomerPerSalesManRowChanged" msprop:Generator_RowChangingName="sp_CustomerPerSalesManRowChanging" msprop:Generator_TableClassName="sp_CustomerPerSalesManDataTable" msprop:Generator_RowClassName="sp_CustomerPerSalesManRow" msprop:Generator_TableVarName="tablesp_CustomerPerSalesMan" msprop:Generator_UserTableName="sp_CustomerPerSalesMan">
+        <xs:element name="sp_CustomerPerSalesMan" msprop:Generator_RowEvHandlerName="sp_CustomerPerSalesManRowChangeEventHandler" msprop:Generator_RowDeletedName="sp_CustomerPerSalesManRowDeleted" msprop:Generator_RowDeletingName="sp_CustomerPerSalesManRowDeleting" msprop:Generator_RowEvArgName="sp_CustomerPerSalesManRowChangeEvent" msprop:Generator_TablePropName="sp_CustomerPerSalesMan" msprop:Generator_RowChangedName="sp_CustomerPerSalesManRowChanged" msprop:Generator_UserTableName="sp_CustomerPerSalesMan" msprop:Generator_RowChangingName="sp_CustomerPerSalesManRowChanging" msprop:Generator_RowClassName="sp_CustomerPerSalesManRow" msprop:Generator_TableClassName="sp_CustomerPerSalesManDataTable" msprop:Generator_TableVarName="tablesp_CustomerPerSalesMan">
           <xs:complexType>
             <xs:sequence>
-              <xs:element name="C_CODE" msprop:Generator_ColumnPropNameInRow="C_CODE" msprop:Generator_ColumnPropNameInTable="C_CODEColumn" msprop:Generator_ColumnVarNameInTable="columnC_CODE" msprop:Generator_UserColumnName="C_CODE" minOccurs="0">
+              <xs:element name="C_CODE" msprop:Generator_ColumnPropNameInTable="C_CODEColumn" msprop:Generator_ColumnPropNameInRow="C_CODE" msprop:Generator_UserColumnName="C_CODE" msprop:Generator_ColumnVarNameInTable="columnC_CODE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="8" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_NAME" msprop:Generator_ColumnPropNameInRow="C_NAME" msprop:Generator_ColumnPropNameInTable="C_NAMEColumn" msprop:Generator_ColumnVarNameInTable="columnC_NAME" msprop:Generator_UserColumnName="C_NAME" minOccurs="0">
+              <xs:element name="C_NAME" msprop:Generator_ColumnPropNameInTable="C_NAMEColumn" msprop:Generator_ColumnPropNameInRow="C_NAME" msprop:Generator_UserColumnName="C_NAME" msprop:Generator_ColumnVarNameInTable="columnC_NAME" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="25" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_ADDRESS" msprop:Generator_ColumnPropNameInRow="C_ADDRESS" msprop:Generator_ColumnPropNameInTable="C_ADDRESSColumn" msprop:Generator_ColumnVarNameInTable="columnC_ADDRESS" msprop:Generator_UserColumnName="C_ADDRESS" minOccurs="0">
+              <xs:element name="C_ADDRESS" msprop:Generator_ColumnPropNameInTable="C_ADDRESSColumn" msprop:Generator_ColumnPropNameInRow="C_ADDRESS" msprop:Generator_UserColumnName="C_ADDRESS" msprop:Generator_ColumnVarNameInTable="columnC_ADDRESS" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="35" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_SRCODE" msprop:Generator_ColumnPropNameInRow="C_SRCODE" msprop:Generator_ColumnPropNameInTable="C_SRCODEColumn" msprop:Generator_ColumnVarNameInTable="columnC_SRCODE" msprop:Generator_UserColumnName="C_SRCODE" minOccurs="0">
+              <xs:element name="C_SRCODE" msprop:Generator_ColumnPropNameInTable="C_SRCODEColumn" msprop:Generator_ColumnPropNameInRow="C_SRCODE" msprop:Generator_UserColumnName="C_SRCODE" msprop:Generator_ColumnVarNameInTable="columnC_SRCODE" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="8" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="C_ROUTECOD" msprop:Generator_ColumnPropNameInRow="C_ROUTECOD" msprop:Generator_ColumnPropNameInTable="C_ROUTECODColumn" msprop:Generator_ColumnVarNameInTable="columnC_ROUTECOD" msprop:Generator_UserColumnName="C_ROUTECOD" minOccurs="0">
+              <xs:element name="C_ROUTECOD" msprop:Generator_ColumnPropNameInTable="C_ROUTECODColumn" msprop:Generator_ColumnPropNameInRow="C_ROUTECOD" msprop:Generator_UserColumnName="C_ROUTECOD" msprop:Generator_ColumnVarNameInTable="columnC_ROUTECOD" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="3" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="S_DISCOUNT" msprop:Generator_ColumnPropNameInRow="S_DISCOUNT" msprop:Generator_ColumnPropNameInTable="S_DISCOUNTColumn" msprop:Generator_ColumnVarNameInTable="columnS_DISCOUNT" msprop:Generator_UserColumnName="S_DISCOUNT" type="xs:double" minOccurs="0" />
-              <xs:element name="C_TERMS" msprop:Generator_ColumnPropNameInRow="C_TERMS" msprop:Generator_ColumnPropNameInTable="C_TERMSColumn" msprop:Generator_ColumnVarNameInTable="columnC_TERMS" msprop:Generator_UserColumnName="C_TERMS" type="xs:double" minOccurs="0" />
-              <xs:element name="C_CRLIMIT" msprop:Generator_ColumnPropNameInRow="C_CRLIMIT" msprop:Generator_ColumnPropNameInTable="C_CRLIMITColumn" msprop:Generator_ColumnVarNameInTable="columnC_CRLIMIT" msprop:Generator_UserColumnName="C_CRLIMIT" type="xs:double" minOccurs="0" />
-              <xs:element name="C_TELNO" msprop:Generator_ColumnPropNameInRow="C_TELNO" msprop:Generator_ColumnPropNameInTable="C_TELNOColumn" msprop:Generator_ColumnVarNameInTable="columnC_TELNO" msprop:Generator_UserColumnName="C_TELNO" minOccurs="0">
+              <xs:element name="S_DISCOUNT" msprop:Generator_ColumnPropNameInTable="S_DISCOUNTColumn" msprop:Generator_ColumnPropNameInRow="S_DISCOUNT" msprop:Generator_UserColumnName="S_DISCOUNT" msprop:Generator_ColumnVarNameInTable="columnS_DISCOUNT" type="xs:double" minOccurs="0" />
+              <xs:element name="C_TERMS" msprop:Generator_ColumnPropNameInTable="C_TERMSColumn" msprop:Generator_ColumnPropNameInRow="C_TERMS" msprop:Generator_UserColumnName="C_TERMS" msprop:Generator_ColumnVarNameInTable="columnC_TERMS" type="xs:double" minOccurs="0" />
+              <xs:element name="C_CRLIMIT" msprop:Generator_ColumnPropNameInTable="C_CRLIMITColumn" msprop:Generator_ColumnPropNameInRow="C_CRLIMIT" msprop:Generator_UserColumnName="C_CRLIMIT" msprop:Generator_ColumnVarNameInTable="columnC_CRLIMIT" type="xs:double" minOccurs="0" />
+              <xs:element name="C_TELNO" msprop:Generator_ColumnPropNameInTable="C_TELNOColumn" msprop:Generator_ColumnPropNameInRow="C_TELNO" msprop:Generator_UserColumnName="C_TELNO" msprop:Generator_ColumnVarNameInTable="columnC_TELNO" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="20" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="ASALESMAN" msprop:Generator_ColumnPropNameInRow="ASALESMAN" msprop:Generator_ColumnPropNameInTable="ASALESMANColumn" msprop:Generator_ColumnVarNameInTable="columnASALESMAN" msprop:Generator_UserColumnName="ASALESMAN" minOccurs="0">
+              <xs:element name="ASALESMAN" msprop:Generator_ColumnPropNameInTable="ASALESMANColumn" msprop:Generator_ColumnPropNameInRow="ASALESMAN" msprop:Generator_UserColumnName="ASALESMAN" msprop:Generator_ColumnVarNameInTable="columnASALESMAN" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="25" />
